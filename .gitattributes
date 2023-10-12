@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.md text eol=lf diff=markdown
+manifest.json text eol=lf linguist-generated=true
+_toc.md text eol=lf linguist-generated=true
