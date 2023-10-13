@@ -1,0 +1,32 @@
+{
+  "converter": "pymupdf-2.2",
+  "documents": [
+    {
+      "doc_version": "01",
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 24686,
+          "pages": [
+            1,
+            16
+          ],
+          "path": "docs/specs/ocp-microscaling-formats-mx-v1.0-en.md",
+          "title": "OCP Microscaling Formats (MX) Specification v1.0 (MXFP8 / MXFP4 / E8M0)"
+        }
+      ],
+      "first_body_page": 1,
+      "id": "specs-ocp-mx-v1.0-en",
+      "kind": "public_pdf",
+      "out_path": "docs/specs/ocp-microscaling-formats-mx-v1.0-en.md",
+      "pdf_pages": 16,
+      "pdf_sha256": "d195d6a36dd4a0c89064af0c479bcaad5c0fe29d63f628502ea6d7c4b4279421",
+      "published_at": "2023-10-13",
+      "source_url": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf",
+      "title": "OCP Microscaling Formats (MX) Specification v1.0 (MXFP8 / MXFP4 / E8M0)",
+      "total_bytes": 24686,
+      "version": "MX v1.0"
+    }
+  ],
+  "schema_version": 1
+}
