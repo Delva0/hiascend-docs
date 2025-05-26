@@ -1,6 +1,6 @@
-# CANN 8.0.0 Log Reference (ZH)
+# CANN 8.1.RC1 Log Reference (ZH)
 
-> Version: `CANN 8.0.0` | Sections: 6 | Source: CANN 8.0.0 Log Reference (ZH) (CANN 8.0.0, official PDF)
+> Version: `CANN 8.1.RC1` | Sections: 8 | Source: CANN 8.1.RC1 Log Reference (ZH) (CANN 8.1.RC1, official PDF)
 
 ## Table of Contents
 
@@ -8,8 +8,10 @@
 2. 2 查看日志（Ascend EP标准形态）
 3. 3 查看日志（Ascend RC形态）
 4. 4 查看trace日志
-5. 5 其他操作
-6. 6 FAQ
+5. 5 设置日志级别
+6. 6 重启日志进程
+7. 7 查看日志配置文件
+8. 8 FAQ
 
 ---
 
@@ -23,7 +25,7 @@
 
 -  系统类日志：系统运行时在Device侧产生的日志。主要包括：
 
-– Control CPU上的系统类日志，包括内核态日志和系统进程运行产生的用户态日志，主要反映SoC的整体运行情况。
+– Control CPU上的系统类日志，包括内核态日志和系统进程运行产生的用户态日志，主要反映昇腾AI处理器的整体运行情况。
 
 – 非Control CPU（例如低功耗）上的系统类日志，主要反映低功耗、Task Scheduler、ISP等组件的运行情况。
 
@@ -34,6 +36,8 @@
 – Device侧AI CPU进程打印的日志。
 
 说明
+
+本文中提到的各形态详细说明请参见《昇腾产品形态说明》。
 
 本文中出现的日志文件名中的id和pid分别代表Device ID和业务进程ID，请以实际为准。
 
@@ -79,6 +83,8 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 -  Device侧应用类日志会自动回传到Host侧，若回传失败，则会在Device侧直接落盘；若回传成功，则不会在Device侧落盘。
 
+-  应用类日志支持老化，如果日志文件数量或大小超限，将会自动删除最早的日志目录或文件。
+
 图2-1 应用类日志
 
 表2-1 应用类日志介绍
@@ -91,17 +97,21 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 | $HOME/ascend/log/run/plog/plog-pid_*.log | 在Host侧运行应用程序产生的运行日志。 |
 | $HOME/ascend/log/security/device-id/device-pid_*.log | 在Device侧运行应用程序产生的安全日志。 |
 | $HOME/ascend/log/security/plog/plog-pid_*.log | 在Host侧运行应用程序产生的安全日志。 |
-| 注1：上述日志中id和pid分别代表Device ID和业务进程ID，请以实际为准；日志文件中的“*”表示该日志文件创建时的时间戳。 注2：以上目录是容器或物理机内所有应用程序共同使用的，会不断增加新的应用进程，日志会不断增多，因此需要用户定期清理该目录（可以使用系统自带的 logrotate实现日志切分），否则可能导致磁盘空间不足，影响业务正常运行。 注3：如果存储在只有emmc/flash等有写次数限制的介质下，建议将日志落盘路径设置到内存文件系统路径下，启动业务进程时通过环境变量 ASCEND_PROCESS_LOG_PATH设置日志落盘路径，可以另起一个常驻进程定时定量将内存文件系统下的日志转储在emmc/flash。 注4：在容器内，目录中的device-id为逻辑ID。 |  |
+| 注1：上述日志中id和pid分别代表Device ID和业务进程ID，请以实际为准；日志文件中的“*”表示该日志文件创建时的时间戳。 注2：以上目录是容器或物理机内所有应用程序共同使用的，会不断增加新的应用进程，日志会不断增多，因此需要用户定期清理该目录（可以使用系统自带的 logrotate实现日志切分），否则可能导致磁盘空间不足，影响业务正常运行。 注3：如果存储在只有emmc/flash等有写次数限制的介质下，建议将日志落盘路径设置到内存文件系统路径下，启动业务进程时通过环境变量 ASCEND_PROCESS_LOG_PATH设置日志落盘路径，可以另起一个常驻进程定时定量将内存文件系统下的日志转储在emmc/flash，具体请参考《环境变量参考》。 注4：在容器内，目录中的device-id为逻辑ID。 |  |
 
 其他相关配置：
 
--  修改应用类日志落盘路径：可以使用环境变量ASCEND_PROCESS_LOG_PATH指定日志落盘路径；若开发者期望编译运行过程中产生的文件落盘到归一路径，可通过ASCEND_WORK_PATH设置单机独享文件的存储路径。。
+-  修改应用类日志落盘路径：可以使用环境变量ASCEND_PROCESS_LOG_PATH指定日志落盘路径；若开发者期望编译运行过程中产生的文件落盘到归一路径，可通过ASCEND_WORK_PATH设置单机独享文件的存储路径。具体请参考《环境变量参考》。
 
--  设置Device侧应用类日志回传延时：Ascend EP标准形态下，Device侧的slogd进程会将Device侧应用类日志自动回传到Host侧，使用户在Host侧可以直接查看 Device侧的应用类日志。在业务进程退出前，系统有2000ms的默认延时将Device 侧应用类日志回传到Host侧，超时后业务进程退出。未回传到Host侧的日志直接在Device侧落盘。可以通过环境变量ASCEND_LOG_DEVICE_FLUSH_TIMEOUT设置更高的Device侧应用类日志回传到Host侧的延时时间。
+-  设置Device侧应用类日志回传延时：Ascend EP标准形态下，Device侧的slogd进程会将Device侧应用类日志自动回传到Host侧，使用户在Host侧可以直接查看 Device侧的应用类日志。在业务进程退出前，系统有2000ms的默认延时将Device 侧应用类日志回传到Host侧，超时后业务进程退出。未回传到Host侧的日志直接在Device侧落盘。可以通过环境变量ASCEND_LOG_DEVICE_FLUSH_TIMEOUT设置更高的Device侧应用类日志回传到Host侧的延时时间。具体请参考《环境变量参考》。
 
--  设置应用类日志目录（plog和device-id）下存储每个进程日志文件的数量：plog 和device-id日志目录下能够存储的单个进程回传的日志文件数量，默认为10个， 该数量可以通过环境变量ASCEND_HOST_LOG_FILE_NUM进行设置。
+-  设置应用类日志目录（plog和device-id）下存储每个进程日志文件的数量：plog 和device-id日志目录下能够存储的单个进程回传的日志文件数量，默认为10个，
 
--  设置日志落盘模式：默认为异步落盘，但是在日志流量大或IO访问性能差的场景下，为保证业务性能不劣化，Host侧运行应用程序产生的应用类日志可能会因为缓冲区写满丢失关键日志，影响问题定位，用户可通过 ASCEND_LOG_SYNC_SAVE指定日志同步落盘，日志不丢失。
+该数量可以通过环境变量ASCEND_HOST_LOG_FILE_NUM进行设置。具体请参考 《环境变量参考》。
+
+-  指定日志拥塞处理方式：在日志拥塞或IO访问性能差的情况下，为保证业务性能不劣化，系统可能会丢失日志。为便于问题定位，用户可通过 ASCEND_LOG_SYNC_SAVE配置在日志拥塞或IO访问性能差的情况下，不丢失日志。具体请参考《环境变量参考》。
+
+-  设置日志展示方式：日志的默认输出方式为将日志保存在log文件中，如果想将日志打屏展示，可以配置环境变量ASCEND_SLOG_PRINT_TO_STDOUT，具体请参考《环境变量参考》，也可以在启动应用进程时，通过输出重定向方式将日志保存到指定文件中。例如：./main > log.txt
 
 查看系统类日志
 
@@ -111,9 +121,7 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 -  容器内不支持查看Device侧系统类日志，也不支持通过msnpureport工具导出Device侧系统类日志。
 
--  Device侧应用类日志支持老化，默认每个类型日志（debug、run、security）分别支持存储 24个device-app-pid目录，系统每隔15秒对该目录进行一次扫描，如果日志超过配置的存储限制，将会自动删除最早的device-app-pid目录。（Atlas A2 训练系列产品/Atlas 800I A2 推理产品支持存储8个device-app-pid目录）
-
--  最多支持24个应用进程并发处理，如果超过该数值，可能会导致日志丢失。（Atlas A2 训练系列产品/Atlas 800I A2 推理产品支持8个应用进程并发处理）
+-  系统类日志支持老化，如果日志文件数量或大小超限，将会自动删除最早的日志目录或文件。
 
 ---
 
@@ -125,11 +133,7 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 说明
 
--  应用类日志支持老化，默认每个类型日志（debug、run、security）分别支持存储48个 device-app-pid目录，系统每隔15秒对该目录进行一次扫描，如果日志超过配置的存储限制，将会自动删除最早的device-app-pid目录。
-
-存储device-app-pid目录的数量配置以及每个device-app-pid目录存储的日志文件的数量和单个日志文件的大小具体请参见日志配置文件。
-
--  最多支持48个应用进程并发处理，如果超过该数值，可能会导致日志丢失。
+日志支持老化，如果日志超过配置的存储限制，将会自动删除最早的日志目录或文件。日志目录或文件数量、单个日志文件的大小具体请参见日志配置文件。
 
 表3-1 日志文件介绍
 
@@ -179,19 +183,9 @@ trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首
 
 ---
 
-## 5 其他操作
+## 5 设置日志级别
 
-5 其他操作
-
-5.1 设置日志级别
-
-5.2 设置日志展示方式
-
-5.3 重启日志进程
-
-5.4 查看日志配置文件
-
-5.1 设置日志级别
+5 设置日志级别
 
 简介
 
@@ -206,9 +200,6 @@ trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首
 | 0：DEBUG | 调试级别。该级别的日志记录了调试信息，便于开发人员或维护人员定位问题。 |
 | 1：INFO | 正常级别。记录系统正常运行的信息。 |
 | 2：WARNING | 警告级别。记录系统和预期的状态不一致，但不影响整个系统运行的信息。 |
-
-| 日志级别 | 定义 |
-| --- | --- |
 | 3：ERROR | 一般错误级别。该级别的日志记录了如下错误：; • 非预期的数据或者事件。; • 影响面较大且模块内部能够处理的错误。; • 限制在模块内的错误。; • 对其他模块有轻微影响的错误，例如统计任务创建失败。; • 引起调用失败的错误。; • 在业务逻辑错误的情况下记录错误状态的信息及造成错误的可能原因。 |
 | 4：NULL | NULL级别。不输出日志。 |
 
@@ -218,53 +209,27 @@ trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首
 
 下面介绍设置日志级别的具体方法，相关环境变量的具体说明请参考《环境变量参考》。
 
-Ascend EP 标准形态
+设置应用类日志级别
 
-应用类日志级别支持在容器内或物理机内设置；Device侧系统类日志级别不支持在容器内设置。
+-  通过ASCEND_GLOBAL_LOG_LEVEL设置全局日志级别： export ASCEND_GLOBAL_LOG_LEVEL=1
 
--  设置应用类日志级别（包括Host侧和Device侧）：
+-  通过ASCEND_MODULE_LOG_LEVEL设置模块日志级别： export ASCEND_MODULE_LOG_LEVEL=TDT=0:DRV=0
 
-– 通过ASCEND_GLOBAL_LOG_LEVEL设置全局日志级别： export ASCEND_GLOBAL_LOG_LEVEL=1
+-  通过ASCEND_GLOBAL_EVENT_ENABLE设置是否开启Event日志： export ASCEND_GLOBAL_EVENT_ENABLE=0
 
-– 通过ASCEND_MODULE_LOG_LEVEL设置模块日志级别： export ASCEND_MODULE_LOG_LEVEL=TDT=0:DRV=0
+设置系统类日志级别
 
-– 通过ASCEND_GLOBAL_EVENT_ENABLE设置是否开启Event日志： export ASCEND_GLOBAL_EVENT_ENABLE=0
+Ascend EP形态，通过msnpureport工具设置，具体方法请参见《msnpureport工具使用指南》。
 
--  设置Device侧系统类日志级别
+Ascend RC形态，对于Atlas 200/300/500 推理产品，通过/var/log/npu/conf/slog/slog.conf配置文件设置全局日志级别、模块日志级别和是否开启Event日志，具体请参见7 查看日志配置文件，设置后需重启slogd进程使配置生效，具体请参见6 重启日志进程。
 
-通过msnpureport工具设置，具体方法请参见《msnpureport工具使用指南》。
+Ascend RC形态，对于Atlas 200I/500 A2 推理产品，通过/etc/slog.conf配置文件设置全局日志级别、模块日志级别和是否开启Event日志，具体请参见7 查看日志配置文件，设置后需重启slogd进程使配置生效，具体请参见6 重启日志进程。
 
-Ascend RC 形态
+---
 
--  设置应用类日志级别
+## 6 重启日志进程
 
-– 通过ASCEND_GLOBAL_LOG_LEVEL设置全局日志级别： export ASCEND_GLOBAL_LOG_LEVEL=1
-
-– 通过ASCEND_MODULE_LOG_LEVEL设置模块日志级别： export ASCEND_MODULE_LOG_LEVEL=TDT=0:DRV=0
-
-– 通过ASCEND_GLOBAL_EVENT_ENABLE设置是否开启Event日志： export ASCEND_GLOBAL_EVENT_ENABLE=0
-
--  设置系统类日志级别
-
-Atlas 200/300/500 推理产品：通过/var/log/npu/conf/slog/slog.conf配置文件设置全局日志级别、模块日志级别和是否开启Event日志，具体请参见5.4 查看日
-
-志配置文件，设置后需重启slogd进程使配置生效，具体请参见5.3 重启日志进程。
-
-Atlas 200I/500 A2 推理产品：通过/etc/slog.conf配置文件设置全局日志级别、 模块日志级别和是否开启Event日志，具体请参见5.4 查看日志配置文件，设置后需重启slogd进程使配置生效，具体请参见5.3 重启日志进程。
-
-5.2 设置日志展示方式
-
-日志的默认输出方式为将日志保存在log文件中，请参见后续章节介绍。
-
-也可以通过设置环境变量ASCEND_SLOG_PRINT_TO_STDOUT将日志打屏显示，具体请参考《环境变量参考》。
-
-设置命令如下： export ASCEND_SLOG_PRINT_TO_STDOUT=1
-
-说明
-
-小技巧：如果使用打屏方式显示日志，也可以在启动应用进程时，通过输出重定向方式将日志保存到指定文件中。例如：./main > log.txt
-
-5.3 重启日志进程
+6 重启日志进程
 
 修改Device侧日志配置文件后，需要重启日志进程使配置生效。
 
@@ -300,7 +265,9 @@ kill -15 进程ID
 
 – 启动log-daemon进程。 nohup /var/log-daemon > /dev/null 2>&1 &
 
-3. 执行如下命令确认日志进程（slogd、sklogd或log-daemon）是否被启动。 ps -elf | grep log
+3. 执行如下命令确认日志进程（slogd、sklogd或log-daemon）是否被启动。
+
+ps -elf | grep log
 
 一段时间后，建议使用ps -elf | grep log命令确认是否重启成功，如果重启失败，您可以获取日志后单击Link联系技术支持。
 
@@ -318,13 +285,15 @@ kill -15 进程ID
 
 进入根目录，运行命令df -h，如果/var目录所在磁盘使用率达到100%导致slogd 启动失败，则进入“/var/log/npu/slog”目录，手动删除一些较大的、时间较早的日志文件。删除完后重新启动日志进程。
 
-5.4 查看日志配置文件
+---
+
+## 7 查看日志配置文件
+
+7 查看日志配置文件
 
 本节介绍Device侧的日志配置文件。该文件中记录了Device侧系统类日志的日志级别、日志输出路径、日志数量、单个日志文件大小等配置信息。
 
 整体配置说明
-
--  对于Ascend EP标准形态，Host侧没有日志配置文件，且无Device侧的登录和修改日志配置文件的权限。一般情况下无需修改日志配置文件。
 
 -  日志配置文件路径，存储在Device侧如下目录：
 
@@ -336,20 +305,17 @@ kill -15 进程ID
 
 -  用户在修改日志配置项时，请严格按照相关配置项说明表格中的要求，根据建议值或取值范围进行配置，若不按照配置项配置要求，可能会导致系统异常。
 
--  手动修改Device侧配置文件后，需要重启slogd进程，使配置生效。重启日志进程方法请参见5.3 重启日志进程。
+-  手动修改Device侧配置文件后，需要重启slogd进程，使配置生效。重启日志进程方法请参见6 重启日志进程。
 
 slog.conf 文件配置项说明
 
-表5-2 slog.conf 文件配置项说明
+表7-1 slog.conf 文件配置项说明
 
 | 配置项 | 说明 |
 | --- | --- |
 | global_level | 设置全局日志级别，仅支持调试日志。取值范围：; • 0：表示DEBUG级别。; • 1：表示INFO级别。; • 2：表示WARNING级别。; • 3：表示ERROR级别。; • 4：表示NULL级别，不输出日志。; • 其他值：非法值。 |
 | enableEvent | 设置是否开启Event日志。取值范围：; • 1：开启Event日志。; • 0：不开启Event日志。 |
 | SLOG、 IDEDD、 DVPP…… | 设置Control CPU上各模块的日志级别。取值范围：; • 0：表示DEBUG级别。; • 1：表示INFO级别。; • 2：表示WARNING级别。; • 3：表示ERROR级别。; • 4：表示NULL级别，不输出日志。; • 5：无效值，模块日志级别取global_level设置的级别。 说明; • 模块日志级别为5，而全局日志级别为正常值（0、1、2、3），则模块跟随全局日志级别。; • 模块日志级别为5，而全局日志级别为4，则模块日志不打印。; • 模块日志级别为5，而全局日志级别为非法值，则模块日志级别为 ERROR。; • 模块日志级别为4，则模块不打印日志。; • 模块日志级别为正常值（0、1、2、3），则模块的日志级别取该值对应级别。 |
-
-| 配置项 | 说明 |
-| --- | --- |
 | TS、 TSDUMP…… | 设置非Control CPU上各模块的日志级别。取值范围：; • 0：表示DEBUG级别。; • 1：表示INFO级别。; • 2：表示WARNING级别。; • 3：表示ERROR级别。; • 4：表示NULL级别，不输出日志。; • 5：无效值，模块日志级别取global_level设置的级别。 说明; • 模块日志级别为5，而全局日志级别为正常值（0、1、2、3），则模块跟随全局日志级别。; • 模块日志级别为5，而全局日志级别为4，则模块日志不打印。; • 模块日志级别为5，而全局日志级别为非法值，则模块日志级别为 ERROR。; • 模块日志级别为4，则模块不打印日志。; • 模块日志级别为正常值（0、1、2、3），则模块的日志级别取该值对应级别。 |
 | DeviceOsMaxFileNum | debug/device-os目录下保存device-os_*.log日志文件的数量，当日志文件数目大于该数目时发生滚动，新日志覆盖最早的日志。 |
 | DeviceOsMaxFileSize | debug/device-os目录下单个device-os_*.log日志文件的大小，当日志文件大小超过该值时，则生成新的日志文件。 说明您可以根据实际情况调整大小，如果设置值小于1MB，系统默认为1MB。 |
@@ -362,22 +328,22 @@ slog.conf 文件配置项说明
 | DeviceAppMaxFileSize | 每个device-app-pid目录下单个device-app-pid_*.log日志文件的大小，当device-app-pid_*.log日志文件大小超过该值时，则生成新的日志文件。 |
 | SysLogBufSize | 系统日志（device-os_*.log）缓冲区大小。 |
 | AppLogBufSize | 应用类日志（device-app-pid_*.log）缓冲区大小。 |
-| logAgentFileDir | 日志文件路径。如果修改该路径，需确保运行日志进程的用户对该路径有读写权限。 说明; • 该路径最长支持255字节。如果输入超过255字节长度，系统自动取截断后的路径，并在截断后的路径下保存日志。; • Ascend EP标准形态下，如果修改该路径，需确保该路径存在且属主为运行日志进程的用户；如果是容器场景，还需要参考《CANN软件安装指南》的“安装运行环境（在容器安装）”章节，将宿主机的日志路径、日志配置文件挂载到容器。 |
+| logAgentFileDir | 日志文件路径。如果修改该路径，需确保运行日志进程的用户对该路径有读写权限。 说明; • 该路径最长支持255字节。如果输入超过255字节长度，系统自动取截断后的路径，并在截断后的路径下保存日志。; • Ascend EP标准形态下，如果修改该路径，需确保该路径存在且属主为运行日志进程的用户；如果是容器场景，还需要参考《CANN 软件安装指南》的“安装运行环境（在容器安装）”章节，将宿主机的日志路径、日志配置文件挂载到容器。 |
 | permission_for_all | 是否支持与slogd进程运行用户不同属组的其他用户启动APP后写日志。; • 0：不支持。; • 1：支持。 |
 
 ---
 
-## 6 FAQ
+## 8 FAQ
 
-6 FAQ
+8 FAQ
 
-6.1 日志没有正常落盘
+日志没有正常落盘
 
-6.2 修改环境时区后，日志打印的时间戳不正确
+修改环境时区后，日志打印的时间戳不正确
 
-6.3 未设置日志打屏环境变量，但是在屏幕上仍有日志显示
+未设置日志打屏环境变量，但是在屏幕上仍有日志显示
 
-6.1 日志没有正常落盘
+8.1 日志没有正常落盘
 
 Ascend EP 标准形态
 
@@ -467,7 +433,7 @@ ps -elf | grep slogd
 
 3. 执行如下命令确认slogd进程是否被启动。 ps -elf | grep slogd
 
-步骤4 若以上均无问题，但应用类日志仍没有正常落盘，可以尝试参考5.3 重启日志进程内容
+步骤4 若以上均无问题，但应用类日志仍没有正常落盘，可以尝试参考6 重启日志进程内容
 
 处理日志进程启动异常。
 
@@ -503,13 +469,13 @@ ps -elf | grep log
 
 df -h
 
-步骤3 若以上均无问题，但系统类日志仍没有正常落盘，可以尝试参考5.3 重启日志进程内容
+步骤3 若以上均无问题，但系统类日志仍没有正常落盘，可以尝试参考6 重启日志进程内容
 
 处理日志进程启动异常。
 
 ----结束
 
-6.2 修改环境时区后，日志打印的时间戳不正确
+8.2 修改环境时区后，日志打印的时间戳不正确
 
 异常现象
 
@@ -517,13 +483,13 @@ df -h
 
 可能原因
 
-产生该问题的可能原因是用户启动了推理/训练任务后修改了系统环境的时区。
+产生该问题的可能原因是用户启动了AI任务后修改了系统环境的时区。
 
 处理方式
 
-重新启动推理/训练任务。
+重新启动AI任务。
 
-6.3 未设置日志打屏环境变量，但是在屏幕上仍有日志显示
+8.3 未设置日志打屏环境变量，但是在屏幕上仍有日志显示
 
 异常现象
 
@@ -535,4 +501,4 @@ df -h
 
 处理方式
 
-创建Socket失败的原因一般是用户在执行用例时，打开文件的数量超过了系统默认的最大数量。可以通过ulimit -a和lsof | wc -l命令分别查看系统默认打开文件的最大数量（即open files字段的取值）以及当前已经打开的文件数量，查看当前已经打开的文件数量是否超过了限制值。 如果超过限制值，可以通过ulimit -n <num>命令设置打开文件的最大数量，保证当前已经打开的文件数量不超过限制值。
+创建Socket失败的原因一般是用户在执行用例时，打开文件的数量超过了系统默认的最大数量。可以通过ulimit -a和lsof | wc -l命令分别查看系统默认打开文件的最大数量（即open files字段的取值）以及当前已经打开的文件数量，查看当前已经打开的文件数量是否超过了限制值。如果超过限制值，可以通过ulimit -n <num>命令设置打开文件的最大数量，保证当前已经打开的文件数量不超过限制值。

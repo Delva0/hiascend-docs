@@ -1,6 +1,6 @@
-# CANN 8.0.0 BiSheng Compiler Guide (ZH)
+# CANN 8.1.RC1 BiSheng Compiler Guide (ZH)
 
-> Version: `CANN 8.0.0` | Sections: 5 | Source: CANN 8.0.0 BiSheng Compiler Guide (ZH) (CANN 8.0.0, official PDF)
+> Version: `CANN 8.1.RC1` | Sections: 5 | Source: CANN 8.1.RC1 BiSheng Compiler Guide (ZH) (CANN 8.1.RC1, official PDF)
 
 ## Table of Contents
 
@@ -379,13 +379,13 @@ $RT_LIB
 
 4 基本编程指导
 
-4.1 预定义宏和内建变量
+预定义宏和内建变量
 
-4.2 函数执行空间限定符
+函数执行空间限定符
 
-4.3 支持C++高级特性
+支持C++高级特性
 
-4.4 支持自动同步
+支持自动同步
 
 4.1 预定义宏和内建变量
 
@@ -459,7 +459,7 @@ template模板特性分为函数模板和类模板两种。
 ```
 template<bool flag1, bool flag2 = true>
 uint32_t inline __aicore__ func() {
-    return flag1 ? 10 : (flag2 ？ 20 ： 30);
+    return flag1 ? 10 : (flag2 ? 20 : 30);
 }
 void inline __aicore__ foo(__gm__ uint32_t * out) {
     *out = func();                // 错误：第一个模板参数没有默认实参
@@ -644,7 +644,7 @@ void inline __aicore__  f()
 
 -  Vector与Vector之间
 
-Ascend C编程框架和编译器为开发者提供以下自动同步功能，详细内容请参考同步控制简介。
+Ascend C编程框架和编译器为开发者提供以下自动同步功能，详细内容请参考 《Ascend C算子开发指南》。
 
 -  单流水同步：PIPE_V由编译器自动完成同步插入, PIPE_MTE2/PIPE_MTE3在搬运地址有重叠的情况下需要开发者插入同步。
 

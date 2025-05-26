@@ -1,6 +1,6 @@
-# CANN 8.0.0 Troubleshooting & Error Codes (ZH)
+# CANN 8.1.RC1 Troubleshooting & Error Codes (ZH)
 
-> Version: `CANN 8.0.0` | Sections: 45 | Source: CANN 8.0.0 Troubleshooting & Error Codes (ZH) (CANN 8.0.0, official PDF)
+> Version: `CANN 8.1.RC1` | Sections: 44 | Source: CANN 8.1.RC1 Troubleshooting & Error Codes (ZH) (CANN 8.1.RC1, official PDF)
 
 ## Table of Contents
 
@@ -9,8 +9,8 @@
 3. 2.2 内存OOM问题定位专题
 4. 2.3 进程中断问题定位专题
 5. 2.4 进程卡住问题定位专题
-6. 3.1 故障信息一键收集工具使用指南（asys工具）
-7. 3.2 AI Core Error问题分析工具使用指南（msaicerr工具）
+6. 3.1 故障信息一键收集工具使用指导（asys工具）
+7. 3.2 AI Core Error问题分析工具使用指导（msaicerr工具）
 8. 4.1 如何通过Device日志获取故障ID并排查RAS硬件故障
 9. 4.2 如何通过Device日志查看资源占用过高的信息
 10. 4.3 如何通过Device日志确认Host进程的拉起与结束时间
@@ -18,37 +18,36 @@
 12. 5.1 案例集说明
 13. 5.2 运行时资源异常问题
 14. 5.3 模型推理问题
-15. 5.4 模型训练问题（TensorFlow网络）
-16. 5.5 算子执行问题
-17. 5.6 DVPP处理图片/视频问题
-18. 5.7 Camera处理图片问题
-19. 5.8 Audio处理声音问题
-20. 5.9 HDMI显示数据问题
-21. 5.10 编译/执行AI应用问题
-22. 6.1 使用说明
-23. 6.2 GE Errors
-24. 6.3 FE Errors
-25. 6.4 AI CPU Errors
-26. 6.5 TEFusion Errors
-27. 6.6 Vector Operator Plugin Errors
-28. 6.7 Vector Operator Errors
-29. 6.8 TBE Pass Compilation Tool Errors (Back-End)
-30. 6.9 Auto Tune Errors
-31. 6.10 RLTune Errors
-32. 6.11 RTS Errors
-33. 6.12 LxFusion & AutoDeploy Errors
-34. 6.13 AOE Errors
-35. 6.14 ACL Errors
-36. 6.15 HCCL Errors
-37. 6.16 HCCP Errors
-38. 6.17 Profiling Errors
-39. 6.18 Driver Errors
-40. 6.19 Queue Schedule Errors
-41. 6.20 DVPP Errors
-42. 6.21 AMCT Errors
-43. 6.22 Public Operator Errors
-44. 6.23 AclNN Errors
-45. 6.24 E*9*** Inner Error
+15. 5.4 算子执行问题
+16. 5.5 DVPP处理图片/视频问题
+17. 5.6 Camera处理图片问题
+18. 5.7 Audio处理声音问题
+19. 5.8 HDMI显示数据问题
+20. 5.9 编译/执行AI应用问题
+21. 6.1 使用说明
+22. 6.2 GE Errors
+23. 6.3 FE Errors
+24. 6.4 AI CPU Errors
+25. 6.5 TEFusion Errors
+26. 6.6 Vector Operator Plugin Errors
+27. 6.7 Vector Operator Errors
+28. 6.8 TBE Pass Compilation Tool Errors (Back-End)
+29. 6.9 Auto Tune Errors
+30. 6.10 RLTune Errors
+31. 6.11 RTS Errors
+32. 6.12 LxFusion & AutoDeploy Errors
+33. 6.13 AOE Errors
+34. 6.14 ACL Errors
+35. 6.15 HCCL Errors
+36. 6.16 HCCP Errors
+37. 6.17 Profiling Errors
+38. 6.18 Driver Errors
+39. 6.19 Queue Schedule Errors
+40. 6.20 DVPP Errors
+41. 6.21 AMCT Errors
+42. 6.22 Public Operator Errors
+43. 6.23 AclNN Errors
+44. 6.24 E*9*** Inner Error
 
 ---
 
@@ -96,7 +95,7 @@
 
 2.1.1 AI Core Error 问题现象描述
 
-用户在执行任务过程中出现aicore/aivector执行失败后报错退出，打屏日志错误码为 EZ9999，且日志中包含“there is an xx aivec error exception”或“there is an xx aicore error exception”；或者plog日志中存在报错日志“Aicore kernel execute failed”。
+用户在执行任务过程中出现aicore/aivector执行失败后报错退出，打屏日志错误码为 EZ9999，且日志中包含“there is an aivec error exception”或“there is an aicore error exception”；或者plog日志中存在报错日志“Aicore kernel execute failed”。
 
 打屏报错示例如下所示：
 
@@ -148,9 +147,10 @@ hash=16296079633597215637.[FUNC:GetError][FILE:stream.cc][LINE:1467]
 
 步骤1 排查RAS硬件故障。
 
-从收集的slog日志中，在report/*/slog/dev-os-id/[run|debug]/device-os/device-os_*.log目录下找到发生AI Core Error问题附近时间、对应Device的系统日志，检查日
+从收集的日志中，在slog/dev-os-id/run/event/event_*.log中找到发生AI Core Error问题附近时间、对应Device的系统日志，检查日志中是否存在“event_id”关键字，若不
 
-志中是否存在“event_id”关键字，若不存在，则跳转到步骤2继续排查；若存在，则单击《健康管理故障定义》获取对应版本的手册并查阅其中的解决方法，典型问题案例请参见2.1.5.1 HBM比特ECC故障、2.1.5.2 icache数据校验故障。
+存在，则跳转到步骤2继续排查；若存在，则单击《健康管理故障定义》获取对应版本的手册并查阅其中的解决方法，典型问题案例请参见2.1.5.1 HBM比特ECC故障、
+2.1.5.2 icache数据校验故障、2.1.5.3 AI Core超时故障。
 
 步骤2 排查NPU硬件故障。
 
@@ -158,17 +158,17 @@ hash=16296079633597215637.[FUNC:GetError][FILE:stream.cc][LINE:1467]
 
 -  若不存在，则跳转到步骤3继续排查；
 
-若存在，则继续使用ascend-dmi工具压测AI Core，若压测异常，则表示已知硬件故障，需联系技术支持更换硬件（典型问题案例请参见2.1.5.3 AI Core硬件故障，）；若压测正常，则需要在程序中指定其它Device，再执行程序看问题是否可以复现，如果复现则跳转步骤3继续排查，如果不复现则表示可能为硬件故障， 需联系技术支持更换硬件。您可以获取日志后单击Link联系技术支持。
+若存在，则继续使用ascend-dmi工具压测AI Core，若压测异常，则表示已知硬件故障，需联系技术支持更换硬件（典型问题案例请参见2.1.5.4 AI Core硬件故障，）；若压测正常，则需要在程序中指定其它Device，再执行程序看问题是否可以复现，如果复现则跳转步骤3继续排查，如果不复现则表示可能为硬件故障， 需联系技术支持更换硬件。您可以获取日志后单击Link联系技术支持。
 
 ascend-dmi工具需要单独安装，压测AI Core的命令示例如下，若打屏报错 GENERAL_WARN或EMERGENCY_WARN表示可能存在AI Core问题：
 
 ascend-dmi --dg -i aicore -s
 
-ascend-dmi工具在MindX DL软件包中，该软件与CANN的配套关系请单击Link查询，ascend-dmi工具的安装及详细使用指导请参见Link。
+ascend-dmi工具在MindCluster ToolBox软件包中，该软件与CANN的配套关系请单击Link查询，ascend-dmi工具的安装及详细使用指导请参见Link。
 
 步骤3 排查软件故障。
 
-1. 从收集的Host应用类日志中，找到发生AI Core Error问题附近时间的日志log/[run|debug]/plog/plog-pid_*.log，检查日志中是否存在索引类算子0x800000的报错，若不存在，则跳转到步骤3.2继续排查；若存在，则参考2.1.5.4 索引类算子索引越界排查算子输入数据问题。
+1. 从收集的Host应用类日志中，找到发生AI Core Error问题附近时间的日志log/[run|debug]/plog/plog-pid_*.log，检查日志中是否存在索引类算子0x800000的报错，若不存在，则跳转到步骤3.2继续排查；若存在，则参考2.1.5.5 索引类算子索引越界排查算子输入数据问题。
 
 典型索引类算子包括GatherV2、Scatter、GatherElements等。
 
@@ -182,12 +182,14 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 
 收集信息类别介绍
 
+注意：在收集日志时，需收集本次AI Core Error问题附近时间的日志，旧日志中的不相关信息或其它报错信息可能导致后续msaicerr工具分析AI Core Error问题时报错。
+
 | 信息类别 | 用途说明 |
 | --- | --- |
 | Host侧应用类日志 | 在Host或Device上运行应用程序产生的调试或运行日志，用于查看用户态代码信息。 |
 | trace日志 | 查看软件栈的维测信息。 |
 | 算子exception dump文件 | dump出来的数据包括算子输入、算子数据、workspace 数据等，用于后续由msaicerr工具分析问题时构造单算子用例。 |
-| 算子编译信息 | 算子.json和.o文件，用于后续由msaicerr工具分析问题时构造单算子用例。 |
+| 异常算子编译信息 | 算子.o和.json文件，用于后续由msaicerr工具分析问题时构造单算子用例。 |
 | Device侧系统类日志 | 包括slog日志、syslog日志、黑匣子等，用于查看Device 系统运行信息、驱动内核态信息等。 |
 
 本节在收集AI Core Error信息时，涉及各类日志的获取、环境变量的设置，日志获取路径以默认路径来说明、环境变量设置方法以示例来说明：
@@ -203,7 +205,7 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 | 场景 | 是否复跑 |
 | --- | --- |
 | 依赖PyTorch/MindSpore/TensorFlow 框架的业务，例如训练、 在线推理等 | 无需复跑业务系统默认记录定位AI Core Error问题的信息。 |
-| 不依赖或不使用PyTorch/MindSpore/TensorFlow 框架的业务，例如离线推理、单算子调用、 Ascend Graph等。 | 需复跑业务用户手动收集部分信息时，需要先设置环境变量、再跑业务，才能收集。例如收集算子exception dump文件时，需要先设置NPU_COLLECT_PATH环境变量。关于 NPU_COLLECT_PATH的详细描述请参见 “NPU_COLLECT_PATH”。关于手动收集信息的详细描述请参见用户手动收集步骤。 若设置了环境变量NPU_COLLECT_PATH，会导致业务变慢，影响性能，不建议长期开启，定位问题之后建议及时关闭。 说明性能敏感、但磁盘资源充足的情况下，后续希望在不复跑业务的情况下自动生成exception dump文件分析AI Core Error问题，可调用AscendCL提供的aclInit接口开启异常算子Dump配置（即lite_exception配置）。该方式下，大部分网络，性能影响在1%以下，但开启后，多次AI Core Error问题生成的dump 文件会消耗磁盘空间，用户需自行清理历史dump数据。详细接口说明请参见“aclInit”章节。 |
+| 不依赖或不使用PyTorch/MindSpore/TensorFlow 框架的业务，例如离线推理、单算子调用、 Ascend Graph等。 | 需复跑业务用户手动收集部分信息时，需要先设置环境变量、再跑业务，才能收集。例如收集算子exception dump文件时，需要先设置NPU_COLLECT_PATH环境变量。关于 NPU_COLLECT_PATH的详细描述请参见《环境变量参考》中的“辅助功能 > 故障信息收集 > NPU_COLLECT_PATH”。关于手动收集信息的详细描述请参见用户手动收集步骤。 若设置了环境变量NPU_COLLECT_PATH，会导致业务变慢，影响性能，不建议长期开启，定位问题之后建议及时关闭。 说明性能敏感、但磁盘资源充足的情况下，后续希望在不复跑业务的情况下自动生成exception dump文件分析AI Core Error问题，可调用AscendCL提供的aclInit接口开启异常算子Dump配置（即在json文件中配置dump_scene参数）。该方式下，大部分网络，性能影响在1%以下，但开启后，多次AI Core Error问题生成的dump文件会消耗磁盘空间，用户需自行清理历史 dump数据。详细接口说明请参见《AscendCL应用开发指南 (C&C++)》中的“AscendCL API参考 > 系统配置 > aclInit”章节。 |
 
 收集信息方式介绍
 
@@ -220,59 +222,37 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 
 a. 创建一个空目录（此处以aic_err_info为例），用于统一存放收集到的AI Core Error问题信息。 mkdir ${HOME}/aic_err_info
 
-b. 收集Host侧应用类日志、trace日志、exception dump文件，拷贝至${HOME}/aic_err_info目录下统一管理。
+b. 收集Host侧应用类日志、trace日志、exception dump文件、异常算子编译信息，拷贝至${HOME}/aic_err_info目录下统一管理。
 
 先从以下环境变量指定的目录下获取这部分信息：
--  环境变量ASCEND_PROCESS_LOG_PATH指定的路径中存放Host侧应用类日志。关于ASCEND_PROCESS_LOG_PATH的详细描述请参见 “ASCEND_PROCESS_LOG_PATH”。
--  环境变量ASCEND_WORK_PATH指定的路径中存放Host侧应用类日志、 trace日志、exception dump文件。关于ASCEND_WORK_PATH的详细描述请参见“ASCEND_WORK_PATH”。
--  若两个环境变量同时存在，则从ASCEND_PROCESS_LOG_PATH环境变量指定的路径中获取Host侧应用类日志，从ASCEND_WORK_PATH环境变量指定的路径下获取trace日志、exception dump文件。
+-  环境变量ASCEND_PROCESS_LOG_PATH指定的路径中存放Host侧应用类日志。关于ASCEND_PROCESS_LOG_PATH的详细描述请参见“辅助功能 > 日志 > ASCEND_PROCESS_LOG_PATH”。
+-  环境变量ASCEND_WORK_PATH指定的路径中存放Host侧应用类日志、 trace日志、exception dump文件。关于ASCEND_WORK_PATH的详细描述请参见“安装配置相关 > 落盘文件配置 > ASCEND_WORK_PATH”。
+-  若两个环境变量同时存在，则从ASCEND_PROCESS_LOG_PATH环境变量指定的路径中获取Host侧应用类日志，从ASCEND_WORK_PATH环境变量指定的路径下获取trace日志、exception dump文件、异常算子编译信息。
 
 若当前环境中未配置对应的环境变量，可从各类信息的默认目录下获取：
 -  Host侧应用类日志：默认存放在Host服务器的${HOME}/ascend/log目录。
 -  trace日志：默认存放在Host服务器的$HOME/ascend/atrace/目录。
--  exception dump文件：默认存放在执行推理应用或训练脚本的当前路径的extra-info目录下，该目录下包含AI Core Error相关的输入、输出数据文件extra-info/data-dump/{device_id}/exception_info.{stream_id}. {task_id}.{时间戳}。
+-  exception dump文件、异常算子编译信息：默认存放在执行推理应用或训练脚本的当前路径的extra-info/data-dump/{device_id}目录下，该目录下包含AI Core Error相关的输入、输出数据文件exception_info. {stream_id}.{task_id}.{时间戳}，还包括异常算子编译信息，即算子.o 和.json文件。
 
 说明
 
+-  如果根据以上环境变量或默认目录，没有获取到异常算子编译信息，请参见
+2.1.6.2 手动收集算子编译信息（算子.o和.json文件）中的指导获取这部分信息。
+
 -  由于Host服务器中trace日志不会自动清理，占用磁盘空间可能比较大，如果内存空间有限，用户也可以按需拷贝$HOME/ascend/atrace/目录下的指定进程的 trace日志，拷贝命令示例：cp -rf $HOME/ascend/atrace/trace_{进程组pid}* aic_err_info/
 
--  此处收集的dump文件无法通过文本工具直接查看其内容，若需查看dump文件内容，先将dump文件转换为numpy格式文件后，再通过Python查看numpy格式文件，详细转换步骤请参见《精度调试工具指南》中的“查看dump数据文件”章节，转换后的结果示例如下：
+-  此处收集的dump文件无法通过文本工具直接查看其内容，若需查看dump文件内容，先将dump文件转换为numpy格式文件后，再通过Python查看numpy格式文件，详细转换步骤请参见《精度调试工具用户指南》中的“扩展功能 > 查看 dump数据文件”章节，转换后的结果示例如下：
 \# 转换前的dump文件示例 aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889
-\# 转换后的npy文件示例 aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.input.0.npy aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.input.1.npy aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.output.0.npy c. 收集算子编译信息，指算子.json和.o文件。
+\# 转换后的npy文件示例 aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.input.0.npy aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.input.1.npy aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.output.0.npy c. 收集Device侧系统类日志（包括slog日志、syslog日志、黑匣子等）。
 
-先从CANN软件安装路径下查找算子.json和.o文件，CANN软件默认安装路径为/usr/local/Ascend/ascend-toolkit，如果找不到，再从缓存目录下查找， 默认为${HOME}/atc_data目录，如果配置了ASCEND_CACHE_PATH环境变量，则从该环境变量配置的路径下查找。
-
-查找算子.json文件时，以日志中的kernel_name为关键字，但如果 kernel_name中包含_mix_aic或_mix_aiv，在搜索时需剔除_mix_aic或_mix_aiv，例如kernel_name为xxx_mix_aic_kernel0，在搜索时需使用 xxx_kernel0关键字来搜索；再例如kernel_name为xxx_tilingkey_mix_aic，在搜索时需以关键字xxx_tilingkey来搜索。查找命令示例如下，在/usr/local/Ascend/ascend-toolkit目录下查找：
-
-```
-# 剔除_mix_aic或_mix_aiv，其中xxxxxx需替换为实际的kernel_name
-kernel_name=xxxxxx
-kernel_name=$(echo $kernel_name | sed 's/_mix_aic//g' | sed 's/_mix_aiv//g' )
-# 找到对应的json文件
-find /usr/local/Ascend/ascend-toolkit -name "*.json"|xargs grep -rn $kernel_name
-```
-
-\# 将对应的.json文件拷贝到aic_err_info目录中 cp  xxxxxx.json aic_err_info/查找算子.o文件时，以算子.json文件中的binFileName字段值（该值为.o文件名）为关键字搜索。查找命令示例如下，在/usr/local/Ascend/ascend-toolkit 目录下查找：
-
-```
-# 在json文件中查看"binFileName":xxxxxx获取到.o文件名
-find /usr/local/Ascend/ascend-toolkit -name xxxxxx.o
-```
-
-\# 将对应的.o文件拷贝到aic_err_info目录中 cp  xxxxxx.o aic_err_info/d. 收集Device侧系统类日志（包括slog日志、syslog日志、黑匣子等）。
-
-在Host以root用户运行msnpureport工具，将这部分日志导出到Host侧，然后再拷贝至aic_err_info目录下：
+在Host侧以root用户运行msnpureport工具，将这部分日志导出到Host侧， 然后再拷贝至aic_err_info目录下：
 \# 在Host上有读写权限的目录下（例如${HOME}/ascend/report）执行msnpureport命令 Driver安装目录/driver/tools/msnpureport -f
 
-#拷贝日志文件到aic_err_info目录 mv ${HOME}/ascend/report aic_err_info/e. 将${HOME}/aic_err_info目录下的信息备份到另一个目录下，目录名上可带上时间戳，便于按时间管理每一次收集的故障信息。 mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
+#拷贝日志文件到aic_err_info目录 mv ${HOME}/ascend/report aic_err_info/d. 将${HOME}/aic_err_info目录下的信息备份到另一个目录下，目录名上可带上时间戳，便于按时间管理每一次收集的故障信息。 mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
 
 -  需复跑业务场景
 
-a. 创建一个空目录（此处以aic_err_info为例），用于统一存放收集到的AI Core Error问题信息。
-
-mkdir ${HOME}/aic_err_info
-
-b. 设置环境变量。
+a. 创建一个空目录（此处以aic_err_info为例），用于统一存放收集到的AI Core Error问题信息。 mkdir ${HOME}/aic_err_info b. 设置环境变量。
 
 ```
 各环境变量的设置示例如下：
@@ -282,27 +262,28 @@ export ASCEND_WORK_PATH=${HOME}/aic_err_info
 # 指定存放Host侧应用类日志的目录，ASCEND_PROCESS_LOG_PATH环境变量存放Host侧应用类日
 志的优先级更高
 export ASCEND_PROCESS_LOG_PATH=${HOME}/aic_err_info/plog
-# 在NPU_COLLECT_PATH指定的目录下默认生成extra-info目录，其子目录data-dump、ops分别存
-放exception dump文件、算子编译信息
-export NPU_COLLECT_PATH=${HOME}/aic_err_info/
 ```
 
-关于环境变量的详细说明及约束，请参见《环境变量参考》中的以下章节：
--  “ASCEND_WORK_PATH”
--  “ASCEND_PROCESS_LOG_PATH”
--  “NPU_COLLECT_PATH”
+\# 在NPU_COLLECT_PATH指定的目录下默认生成extra-info目录，其子目录data-dump中存放 exception dump文件、异常算子编译信息 export NPU_COLLECT_PATH=${HOME}/aic_err_info/关于环境变量的详细说明及约束，请参见《环境变量参考》中的以下章节：
+-  “安装配置相关 > 落盘文件配置 > ASCEND_WORK_PATH”
+-  “辅助功能 > 日志 > ASCEND_PROCESS_LOG_PATH”
+-  “辅助功能 > 故障信息收集 > NPU_COLLECT_PATH”
 
-c. 复跑业务，即再次运行用户的业务程序。
+c. 复跑业务，即再次运行用户的业务程序，可从环境变量指定的路径下获取 Host侧应用类日志、trace日志、exception dump文件、异常算子编译信息。
 
-d. 收集Device侧系统类日志的方法与不复跑业务场景下的收集方法相同，请参见d。
+此处要先检查下环境变量NPU_COLLECT_PATH指定的路径下是否有算子编译信息（*.o和*.json文件），如果没有，则可先从CANN软件默认安装路径
+
+为/usr/local/Ascend/ascend-toolkit下查找，再从默认目录${HOME}/atc_data下查找。具体查找方法请参见2.1.6.2 手动收集算子编译信息（算子.o和.json文件）。
+
+d. 收集Device侧系统类日志的方法与不复跑业务场景下的收集方法相同，请参见c。
 
 e. 将${HOME}/aic_err_info目录下的信息备份到另一个目录下，目录名上可带上时间戳，便于按时间管理。
 
-注意：此处要先检查下环境变量NPU_COLLECT_PATH指定的路径下是否有算子编译信息（*.o和*.json文件），如果没有，则可先从CANN软件默认安装路径为/usr/local/Ascend/ascend-toolkit下查找，再从默认目录${HOME}/atc_data下查找。具体查找方法请参见c。 mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
+mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
 
 工具自动收集步骤
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（EP模式）处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（Ascend EP形态）处的前提条件说明。
 
 -  无需复跑业务场景，执行asys collect命令，直接收集故障信息： asys collect --output=path
 
@@ -316,7 +297,7 @@ task表示要复跑的任务，output表示收集信息所存放的目录，详�
 
 说明
 
-使用工具收集信息后，需检查dfx/data-dump目录下是否存在dump文件、检查dfx/ops目录下是否存在算子编译信息（算子编译*.o和*.json文件）、检查dfx/log/host/cann目录下是否日志文件，若不存在，则无法使用msaicerr工具提取AI Core Error信息。
+使用工具收集信息后，需检查dfx/data-dump目录下是否存在dump文件、异常算子编译信息 （算子编译*.o和*.json文件）、检查dfx/log/host/cann目录下是否日志文件，若不存在，则无法使用msaicerr工具提取AI Core Error信息。
 
 2.1.4 使用msaicerr 工具分析AI Core Error 问题
 
@@ -326,7 +307,7 @@ task表示要复跑的任务，output表示收集信息所存放的目录，详�
 
 2. 该工具依赖python3.7.5或以上版本，在安装该工具的环境中需提前安装 python。
 
-3. 该工具不支持在RC模式下使用。
+3. 该工具不支持在Ascend RC形态下使用。
 
 4. 该工具暂不支持分析以下算子的AI Core Error问题：
 
@@ -348,7 +329,7 @@ task表示要复跑的任务，output表示收集信息所存放的目录，详�
 
 前提条件
 
-已在CANN运行环境上安装toolkit包。详细安装请参见《CANN软件安装指南》。
+已在CANN运行环境上安装Toolkit软件包。详细安装请参见《CANN 软件安装指南》。
 
 已配置CANN基础环境变量，需要以安装时的运行用户登录环境，执行source ${install_path}/set_env.sh命令设置环境变量，其中${install_path}为软件包的安装目录，例如：/usr/local/Ascend/ascend-toolkit。
 
@@ -374,7 +355,7 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 
 1. 检查使用工具的前提条件是否满足、2.1.3 收集AI Core Error问题信息中收集的信息是否完整；
 
-2. 再参见2.1.5.11 算子输入args错误排查算子参数问题；
+2. 再参见2.1.5.12 算子输入args错误排查算子参数问题；
 
 3. 如果依然定位不了问题再联系技术支持。您可以获取日志后单击Link联系技术支持。
 
@@ -394,15 +375,12 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 
 | 关键信息 | 问题原因 | 典型案例及处理方法 |
 | --- | --- | --- |
-| Golden Op run erroron your environment. | 环境异常。 | 2.1.5.5 系统环境/硬件问题 |
-
-| 关键信息 | 问题原因 | 典型案例及处理方法 |
-| --- | --- | --- |
-| Single op test aicore error, please check op. | 单算子实现异常或编译过程异常。 根据提示信息分析是用户自定义算子，还是 cann内置算子。 如果打屏日志中有如下提示，表示工具自动生成了单算子用例脚本， 您可以执行该脚本复现单算子问题，根据提示排查问题，如果复现不了问题或者排查不出问题，请联系技术支持。 您可以获取日志后单击 Link联系技术支持。 Run 'export PYTHONPATH=/usr/local/Ascend/CANN-7.3/tools/msaicerr/:$PYTHONPATH;cd /usr/local/Ascend/CANN-7.3/tools/msaicerr;python3 /home/xxxxxxx/xxx/info_xxxx/aicerror_xxxx/test_single_op.py' can test op! | 2.1.5.6 单算子运行报错 |
-| Atomic accumulation exception | 由于精度问题导致溢出。 | 2.1.5.7 atomic add精度溢出 |
-| The addr of input/output is used but not alloc | 算子输入输出数据地址异常。 | 2.1.5.8 算子输入输出数据地址异常 |
-| The args of op is differrent before and after execute | 算子输入输出参数异常。 | 2.1.5.9 算子输入args下发前后不一致 |
-| Dump data failed in exception dump! Address of input or output is error! | 框架分配内存问题，此时需要区分是GE或其它框架，联系技术支持。 您可以获取日志后单击 Link联系技术支持。 | 2.1.5.10 Dump数据失败 |
+| Golden Op run erroron your environment. | 环境异常。 | 2.1.5.6 系统环境/硬件问题 |
+| Single op test aicore error, please check op. | 单算子实现异常或编译过程异常。 根据提示信息分析是用户自定义算子，还是 cann内置算子。 如果打屏日志中有如下提示，表示工具自动生成了单算子用例脚本， 您可以执行该脚本复现单算子问题，根据提示排查问题，如果复现不了问题或者排查不出问题，请联系技术支持。 您可以获取日志后单击 Link联系技术支持。 Run 'export PYTHONPATH=/usr/local/Ascend/CANN-7.3/tools/msaicerr/:$PYTHONPATH;cd /usr/local/Ascend/CANN-7.3/tools/msaicerr;python3 /home/xxxxxxx/xxx/info_xxxx/aicerror_xxxx/test_single_op.py' can test op! | 2.1.5.7 单算子运行报错 |
+| Atomic accumulation exception | 由于精度问题导致溢出。 | 2.1.5.8 atomic add精度溢出 |
+| The addr of input/output is used but not alloc | 算子输入输出数据地址异常。 | 2.1.5.9 算子输入输出数据地址异常 |
+| The args of op is different before and after execute | 算子输入输出参数异常。 | 2.1.5.10 算子输入args下发前后不一致 |
+| Dump data failed in exception dump! Address of input or output is error! | 框架分配内存问题，此时需要区分是GE或其它框架，联系技术支持。 您可以获取日志后单击 Link联系技术支持。 | 2.1.5.11 Dump数据失败 |
 | The number of AI Cores in the environment is less than that required by the operator. | 环境中的AI Core数量比算子所需的AI Core数量少。 | 请检查使用msaicerr工具的环境与真实出错环境的AI Core数量是否一致，若一致，再联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
 | The memset or atomic_clean operatoris not inserted before this operator in the graph, while memory cleanup is required before operator execution. | 构图异常。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
 | The set_flag and wait_flag instructionsare not used togetherin the operator code. | set_falg和wait_flag指令不匹配。 | CANN内置算子联系技术支持处理。您可以获取日志后单击 Link联系技术支持。 自定义算子用户需自行排查算子代码。 |
@@ -416,9 +394,9 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 
 问题现象
 
-Device的slog日志（report/*/slog/dev-os-id/[run|debug]/device-os/device-os_*.log） 中存在“ [fault_manager] event_id: [0x80E01809]”关键字。
+Device的event日志（slog/dev-os-id/run/event/event_*.log）中存在 “event_id=0x80E01809”关键字。
 
-Device黑匣子日志（在report/*/hisi_logs目录下）中存在“Hardware Error”报错关键字：
+Device黑匣子日志（在hisi_logs/device-id/*/bbox目录中）中存在“Hardware Error” 报错关键字：
 
 ```
 /hisi_logs/device-2/20240420162417-271713000/bbox/kbox.txt:2014[2454.830692] {6}[Hardware Error]
@@ -441,7 +419,7 @@ DIMM location: not present. DMI handle: 0x0000
 
 故障根因
 
-通过上述日志中的报错判断是HBM比特ECC故障导致AI Core ERROR。
+通过上述日志中的报错判断是HBM比特ECC故障导致AI Core Error。
 
 处理方法
 
@@ -459,15 +437,15 @@ DIMM location: not present. DMI handle: 0x0000
 
 问题现象
 
-Device的slog日志（report/*/slog/dev-os-id/[run|debug]/device-os/device-os_*.log） 中存在“ [fault_manager] event_id: [0x80C98000]”关键字。
+Device的event日志（slog/dev-os-id/run/event/event_*.log）中存在 “event_id=0x80C98000”关键字。
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品上，trace日志（默认在$HOME/ascend/atrace/路径下）中存在“stars_print_error_pc_icache_and_hbm_info”报错关键字。
+Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件上，trace日志（默认在$HOME/ascend/atrace/路径下）中存在 “stars_print_error_pc_icache_and_hbm_info”报错关键字。
 
 ```
 2024-04-22-09-06-17/hisi_logs/device-2/20240422090623-533810000/log/ts.log:5177:[ERROR]
 TSCH(-1,null):2024-04-20-17:02:52.772.875 35906 (dieid:0,cpuid:0) aicore.c:767
 stars_print_error_pc_icache_and_hbm_info: stat f or dump pc start, aiv_id=47, icache_miss_num=8161,
-hbm_miss_num=0, compare_num=32, compare_fail_num=
+hbm_miss_num=0, compare_num=32, compare_fail_num=0
 ```
 
 Atlas 推理系列产品上，trace日志（默认在$HOME/ascend/atrace/路径下）中存在 “check_error_pc_icache_and_hbm_info”报错关键字。
@@ -494,11 +472,59 @@ hbm_miss_num=0, compare_num=17, compare_fail_num=0
 | 故障自处理模式 | 1. TSFW通过TSDrv上报故障至故障管理；; 2. TSFW记录错误日志；; 3. TSFW通过业务面返回任务失败；; 4. TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。 |
 | 系统处理建议 | 1. 建议AI训练任务退出重新执行或重新发起推理请求；; 2. 若AI任务重新执行异常则建议复位SOC，如果故障持续建议返厂送修。 |
 
-2.1.5.3 AI Core 硬件故障
+2.1.5.3 AI Core 超时故障
 
 问题现象
 
-Host应用类日志log/[run|debug]/plog/plog-pid_*.log日志中存在如下报错：
+Host应用类日志（log/[run|debug]/plog/plog-pid_*.log）中存在如下报错：
+
+```
+[ERROR] RUNTIME(3813,python3):2025-01-10-17:53:52.846.403 [device_error_proc.cc:1409] 3813
+ProcessStarsCoreErrorInfo:[INIT][DEFAULT]report error module_type=5, module_name=EZ9999
+[ERROR] RUNTIME(3813,python3):2025-01-10-17:53:52.846.427 [device_error_proc.cc:1409] 3813
+ProcessStarsCoreErrorInfo:[INIT][DEFAULT]The error from device(chipId:4, dield:0), serial number is 67,
+there is an aivector error exception, core id is 18, error code = 0, dump info: pc start: 0x124800000000,
+current: 0x12480000008c, vec error info: 0x5a1e95250c, mte error info: 0xf3ff16bb18, ifu error info:
+0xcd34130e0080, ccu error info : 0x8405bf692593f308, cube error info: 0, biu error info: 0, aic error mask:
+0x6500020bd00028c, para base: 0x12c1c001c00．
+[ERROR] RUNTIME(3813,python3):2025-01-10-17:53:52.846.526 [device_error_proc.cc:1421] 3813
+ProcessStarsCoreErrorInfo: report error module_type=5, module_name=EZ9999
+[ERROR] RUNTIME(3813,python3):2025-01-10-17:53:52.846.528 [device_error_proc.cc:1421] 3813
+ProcessStarsCoreErrorInfo: The extend info: errcode:(0, 0, 0) errorStr: timeout or trap error. fixp_error0
+info: 0xf16bb18, fixp_error1 info: 0xf3 fsmId:0, tslot:5, thread:0, ctxid:0, blk:11, subblk:0, subErrType:4.
+```
+
+Device的event日志（slog/dev-os-id/run/event/event_*.log）中存在 “event_id=0x80C98001”或“event_id=0x80CB8001”关键字。
+
+故障根因
+
+使用ascend-dmi工具压测AI Core，压测异常，打屏提示a timeout error occurred， 表示AI Core超时。打屏示例如下所示：
+
+```
+Hardware:
+    aicore:
+        FAIL
+        *** Some processes are seizing the NPU. Test results may be affected.
+        *** Device 4: a timeout error occurred.
+```
+
+ascend-dmi工具需要单独安装，压测AI Core的命令示例如下：
+
+ascend-dmi --dg -i aicore -s -q
+
+ascend-dmi工具在MindCluster ToolBox软件包中，该软件与CANN的配套关系请单击 Link查询，ascend-dmi工具的安装及详细使用指导请参见Link。
+
+处理方法
+
+建议下电重启后再使用ascend-dmi工具压测，如果对应设备依旧出现timeout报错， 则判断为硬件故障，需联系技术支持更换硬件。
+
+您可以获取日志后单击Link联系技术支持。
+
+2.1.5.4 AI Core 硬件故障
+
+问题现象
+
+Host应用类日志（log/[run|debug]/plog/plog-pid_*.log）中存在如下报错：
 
 ```
 plog/plog-377228_20240402154414713.log:70:[ERROR] RUNTIME(377228,ascend-
@@ -525,17 +551,17 @@ ascend-dmi工具需要单独安装，压测AI Core的命令示例如下：
 
 ascend-dmi --dg -i aicore
 
-ascend-dmi工具在MindX DL软件包中，该软件与CANN的配套关系请单击Link查询， ascend-dmi工具的安装及详细使用指导请参见Link。
+ascend-dmi工具在MindCluster ToolBox软件包中，该软件与CANN的配套关系请单击 Link查询，ascend-dmi工具的安装及详细使用指导请参见Link。
 
 处理方法
 
 AI Core故障，需联系技术支持更换硬件。您可以获取日志后单击Link联系技术支持。
 
-2.1.5.4 索引类算子索引越界
+2.1.5.5 索引类算子索引越界
 
 问题现象
 
-Host应用类日志log/[run|debug]/plog/plog-pid_*.log日志中存在索引类算子0x800000 的报错。
+Host应用类日志（log/[run|debug]/plog/plog-pid_*.log）中存在索引类算子0x800000 的报错。
 
 当前常见的索引类算子包括GatherV2（对应PyTorch的API为index_select）、Scatter （对应PyTorch的API为scatter_update）、GatherElements（对应PyTorch的API为 gather）等，该类算子的特征为，一般有个输入名称是index、indices。
 
@@ -553,7 +579,7 @@ torch.index_select(input, dim, index, *, out=None)
 
 0 <= index[i] < input.shape[dim]
 
-2.1.5.5 系统环境/硬件问题
+2.1.5.6 系统环境/硬件问题
 
 分析结果
 
@@ -574,9 +600,9 @@ Golden Op run error on your environment. Please check your environment!
 
 处理方法
 
-出现该问题，可以尝试使用MindX DL工具检查系统环境/硬件是否正常；如果无法排除故障，将asys收集的故障信息和msaicerr工具分析结果文件通过https://gitee.com/ascend网站提交issue获取帮助。
+出现该问题，可以尝试使用MindCluster ToolBox检查系统环境/硬件是否正常；如果无法排除故障，将asys收集的故障信息和msaicerr工具分析结果文件通过https://gitee.com/ascend网站提交issue获取帮助。
 
-2.1.5.6 单算子运行报错
+2.1.5.7 单算子运行报错
 
 分析结果
 
@@ -621,7 +647,7 @@ te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o
 te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.cce:1364
 /usr/local/Ascend/latest/opp/built-in/op_impl/ai_core/tbe/impl/dynamic/gather_v2.py:1214
 /usr/local/Ascend/latest/opp/built-in/op_impl/ai_core/tbe/impl/dynamic/gather_v2.py:1214
-related instructions (error occured before the mark *):
+related instructions (error occurred before the mark *):
 3d08: <not available>
 3d0c: <not available>
 3d10: <not available>
@@ -715,7 +741,7 @@ info_20230609065654, you can view README.txt first.
 
 该问题需要您收集msaicerr.py工具分析结果信息（info_时间戳 目录下所有文件），根据这些文件如果无法定位或解决问题，再通过https://gitee.com/ascend网站提交issue获取帮助。
 
-2.1.5.7 atomic add 精度溢出
+2.1.5.8 atomic add 精度溢出
 
 分析结果
 
@@ -739,7 +765,7 @@ KERNEL(4128,sklogd):2024-01-22-05:03:02.259.649 [klogd.c:253][2572550.901383] [a
 devid=0; vfid=0; ret=64; fault_addr=0x1240f1fa0000; start=0x1240f1fa0000)
 ```
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品上，由于硬件优化，不会出现atomic add精度溢出问题。
+Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件上，由于硬件优化，不会出现atomic add精度溢出问题。
 
 故障根因
 
@@ -749,13 +775,13 @@ Atlas A2 训练系列产品/Atlas 800I A2 推理产品上，由于硬件优化�
 
 此类问题一般为输入数据错误导致，应通过精度调优手段进行下一步定位。
 
-推理场景下，请参考《AscendCL应用软件开发指南 (C&C++）》中的“精度/性能优化”章节调优精度。
+推理场景下，请参考《AscendCL应用开发指南 (C&C++)》中的“精度/性能优化”章节调优精度。
 
 训练场景下，对于TensorFlow框架，请参考《TensorFlow 2.6.5模型迁移指南》的 “精度调优”章节调优精度。
 
-训练场景下，对于PyTorch框架，请参考《PyTorch模型迁移和训练指南》的“精度调测”章节调优精度。
+训练场景下，对于PyTorch框架，请参考《PyTorch 训练模型迁移调优指南》调优精度。
 
-2.1.5.8 算子输入输出数据地址异常
+2.1.5.9 算子输入输出数据地址异常
 
 分析结果
 
@@ -776,8 +802,8 @@ input[0] addr: 0x124080042000 end_addr:0x124080042100 size: 0x100
 input[1] addr: 0xaaaaaaaa end_addr:0xaaaaaab2 size: 0x8
 input[2] addr: 0x0 end_addr:0x4 size: 0x4
 output[0] addr: 0x124080052000 end_addr:0x124080052008 size: 0x8
-arg[4][0x1240003E5070] cannot found alloc log, if it is not tiling_gm, please check
-arg[2][0x0] cannot found alloc log, if it is not tiling_gm, please check
+arg[4][0x1240003E5070] cannot find alloc log, if it is not tiling_gm, please check
+arg[2][0x0] cannot find alloc log, if it is not tiling_gm, please check
 workspace_bytes:0
 ```
 
@@ -793,7 +819,7 @@ msaicerr工具检查Device上内存申请成功的地址、Device上内存释放
 
 2. 其他情况一般为框架申请的地址空间异常，您需准备好asys工具收集的故障信息和msaicerr工具分析结果文件，再联系技术支持检查定位。您可以获取日志后单击Link联系技术支持。
 
-2.1.5.9 算子输入args 下发前后不一致
+2.1.5.10 算子输入args 下发前后不一致
 
 分析结果
 
@@ -801,7 +827,7 @@ msaicerr工具检查Device上内存申请成功的地址、Device上内存释放
 
 ```
 "**********************Root cause conclusion******************"
-The args of op is diffrerent before and after execute, args may be overwrited by other op.Please use oom to
+The args of op is different before and after execute, args may be overwrited by other op.Please use oom to
 continue debug.
 ```
 
@@ -857,11 +883,11 @@ op_debug_config = ccec_O0,ccec_g,oom
 
 说明
 
--  --op_debug_config调测选项的详细介绍请参考《ATC工具使用指南》。
+-  --op_debug_config调测选项的详细介绍请参考《ATC离线模型编译工具用户指南》。
 
 -  npu.global_options().op_debug_config配置项的详细介绍请参考《TensorFlow 2.6.5模型迁移指南》。
 
-2.1.5.10 Dump 数据失败
+2.1.5.11 Dump 数据失败
 
 分析结果
 
@@ -904,11 +930,11 @@ input[2] addr: 0x1240c0037000 end_addr:0x1240c0037004 size: 0x4
 output[0] addr: 0x1240c0057000 end_addr:0x1240c0057008 size: 0x8
 ```
 
-2.1.5.11 算子输入args 错误
+2.1.5.12 算子输入args 错误
 
 问题现象
 
-在Atlas 训练系列产品上，Host应用类日志log/[run|debug]/plog/plog-pid_*.log日志中存在如下报错：
+在Atlas 训练系列产品上，Host应用类日志（log/[run|debug]/plog/plog-pid_*.log） 中存在如下报错：
 
 ```
 [ERROR] RUNTIME(85483,python):2024-04-19-18:13:17.186.318 [task_info.cc:1678]85658
@@ -923,9 +949,9 @@ ext=none, program id=9, hash=10612039229658031084.
 
 故障根因
 
-在plog日志的报错信息中，args(xxxx) after execute部分的日志很关键，需检查args after excute处的参数地址是否合理，如果出现0，或者一些非常奇怪的值，可以认定是地址分配错误导致，例如，在Atlas A2 训练系列产品/Atlas 800I A2 推理产品上， 地址不是0x1240开头，如果出现0x1240开头的地址则可能异常，需排查；其它产品上，地址是0x1240开头，如果出现不是0x1240开头的地址则可能异常，需排查。
+在plog日志的报错信息中，args(xxxx) after execute部分的日志很关键，需检查args after execute处的参数地址是否合理，如果出现0，或者一些非常奇怪的值，可以认定是地址分配错误导致，例如，在Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件上，地址不是0x1240开头，如果出现0x1240开头的地址则可能异常，需排查；其它产品上，地址是0x1240开头，如果出现不是0x1240开头的地址则可能异常，需排查。
 
-以上报错日志中，在Atlas 训练系列产品上，args after excute处0x4f453840、 0x124201ea7400、0x12420240cc00、0x1241c006dc28等信息，其中第一个参数 0x4f453840，非0x1240开头，怀疑该参数地址是Host内存地址而不是Device内存地址，导致AI Core读取错误。
+以上报错日志中，在Atlas 训练系列产品上，args after execute处0x4f453840、 0x124201ea7400、0x12420240cc00、0x1241c006dc28等信息，其中第一个参数 0x4f453840，非0x1240开头，怀疑该参数地址是Host内存地址而不是Device内存地址，导致AI Core读取错误。
 
 处理方法
 
@@ -962,10 +988,10 @@ msnpureport config --set --device 1 --singlecommit 0
 命令示例如下：
 
 ```
-# 在Device 0上，屏蔽core id为3和4的AI Core
-msnpureport config --set --aic_switch 0 --coreid 3,4 --device 0
-# 在Device 0上，屏蔽core id为5和6的Vector Core
-msnpureport config --set --aiv_switch 0 --coreid 5,6 --device 0
+# 在Device 0上，屏蔽core id为3的AI Core
+msnpureport config --set --aic_switch 0 --coreid 3 --device 0
+# 在Device 0上，屏蔽core id为5的Vector Core
+msnpureport config --set --aiv_switch 0 --coreid 5 --device 0
 ```
 
 -  设置icache bit翻转检验范围，以便定位算子问题。设置后，需再次执行步骤2收集故障信息、分析问题。
@@ -987,6 +1013,31 @@ msnpureport report --type 2
 - Atlas 200/300/500 推理产品不支持使用本步骤的定位方法。
 
 - 昇腾AI应用进程运行过程中不支持使用本步骤中的定位方法，可能会导致应用进程运行异常或本步骤中的命令执行异常，需应用进程退出后才能使用。
+
+2.1.6.2 手动收集算子编译信息（算子.o 和.json 文件）
+
+先从CANN软件安装路径下查找算子.json和.o文件，CANN软件默认安装路径为/usr/local/Ascend/ascend-toolkit，如果找不到，再从缓存目录下查找，默认为${HOME}/atc_data目录，如果配置了ASCEND_CACHE_PATH环境变量，则从该环境变量配置的路径下查找。关于环境变量的详细说明及约束，请参见《环境变量参考》。
+
+查找算子.json文件时，以日志中的kernel_name为关键字，但如果kernel_name中包含_mix_aic或_mix_aiv，在搜索时需剔除_mix_aic或_mix_aiv，例如kernel_name为 xxx_mix_aic_kernel0，在搜索时需使用xxx_kernel0关键字来搜索；再例如 kernel_name为xxx_tilingkey_mix_aic，在搜索时需以关键字xxx_tilingkey来搜索。查找命令示例如下，在/usr/local/Ascend/ascend-toolkit目录下查找：
+
+```
+# 剔除_mix_aic或_mix_aiv，其中xxxxxx需替换为实际的kernel_name
+kernel_name=xxxxxx
+kernel_name=$(echo $kernel_name | sed 's/_mix_aic//g' | sed 's/_mix_aiv//g' )
+# 找到对应的json文件
+find /usr/local/Ascend/ascend-toolkit -name "*.json"|xargs grep -rn $kernel_name
+# 将对应的.json文件拷贝到aic_err_info目录中
+cp  xxxxxx.json aic_err_info/
+```
+
+查找算子.o文件时，以算子.json文件中的binFileName字段值（该值为.o文件名）为关键字搜索。查找命令示例如下，在/usr/local/Ascend/ascend-toolkit目录下查找：
+
+```
+# 在json文件中查看"binFileName":xxxxxx获取到.o文件名
+find /usr/local/Ascend/ascend-toolkit -name xxxxxx.o
+# 将对应的.o文件拷贝到aic_err_info目录中
+cp  xxxxxx.o aic_err_info/
+```
 
 ---
 
@@ -1035,9 +1086,9 @@ aclrtMallocPhysical: [INIT][DEFAULT]malloc physical memory failed, runtime resul
 
 准备阶段，需收集CANN日志文件。如何收集CANN日志文件（包括Host侧应用类日志、Device侧系统类日志），请参见2.2.3 收集内存OOM问题信息。收集的日志所存放的目录，下文以${HOME}/err_log_info/为例。
 
-步骤1 排查C/C++语言原生接口问题。
+步骤1 排查C/C++语言接口问题。
 
-用户检查应用程序中是否使用C原生接口malloc/memset等申请Host内存，若使用C原生接口申请Host内存，可使用第三方asan工具检测内存问题并优化代码逻辑。
+用户检查应用程序中是否使用C标准接口malloc/memset等申请Host内存，若使用C标准接口申请Host内存，可使用第三方asan工具检测内存问题并优化代码逻辑。
 
 步骤2 在Host应用类日志中${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log
 
@@ -1086,7 +1137,7 @@ Driver安装目录/driver/tools/msnpureport -f
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（EP模式）处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（Ascend EP形态）处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
@@ -1163,19 +1214,19 @@ free_cnt=0)
 
 日志级别：ERROR级别（申请内存失败时）、进程退出时也会打印内存统计信息
 
-打印格式：[内存属性] Mem stats (Bytes). (module_name=[模块名], module_id=[id] current_alloced_size=[size]; alloced_peak_size=[size]; alloc_cnt=[size]; free_cnt=[size])
+打印格式：[内存属性] Mem stats (Bytes). (module_name=[模块名]; module_id=[id]; current_alloced_size=[size]; alloced_peak_size=[size]; alloc_cnt=[size]; free_cnt=[size])
 
-① 内存属性：SVM_MEM（支持缺页的地址，CANN内部使用）、DEV_MEM （dev内存）、HOST_MEM（host内存）、DVPP_MEM（dvpp内存）；
+– 内存属性：SVM_MEM（支持缺页的地址，CANN内部使用）、DEV_MEM （dev内存）、HOST_MEM（host内存）、DVPP_MEM（dvpp内存）；
 
-② module_name：例如GE、RUNTIME、DVPP等；
+– module_name：例如GE、RUNTIME、DVPP等；
 
-③ current_alloced_size：该模块当前已占用的内存大小(Bytes)；
+– current_alloced_size：该模块当前已占用的内存大小(Bytes)；
 
-④ alloced_peak_size：该模块已占用的内存峰值大小(Bytes)；
+– alloced_peak_size：该模块已占用的内存峰值大小(Bytes)；
 
-⑤ alloc_cnt：申请内存的次数；
+– alloc_cnt：申请内存的次数；
 
-⑥ free_cnt：释放内存的次数。如果释放次数与申请次数不匹配，则需排查内存使用是否合理，例如上层业务框架通过内存池方式管理内存、内存泄露。
+– free_cnt：释放内存的次数。如果释放次数与申请次数不匹配，则需排查内存使用是否合理，例如上层业务框架通过内存池方式管理内存、内存泄露。
 
 2. 查找哪个组件申请内存增加导致的oom
 
@@ -1196,11 +1247,7 @@ alloced_peak_size=44138496; alloc_cnt=18; free_cnt=0)
 4052516][drv][devmm][_svm_mem_stats_show 148]DEV_MEM dev0 Mem stats (Bytes).
 (module_name=APP; module_id=33; current_alloced_size=2078195712;
 alloced_peak_size=2078195712; alloc_cnt=996; free_cnt=0)
-```
-
 当前问题版本的内存统计信息示例（APP申请约20G内存）：
-
-```
 [INFO] DRV(4052522,main_aarch64):2024-07-09-22:47:56.352.884 [ascend][curpid: 4052522,
 4052522][drv][devmm][_svm_mem_stats_show 148]DEV_MEM dev0 Mem stats (Bytes).
 (module_name=RUNTIME; module_id=7; current_alloced_size=44138496;
@@ -1226,14 +1273,13 @@ alloced_peak_size=20781957120; alloc_cnt=996; free_cnt=0)
 
 例如，集群中有1024个server，需建立10个通信链路，3个通信域， 每个通信域占用“2*HCCL_BUFFSIZE”大小的收发内存 （HCCL_BUFFSIZE是环境变量，由用户配置，默认值200M）， 则：单算子模式下通信链路占用的内存 = 10 * 4M，图模式下通信链路占用的内存 = 10 * 图里的算子个数 * 0.3M，缓冲区内存 = 3 *
 2 * 200M
-
 -  推理场景下，以Pytorch模型为例，转换为昇腾om模型后，在昇腾上执行推理时，关键组件占用的内存参考值如下，供分析问题时参考，若 CANN组件占用内存较大，则需联系技术支持分析：
 
 ○ GE：约86M
 
 ○ RUNTIME：约18M
 
-– 可使用msSanitizer工具的内存检测功能排查用户应用的内存问题，不过该工具当前仅支持Atlas A2训练系列产品、Atlas 推理系列产品。）
+– 可使用《算子开发工具用户指南》中msSanitizer内存检测工具排查用户应用的内存问题，不过该工具当前仅支持Atlas A2训练系列产品/Atlas 800I A2推理产品、Atlas 推理系列产品。
 
 2.2.4.3 查看Device 业务进程内存统计信息
 
@@ -1312,7 +1358,7 @@ Mem stats (Bytes). (module_name=CUSTOM; module_id=76; total_size=75505664)
 
 步骤1 排查接口使用类错误。
 
-从收集的Host应用类日志中，找到发生进程中断问题附近时间的日志${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log，检查日志中是否存在"acl***" 、 “[drv api]”、“rt***”等接口报错，若不存在，则跳转到步骤2继续排查；若存在对外发布接口的报错（一般acl开头的接口是对外接口），则需根据CANN API参考中接口使用说明、参数说明排查，其它内部接口报错需联系技术支持进一步定位，典型问题案例请参见2.3.4.1 调用SetDevice接口错误导致无可用Context、2.3.4.2 rtMemcpyAsync异步参数校验报错。
+从收集的Host应用类日志中，找到发生进程中断问题附近时间的日志${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log，检查日志中是否存在"acl***" 、 “[drv api]”、“rt***”等接口报错，若不存在，则跳转到步骤2继续排查；若存在对外发布接口的报错（一般acl开头的接口是对外接口），则需根据《AscendCL应用开发指南 (C&C++)》中的AscendCL API参考章节查阅接口使用说明、参数说明，其它内部接口报错需联系技术支持进一步定位，典型问题案例请参见2.3.4.1 调用SetDevice 接口错误导致无可用Context、2.3.4.2 rtMemcpyAsync异步参数校验报错。
 
 步骤2 排查任务执行错误。
 
@@ -1386,7 +1432,7 @@ context_id=0, thread_id=0.
 
 2. 在Host应用类日志中${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log中，若存在“Task run failed”关键字，且其为首报错，那么表示CANN 内部组件执行任务报错。
 
-此时可以先使用ascend-dmi工具的故障诊断功能压测，提供压测报告以及报错日志，联系技术支持进一步定位问题。若暂时不具备压测环境，也可以在联系技术支持时提供报错日志，由技术支持进一步定位后，再决定是否进行压测。ascend-dmi工具在MindX DL软件包中，该软件与CANN的配套关系请单击Link查询， ascend-dmi工具的安装及详细使用指导请参见Link。
+此时可以先使用ascend-dmi工具的故障诊断功能压测，提供压测报告以及报错日志，联系技术支持进一步定位问题。若暂时不具备压测环境，也可以在联系技术支持时提供报错日志，由技术支持进一步定位后，再决定是否进行压测。ascend-dmi工具在MindCluster ToolBox软件包中，该软件与CANN的配套关系请单击 Link查询，ascend-dmi工具的安装及详细使用指导请参见Link。
 
 日志报错处的sqe_type表示报错组件或模块，当首错的sqe_type是notify wait 时，注意区分是否为模型里的算子报错，在下面plog中查看Error报错，然后再继续搜索“fault kernel_name”找到具体报错的算子。
 
@@ -1460,7 +1506,7 @@ Driver安装目录/driver/tools/msnpureport -f
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（EP模式）处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（Ascend EP形态）处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
@@ -1750,7 +1796,7 @@ sdmaThreadid=0x0, irqStatus=0x420000, cqeStatus=0x150000.
 
 解决方法
 
-在Device的slog日志（report/*/slog/dev-os-id/[run|debug]/device-os/device-os_*.log）中搜索“event_id”关键字，并获取其参数值（该参数值就是故障码），然后再单击《健康管理故障定义》获取对应版本的手册并查阅该故障的解决方法。
+在Device的slog日志（slog/dev-os-id/run/event/event_*.log）中搜索“event_id”关键字，并获取其参数值（该参数值就是故障码），然后再单击《健康管理故障定义》 获取对应版本的手册，并查找该故障的解决方法。
 
 2.3.4.4 环境变量访问冲突，导致应用程序异常终止
 
@@ -1774,7 +1820,9 @@ sdmaThreadid=0x0, irqStatus=0x420000, cqeStatus=0x150000.
 
 进入gdb模式，调试coredump文件，命令示例如下。其中，python3表示产生 coredump文件的可执行程序名称，可根据实际情况修改；coredump文件名需根据实际文件名称修改。
 
-gdb python3 core*.* 执行命令后，gdb工具会将发生异常的代码、其所在的函数、文件名和所在文件的行数打印到屏幕，堆栈信息的最上面是最底层的调用栈信息，方便定位问题。堆栈信息举例如下：
+gdb python3 core*.*
+
+执行命令后，gdb工具会将发生异常的代码、其所在的函数、文件名和所在文件的行数打印到屏幕，堆栈信息的最上面是最底层的调用栈信息，方便定位问题。堆栈信息举例如下：
 
 注意，调试coredump文件、打印堆栈信息要在出现问题的运行环境中，如果换一套环境，可能导致调试的堆栈信息不准确。
 
@@ -1842,9 +1890,11 @@ plog运行日志（即${HOME}/err_log_info/log/run/plog/plog-pid_*.log日志）�
 ```
 # 在trace日志目录下，查找记录算子编译信息的日志文件
 find <trace日志目录> -name "schedule_tracer_FE_Global_Trace.txt"
+find <trace日志目录> -name "schedule_tracer_FE_Statistics_Trace.txt"
+find <trace日志目录> -name "schedule_tracer_FE_CompileTd_*.txt"
 ```
 
-find <trace日志目录> -name "schedule_tracer_FE_Statistics_Trace.txt" find <trace日志目录> -name "schedule_tracer_FE_CompileTd_*.txt" trace日志中的关键字说明：
+trace日志中的关键字说明：
 
 – schedule_tracer_FE_Global_Trace.txt用于记录算子初始化&销毁、缓存老化等全局性的设置&状态、时间点信息。
 
@@ -1865,27 +1915,27 @@ schedule_event_160353_20240614161504656402/schedule_tracer_FE_Global_Trace.txt
 2024-06-14 16:14:00.399.368 PythonApiCall has been initialized.
 2024-06-14 16:14:00.400.672 TeFusion has been initialized successfully.
 2024-06-14 16:14:38.536.555 Compile process status. ThreadId:139857490806528|Total task
-cout:1|Finished task cout:1|Waiting task cout:0
+count:1|Finished task count:1|Waiting task count:0
 2024-06-14 16:14:38.536.718 ThreadId:139857490806528|SingleOp:Assign_2|Task wait second:12
 2024-06-14 16:14:38.536.753 Finish subgraph compile. ThreadId:139857490806528|Total task
-cout:1
+count:1
 2024-06-14 16:15:19.548.089 Compile process status. ThreadId:139857456973568|Total task
-cout:6|Finished task cout:2|Waiting task cout:4
+count:6|Finished task count:2|Waiting task count:4
 2024-06-14 16:15:19.548.229 ThreadId:139857456973568|SingleOp:Sub_18|Task wait second:14
 2024-06-14 16:15:40.628.425 Compile process status. ThreadId:139857456973568|Total task
-cout:6|Finished task cout:4|Waiting task cout:2
+count:6|Finished task count:4|Waiting task count:2
 2024-06-14 16:15:40.628.583 ThreadId:139857456973568|SingleOp:GatherV2_10|Task wait
 second:6
 2024-06-14 16:16:01.959.390 Compile process status. ThreadId:139857456973568|Total task
-cout:6|Finished task cout:6|Waiting task cout:0
+count:6|Finished task count:6|Waiting task count:0
 2024-06-14 16:16:01.959.541 ThreadId:139857456973568|SingleOp:Pow_16|Task wait second:7
 2024-06-14 16:16:01.959.579 Finish subgraph compile. ThreadId:139857456973568|Total task
-cout:6
+count:6
 2024-06-14 16:16:32.408.784 Compile process status. ThreadId:139857456973568|Total task
-cout:2|Finished task cout:2|Waiting task cout:0
+count:2|Finished task count:2|Waiting task count:0
 2024-06-14 16:16:32.408.943 ThreadId:139857456973568|SingleOp:Pow_2|Task wait second:12
 2024-06-14 16:16:32.409.027 Finish subgraph compile. ThreadId:139857456973568|Total task
-cout:2
+count:2
 2024-06-14 16:16:43.550.284 PreBuildManager has been finalized.
 2024-06-14 16:16:43.550.286 Begin to finalize TeFusion.
 2024-06-14 16:16:43.559.052 ParallelCompilation has been finalized.
@@ -1894,12 +1944,11 @@ removed.
 2024-06-14 16:16:43.808.544 CannKb has been finalized.
 2024-06-14 16:16:43.808.737 Python object has been reset.
 2024-06-14 16:16:43.823.564 TeFusion has been finalized successfully.
-–
-schedule_tracer_FE_CompileTd_*.txt用于记录当前正在编译的算子状态及变
-更
 ```
 
-一般来说，若算子的状态停留在“init disk cache”状态，表示算子编译卡住，若进入“reuset task cache”、“dispatch online compile”、“reuse disk cache”、“reuse binary”状态，表明算子编译正常进行中。
+– schedule_tracer_FE_CompileTd_*.txt用于记录当前正在编译的算子状态及变更
+
+一般来说，若算子的状态停留在“init disk cache”状态，表示算子编译卡住，若进入“reuse task cache”、“dispatch online compile”、“reuse disk cache”、“reuse binary”状态，表明算子编译正常进行中。
 
 日志片段示例：
 
@@ -1963,9 +2012,10 @@ stars_wait_sqe_is_timeout: Timeout: sq_pid=80029, sq_id=3, is_need_process=1, ex
 time_out=10, stream_id=3, task_id=47, cur_head=47, wait_sqe_head=47.
 [ERROR] TSCH(-1,null):2024-02-08-01:41:14.977.431 3987 (dieid:0,cpuid:0) stars_interrupt.c:1221
 stars_proc_wait_timeout: wait task timeout, rtsq_id=3, type=5, sq_pid=80029
+2.
+在trace日志（schedule_tracer_*.txt文件）中根据stream_id查找dump出来的流信
+息，例如执行grep -rn "stream_id=3"命令搜索关键字。
 ```
-
-2. 在trace日志（schedule_tracer_*.txt文件）中根据stream_id查找dump出来的流信息，例如执行grep -rn "stream_id=3"命令搜索关键字。
 
 日志示例及解析如下：
 
@@ -2054,7 +2104,7 @@ pos=48: stream_id=32771, task_id=48, sqe_type=3, post_p=0
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（EP模式）处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（Ascend EP形态）处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
@@ -2105,9 +2155,10 @@ py-spy dump -p pid > pyspy.log
 步骤2 查看C/C++堆栈，堆栈信息中包含acquire_lock关键字。
 
 通过gdb命令观察卡住进程的调用栈信息，若环境中未安装gdb，则需要安装gdb，可通过包管理（如apt-get install gdb、yum install gdb）进行安装，详细安装步骤及使用方法请参见GDB官方文档。
-\# 先执行gdb命令,pid表示卡住的用户进程ID，请根据实际情况替换 gdb -p pid
 
 ```
+# 先执行gdb命令,pid表示卡住的用户进程ID，请根据实际情况替换
+gdb -p pid
 # 再查看调用栈
 (gdb)bt
 ```
@@ -2119,7 +2170,7 @@ py-spy dump -p pid > pyspy.log
 #1 0x0000ffffa9b2b39c in   new_sem_waut_slow.constprop.0 () from /lib/aarch64-linux-gnu/libpthread.so.0
 #2 0x0000ffffa9e96eb8 in PyThread_acquire_lock_timed () from /usr/local/lib/libpython3.8.so.1.0
 #3 0x0000ffffa9e865a8 in _PyThreadState_DeleteExcept () from /usr/local/lib/libpython3.8.so.1.0
-#4 0x0000ffffa9eb94ac in _PyOS_AtferFork_Child () from /usr/local/lib/libpython3.8.so.1.0
+#4 0x0000ffffa9eb94ac in _PyOS_AfterFork_Child () from /usr/local/lib/libpython3.8.so.1.0
 #5 0x0000ffffa9eb9638 in ?? () from /usr/local/lib/libpython3.8.so.1.0
 ......
 ```
@@ -2144,7 +2195,7 @@ Python社区也有相关说明：python社区有相同问题的issue：https://g
 
 在这些补丁版本中，也有针对fork问题的相应说明，如下：
 
--  方式二：修改客户业务代码，显式使用forkserver或者spwan方式。
+-  方式二：修改客户业务代码，显式使用forkserver或者spawn方式。
 
 注意事项：如果涉及修改fork的地方比较多的或工作量比较大，建议采用方式一，防止修改遗漏。
 
@@ -2152,7 +2203,7 @@ a. 找到Python安装目录
 
 执行pip show torch命令查找Python安装目录，查询结果示例如下：
 
-b. 在Python安装目录下执行find -name popen_fork.py命令找到 popen_fork.py文件，在fork起进程的地方增加都触发堆栈的代码。
+b. 在Python安装目录下执行find -name popen_fork.py命令找到 popen_fork.py文件，在fork起进程的地方都增加触发堆栈的代码。
 
 在_launch(self,process_obj)函数内添加代码，目的是走fork的子进程都触发堆栈：
 
@@ -2170,23 +2221,23 @@ with open("/home/{}.txt".format(file_name),"a") as f:
 
 c. 复跑训练业务，再次查看Python堆栈。
 
-在堆栈信息中，先忽略CANN相关的堆栈，只要修改客户业务的fork，切换为 “spwan”或“forkserver”启动方式。关于启动方式的详细使用说明，请参见Python官网文档（此处可根据所用的Python版本，选择对应版本的文档）。
+在堆栈信息中，先忽略CANN相关的堆栈，只要修改客户业务的fork，切换为 “spawn”或“forkserver”启动方式。关于启动方式的详细使用说明，请参见Python官网文档（此处可根据所用的Python版本，选择对应版本的文档）。
 
 ---
 
-## 3.1 故障信息一键收集工具使用指南（asys工具）
+## 3.1 故障信息一键收集工具使用指导（asys工具）
 
-3.1 故障信息一键收集工具使用指南（asys 工具）
+3.1 故障信息一键收集工具使用指导（asys 工具）
 
 3.1.1 asys 工具功能及约束
 
 功能介绍
 
-为提高系统故障维测效率，提供故障收集工具asys一键式收集故障信息，支持以下功能：
+为提高系统故障维测效率，提供故障信息收集工具asys一键式收集信息，支持以下功能：
 
--  业务复跑+故障信息收集：一次性复跑业务并收集故障信息，提高故障问题复现以及收集信息效率。
+-  故障信息收集：不复跑业务，仅收集故障信息，例如软硬件信息、日志等。
 
--  仅收集故障信息：一次性收集进程故障现场信息，为故障定位效率提升提供有效输入。
+-  业务复跑+故障信息收集：复跑业务后再收集故障信息，例如软硬件信息、日志等。
 
 -  软硬件、Device状态信息展示：收集安装包版本信息、Device温度、功率等。
 
@@ -2227,49 +2278,69 @@ c. 复跑训练业务，再次查看Python堆栈。
 
 4. asys工具涉及大量维测信息的收集，因此涉及内存占用，不建议多进程并行执行，否则可能导致asys工具执行出错或环境异常。
 
-5. 该工具不支持RC模式。
+5. 该工具不支持Ascend RC形态。
 
-3.1.2 asys 工具使用指导（EP 模式）
+6. asys工具会检索trace日志所在的目录，若trace日志文件过多，可能会导致asys工具执行时间长。
+
+trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详细介绍请参见《日志参考》中的查看trace日志。
+
+3.1.2 asys 工具使用指导（Ascend EP 形态）
 
 前提条件
 
-已在CANN运行环境上安装toolkit包。详细安装请参见《CANN软件安装指南》。
+已在CANN运行环境上安装Toolkit软件包。详细安装请参见《CANN 软件安装指南》。
 
 在使用asys工具前，需要以安装时的运行用户登录环境，执行source ${install_path}/latest/bin/setenv.bash命令设置环境变量，然后直接输入asys命令符，不用带asys工具完整路径的命令方式（即python3 ${install_path}/latest/toolkit/tools/ascend_system_advisor/asys/asys.py）。其中${install_path}为软件包的安装目录，例如：/usr/local/Ascend/ascend-toolkit。
 
 故障信息收集
 
--  命令： asys collect --task_dir=path1 --tar="True" --output=path2
+- 
+功能说明
+
+不复跑业务，仅收集故障信息，例如软硬件信息、日志等。
 
 - 
-参数说明：
+产品支持情况
 
-– task_dir：可选参数，用于指定收集算子编译文件（包括.o、.json等文件）和 dump文件（包括GE dump图、TF Adapter dump图、exception dump等文件）的目录。
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | √ |
+| Atlas 推理系列产品 | √ |
+| Atlas 训练系列产品 | √ |
 
-若指定task_dir参数，该场景下工具优先查找并收集L0 exception dump文件，如果有，则收集L0 exception dump文件、算子编译文件；否则从 task_dir参数指定的路径下收集算子编译文件和dump文件。
+-  命令格式 asys collect --task_dir=path1 --tar="True" --output=path2
 
-若不指定task_dir参数，该场景下工具会查找并收集的是L0 exception dump 文件，如果有，则收集L0 exception dump文件、算子编译文件。
+- 
+参数说明
 
-同时需确保未配置${NPU_COLLECT_PATH}环境变量，否则只会收集L1 exception dump信息，不会收集L0 exception dump信息。
+– task_dir：可选参数，用于指定收集算子编译文件（包括.o、.json等文件）和 dump文件（包括GE dump图、TF Adapter dump图、exception dump等文件）的目录。如果没有指定task_dir参数或从task_dir参数指定的目录下没有收集到，则asys工具会从环境上自动收集。
+
+自动收集会受环境变量影响，因此执行asys命令收集时，环境变量值需与业务运行时的值保持一致，否则可能收集到的信息不准确。涉及的环境变量如下：ASCEND_PROCESS_LOG_PATH、NPU_COLLECT_PATH、 DUMP_GRAPH_PATH、ASCEND_WORK_PATH、ASCEND_CACHE_PATH、 ASCEND_CUSTOM_OPP_PATH，各环境变量的详细说明及约束，请参见《环境变量参考》。
 
 – tar：可选参数，是否将asys工具的结果输出目录压缩为*.tar.gz文件，默认不压缩，该参数值为T或True时，压缩为*.tar.gz文件且不保留原目录；参数值为 F或False时，不压缩为*.tar.gz文件。参数值不区分大小写。
 
 – output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+
+-  使用示例 asys collect --task_dir=/$HOME/cache_path --tar="True" --output=$HOME/dfx_info
+
+-  输出说明
 
 执行完命令后，在{output}/asys_output_timestamp路径下的故障信息文件目录如下所示：
 
 ```
 ├── asys_output_timestamp
    ├── software_info.txt            // 安装包版本、环境变量、依赖软件、系统信息
-   ├── hardware_info.txt            // 收集了host和device侧硬件信息，host信息包括内核版本信息、
-CPU型号、内存和硬盘使用情况等， device信息包括设备个数、aicpu个数等
+   ├── hardware_info.txt            // 收集了host和device侧硬件信息，host信息包括内核版本信息、CPU型
+号、内存和硬盘使用情况等， device信息包括设备个数、aicpu个数等
    ├── status_info.txt              // 收集device的信息，包含芯片型号、CPU和AI Core利用率等
    ├── health_result.txt            // 收集device健康信息，包括故障码和故障信息
    └── dfx
        ├── bbox                     // Device侧的黑匣子信息
        ├── data-dump                // L0发生AI Core Error时，生成L0 exception dump文件
-       ├── graph                    // dump图信息，包含GE与TF Adapter的dump图，L0 exception
-dump不收集该信息
+       ├── graph                    // dump图信息，包含GE与TF Adapter的dump图，L0 exception dump不收
+集该信息
        ├── ops                      // 算子编译信息，包括算子编译*.o和*.json文件、自定义算子配置信息
 等
        ├── stackcore                // 报错触发coredump时的core文件信息
@@ -2277,7 +2348,7 @@ dump不收集该信息
        └── log
            ├── device
            │     ├──dev-os-{id}
-           │           ├── firmware      // 固件生成的日志
+│           ├── firmware      // 固件生成的日志
            │           ├── slogd         // 日志相关进程的维测日志
            │           ├── application   // 业务进程产生的非EVENT级别应用日志
            │           └── system        // 常驻进程生成的日志
@@ -2304,49 +2375,34 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 
 业务复跑+故障信息收集
 
-业务复跑默认开启算子编译文件、GE dump图和TF Adapter dump图收集功能。
+- 
+功能说明
 
-说明
-
--  asys launch命令执行时会自动开启以下环境变量临时存放收集到的信息，asys launch命令执行结束时会自动关闭以下环境变量，若用户在执行asys launch命令前手动设置了这些环境变量，则用户设置的这部分环境变量会被覆盖、不生效；若复跑的用户任务脚本中涉及这些环境变量，则可能导致asys工具设置的环境变量被覆盖、不生效，进而导致无法收集对应的信息。
-
--  NPU_COLLECT_PATH：指定存放dump图及算子编译.o文件的路径，此处仅收集L1 exception dump相关信息。详细说明及约束，请参见《环境变量参考》中的 “NPU_COLLECT_PATH”。
-
--  ASCEND_PROCESS_LOG_PATH：指定存放Host应用类日志的路径。详细说明及约束， 请参见《环境变量参考》中的“ASCEND_PROCESS_LOG_PATH”。
-
--  ASCEND_HOST_LOG_FILE_NUM：指定Host应用类日志目录下每个进程日志文件的数量，当前为1000。详细说明及约束，请参见《环境变量参考》中的 “ASCEND_HOST_LOG_FILE_NUM”。
-
--  ASCEND_WORK_PATH：指定存放trace日志的路径。详细说明及约束，请参见《环境变量参考》中的“ASCEND_WORK_PATH”。
-
--  asys launch命令会拉起子进程执行业务命令，若用户主动终止launch命令，业务子进程可能未退出，这时需要用户自行终止业务子进程。
-
--  （可选）修改业务复跑相关的配置项：
-
-默认配置如下，可通过修改asys工具目录下的“ascend_system_advisor/conf/asys.ini”文件中的参数，从而打开或关闭开启算子编译文件和dump图收集等功能：
-
-```
-[launch]
-graph = TRUE                    // 控制是否收集Graph图信息，取值范围：TURE收集、FALSE不收集，若设置
-为FALSE，则dump_ge_graph、dump_graph_level配置不生效
-ops = TRUE                      // 控制是否收集算子编译信息，取值范围：TURE收集、FALSE不收集
-dump_ge_graph = 2               // 控制dump图的内容多少，取值为2，不含有权重等数据的基础版dump，
-对应环境变量DUMP_GE_GRAPH
-dump_graph_level = 3            // 控制dump图的数量，取值为3，dump最后阶段的生成图，对应环境变量
-DUMP_GRAPH_LEVEL
-log_level = INFO                // 应用类日志的全局日志级别及各模块日志级别，对应环境变量
-ASCEND_GLOBAL_LOG_LEVEL
-log_event_enable = TRUE         // 应用类日志是否开启Event日志，取值范围：TURE开启、FALSE不开
-启，对应环境变量ASCEND_GLOBAL_EVENT_ENABLE
-log_print_to_stdout = FALSE     // 是否开启日志打屏，取值范围：TURE开启、FALSE不开启，对应环境变
-量ASCEND_SLOG_PRINT_TO_STDOUT
-```
-
-asys工具启动时，环境变量默认使用该文件里的配置值，但如果复跑任务脚本中将这些环境变量配置为其它值，则会发生环境变量覆盖，以复跑任务脚本中设置的值为准。因此，可能造成收集到的维测信息不满足定位需求。
-
--  命令： asys launch --task="sh ../app_run.sh" --tar="True" --output=path
+复跑业务后再收集故障信息，例如软硬件信息、日志等。
 
 - 
-参数说明：
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | √ |
+| Atlas 推理系列产品 | √ |
+| Atlas 训练系列产品 | √ |
+
+-  注意事项
+
+– 业务复跑默认开启算子编译文件、GE dump图和TF Adapter dump图收集功能。
+
+– asys launch命令执行时会自动开启NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_HOST_LOG_FILE_NUM、 ASCEND_WORK_PATH环境变量临时存放收集到的信息，asys launch命令执行结束时会自动关闭这些环境变量，若用户在执行asys launch命令前手动设置了这些环境变量，则用户设置的这部分环境变量会被覆盖、不生效；若复跑的用户任务脚本中涉及NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_HOST_LOG_FILE_NUM、 ASCEND_WORK_PATH这些环境变量，则可能导致asys工具设置的环境变量被覆盖、不生效，进而导致无法收集对应的信息。各环境变量的详细说明及约束，请参见《环境变量参考》。
+
+– asys launch命令会拉起子进程执行业务命令，若用户主动终止launch命令， 业务子进程可能未退出，这时需要用户自行终止业务子进程。
+
+-  命令格式 asys launch --task="sh ../app_run.sh" --tar="True" --output=path
+
+- 
+参数说明
 
 – task：必须参数，为复跑业务的执行命令，需要填写完整的命令，例如"sh ../app_run.sh", sh为执行任务的命令，../app_run.sh为要执行的任务脚本。
 
@@ -2354,25 +2410,52 @@ asys工具启动时，环境变量默认使用该文件里的配置值，但如�
 
 – tar：可选参数，是否将asys工具的结果输出目录压缩为*.tar.gz文件，默认不压缩，该参数值为T或True时，压缩为*.tar.gz文件且不保留原目录；参数值为 F或False时，不压缩为*.tar.gz文件。参数值不区分大小写。
 
-– output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符
+– output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
-串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+-  使用示例
+
+a. （可选）修改业务复跑相关的配置项，如果不修改，则采用默认配置。
+
+默认配置如下，可通过修改asys工具目录下的“ascend_system_advisor/conf/asys.ini”文件中的参数，从而打开或关闭开启算子编译文件和dump图收集等功能：
+
+```
+[launch]
+graph = TRUE                    // 控制是否收集Graph图信息，取值范围：TRUE收集、FALSE不收集，
+若设置为FALSE，则dump_ge_graph、dump_graph_level配置不生效
+ops = TRUE                      // 控制是否收集算子编译信息，取值范围：TRUE收集、FALSE不收集
+dump_ge_graph = 2               // 控制dump图的内容多少，取值为2，不含有权重等数据的基础版
+dump，对应环境变量DUMP_GE_GRAPH
+dump_graph_level = 3            // 控制dump图的数量，取值为3，dump最后阶段的生成图，对应环
+境变量DUMP_GRAPH_LEVEL
+log_level = INFO                // 应用类日志的全局日志级别及各模块日志级别，对应环境变量
+ASCEND_GLOBAL_LOG_LEVEL
+log_event_enable = TRUE         // 应用类日志是否开启Event日志，取值范围：TRUE开启、FALSE不
+开启，对应环境变量ASCEND_GLOBAL_EVENT_ENABLE
+log_print_to_stdout = FALSE     // 是否开启日志打屏，取值范围：TRUE开启、FALSE不开启，对应
+环境变量ASCEND_SLOG_PRINT_TO_STDOUT
+```
+
+asys工具启动时，环境变量默认使用该文件里的配置值，但如果复跑任务脚本中将这些环境变量配置为其它值，则会发生环境变量覆盖，以复跑任务脚本中设置的值为准。因此，可能造成收集到的维测信息不满足定位需求。
+
+b. 执行业务复跑+故障信息收集命令。 asys launch --task="sh ../run.sh" --tar="True" --output=$HOME/dfx_info
+
+-  输出说明
 
 执行完命令后，在{output}/asys_output_timestamp路径下的故障信息文件目录如下所示：
 
 ```
 ├── asys_output_timestamp
    ├── software_info.txt            // 安装包版本、环境变量、依赖软件、系统信息
-   ├── hardware_info.txt            // 收集了host和device侧硬件信息，host信息包括内核版本信息、
-CPU型号、内存和硬盘使用情况等， device信息包括设备个数、aicpu个数等
+   ├── hardware_info.txt            // 收集了host和device侧硬件信息，host信息包括内核版本信息、CPU型
+号、内存和硬盘使用情况等， device信息包括设备个数、aicpu个数等
    ├── status_info.txt              // 收集device的信息，包含芯片型号、CPU和AI Core利用率等
    ├── health_result.txt            // 收集device健康信息，包括故障码和故障信息
    └── dfx
        ├── bbox                     // Device侧的黑匣子信息
        ├── data-dump                // 发生Aicore err时，生成的dump文件
-       ├── graph                    // dump图信息，包含GE与TF Adapter的dump图
-       ├── ops                      // 算子编译信息，包括算子编译*.o和*.json文件、算子编译过程信息、
-自定义算子配置信息等
+├── graph                    // dump图信息，包含GE与TF Adapter的dump图
+       ├── ops                      // 算子编译信息，包括算子编译*.o和*.json文件、算子编译过程信息、自定义
+算子配置信息等
        ├── stackcore                // 报错触发coredump时的core文件信息
        ├── atrace                   // trace落盘信息，包括trace二进制文件解析的明文文件
        └── log
@@ -2389,10 +2472,10 @@ CPU型号、内存和硬盘使用情况等， device信息包括设备个数、a
                 ├── driver          // Host侧驱动日志
                 ├── screen.txt      // 打屏日志（如果内容为空，则可能应用任务中设置了重定向。）
                 └── user_cmd        // 用户执行任务的命令
-其中，用户可根据需求自行定义software_info.txt文件中收集的第三方依赖
-软件的版本信息。在asys工具目录下的“ascend_system_advisor/conf/
-dependent_package.csv”文件中，增加或删除配置项，每行对应一个配置
-项，逗号分割依赖项名字和查询指令，逗号后无空格。示例片段如下：
+其中，用户可根据需求自行定义software_info.txt文件中收集的第三方依赖软件
+的版本信息。在asys工具目录下的“ascend_system_advisor/conf/
+dependent_package.csv”文件中，增加或删除配置项，每行对应一个配置项，逗
+号分割依赖项名字和查询指令，逗号后无空格。示例片段如下：
 make,make --version
 cmake,cmake --version
 unzip,unzip -v
@@ -2406,28 +2489,92 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 
 软硬件、Device 状态信息展示
 
--  命令： asys info -r="status" -d=deviceId
+- 
+功能说明
+
+收集安装包版本信息、Device温度、功率等。
 
 - 
-参数说明：
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | √ |
+| Atlas 推理系列产品 | √ |
+| Atlas 训练系列产品 | √ |
+
+-  命令格式 asys info -r="status" -d=deviceId
+
+- 
+参数说明
 
 – r：必选参数，指定需展示的信息类型，支持如下取值：
 -  status：显示device的信息，包含芯片型号、温度、健康状态、CPU和AI Core信息等。
+
 -  software：显示Host的软件信息，包含系统和内核版本、CANN包版本等信息。
 -  hardware：显示Host和Device的硬件信息，包括Host的CPU型号&核数、内存容量和硬盘容量，Device的NPU个数&型号，AI CPU/AI Core/AI Vector个数等信息。
 
 – d：可选参数，指定需要展示信息的device_id，不设置该参数，默认展示 device 0的信息；仅-r=status时有效。
 
+-  使用示例 asys info -r="status" -d=0
+
+```
+●
+输出说明
+ +----------------------------------+------------------------+
+ | Device ID: 0                     | INFORMATION            |
+ +==================================+========================+
+ | Chip Name                        | Ascend xxxxxxxxxx      |
+ | Power (W)                        | 1021                   |
+ | Temperature (C)                  | 55                     |
+ | health                           | Healthy                |
+ +--- CPU Information --------------+------------------------+
+ | AI CPU Count                     | 6                      |
+ | AI CPU Usage (%)                 | 0                      |
+ | Control CPU Count                | 1                      |
+ | Control CPU Usage (%)            | 1                      |
+ | Control CPU Frequency (MHZ)      | 2000                   |
+ +--- AI Core Information ----------+------------------------+
+ | AI Core Count                    | 20                     |
+ | AI Core Usage (%)                | 0                      |
+ | AI Core Frequency (MHZ)          | 800                    |
+ | AI Core Voltage (MV)             | 900.0                  |
+ +--- Memory Information -----------+------------------------+
+ | HBM Total (MB)                   | 65536                  |
+ | HBM Used (MB)                    | 3382.52                |
+ | HBM Bandwidth Usage (%)          | 0                      |
+ | HBM Frequency (MHZ)              | 1600                   |
+ +----------------------------------+------------------------+
+```
+
 健康检查
 
--  命令： asys health -d=deviceId
+- 
+功能说明
+
+检查所有Device或指定Device的健康状态（若不健康，会展示报错信息）。
 
 - 
-参数说明：
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | √ |
+| Atlas 推理系列产品 | √ |
+| Atlas 训练系列产品 | √ |
+
+-  命令格式 asys health -d=deviceId
+
+- 
+参数说明
 
 – d：可选参数，指定需要显示健康状态的device_id。不指定device时，显示所有device的健康状态；指定device时，若device有异常，则在终端屏幕上显示故障码和故障信息，仅显示前5组故障，在故障信息收集和业务复跑+故障信息收集时会将所有故障码和故障信息写入health_result.txt文件。
 
--  效果展示：
+-  使用示例及输出说明
 
 ```
 –
@@ -2458,19 +2605,31 @@ asys health -d=0
  +-------------------+------------------------------+
 ```
 
-您可以单击《黑匣子异常错误码信息列表》和《健康管理故障定义》获取对应版本的手册，查阅故障码的详细描述。
+您可以单击《黑匣子异常错误码信息列表》和《健康管理故障定义》获取对应版本的手册，查阅故障码的详细描述，其中故障级别与asys health命令返回的健康状态对应关系为：提示-Healthy（没有问题、正常状态也会显示 Healthy），次要-Warning，重要-Alarm，紧急-Critical。
 
 综合检测
 
-说明
+- 
+功能说明
+
+包括压力检测、HBM硬件检测、CPU检测等功能。
+
+- 
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | x |
+| Atlas 推理系列产品 | x |
+| Atlas 训练系列产品 | x |
+
+-  注意事项
 
 综合检测相关命令必须在物理机且root用户下执行。
 
-同时仅以下产品支持使用综合检测功能：
-
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品
-
--  命令：
+-  命令格式
 \# AI Core压力检测，可能需要时间较长 asys diagnose -r=stress_detect -d=deviceId --output=path
 
 ```
@@ -2481,10 +2640,9 @@ asys diagnose -r=cpu_detect -d=deviceId --timeout=num --output=path
 ```
 
 - 
-参数说明：
+参数说明
 
 – r：必选参数，检测模式，取值如下：
-
 -  stress_detect：AI Core压力检测
 
 该功能涉及执行算子，因此环境中需提前安装算子二进制文件包（包名为Ascend-cann-kernels-*_linux.run）。
@@ -2514,7 +2672,7 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 ○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志，并根据日志文件中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；4开头的错误码表示硬件问题。
 
-○ 若检测结果为Pass，表示检测成功。另外，针对hbm检测，若返回的数值>0，该数值表示检测后新增ECC错误的个数，用于提前激发风险地址报错并隔离，保证后续业务正常运行。
+○ 若检测结果为Pass，表示检测成功。针对hbm检测，若返回的数值 >0，该数值表示检测后新增ECC错误的个数，用于提前激发风险地址报错并隔离，保证后续业务正常运行。
 -  cpu_detect：CPU检测
 
 显示检测结果时：
@@ -2537,53 +2695,17 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 – output：可选参数，其值作为检测结果文件 diagnose_result_{time_stamp}.txt的保存目录。命令行中不带output参数时，输出结果不落盘仅打屏显示；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
--  效果展示：
+-  使用示例&输出说明
+
+– 不指定device，所有device正常，此处以四卡为例： asys diagnose -r=stress_detect +------------------------+ -----------------------+ | Group of 4 Device      | Diagnostic Result      | +========================+ =======================+ +--- Performance --------+ -----------------------+ | Stress Detect          | Pass - All             | +------------------------+ -----------------------+ asys
+diagnose -r=hbm_detect --timeout=3000 +------------------------+------------------------+ | Group of 4 Device      | Diagnostic Result      | +========================+========================+ +--- Hardware -----------+------------------------+ | HBM                    | Pass - All             | |                        | (0, 9, 0, 0)           |
++------------------------+------------------------+ asys diagnose -r=cpu_detect --timeout=3000 +------------------------+------------------------+ | Group of 4 Device      | Diagnostic Result      | +========================+========================+ +--- Hardware -----------+------------------------+ | CPU Detect             | Pass - All             |
++------------------------+------------------------+ – 不指定device，部分device正常，此处以四卡为例： asys diagnose -r=stress_detect +------------------------+ -----------------------+ | Group of 4 Device      | Diagnostic Result      | +========================+ =======================+ +--- Performance --------+ -----------------------+ | Stress Detect          | Pass, Warn, Pass, Warn |
++------------------------+ -----------------------+ asys diagnose -r=hbm_detect +------------------------+ -----------------------+ | Group of 4 Device      | Diagnostic Result      | +========================+ =======================+ +--- Hardware -----------+ -----------------------+ | HBM                    | Pass, Warn, Pass, Warn | |                        | (9, 0, 5, 0)
+| +------------------------+ -----------------------+ asys diagnose -r=cpu_detect +------------------------+------------------------+
 
 ```
-–
-不指定device，所有device正常，此处以四卡为例：
-asys diagnose -r=stress_detect
- +------------------------+ -----------------------+
- | Group of 4 Device      | Diagnostic Result      |
- +========================+ =======================+
- +--- Performance --------+ -----------------------+
- | Stress Detect          | Pass - All             |
- +------------------------+ -----------------------+
-asys diagnose -r=hbm_detect --timeout=3000
- +------------------------+------------------------+
- | Group of 4 Device      | Diagnostic Result      |
- +========================+========================+
- +--- Hardware -----------+------------------------+
- | HBM                    | Pass - All             |
- |                        | (0, 9, 0, 0)           |
- +------------------------+------------------------+
-asys diagnose -r=cpu_detect --timeout=3000
- +------------------------+------------------------+
- | Group of 4 Device      | Diagnostic Result      |
- +========================+========================+
- +--- Hardware -----------+------------------------+
- | CPU Detect             | Pass - All             |
- +------------------------+------------------------+
-–
-不指定device，部分device正常，此处以四卡为例：
-asys diagnose -r=stress_detect
- +------------------------+ -----------------------+
- | Group of 4 Device      | Diagnostic Result      |
- +========================+ =======================+
- +--- Performance --------+ -----------------------+
- | Stress Detect          | Pass, Warn, Pass, Warn |
- +------------------------+ -----------------------+
-asys diagnose -r=hbm_detect
- +------------------------+ -----------------------+
- | Group of 4 Device      | Diagnostic Result      |
- +========================+ =======================+
- +--- Hardware -----------+ -----------------------+
- | HBM                    | Pass, Warn, Pass, Warn |
- |                        | (9, 0, 5, 0)           |
- +------------------------+ -----------------------+
-asys diagnose -r=cpu_detect
- +------------------------+------------------------+
- | Group of 4 Device      | Diagnostic Result      |
+| Group of 4 Device      | Diagnostic Result      |
  +========================+========================+
  +--- Hardware -----------+------------------------+
  | CPU Detect             | Pass, Warn, Pass, Fail |
@@ -2596,7 +2718,7 @@ asys diagnose -d=0 -r=stress_detect
  +====================+========================+
  +--- Performance ----+------------------------+
  | Stress Detect      | Pass                   |
-+--------------------+------------------------+
+ +--------------------+------------------------+
 asys diagnose -d=0 -r=hbm_detect
  +------------------------+------------------------+
  | Device ID: 0           | Diagnostic Result      |
@@ -2615,13 +2737,38 @@ asys diagnose -d=0 -r=cpu_detect
 
 trace 文件解析
 
--  命令：
-\# 解析trace文件 asys analyze -r=trace --file=filename --output=path
+- 
+功能说明
+
+解析trace文件。
 
 - 
-参数说明：
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | √ |
+| Atlas 推理系列产品 | √ |
+| Atlas 训练系列产品 | √ |
+
+-  命令格式 asys analyze -r=trace --file=filename --output=path
+
+- 
+参数说明
 
 – r ： 解析模式，此处设置为trace，用于将trace日志文件（*.bin文件）解析为.txt格式的文件，使用asys工具的环境版本要与产生trace日志的环境版本保持一致。
+
+– file：用于解析单个文件，此处设置为包含路径的文件名，trace模式必选。
+
+– output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符
+
+串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+
+-  使用示例 asys analyze -r=trace --file=schedule_tracer_demo.bin --output=$HOME/dfx_info
+
+-  输出说明
 
 解析后的txt文件内容示例：
 
@@ -2630,28 +2777,34 @@ trace 文件解析
 deviceIdArray0[0, 1], hostIdArray0[1, 2, 3, 4]
 2024-05-09 19:08:12.408.804 demo1: tag1[struct1 tag], streamId1[0], deviceIdArray1[0, 1],
 hostIdArray1[1, 2, 3, 4]
-–
-file：用于解析单个文件，此处设置为包含路径的文件名，trace模式必选。
 ```
-
-– output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
 coredump 文件解析
 
-须知
+- 
+功能说明
+
+解析coredump文件。
+
+- 
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | √ |
+| Atlas 推理系列产品 | √ |
+| Atlas 训练系列产品 | √ |
+
+-  注意事项
 
 coredump解析功能依赖gdb，需提前安装gdb，可通过包管理（如apt-get install gdb、yum install gdb）进行安装，详细安装步骤及使用方法请参见GDB官方文档。
 
-```
-●
-命令：
-# 解析coredump文件
-asys analyze -r=coredump --exe_file=filename --core_file=filename --reg=reglevel --symbol=value --
-output=path
-```
+-  命令格式 asys analyze -r=coredump --exe_file=filename --core_file=filename --reg=reglevel --symbol=value --output=path
 
 - 
-参数说明：
+参数说明
 
 – r ： 解析模式，此处设置为coredump。在执行任务过程中进程中断退出，软件在退出时会报Segmentation fault等错误，可以使用该功能解析coredump 生成的core文件，获取stackcore格式的堆栈文件（*.txt文件），供后续定位使用。
 
@@ -2661,13 +2814,21 @@ output=path
 
 – reg：coredump功能添加寄存器数据的模式，只支持0、1和2，默认为0， coredump模式可选。
 -  0：不添加寄存器数据。
+
 -  1：每个线程加一条寄存器数据。
 -  2：线程的所有栈都添加寄存器数据（占用Host资源较多，比较耗时）。
 
 – symbol：coredump功能解析模式，只支持0和1，默认为0，coredump模式可选，地址不存在或栈溢出可能导致asys工具无法解析。
 -  0：将所有带地址行解析成stackcore格式的文件，其他行显示Ignore，表示跳过不解析。
+-  1：只解析in ?? () 行，其他行保留gdb堆栈的原数据
 
-symbol为0（解析所有地址行），解析后的stackcore格式文件示例：
+– output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+
+-  使用示例及输出说明
+
+– 将symbol指定为0（解析所有地址行） asys analyze -r=coredump --exe_file=atrace_test --core_file=core_atrace_test_001 --symbol=0 --output=$HOME/dfx_info
+
+解析后的stackcore格式文件示例：
 
 ```
 [process]
@@ -2676,30 +2837,23 @@ crash pid: 37246
 crash tid: 37246
 [stack]
 Thread 1 (37246)
-#00 0x00007fbad83792bf 0x00007fbad830b000 /usr/local/python3.7.5/lib/
-libpython3.7m.so.1.0
+#00 0x00007fbad83792bf 0x00007fbad830b000 /usr/local/python3.7.5/lib/libpython3.7m.so.1.0
 #01                                       Ignore
-#02 0x00007fbad83d8c22 0x00007fbad830b000 /usr/local/python3.7.5/lib/
-libpython3.7m.so.1.0
-#03 0x00007fbad83e9648 0x00007fbad830b000 /usr/local/python3.7.5/lib/
-libpython3.7m.so.1.0
+#02 0x00007fbad83d8c22 0x00007fbad830b000 /usr/local/python3.7.5/lib/libpython3.7m.so.1.0
+#03 0x00007fbad83e9648 0x00007fbad830b000 /usr/local/python3.7.5/lib/libpython3.7m.so.1.0
 ......
 [maps]
     Start Addr           End Addr       Size     Offset objfile
-0x562677ed1000     0x562677ed2000     0x1000        0x0 /usr/local/python3.7.5/bin/
-python3.7
-0x562677ed2000     0x562677ed3000     0x1000     0x1000 /usr/local/python3.7.5/bin/
-python3.7
-0x562677ed3000     0x562677ed4000     0x1000     0x2000 /usr/local/python3.7.5/bin/
-python3.7
-0x562677ed4000     0x562677ed5000     0x1000     0x2000 /usr/local/python3.7.5/bin/
-python3.7
+0x562677ed1000     0x562677ed2000     0x1000        0x0 /usr/local/python3.7.5/bin/python3.7
+0x562677ed2000     0x562677ed3000     0x1000     0x1000 /usr/local/python3.7.5/bin/python3.7
+0x562677ed3000     0x562677ed4000     0x1000     0x2000 /usr/local/python3.7.5/bin/python3.7
+0x562677ed4000     0x562677ed5000     0x1000     0x2000 /usr/local/python3.7.5/bin/python3.7
 ......
-▪
-1：只解析in ?? () 行，其他行保留gdb堆栈的原数据
 ```
 
-symbol为1（只解析in ?? () 行），解析后的stackcore格式文件示例：
+– 将symbol指定为1（只解析in ?? () 行） asys analyze -r=coredump --exe_file=atrace_test --core_file=core_atrace_test_002 --symbol=1 --output=$HOME/dfx_info
+
+解析后的stackcore格式文件示例：
 
 ```
 [process]
@@ -2708,36 +2862,63 @@ crash pid: 37246
 crash tid: 37246
 [stack]
 Thread 1 (37246)
-#00 0x00007fbad83792bf in lookdict_unicode (value_addr=0x7ffea1e917e8,
-hash=<optimized out>, key=<optimized out>, mp=0x7fba98907fa0) at Objects/
-dictobject.c:811
+#00 0x00007fbad83792bf in lookdict_unicode (value_addr=0x7ffea1e917e8, hash=<optimized
+out>, key=<optimized out>, mp=0x7fba98907fa0) at Objects/dictobject.c:811
 #01 lookdict_unicode (mp=0x7fba98907fa0, key=<optimized out>, hash=<optimized out>,
 value_addr=0x7ffea1e917e8) at Objects/dictobject.c:783
 #02 0x00007fbad83d8c22 in PyDict_GetItem (op=op@entry=0x7fba98907fa0,
 key=key@entry=0x7fba9a15b570) at Objects/dictobject.c:1327
 #03 0x00007fbad83e9648 in _PyObject_GenericGetAttrWithDict
-(obj=obj@entry=0x7fba989083b0, name=name@entry=0x7fba9a15b570,
-dict=0x7fba98907fa0, dict@entry=0x0, suppress=suppress@entry=0) at Objects/
-object.c:1268
+(obj=obj@entry=0x7fba989083b0, name=name@entry=0x7fba9a15b570, dict=0x7fba98907fa0,
+dict@entry=0x0, suppress=suppress@entry=0) at Objects/object.c:1268
+......
+[maps]
+    Start Addr           End Addr       Size     Offset objfile
+0x562677ed1000     0x562677ed2000     0x1000        0x0 /usr/local/python3.7.5/bin/python3.7
+0x562677ed2000     0x562677ed3000     0x1000     0x1000 /usr/local/python3.7.5/bin/python3.7
+0x562677ed3000     0x562677ed4000     0x1000     0x2000 /usr/local/python3.7.5/bin/python3.7
+0x562677ed4000     0x562677ed5000     0x1000     0x2000 /usr/local/python3.7.5/bin/python3.7
 ......
 ```
 
-[maps] Start Addr           End Addr       Size     Offset objfile 0x562677ed1000     0x562677ed2000     0x1000        0x0 /usr/local/python3.7.5/bin/python3.7 0x562677ed2000     0x562677ed3000     0x1000     0x1000 /usr/local/python3.7.5/bin/python3.7 0x562677ed3000     0x562677ed4000     0x1000     0x2000 /usr/local/python3.7.5/bin/python3.7 0x562677ed4000     0x562677ed5000
-0x1000     0x2000 /usr/local/python3.7.5/bin/python3.7 ...... – output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
-
 stackcore 文件解析
 
-须知
+- 
+功能说明
+
+解析stackcore文件。
+
+- 
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | √ |
+| Atlas 推理系列产品 | √ |
+| Atlas 训练系列产品 | √ |
+
+-  注意事项
 
 stackcore解析功能依赖readelf进行文件信息的获取、依赖addr2line进行堆栈函数名和行号的解析，两者都是linux系统自带工具，请确保readelf、addr2line已安装且执行该脚本的用户有权限执行。
 
--  命令：
-\# 解析stackcore文件 asys analyze -r=stackcore --file=filename --symbol_path=path1,path2 --output=path3
+-  命令格式 asys analyze -r=stackcore --file=filename --symbol_path=path1,path2 --output=path3
 
 - 
-参数说明：
+参数说明
 
 – r ： 解析模式，此处设置为stackcore，用于解析stackcore格式的文件（*.txt 文件），供后续定位使用。
+
+– file：用于解析单个文件，此处设置为包含路径的文件名，stackcore模式必选。
+
+此处也支持通过path参数指定目录，用于解析指定目录及其子目录下的多个文件，与file参数互斥，stackcore模式必选。
+
+– symbol_path：stackcore模式解析所需要的动态库目录，可传多个目录，用逗号隔开，symbol_path只扫描当前目录下的动态库，先找路径1，再找路径 2，不扫描子目录, 为防止误解析建议将相关动态库放在一个路径下。 stackcore模式可选，不指定symbol_path参数时从stackcore文件中获取所需要的动态库路径，为防止找不到动态库文件，建议仅在发生coredump错误的环境上使用。
+
+– output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+
+-  使用示例及输出说明 asys analyze -r=stackcore --file=stackcore_tracer_test.txt --symbol_path=$HOME/test1,$HOME/test2 --output=$HOME/dfx_info
 
 解析后的txt文件示例如下，其中，线程信息以"Thread num (线程id，线程名)"开头，线程名获取失败则显示"unknown"：
 
@@ -2761,48 +2942,50 @@ libpython3.7m.so.1.0
 [maps]
 e0000380000-e0000381000 rw-p 00000000 00:00 0
 e00003c0000-e00003c1000 rw-p 00000000 00:00 0
-562677ed1000-562677ed2000 r--p 00000000 fd:00 13113992                   /usr/local/
-python3.7.5/bin/python3.7
-562677ed2000-562677ed3000 r-xp 00001000 fd:00 13113992                   /usr/local/
-python3.7.5/bin/python3.7
-562677ed3000-562677ed4000 r--p 00002000 fd:00 13113992                   /usr/local/
-python3.7.5/bin/python3.7
+562677ed1000-562677ed2000 r--p 00000000 fd:00 13113992                   /usr/local/python3.7.5/bin/
+python3.7
+562677ed2000-562677ed3000 r-xp 00001000 fd:00 13113992                   /usr/local/python3.7.5/bin/
+python3.7
+562677ed3000-562677ed4000 r--p 00002000 fd:00 13113992                   /usr/local/python3.7.5/bin/
+python3.7
 ......
 ```
 
-– file：用于解析单个文件，此处设置为包含路径的文件名，stackcore模式必选。
-
-此处也支持通过path参数指定目录，用于解析指定目录及其子目录下的多个文件，与file参数互斥，stackcore模式必选。
-
-– symbol_path：stackcore模式解析所需要的动态库目录，可传多个目录，用逗号隔开，symbol_path只扫描当前目录下的动态库，先找路径1，再找路径 2，不扫描子目录, 为防止误解析建议将相关动态库放在一个路径下。 stackcore模式可选，不指定symbol_path参数时从stackcore文件中获取所需要的动态库路径，为防止找不到动态库文件，建议仅在发生coredump错误的环境上使用。
-
-– output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
-
-说明
-
--  解析后的txt文件如果存在?这个字符，可能存在以下原因：
-
+– 解析后的txt文件如果存在?这个字符，可能存在以下原因：
 -  编译选项：该动态库文件编译时没有使用 -g选项，以在文件中保留调试信息
-
 -  未添加链接参数：未使用-rdynamic来通知链接器将所有符号添加到动态符号表中
-
 -  未找到动态库：未找到相匹配的动态库
 
--  stackcore解析函数名和行号时，部分动态库解析出的行号会有少许偏差，原因如下：
-
+– stackcore解析函数名和行号时，部分动态库解析出的行号会有少许偏差，原因如下：
 -  编译选项： 不同的编译选项，特别是与调试信息相关的选项，可能会造成影响。
-
 -  优化级别：较高的优化级别可能会导致代码的重组和优化，从而使行号与原始源代码的对应关系发生了偏差。
 
 实时堆栈导出
 
+- 
+功能说明
+
 该功能适用于业务进程卡住场景，以便导出堆栈信息定位问题。在业务未卡死时，执行实时堆栈导出，可能有：信号发送失败、bin文件生成超时、bin文件解析失败等异常，无法正常导出堆栈信息。另外，不支持对同一个卡住进程并行导出堆栈信息，否则可能执行命令失败。
 
--  命令：
-\# 导出堆栈 asys collect -r=stacktrace --remote=pid --all --quiet
+- 
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | √ |
+| Atlas 推理系列产品 | √ |
+| Atlas 训练系列产品 | √ |
+
+-  注意事项
+
+导出实时堆栈信息时，asys工具会检索trace日志所在的目录，若trace日志文件过多，可能会导致asys工具执行时间长，因此建议先清理trace日志（trace日志默认存放路径为$HOME/ascend/atrace/，再执行asys工具导出实时堆栈信息。关于 trace日志的详细介绍请参见《日志参考》中的查看trace日志。
+
+-  命令格式 asys collect -r=stacktrace --remote=pid --all --quiet
 
 - 
-参数说明：
+参数说明
 
 – r ： 此处设置为stacktrace，用于实时导出堆栈信息，供后续定位使用。若不设置本参数，则表示执行故障信息收集功能，但此时不能与--remote、--all、--quiet参数混用。
 
@@ -2818,15 +3001,46 @@ python3.7.5/bin/python3.7
 
 关于ASCEND_COREDUMP_SIGNAL环境变量及trace处理的信号集的详细说明请参见《环境变量参考》。
 
+-  使用示例 asys collect -r=stacktrace --remote=468625 --all --quiet
+
+```
+●
+输出说明
+2025-04-01 02:59:10,344 [ASYS] [INFO]: asys start.
+2025-04-01 02:59:10,370 [ASYS] [WARNING]: This command sends signal 35 to the process:468625. If
+the process is executed to disable signal receiving through the environment variable
+ASCEND_COREDUMP_SIGNAL=none, the process:468625 will be killed. Are you sure that signal
+reception is not disabled? (Y/N)
+2025-04-01 02:59:11,151 [ASYS] [INFO]: stackcore file path: /home/test/atrace/
+trace_468625_468625_20250401025858603877/stackcore_event_468625_20250401025910399626/
+stackcore_tracer_35_468625_atrace_test_20250401025910399934.txt
+2025-04-01 02:59:11,151 [ASYS] [INFO]: collect task execute finish.
+2025-04-01 02:59:11,151 [ASYS] [INFO]: asys finish.
+```
+
 环境配置
 
-须知
+- 
+功能说明
 
-环境配置相关命令必须在物理机且root用户下执行。同时仅以下产品支持使用环境配置功能：
+获取或恢复指定配置。
 
-- Atlas A2 训练系列产品/Atlas 800I A2 推理产品
+- 
+产品支持情况
 
--  命令：
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas 200I/500 A2 推理产品 | x |
+| Atlas 推理系列产品 | x |
+| Atlas 训练系列产品 | x |
+
+-  注意事项
+
+环境配置相关命令必须在物理机且root用户下执行。
+
+-  命令格式
 \# 查询压测相关配置 asys config -d=deviceId --get --stress_detect
 
 ```
@@ -2835,7 +3049,7 @@ asys config -d=deviceId --restore --stress_detect
 ```
 
 - 
-参数说明：
+参数说明
 
 – d：可选参数，指定待操作的device_id，不设置该参数，默认获取或恢复 device 0的配置。
 
@@ -2847,7 +3061,7 @@ asys config -d=deviceId --restore --stress_detect
 
 ```
 ●
-效果展示：
+使用示例及输出说明
 # 获取压测配置
 asys config -d=0 --get --stress_detect
 +--------------------------------+---------------------------------+
@@ -2908,9 +3122,9 @@ d. 实时堆栈导出功能异常。
 
 ---
 
-## 3.2 AI Core Error问题分析工具使用指南（msaicerr工具）
+## 3.2 AI Core Error问题分析工具使用指导（msaicerr工具）
 
-3.2 AI Core Error 问题分析工具使用指南（msaicerr 工具）
+3.2 AI Core Error 问题分析工具使用指导（msaicerr 工具）
 
 使用场景概述
 
@@ -2929,7 +3143,7 @@ there is an xx aivec error
 
 2. 该工具依赖python3.7.5或以上版本，在安装该工具的环境中需提前安装 python。
 
-3. 该工具不支持在RC模式下使用。
+3. 该工具不支持在Ascend RC形态下使用。
 
 4. 该工具暂不支持分析以下算子的AI Core Error问题：
 
@@ -2951,7 +3165,7 @@ there is an xx aivec error
 
 前提条件
 
-已在CANN运行环境上安装toolkit包。详细安装请参见《CANN软件安装指南》。
+已在CANN运行环境上安装Toolkit软件包。详细安装请参见《CANN 软件安装指南》。
 
 已配置CANN基础环境变量，需要以安装时的运行用户登录环境，执行source ${install_path}/set_env.sh命令设置环境变量，其中${install_path}为软件包的安装目录，例如：/usr/local/Ascend/ascend-toolkit。
 
@@ -2989,7 +3203,7 @@ python3 msaicerr.py -p $HOME/asys_output -out $HOME/result
 
 说明
 
--  在步骤2中获取到故障信息中，请提前检查dfx/data-dump目录下是否存在dump文件、检查 dfx/ops目录下是否存在算子编译信息（算子编译*.o和*.json文件）、检查dfx/log/host/cann 目录下是否存在日志文件，若不存在，则无法使用msaicerr工具提取AI Core Error信息。
+-  在步骤2中获取到故障信息中，请提前检查dfx/data-dump目录下是否存在dump文件、是否存在异常算子编译信息（算子编译*.o和*.json文件），检查dfx/log/host/cann目录下是否存在日志文件，若不存在，则无法使用msaicerr工具提取AI Core Error信息。
 
 -  如果执行msaicerr.py脚本报错“ModuleNotFoundError: No module named 'google'”,是由于缺少protobuf库（用于存储数据的一种数据格式），需使用pip3 install protobuf --user命令安装protobuf库后，再执行脚本。
 
@@ -3023,9 +3237,9 @@ info.txt文件示例及各类问题的分析方法请参见2.1.4 使用msaicerr�
 
 导出的Device日志默认存放在/var/log/npu/report目录下。
 
-步骤2 从步骤1中收集的slog日志中，在report/*/slog/dev-os-id/[run|debug]/device-os/
+步骤2 从步骤1中收集的event日志（slog/dev-os-id/run/event/event_*.log）中找到发生问题
 
-device-os_*.log目录下找到发生问题附近时间、对应Device的系统日志，检查日志中是否存在“event_id”关键字，若不存在，则跳转到步骤3继续排查；若存在，则单击 《健康管理故障定义》获取对应版本的手册并查阅其中的解决方法。
+附近时间、对应Device的系统日志，检查日志中是否存在“event_id”关键字，若不存在，则跳转到步骤3继续排查；若存在，则单击《健康管理故障定义》获取对应版本的手册并查阅其中的解决方法。
 
 如果slog日志中的时间与发生问题的时间相距较远，则旧日志可能已经被覆盖或清理，这种场景也会导致搜不到问题相关的“event_id”。
 
@@ -3037,9 +3251,9 @@ npu-smi info -t health -i id -c chip_id
 
 查询结果示例如下：
 
-步骤3 从步骤1中收集的黑匣子日志中，在report/*/hisi_logs目录下找到发生问题附近时间、
+步骤3 从步骤1中收集的黑匣子日志中，在hisi_logs/device-id/*/bbox目录下找到发生问题附
 
-对应Device的黑匣子日志，检查日志中是否存在“Hardware Error”关键字，若不存在，则表示暂未识别到硬件故障；若存在，表示未知硬件问题，需联系技术支持进一步定位处理。您可以获取日志后单击Link联系技术支持。
+近时间、对应Device的黑匣子日志，检查日志中是否存在“Hardware Error”关键字，若不存在，则表示暂未识别到硬件故障；若存在，表示未知硬件问题，需联系技术支持进一步定位处理。您可以获取日志后单击Link联系技术支持。
 
 ----结束
 
@@ -3211,7 +3425,7 @@ resumeNum=0, duration=120000ms
 
 Ringbuffer是上报error信息的一片共享内存，任务拉起时会进行create ringbuffer操作，任务结束时会进行delete ringbuffer操作，所以可以通过ringbuffer日志确认任务的拉起和结束时间，详细操作如下：
 
-Ascend EP 标准形态
+Ascend EP 形态
 
 步骤1 登录Host侧服务器。
 
@@ -3342,7 +3556,7 @@ py-spy dump -p pid > pyspy.log
 #1 0x0000ffffa9b2b39c in   new_sem_waut_slow.constprop.0 () from /lib/aarch64-linux-gnu/libpthread.so.0
 #2 0x0000ffffa9e96eb8 in PyThread_acquire_lock_timed () from /usr/local/lib/libpython3.8.so.1.0
 #3 0x0000ffffa9e865a8 in _PyThreadState_DeleteExcept () from /usr/local/lib/libpython3.8.so.1.0
-#4 0x0000ffffa9eb94ac in _PyOS_AtferFork_Child () from /usr/local/lib/libpython3.8.so.1.0
+#4 0x0000ffffa9eb94ac in _PyOS_AfterFork_Child () from /usr/local/lib/libpython3.8.so.1.0
 #5 0x0000ffffa9eb9638 in ?? () from /usr/local/lib/libpython3.8.so.1.0
 ......
 ```
@@ -3477,8 +3691,6 @@ aclrtProcessReport failed, ret = 107012
 Runtime日志信息：halResourceIdAlloc xxx failed
 
 ```
-[ERROR] DRV(2086,rtstest_host):2021-06-09-02:14:46.034.368 [ascend][curpid: 2086, 2086][drv][tsdrv]
-[halResourceIdAlloc 477]id is exhausted, type(0 stream), range[0, 1024), dev_id(0), tsid(0).
 [ERROR] RUNTIME(2086,rtstest_host):2021-06-09-02:14:46.034.380 [npu_driver.cc:285]2086 StreamIdAlloc:
 [driver interface] halResourceIdAlloc streamid failed: device_id=0, tsId=0, drvRetCode=48!
 [ERROR] RUNTIME(2086,rtstest_host):2021-06-09-02:14:46.034.401 [stream.cc:448]2086 Setup:Failed to
@@ -3534,65 +3746,15 @@ process_low_power_cmd: ts suspend ack ret=1.
 
 用户需要确保AI应用进程已经运行结束或者优雅退出，推荐使用kill -2 PID退出相关进程，PID需按照替换为实际进程ID。
 
-5.2.7 调用Device 失败
-
-现象描述
-
-调用Device失败（容器内），日志中报以下类似信息：
-
-日志信息（1）：日志中有打印ERROR信息“drvDeviceOpen”失败字样，如下所示。
-
-```
-[ascend][ERROR][2021-06-26-17:53:15:689064][curpid: 32707, 32707][devdrv][drvDeviceOpen 79]get phys
-failed, devId(0), phy_devId(0)
-```
-
-日志信息（2）：查看内核日志(dmesg)中有打印“device is in used”字样。如下所示。
-
-```
-[52783.010878] [ascend] [ERROR] [devdrv] [devdrv_manager_container_table_devlist_add_ns 832]
-<drv_hlt_dsmi_te:5615> device is in used
-[52783.010881] [ascend] [ERROR] [tsdrv] [devdrv_open 194] <drv_hlt_dsmi_te:5615> add to list failed.
-dev_id(0)
-[52783.013546] [ascend] [devdrv] [devdrv_manager_container_get_devnum 1306] <drv_hlt_dsmi_te:5615>
-weird device number, dev_num = 0
-[52783.013547] [ascend] [ERROR] [devdrv] [devdrv_manager_container_get_devlist_ns 1210]
-<drv_hlt_dsmi_te:5615> some devices are used by other docker, mnt_ns = 0xffff8d33a5963720
-[52783.013548] [ascend] [ERROR] [devdrv] [devdrv_manager_container_get_davinci_devlist 1248]
-<drv_hlt_dsmi_te:5615> get davinci devlist failed, ret(-22).
-```
-
-可能原因
-
-针对调用Device失败，可能原因如下：
-
--  日志信息（1）：Docker容器启动时未映射设备。
-
--  日志信息（2）：Device被其他容器占用。
-
-处理步骤
-
--  针对日志信息（1）可能原因，可以参考以下方法处理：
-
-在容器内使用 ls /dev 指令查看是否映射Device。
-
-如果查看到Docker容器内未映射设备，请参考《CANN软件安装指南》资料启动容器，起Docker的命令中必须加挂载设备的参数，例如：
-
---device=/dev/davinciX --device=/dev/davinci_manager --device=/dev/devmm_svm --device=/dev/hisi_hdc
-
--  针对日志信息（2）可能原因，需要等使用该Device的容器被释放后再使用。
-
-可以在容器内执行ls /dev命令查看当前容器内分配到的DavinciX，使用同样的方法查看其他容器分配到的DavinciX，然后可以通过手工停止Docker容器（例如： docker stop 容器id）的方式提前释放Device。
-
-5.2.8 内存申请失败，出现OOM
+5.2.7 内存申请失败，出现OOM
 
 现象描述
 
 内存申请失败，Host侧日志提示EL9999返回码，有如下打印信息：
 
 ```
-[ERROR] DRV(2936187,python3):2022-04-21-14:19:39.429.481 [ascend][curpid: 2936187, 2969960][drv]
-[devmm][devmm_alloc_managed 182]<errno:12, 6> Heap_alloc_managed out of memory. (temp_ptr=0x1;
+[ERROR] DRV(2936187,python3):2022-04-21-14:19:39.429.481 [curpid: 2936187, 2969960][drv][devmm]
+[devmm_alloc_managed 182]<errno:12, 6> Heap_alloc_managed out of memory. (temp_ptr=0x1;
 bytesize=8592031776)
 [ERROR] RUNTIME(2936187,python3):2022-04-21-14:19:39.429.491 [npu_driver.cc:780]2969960
 DevMemAllocHugePageManaged:report error module_type=1, module_name=EL9999
@@ -3617,7 +3779,7 @@ type=0, env_type=3, drvRetCode=6!
 
 ----结束
 
-5.2.9 异步拷贝调用查询接口报错
+5.2.8 异步拷贝调用查询接口报错
 
 现象描述
 
@@ -3637,7 +3799,7 @@ type=0, env_type=3, drvRetCode=6!
 
 方案二：使用aclrtQueryEventStatus接口时，先调用aclrtDestroyEvent接口，再调用 aclrtFreeHost接口，保证无时序问题。
 
-5.2.10 低版本内核使用asan 导致单算子执行失败
+5.2.9 低版本内核使用asan 导致单算子执行失败
 
 现象描述
 
@@ -3702,11 +3864,7 @@ PrintErrorInfoForDavinciTask:[INIT][DEFAULT][AIC_INFO] after execute:args print 
 
 -  解决方法2：在用户程序编译选项中去掉地址消毒（-lasan）。
 
-5.2.11 析构函数中调用AscendCL 去初始化接口aclFinalize 导致应用进程coredump
-
-说明
-
-该问题仅适用于Development版本。
+5.2.10 析构函数中调用AscendCL 去初始化接口aclFinalize 导致应用进程coredump
 
 现象描述
 
@@ -3728,7 +3886,9 @@ PrintErrorInfoForDavinciTask:[INIT][DEFAULT][AIC_INFO] after execute:args print 
 
 进入gdb模式，调试coredump文件，命令示例如下。其中，main表示产生 coredump文件的可执行程序名称，可根据实际情况修改；coredump文件名需根据实际文件名称修改。
 
-gdb main core*.* 执行命令后，gdb工具会将发生异常的代码、其所在的函数、文件名和所在文件的行数打印到屏幕，堆栈信息的最上面是最底层的调用栈信息，方便定位问题。堆栈信息举例如下：
+gdb main core*.*
+
+执行命令后，gdb工具会将发生异常的代码、其所在的函数、文件名和所在文件的行数打印到屏幕，堆栈信息的最上面是最底层的调用栈信息，方便定位问题。堆栈信息举例如下：
 
 ```
 Thread 1 "main" received signal SIGSEGV, Segmentation fault.
@@ -3938,7 +4098,7 @@ ReportFuncErrorReason:rtDevBinaryRegister execute failed, reason=[program regist
 
 通过日志分析报错的原因可能是一个进程内算子等资源注册超过最大规格：
 
--  模型太大，一个进程内的注册总算子数超过最大规格：Online模式规格为4000 万，Offline模式规格为200万。
+-  模型太大，一个进程内的注册总算子数超过最大规格，具体规格参考报错处的提示，例如本节日志示例中的最大规格是4000万。
 
 处理步骤
 
@@ -4038,740 +4198,11 @@ plog-187626_20211011143937175.log:17480:[ERROR] GE(187626,python3):2021-10-11-14
 
 ---
 
-## 5.4 模型训练问题（TensorFlow网络）
+## 5.4 算子执行问题
 
-5.4 模型训练问题（TensorFlow 网络）
+5.4 算子执行问题
 
-5.4.1 Hook 的index 顺序改变导致训练异常
-
-问题现象
-
-训练报错：AttributeError:'xxxxHook' object has no attribute 'xxxx'。
-
-原因分析
-
-迁移工具对于Estimator脚本默认添加了NPUBroadcastHook，而出错的场景中对于 hooks这个list，在添加完NPU的hook之后，改变了hooks这个list中的index顺序，所以出现了取hooks[-1]进行其他操作报错的问题。
-
-```
-training_hooks.append(LogTrainRunHook(global_batch_size, hvd_rank, FLAGS.save_checkpoints_steps,
-num_steps_ignore_xla=25))
-...
-    estimator.train(input_fn=train_input_fn, max_steps=num_train_steps,
-hooks=npu_hooks_append(hooks_list=training_hooks))
-    train_time_elapsed = time.time() - train_start_time
-    train_time_wo_overhead = training_hooks[-1].total_time
-    avg_sentences_per_second = num_train_steps * global_batch_size * 1.0 / train_time_elapsed
-    ss_sentences_per_second = (training_hooks[-1].count - training_hooks[-1].skipped) * global_batch_size *
-1.0 / train_time_wo_overhead
-```
-
-解决方案
-
-需要修改训练脚本中hook list中的index。针对以上脚本，进行如下修改即可执行成功。
-
-```
-training_hooks.append(LogTrainRunHook(global_batch_size, hvd_rank, FLAGS.save_checkpoints_steps,
-num_steps_ignore_xla=25))
-...
-estimator.train(input_fn=train_input_fn, max_steps=num_train_steps,
-hooks=npu_hooks_append(hooks_list=training_hooks))
-    train_time_elapsed = time.time() - train_start_time
-    train_time_wo_overhead = training_hooks[-2].total_time
-    avg_sentences_per_second = num_train_steps * global_batch_size * 1.0 / train_time_elapsed
-    ss_sentences_per_second = (training_hooks[-2].count - training_hooks[-2].skipped) * global_batch_size
-* 1.0 / train_time_wo_overhead
-```
-
-5.4.2 数据集shuffle 数量过大导致训练超时
-
-问题现象
-
-训练执行报错：
-
-```
-[2020-11-27 11:26:00.510219: I tensorflow/core/kernels/data/shuffle_dataset_op.cc:145] Filling up shuffle
-buffer (this may take a while): 2169 of 10000
-[2020-11-27 11:26:10.454132: I tensorflow/core/kernels/data/shuffle_dataset_op.cc:145] Filling up shuffle
-buffer (this may take a while): 3252 of 10000
-[2020-11-27 11:26:20.375176: I tensorflow/core/kernels/data/shuffle_dataset_op.cc:145] Filling up shuffle
-buffer (this may take a while): 3915 of 10000
-[2020-11-27 11:26:30.543144: I tensorflow/core/kernels/data/shuffle_dataset_op.cc:145] Filling up shuffle
-buffer (this may take a while): 4672 of 10000
-[2020-11-27 11:26:40.479843: I tensorflow/core/kernels/data/shuffle_dataset_op.cc:145] Filling up shuffle
-buffer (this may take a while): 5439 of 10000
-[2020-11-27 11:26:50.496244: I tensorflow/core/kernels/data/shuffle_dataset_op.cc:145] Filling up shuffle
-buffer (this may take a while): 6232 of 10000
-[2020-11-27 11:26:50.638388: W tensorflow/core/framework/op_kernel.cc:1639] Unavailable: Internal errors
-[2020-11-27 11:26:53.638664: F tf_adapter/kernels/geop_npu.cc:669] GeOp33_0GEOP::::DoRunAsync Failed
-[ERROR] RUNTIME(62299)model execute error, retCode=0x91, [the model stream execute failed].
-[ERROR] RUNTIME(62299)model execute task failed, device_id=0, model stream_id=575, model task_id=1,
-model_id=522, first_task_id=65535
-Fatal Python error: Aborted
-```
-
-原因分析
-
-当开启getnext算子下沉时，NPU采用预处理与前后向运算并行的方式工作。此时如果预处理过程对数据进行了shuffle且shuffle数量过大，则可能在前向计算任务下发很长时间后，预处理仍然无法输出有效数据，导致前向计算任务超时。
-
-以shuffle数量设置为10000引发的任务超时为例，通过上述日志信息可以看到，在前向计算任务超时时，buffer仍未获取到足够的数据（仅获取到了6232个数据），从而发生task超时的错误打印。
-
-解决方案
-
-开发者可以采取以下策略解决：
-
-可以根据超时时间内实际完成的shuffle数量，适当减少shuffle的数量。例如本例中实际完成的shuffle数量为6232个数据，我们配置为5000。
-
-dataset = dataset.shuffle(buffer_size=5000)
-
-也可以关闭getnext算子下沉开关，enable_data_pre_proc=False，从而保证预处理与前后向运算串行，但是可能会有性能上的损失。
-
-run_config = NPURunConfig(enable_data_pre_proc=False)
-
-5.4.3 数据预处理中存在资源类算子导致训练异常
-
-问题现象
-
-TensorFlow网络执行时，报如下错误：
-
-```
-[2021-03-19 13:50:24.895266: W tensorflow/core/framework/op_kernel.cc:1651] OP_REQUIRES failed at
-lookup_table_op.cc:809 : Failed precondition: Table not initialized.
-[2021-03-19 13:50:24.895283: W tensorflow/core/framework/op_kernel.cc:1651] OP_REQUIRES failed at
-lookup_table_op.cc:809 : Failed precondition: Table not initialized.
-```
-
-原因分析
-
-初始化图中存在资源类算子HaskTableV2 ，数据预处理中存在资源类算子 LookupTableFindV2，两个算子需要配对使用。
-
-昇腾AI处理器默认采用计算全下沉模式，即所有的计算类算子（包括初始化图中的资源类算子）全部在Device侧执行，数据预处理仍在Host执行。这样数据预处理中的 LookupTableFindV2算子与初始化图中的HaskTableV2算子未在同一设备执行，导致网络运行出错。
-
-解决方案
-
-需要修改训练脚本，使能混合计算能力，将资源类算子的初始化图也留在Host侧执行，训练脚本修改方法的示例如下：
-
-```
-from npu_bridge.npu_init import *
-config = tf.ConfigProto()
-custom_op = config.graph_options.rewrite_options.custom_optimizers.add()
-custom_op.name = "NpuOptimizer"
-custom_op.parameter_map["mix_compile_mode"].b =  True
-config.graph_options.rewrite_options.remapping = RewriterConfig.OFF
-config.graph_options.rewrite_options.memory_optimization = RewriterConfig.OFF
-with tf.Session(config=config) as sess:
-    sess.run(...)
-```
-
-其中配置参数“mix_compile_mode”是混合计算开启开关，当此开关配置为 “True”后，会将需要成对使用的资源类算子留在前端框架在线执行。
-
-补充说明：当用户的预处理脚本中存在需要成对使用的tf.contrib.lookup下Table类的 API时，需要参考此方法使能混合计算功能，将初始化图中的对应算子留在Host侧执行。
-
-5.4.4 网络中存在ResourceConditionalAccumulator 等算子导致训练性能不达标
-
-问题现象
-
-OSMN等网络中存在大量的ResourceConditionalAccumulator、 ResourceAccumulatorTakeGradient资源类算子，导致训练性能不达标。
-
-原因分析
-
-当前昇腾AI处理器默认采用计算全下沉模式，这些算子在昇腾AI处理器上执行时调度开销和内存拷贝开销大，导致训练性能不达标。
-
-解决方案
-
-需要通过使能混合计算能力，将此类算子留在Host侧执行。
-
-```
-from npu_bridge.npu_init import *
-config = tf.ConfigProto()
-custom_op = config.graph_options.rewrite_options.custom_optimizers.add()
-custom_op.name = "NpuOptimizer"
-custom_op.parameter_map["mix_compile_mode"].b =  True
-config.graph_options.rewrite_options.remapping = RewriterConfig.OFF
-config.graph_options.rewrite_options.memory_optimization = RewriterConfig.OFF
-with tf.Session(config=config) as sess:
-    sess.run(...)
-```
-
-5.4.5 变量初始化和数据预处理初始化在同一子图导致训练异常
-
-问题现象
-
-某些网络，例如LeNet网络迁移至昇腾AI处理器上训练时，loss不收敛，精度很低且不变。
-
-同时发现变量初始化全0。
-
-原因分析
-
-分析用户的训练脚本：
-
-```
-sess.run(tf.group(
-    tf.global_variables_initializer(),  # 变量初始化
-    tf.local_variables_initializer(),   # 变量初始化
-    iterator.initializer                # 数据预处理初始化
-    ))
-```
-
-基于上面这种写法，TensorFlow在图拆分时，会将变量初始化和数据预处理初始化在同一子图中，变量初始化需要下沉到Device侧执行，而数据预处理初始化无法下沉， 导致整个子图无法下沉到昇腾AI处理器。
-
-变量初始化在Host侧执行，会导致初始化全0。
-
-解决方案
-
-为保证TensorFlow在图拆分时，将变量初始化和数据预处理初始化拆分成不同的子图，建议用户脚本分开执行：
-
-```
-sess.run(tf.group(
-    tf.global_variables_initializer(),  # 变量初始化
-    tf.local_variables_initializer()    # 变量初始化
-    ))
-sess.run(iterator.initializer)        # 数据预处理初始化
-```
-
-5.4.6 uint8 和quint8 加减溢出
-
-问题现象
-
-含有累加累减的算子在uint8和quint8类型计算溢出时，计算结果和理论值不同。
-
-例如uint8类型，理论计算结果是257，昇腾AI处理器的计算结果为255。
-
-原因分析
-
-数值溢出情况下，昇腾AI处理器的处理方式是饱和，即溢出后取可表示的最大值， uint8可表示的最大值255，因此257溢出后输出255。
-
-解决方案
-
-数据溢出时，开发者可以缩放数值范围避免溢出。
-
-5.4.7 数据预处理中存在tf.Variable 导致训练异常
-
-问题现象
-
-TensorFlow网络执行时，报如下错误：
-
-```
-tensorflow.python.framework.errors_impl.FailedPreconditionError: Error while reading resource variable
-inference/embed_continuous from Container: localhost.  This could mean that the variable was
-uninitialized. Not found: Resource localhost/inference/embed_continuous/N10tensorflow3VarE does not
-exist.
-```
-
-原因分析
-
-此问题是由于数据预处理脚本中存在tf.Variable变量。训练脚本在昇腾平台运行时， tf.Variable变量在Host侧执行，而tf.Variable变量的初始化在Device侧执行，变量执行和变量初始化不在同一设备执行，导致训练异常。
-
-使用了tf.Variable的训练脚本代码示例如下：
-
-```
-batch_size = tf.Variable(
-    tf.placeholder(tf.int64, [], 'batch_size'),
-    trainable= False, collections=[]
-)
-train_dataset = train_dataset.batch(batch_size, drop_remainder=True)
-```
-
-解决方案
-
-修改训练脚本，将tf.Variable修改成常量，修改示例如下：
-
-```
-batch_size = 64
-train_dataset = train_dataset.batch(batch_size, drop_remainder=True)
-```
-
-5.4.8 使用NPU Loss Scale 优化器后，训练不收敛
-
-问题现象
-
-word2vec网络关闭NPU Loss Scale时，训练收敛；使用NPU Loss Scale优化器后，训练不收敛：
-
-原因分析
-
-开启溢出检测和Loss Scale打印，发现loss scale一直递减到0，说明一直有溢出存在， 分析溢出数据，发现Log算子持续溢出。
-
-进一步分析dump数据：
-
-从上图可以看到，Log算子的输入中存在0，而根据Log函数的曲线，0位置对应无穷大，也就是溢出了，因此问题是由于Log算子输入为0导致一直有溢出，导致动态 LossSacle无法使能。
-
-继续分析Log算子0输入的来源，可以发现，是因为Log算子使用了NZ格式（后面有 Matmul运算，要求使用NZ格式，为了提高运算效率，避免整网中出现过多转换算子，会将NZ Format扩散至Log算子），相比原先的格式，转换成NZ格式需要进行 transdata补0操作，在transdata之前的数据实际并没有出现0值。
-
-总结一下：混合精度模式下，Log算子使用了NZ格式，导致输入数据被Transdata补 0，补齐的0会造成计算过程中出现溢出，但该溢出数据实际并非有效数据。
-
-解决方案
-
-NPU Loss scale机制中，默认会对计算过程中影响最终梯度结果的溢出问题进行检查，并在出现浮点异常的迭代放弃本次迭代中计算梯度的更新。
-
-用户可以通过开关enable_overflow_check控制是否进行溢出检查：
-
-FixedLossScaleManager(loss_scale=FLAGS.loss_scale, enable_overflow_check=True)
-
--  True：检测到有溢出的迭代，会放弃参数更新，默认是True。
-
--  False：始终更新参数，不检查迭代中是否出现溢出。
-
-word2vec网络，由于溢出数据实际并非有效数据，即使不检测浮点异常，仍然可以保证收敛，因此，可以使用静态loss scale并关闭溢出检查解决问题。
-
-除此之外，在实际网络计算中，还有其他场景可以关闭溢出检测，例如：
-
--  网络脚本中有不影响结果的溢出计算（GNMT）
-
--  在脚本中已知有溢出风险，后续进行clip操作（Faster-RCNN）
-
--  可能部分网络中饱和或溢出操作导致溢出对收敛影响有限
-
-5.4.9 混合精度场景下，由于极端模型超参导致算子溢出
-
-问题现象
-
-SSD-Resnet50V1-FPN网络，在allow_mix_precision精度模式下，设置静态 lossscale=1，执行单卡训练，发现global_step不更新，且每个迭代都有Sub融合算子溢出：
-
-原因分析
-
-经分析发现，在混合精度场景下，下图中75行的计算已优化为float16高性能计算，但由于该常量转换为float16时，超过float16表达范围变为0，导致81行出现除零错误， 从而导致浮点溢出。
-
-而该常量在模型意义上是通常的除零异常规避系数，发生在box encoder的坐标系转换阶段，用于避免宽、高信息为0的场景，由于模型的原型略微久远（2017年），该参数对混合精度训练的支持并不友善，导致溢出。
-
-解决方案
-
-对于以上极少数模型超参略微极端导致模型收敛变差的情况，可以通过调整EPSILON 的取值为float16可表达的数据进行改善，比如根据经验，这里推荐1e-4，在模型超参可以稳定收敛的前提下，该修改几乎不影响模型收敛。
-
-5.4.10 多优化器共用导致浮点异常检测存在问题
-
-问题现象
-
-使用昇腾AI处理器进行混合精度计算时，在溢出情况下使用了饱和的计算方式，输出结果在溢出时不会有Inf的数值，而是进行饱和到float16最大值的方式进行处理。饱和
-
-模式在检查溢出时，无法直接通过输出tensor中的数值进行检查，需要根据昇腾AI处理器上的状态位判断计算过程是否出现溢出。
-
-部分GAN网络的模型训练中，会计算两个loss，并对loss结果分别调用各自的优化器进行反向计算和梯度更新。与一般网络训练场景中使用一个loss进行梯度更新的情况不同，此时如果两个部分的计算在时间上是混合进行的，分别检查溢出的结果可能会出现无法区分，查询结果不符合预期的状况出现。
-
-可直接使用LossScale 多优化器的场景
-
-并不是所有使用多个优化器的情况下，LossScale的浮点异常检查都会出现无法区分的情况。如果在模型定义中，多个优化器是作为同一个迭代中的两个session分别运行， 则两者的计算是可以保证时间上分开的，两者的计算任务不会交叉执行，异常状态可以在时间上区分。
-
-我们以TensorFlow中的GAN网络为例：
-
-https://github.com/tensorflow/gan/blob/master/tensorflow_gan/python/train.py
-
-```
-def sequential_train_steps(sess, train_ops, global_step, train_step_kwargs):
-  """A thin wrapper around slim.learning.train_step, for GANs.
-  Args:
-    sess: A Tensorflow session.
-    train_ops: A GANTrainOps tuple of train ops to run.
-    global_step: The global step.
-    train_step_kwargs: Dictionary controlling `train_step` behavior.
-  Returns:
-    A scalar final loss and a bool whether or not the train loop should stop.
-  """
-  # Only run `should_stop` at the end, if required. Make a local copy of
-  # `train_step_kwargs`, if necessary, so as not to modify the caller's
-  # dictionary.
-  should_stop_op, train_kwargs = None, train_step_kwargs
-  if 'should_stop' in train_step_kwargs:
-    should_stop_op = train_step_kwargs['should_stop']
-    train_kwargs = train_step_kwargs.copy()
-    del train_kwargs['should_stop']
-
-  # Run generator training steps.
-  gen_loss = 0
-  for _ in range(train_steps.generator_train_steps):
-    cur_gen_loss, _ = train_step(
-        sess, train_ops.generator_train_op, global_step, train_kwargs)
-    gen_loss += cur_gen_loss
-
-  # Run discriminator training steps.
-  dis_loss = 0
-  for _ in range(train_steps.discriminator_train_steps):
-    cur_dis_loss, _ = train_step(
-        sess, train_ops.discriminator_train_op, global_step, train_kwargs)
-    dis_loss += cur_dis_loss
-
-  sess.run(train_ops.global_step_inc_op)
-```
-
-其中，train_step()的定义（相关部分）如下：
-
-```
-def train_step(sess, train_op, global_step, train_step_kwargs):
-  start_time = time.time()
-
-  trace_run_options = None
-  run_metadata = None
-  if 'should_trace' in train_step_kwargs:
-    if 'logdir' not in train_step_kwargs:
-      raise ValueError('logdir must be present in train_step_kwargs when '
-                       'should_trace is present')
-if sess.run(train_step_kwargs['should_trace']):
-      trace_run_options = tf.compat.v1.RunOptions(
-          trace_level=tf.compat.v1.RunOptions.FULL_TRACE)
-      run_metadata = tf.compat.v1.RunMetadata()
-
-  total_loss, np_global_step = sess.run([train_op, global_step],
-                                        options=trace_run_options,
-                                        run_metadata=run_metadata)
-  time_elapsed = time.time() - start_time
-```
-
-在上述场景中，两个优化器是作为不同的session.run()执行的。这保证了不同优化器相关的计算部分在时间上是分开的，此时按照现有的NPULossScaleOptimizer修改方式可以正常工作。
-
-不可直接使用LossScale 多优化器的场景
-
-在TensorFlow中，如果是使用两个优化器，并作为同一个session的fetch_dict运行，则无法直接使用NPULossScaleOptimizer。
-
-下面的代码中是一个GAN网络中的情况，在定义优化器的部分分别对两个优化器进行计算和参数更新：
-
-```
-d_optimizer = self.optimizer(self.d_lr)
-e_optimizer = self.optimizer(self.e_lr)
-
-self.e_opt = e_optimizer.minimize(
-    self.e_loss, global_step=self.global_step, var_list=self.E_var)
-if not self.encoder_only:
-    self.d_opt = d_optimizer.minimize(self.d_loss, var_list=self.D_var)
-```
-
-在迭代计算时，两个优化器的op被同时加到同一个session的fetch_dict进行计算：
-
-```
-with tf.Session(config=config) as sess:
-    # tf.io.write_graph(sess.graph, '/home/zhanghy/tfproject/hmr_npu/profiling', 'train.pbtxt')
-    while not should_stop:
-        fetch_dict = {
-            "summary": self.summary_op_always,
-            "step": self.global_step,
-            "e_loss": self.e_loss,
-            # The meat
-            "e_opt": self.e_opt,
-            "loss_kp": self.e_loss_kp
-        }
-        if not self.encoder_only:
-            fetch_dict.update({
-                # For D:
-                "d_opt": self.d_opt,
-                "d_loss": self.d_loss,
-                "loss_disc": self.e_loss_disc,
-            })
-        if self.use_3d_label:
-            fetch_dict.update({
-                "loss_3d_params": self.e_loss_3d,
-                "loss_3d_joints": self.e_loss_3d_joints
-            })
-
-        if step % self.log_img_step == 0:
-            fetch_dict.update({
-                "input_img": self.show_imgs,
-                "gt_kp": self.show_kps,
-                "e_verts": self.all_verts,
-                "joints": self.all_pred_kps,
-                "cam": self.all_pred_cams,
-            })
-            if not self.encoder_only:
-                fetch_dict.update({
-                    "summary_occasional":
-self.summary_op_occ
-                })
-
-        t0 = time()
-        result = sess.run(fetch_dict)
-        t1 = time()
-```
-
-针对上述脚本中出现的使用同一session run计算多个优化器的情况，提供两种修改方案：
-
--  方案一：对模型中定义的多个优化器，分别使用各自的session run进行计算，即可在时间上进行分割，可以之前使用当前的lossscale优化器即可，此方法对于脚本修改较为直接简单，推荐使用。
-
--  方案二：如果一定需要使用一个session对多个优化器进行计算和更新，也可以对多个loss，多个优化器场景下，共同使用同一组溢出检查结果，来保证溢出状态的一致性。但本方案的前提是多个优化器同时放弃或进行参数更新，无法处理多优化器必须分别检查和更新的情况。
-
-为了保证浮点异常状态检测的正确性，可以在多优化器场景下对多个优化器共用同一次浮点异常检测的方式，保证不会出现错误检测的情况。我们仍以GAN网络为例，上述双优化器场景的LossScale可以使用如下方式改写：
-
-```
-from tensorflow.python.ops import gen_math_ops
-from tensorflow.python.ops import math_ops
-from npu_bridge.helper import helper
-gen_npu_ops = helper.get_gen_ops()
-
-def down_scale(grads_vars, loss_scale):
-    # Down scale grads by the loss_scale.
-    gv = []
-    inv_loss_scale = gen_math_ops.reciprocal(loss_scale)
-    for g, v in grads_vars:
-        if g is not None:
-            gv.append((g * math_ops.cast(inv_loss_scale, g.dtype.base_dtype), v))
-        else:
-            gv.append((g, v))
-    return gv
-
-d_optimizer = self.optimizer(self.d_lr)
-e_optimizer = self.optimizer(self.e_lr)
-
-loss_scale_mngr = FixedLossScaleManager(loss_scale=1)
-loss_scale = loss_scale_mngr.get_loss_scale()
-
-self.float_status = gen_npu_ops.npu_alloc_float_status()
-
-e_scaled_loss = self.e_loss * math_ops.cast(loss_scale, self.e_loss.dtype.base_dtype)
-e_grads_and_vars = e_optimizer.compute_gradients(e_scaled_loss, var_list=self.E_var)
-e_grads_and_vars = down_scale(e_grads_and_vars, loss_scale)
-
-grads = []
-for (g, _) in e_grads_and_vars:
-    if g is not None:
-        grads.append(g)
-
-if not self.encoder_only:
-    d_scaled_loss = self.d_loss * math_ops.cast(loss_scale, self.d_loss.dtype.base_dtype)
-    d_grads_and_vars = d_optimizer.compute_gradients(d_scaled_loss, var_list=self.D_var)
-    d_grads_and_vars = down_scale(d_grads_and_vars, loss_scale)
-
-    for (g, _) in d_grads_and_vars:
-        if g is not None:
-            grads.append(g)
-
-with tf.get_default_graph().control_dependencies(grads):
-    local_float_status = gen_npu_ops.npu_get_float_status(self.float_status)
-    cleared_float_status = gen_npu_ops.npu_clear_float_status(local_float_status)
-is_overall_finite = math_ops.reduce_all(tf.equal(self.float_status,
-                                        cleared_float_status), name="overflow_status_reduce_all")
-
-def true_apply_gradients_fn():
-    def true_apply_gradients(e_grads_and_vars, d_grads_and_vars, global_step=None, name=None):
-        e_opt = e_optimizer.apply_gradients(e_grads_and_vars, global_step)
-        if not self.encoder_only:
-            d_opt = d_optimizer.apply_gradients(d_grads_and_vars)
-        return tf.group(e_opt, d_opt)
-    return true_apply_gradients(e_grads_and_vars, d_grads_and_vars, self.global_step)
-
-self.update_opt_ops = control_flow_ops.cond(is_overall_finite,
-                      true_apply_gradients_fn,
-                      tf.no_op)
-```
-
-使用新优化器返回的更新op由于并不是分开的，因此没有self.e_opt和self.d_opt两个变量，在使用session.run()进行计算时，feed_dict中的self.e_opt和self.d_opt需要更改为改写代码中的self.update_opt_ops。
-
-5.4.11 开启memory_optimization 后发生core dump
-
-问题现象
-
-迁移时如下配置会导致core dump：
-
-config.graph_options.rewrite_options.memory_optimization = RewriterConfig.OFF
-
-F tensorflow/core/grappler/optimizers/memory_optimizer.cc xxx (core dump)
-
-原因分析
-
-多p场景下，memory_optimization在NPU上执行可能会出现问题，因此迁移时要求关闭，使用NPU的内存优化逻辑。
-
-无论优化器开启或关闭，TensorFlow原生代码都应该保证网络正常进行。但关闭后导致TensorFlow core dump，因此是TensorFlow自身问题导致。
-
-解决方案
-
-如果出现上述错误，建议用户注释如下代码开启开关：
-
-config.graph_options.rewrite_options.memory_optimization = RewriterConfig.OFF #这个注释
-
-5.4.12 NPULossScaleOptimizer 优化器使用常见问题
-
-问题现象
-
-使用NPULossScaleOptimizer优化器时，如果训练脚本中存在如下类似情况：
-
-```
-with tf.control_dependencies(tf.get_collection(tf.GraphKeys.UPDATE_OPS)):
-  train_op = tf.train.xxxOptimizer(0.01).minimize(loss)
-```
-
-会出现Placeholder not support报错。
-
-原因分析
-
-这是由于动态loss_scale_manager中存在变量，如果这样创建loss_scale_manager会导致Variable初始化时，执行出错。
-
-解决方案
-
-在创建动态loss_scale_manager时，需要将这个动作放在with的作用域之外。
-
-```
-loss_scale_manager =
-ExponentialUpdateLossScaleManager(init_loss_scale=2**32,incr_every_n_steps=1000,decr_every_n_nan_or_inf
-=2,decr_ratio=0.5)
-with tf.control_dependencies(tf.get_collection(tf.GraphKeys.UPDATE_OPS)):
-  train_op = NPULossScaleOptimizer(tf.train.xxxOptimizer(0.01), loss_scale_manager).minimize(loss)
-```
-
-5.4.13 V1 版本控制流算子导致内存不足
-
-问题现象
-
-模型执行时报错，内存超过31G，导致内存分配不足。
-
-原因分析
-
-发现该网络的图结构中有switch->merge的V1控制结构，是因为当网络中的分支结构较多，且采用V1版本的控制流算子可能会影响内存复用的效果，导致内存不足。
-
-解决方案
-
-将网络中的TensorFlow V1版本的控制流算子转换为V2版本。
-
--  方式一（推荐）：修改网络脚本，在import tensorflow as tf后增加如下两条指令，将TensorFlow V1版本的控制流算子转换为V2版本。 tf.enable_control_flow_v2() tf.enable_resource_variables()
-
--  方式二：配置环境变量，将V1版本的控制流算子转换为V2版本。 export ENABLE_FORCE_V2_CONTROL=1
-
-注意：使用该环境变量，可能会存在V1版本控制流算子到V2版本控制流算子转换失败的场景，例如网络脚本中带ref控制算子的场景。
-
-5.4.14 动态shape 网络执行时报v1 控制流算子不支持的错误
-
-问题现象
-
-模型执行时报如下错误：
-
-```
-node node_name(node_type) is v1 control operator, which is not supported, please convert to v2 control
-operator
-```
-
-原因分析
-
-这是由于当前网络为动态shape网络，且存在TensorFlow V1版本的控制流算子。动态 shape网络的执行当前不支持V1版本的控制流算子，所以会造成网络执行失败。
-
-解决方案
-
-将网络中的TensorFlow V1版本的控制流算子转换为V2版本。
-
--  方式一（推荐）：修改网络脚本，在import tensorflow as tf后增加如下两条指令，将TensorFlow V1版本的控制流算子转换为V2版本。 tf.enable_control_flow_v2() tf.enable_resource_variables()
-
--  方式二：配置环境变量，将V1版本的控制流算子转换为V2版本。 export ENABLE_FORCE_V2_CONTROL=1
-
-注意：使用该环境变量，可能会存在V1版本控制流算子到V2版本控制流算子转换失败的场景，例如网络脚本中带ref控制算子的场景。
-
-5.4.15 数据预处理使用tf.keras.backend.zero 生成变量，训练报错变量未初始化
-
-问题现象
-
-训练报错变量算子未初始化：
-
-原因分析
-
-数据预处理使用tf.keras.backend.zero生成变量，变量算子无法下沉到Device侧执行导致变量算子初始化失败。
-
-解决方案
-
-修改训练脚本，不使用tf.keras.backend.zero生成变量，而直接使用TensorFlow原生接口tf.zero以tensor形式在Host侧生成变量。
-
-原始脚本：
-
-```
-y = {
-   ‘mlm_loss’: tf.keras.backend.zero([1]),
-   ‘mlm_acc’: tf.keras.backend.zero([1]),
-}
-```
-
-修改后脚本：
-
-```
-y = {
-   ‘mlm_loss’: tf.zero([1]),
-‘mlm_acc’: tf.zero([1]),
-}
-```
-
-5.4.16 getnext 算子超时，返回错误码E30008
-
-问题现象
-
-执行训练脚本时出现getnext算子超时。
-
-```
-Error Message is :
-E30008: AI CPU operator execution time out.
-Possible Cause: 1. For the GetNext operator, its preprocessing duration may be too long. 2. For a custom
-operator, its logic may be improper.
-Solution: 1. For the GetNext operator, check its preprocessing or set OpExecuteTimeOut to a larger value. 2.
-For a custom operator, make sure its logic is proper.
-TraceBack (most recent call last):
-Aicpu kernel execute failed, device_id=0, stream_id=2, task_id=2, fault
-op_name=aicpu_getnext_IteratorGetNext[FUNC:GetError][FILE:stream.cc][LINE:1133]
-rtStreamSynchronizeWithTimeout execute failed, reason=[aicpu timeout][FUNC:FuncErrorReason]
-[FILE:error_message_manage.cc][LINE:49]
-[[{{node GeOp2_0}}]]
-```
-
-原因分析
-
-可通过查询Device日志定界，日志中记录了getnext算子执行超时后Device侧驱动队列中的出队/入队相关信息：
-
-```
-debug/device-0/device-1927_20230406202333033.log:147:[ERROR]
-AICPU(3480,aicpu_scheduler):2023-04-06-20:24:34.559.758 [kernel_util.cc:101][AICPU][operator():101]
-[tid:3543]:device_id:0, queue_name:12658048656348665736, queue_id:1, size:0, depth:2, status:1,
-workMode:1, type:2, enqueCnt:0, dequeCnt=0, enqueFailCnt=0, dequeFailCnt=1, enqueEventOk=0,
-enqueEventFail=0, FullToNotFullEventOkCnt=0, FullToNotFullEventFailCnt = 0, lastEnqueTime.tv_sec:0,
-lastEnqueTime.tv_usec:0, lastDequeTime.tv_sec:0, lastDequeTime.tv_usec:0
-```
-
-可通过入队/出队信息确认数据集是否正常发送到了Device侧，如果入队数量很少，则可能是数据集生成不稳定、数据集传输网络不稳定或者预处理阶段耗时较大导致。
-
-解决方法
-
-针对以上可能原因，可参考以下步骤处理：
-
-步骤1 检查训练模型的输入数据集是否正常生成以及数据传输是否稳定。
-
-步骤2 检查Host侧预处理过程处理逻辑是否存在耗时较大情况（数据集正常的情况下，
-
-getnext超时后AI CPU记录的出队/入队相关信息中“enqueCnt”较小或者 “lastEnqueTime”较大，则说明预处理阶段耗时大），如果确认预处理阶段耗时较久，可通过“op_execute_timeout”配置参数修改算子超时时间。
-
-----结束
-
-5.4.17 HCCL 初始化网卡失败，HCCP 返回错误ret[-17]
-
-问题现象
-
-HCCL初始化网卡失败，HCCP（Huawei Collective Communication Process）返回错误：ra rdev init failed, ret [-17]
-
-原因分析
-
-HCCL在初始化时会根据rank table中的Device IP初始化Device网卡。如果初始化使用的Device IP和实际网卡的IP不一致，HCCP会初始化网卡失败并返回错误码“-17”。
-
-解决方法
-
-步骤1 确认该Device的rank id，并在ranktable中找到对应的device_ip配置，rankid获取方式
-
-如下：
-
-在用户态Host日志（需打开EVENT日志）中， grep关键字“Entry-HcomInit”，其 identify中内容即为rankid。
-
-步骤2 确认该server的Device IP是否配置正确，若出现ranktable中device_ip配置和查询结果
-
-不一致的情况，请以查询结果为准，并修改对应ranktable配置文件中的"device_ip"字段。
-
-使用hccn_tool可查看Device网卡信息。
-
-```
-hccn_tool -i 0 -ip -g
-hccn_tool -i 1 -ip -g
-hccn_tool -i 2 -ip -g
-hccn_tool -i 3 -ip -g
-hccn_tool -i 4 -ip -g
-hccn_tool -i 5 -ip -g
-hccn_tool -i 6 -ip -g
-hccn_tool -i 7 -ip -g
-或
-for i in {0..7}; do hccn_tool -i $i -ip -g ; done
-```
-
-----结束
-
----
-
-## 5.5 算子执行问题
-
-5.5 算子执行问题
-
-5.5.1 算子插件未注册报错
+5.4.1 算子插件未注册报错
 
 现象描述
 
@@ -4809,7 +4240,7 @@ dlopen failed, plugin name:%s. Message(%s).
 
 件so中了。
 
-使用nm命令查看so符号表， 如果没有注册， 则需要注册该算子插件， 可以参考 《TBE&AI CPU自定义算子开发指南》的“算子适配”章节内容实现。
+使用nm命令查看so符号表， 如果没有注册， 则需要注册该算子插件， 可以参考 《TBE&AI CPU算子开发指南》中的“算子开发过程 > 算子适配”章节内容实现。
 
 说明
 
@@ -4819,7 +4250,7 @@ nm -D命令可查看so文件符号表。
 
 ----结束
 
-5.5.2 算子原型未注册报错
+5.4.2 算子原型未注册报错
 
 现象描述
 
@@ -4859,7 +4290,7 @@ OpsProtoManager dlopen failed, plugin name:%s. Message(%s).
 
 步骤2 如果算子原型so加载成功， 需要确认算子原型定义是否编译进加载的so中了。
 
-使用nm查看so符号表， 如果没有注册， 则需要注册该算子原型， 可以参考 《TBE&AI CPU自定义算子开发指南》的“算子原型定义”章节内容实现。
+使用nm查看so符号表， 如果没有注册， 则需要注册该算子原型， 可以参考 《TBE&AI CPU算子开发指南》中的“算子开发过程 > 算子原型定义”章节内容实现。
 
 说明
 
@@ -4869,13 +4300,15 @@ nm -D命令可查看so文件符号表。
 
 ----结束
 
-5.5.3 AI Core 算子执行报错
+5.4.3 AI Core 算子执行报错
 
 现象描述
 
-Runtime执行报错，在plog日志中Runtime打印了类似fault kernel_name和 func_name的关键信息。
+Runtime执行报错，在应用程序运行日志中Runtime打印了类似fault kernel_name和 func_name的关键信息。
 
-plog日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志格式为plog-pid_yyymmddhhmmss.log。
+Ascend EP形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志文件为plog-pid_*.log。
+
+Ascend RC形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/device-app-pid路径下，日志文件为device-app-pid_*.log。
 
 ```
 [ERROR] RUNTIME(4150867,msame):2022-09-22-09:27:46.403.262 [engine.cc:1103]4150867
@@ -4908,7 +4341,7 @@ model_id=3, first_task_id=65535
 [ERROR] RUNTIME(4150867,msame):2022-09-22-09:27:46.404.714 [stream.cc:929]4150867 GetError:[EXEC]
 [DEFAULT]Stream Synchronize failed, stream_id=20, retCode=0x91, [the model stream execute failed].
 [ERROR] RUNTIME(4150867,msame):2022-09-22-09:27:46.404.742 [model.cc:581]4150867
-SynchronizeExecute:[EXEC][DEFAULT]Fail to synchronize forbbiden stream_id=20, retCode=0x7150050!
+SynchronizeExecute:[EXEC][DEFAULT]Fail to synchronize forbidden stream_id=20, retCode=0x7150050!
 [ERROR] RUNTIME(4150867,msame):2022-09-22-09:27:46.404.748 [model.cc:605]4150867
 GetStreamToSyncExecute:[EXEC][DEFAULT]report error module_type=0, module_name=EE9999
 [ERROR] RUNTIME(4150867,msame):2022-09-22-09:27:46.404.753 [model.cc:605]4150867
@@ -4974,13 +4407,15 @@ aclmdlCreateAndGetOpDesc: [EXEC][DEFAULT][Get][OpDescInfo]get op desc faild, ge 
 deviceId[0], streamId[0], taskId[615]
 ```
 
-5.5.4 AI CPU 算子Kernel 执行报错
+5.4.4 AI CPU 算子Kernel 执行报错
 
 现象描述
 
-Runtime执行报错，在plog日志中Runtime打印了PrintAicpuErrorInfo的错误信息。
+Runtime执行报错，在应用程序运行日志中Runtime打印了PrintAicpuErrorInfo的错误信息。
 
-plog日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志格式为plog-pid_yyymmddhhmmss.log。
+Ascend EP形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志文件为plog-pid_*.log。
+
+Ascend RC形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/device-app-pid路径下，日志文件为device-app-pid_*.log。
 
 ```
 [ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.791.865 [engine.cc:1103]16282
@@ -5024,9 +4459,11 @@ FuncErrorReason:[EXEC][DEFAULT]rtStreamSynchronize execute failed, reason=[aicpu
 
 从日志报错可知，AI CPU算子执行失败，可能算子本身代码问题：数据输入不匹配 （例如数据格式、广播维度（部分基于TensorFlow实现的算子不支持大于6维的广播） 等）、访问越界、AI CPU线程挂死、算子执行超时（默认不超过30秒）等问题。
 
-比如通过查阅AI CPU的device日志，排查具体报错原因。
+比如通过查阅AI CPU的日志，排查具体报错原因。
 
-device日志默认在$HOME/ascend/log/[run|debug]/device-id路径下，日志格式为 device-pid_yyymmddhhmmss.log。
+Ascend EP形态，日志默认在$HOME/ascend/log/[run|debug]/device-id路径下，日志格式为device-pid_*.log。
+
+Ascend RC形态，日志默认在$HOME/ascend/log/[run|debug]/device-app-pid路径下，日志文件为device-app-pid_*.log。
 
 ```
 ●
@@ -5077,13 +4514,15 @@ nowTick:1846897065957, startTick:1845482875742, timeOut:1400000000, tickFreq:500
 
 若仍无法解决请联系技术支持定位排查。 您可以获取日志后单击Link联系技术支持。
 
-5.5.5 AI CPU 算子维度超过8 维报错
+5.4.5 AI CPU 算子维度超过8 维报错
 
 现象描述
 
-GE执行报错，在plog日志中GE打印了ReportErrMessage的错误信息，且提示“shape dim num should be less than 8”。
+GE执行报错，在应用程序运行日志中GE打印了ReportErrMessage的错误信息，且提示“shape dim num should be less than 8”。
 
-plog日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志格式为plog-pid_yyymmddhhmmss.log。
+Ascend EP形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志文件为plog-pid_*.log。
+
+Ascend RC形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/device-app-pid路径下，日志文件为device-app-pid_*.log。
 
 ```
 [ERROR] OP(1491846,main):2024-09-27-10:49:20.272.060 [aicpu_ext_info_handle.cpp:290][NNOP]
@@ -5111,7 +4550,7 @@ AI CPU算子输入/输出参数的维度超过最大维度限制（8维）。
 
 若仍无法解决请联系技术支持定位排查。 您可以获取日志后单击Link联系技术支持。
 
-5.5.6 AI CPU 算子接口执行超时报错
+5.4.6 AI CPU 算子执行超时报错
 
 现象描述
 
@@ -5123,13 +4562,15 @@ a. 当Runtime执行报错E39999，Host侧plog日志中Runtime打印了 PrintAicp
 
 b. 进一步查看AI CPU的Device日志发现提示HandleTaskTimeout错误信息。
 
-该现象与5.5.4 AI CPU算子Kernel执行报错中“可能原因 > 样例3”日志报错信息一样。
+该现象与5.4.4 AI CPU算子Kernel执行报错中“可能原因 > 样例3”日志报错信息一样。
 
 -  现象2
 
-当Runtime执行报错，在plog日志中Runtime打印了PrintAicpuErrorInfo的错误信息，且提示“ErrCode=507017, desc=[aicpu timeout]”。
+当Runtime执行报错，在应用程序日志中Runtime打印了PrintAicpuErrorInfo的错误信息，且提示“ErrCode=507017, desc=[aicpu timeout]”。
 
-plog日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志格式为plog-pid_yyymmddhhmmss.log。
+Ascend EP形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/plog 路径下，日志文件为plog-pid_*.log。
+
+Ascend RC形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/device-app-pid路径下，日志文件为device-app-pid_*.log。
 
 ```
 [ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.510 [api_c.cc:661]16243
@@ -5159,7 +4600,75 @@ aclError aclrtSetOpExecuteTimeOut(uint32_t timeout)      // timeout单位为秒
 
 ----结束
 
-5.5.7 单算子匹配失败
+5.4.7 AI CPU 算子输入标量执行报错
+
+现象描述
+
+Host侧Runtime执行报错，在应用程序运行日志中Runtime打印了PrintAicpuErrorInfo 错误信息。
+
+Ascend EP形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志文件为plog-pid_*.log。
+
+Ascend RC形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/device-app-pid路径下，日志文件为device-app-pid_*.log。
+
+```
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.791.865 [engine.cc:1103]16282
+ReportExceptProc:Task exception! device_id=0, stream_id=7, task_id=2, type=1, retCode=0x2a, [aicpu
+exception].
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.793.489 [device_error_proc.cc:669]16282
+ProcessAicpuErrorInfo:report error module_type=0, module_name=E39999
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.793.498 [device_error_proc.cc:669]16282
+ProcessAicpuErrorInfo:An exception occurred during AICPU execution, stream_id:7, task_id:2, errcode:5,
+msg:aicpu execute failed.
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.793.932 [task.cc:1050]16282
+PreCheckTaskErr:report error module_type=5, module_name=EZ9999
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.793.941 [task.cc:1050]16282
+PreCheckTaskErr:Kernel task happen error, retCode=0x2a, [aicpu exception].
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.793.981 [task.cc:759]16282
+PrintAicpuErrorInfo:report error module_type=0, module_name=E39999
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.793.990 [task.cc:759]16282
+PrintAicpuErrorInfo:Aicpu kernel execute failed, device_id=0, stream_id=7, task_id=2.
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.116 [task.cc:777]16282
+PrintAicpuErrorInfo:Aicpu kernel execute failed, device_id=0, stream_id=7, task_id=2, flip_num=0, fault
+so_name=, fault kernel_name=, fault op_name=Unique, extend_info=(info_type:4, info_len:6,
+msg_info:Unique).
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.384 [stream.cc:929]16243 GetError:[EXEC]
+[DEFAULT]Stream Synchronize failed, stream_id=7, retCode=0x2a, [aicpu exception].
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.407 [stream.cc:932]16243 GetError:[EXEC]
+[DEFAULT]report error module_type=0, module_name=E39999
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.419 [stream.cc:932]16243 GetError:[EXEC]
+[DEFAULT]Aicpu kernel execute failed, device_id=0, stream_id=7, task_id=2, flip_num=0, fault so_name=,
+fault kernel_name=, fault op_name=Unique, extend_info=(info_type:4, info_len:6, msg_info:Unique)
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.482 [logger.cc:305]16243 StreamSynchronize:
+[EXEC][DEFAULT]Stream synchronize failed, stream = 0x5643fe3e28d0
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.510 [api_c.cc:661]16243 rtStreamSynchronize:
+[EXEC][DEFAULT]ErrCode=507018, desc=[aicpu exception], InnerCode=0x715002a
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.519 [error_message_manage.cc:49]16243
+FuncErrorReason:[EXEC][DEFAULT]report error module_type=3, module_name=EE8888
+[ERROR] RUNTIME(16243,msame):2022-09-22-11:27:01.794.532 [error_message_manage.cc:49]16243
+FuncErrorReason:[EXEC][DEFAULT]rtStreamSynchronize execute failed, reason=[aicpu exception]
+```
+
+同时Device侧执行报错，查阅具体的AI CPU日志，这里以GatherV2算子报错为例，其输入参数Shape Size报错。
+
+Ascend EP形态，日志默认在$HOME/ascend/log/[run|debug]/device-id路径下，日志格式为device-pid_*.log。
+
+Ascend RC形态，日志默认在$HOME/ascend/log/[run|debug]/device-app-pid路径下，日志文件为device-app-pid_*.log。
+
+可能原因
+
+部分AI CPU算子输入不支持零维Tensor（即标量）。
+
+处理步骤
+
+步骤1 将算子输入的标量按照1维Tensor创建。
+
+步骤2 若步骤1仍未能解决问题，可联系技术支持定位排查。您可以获取日志后单击Link联系
+
+技术支持。
+
+----结束
+
+5.4.8 单算子匹配失败
 
 现象描述
 
@@ -5193,11 +4702,7 @@ input format, origin format, datatype, memtype, attr, dim range, and so on.
 
 -  在线场景：根据报错信息检查前后两次编译的算子的opType、dataType、format 等信息是否一致。
 
-5.5.8 执行单算子产生coredump 的定位处理
-
-说明
-
-该问题仅适用于Development版本。
+5.4.9 执行单算子产生coredump 的定位处理
 
 现象描述
 
@@ -5215,7 +4720,7 @@ double free or corruption(!prev)
 
 -  重复释放内存代码是否是用户自身代码bug，如果是则需修复代码bug。
 
--  提供栈信息，通过https://gitee.com/ascend网站提交issue获取帮助。
+-  提供栈信息。
 
 具体步骤如下：
 
@@ -5229,7 +4734,7 @@ double free or corruption(!prev)
 
 ----结束
 
-5.5.9 算子库包版本问题导致加载单算子失败
+5.4.10 算子库包版本问题导致加载单算子失败
 
 现象描述
 
@@ -5251,11 +4756,11 @@ E19999 The opp version of the model does not match the current opp run package, 
 
 ---
 
-## 5.6 DVPP处理图片/视频问题
+## 5.5 DVPP处理图片/视频问题
 
-5.6 DVPP 处理图片/视频问题
+5.5 DVPP 处理图片/视频问题
 
-5.6.1 DVPP 驱动引擎异常返回码
+5.5.1 DVPP 驱动引擎异常返回码
 
 现象描述
 
@@ -5289,37 +4794,41 @@ E19999 The opp version of the model does not match the current opp run package, 
 |  | -5 | 编码失败且复位成功 |  |
 |  | 5 | 编码失败且复位失败 |  |
 |  | -512 | 等待编码时被异常中断 |  |
+
+| 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
+| --- | --- | --- | --- |
 | PNGD | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值5/-5：日志1 “Time out: wait failed xx”解码超时 (图片格式不正确等码流异常等导致)。; • 返回值5/-5：日志2 “Signal interrupted:xx, engine_id:xx”解码时被异常中断。 |
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
 |  | -5 | 解码失败且复位成功 |  |
 |  | 5 | 解码失败且复位失败 |  |
-| JPEGD | -22 -14 -16 -1 -2/-3 -23 -24/-25 | 参数错误或者不支持或者解码成功但是重置寄存器失败 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码失败且复位成功 解码超时且复位成功 解码失败并且复位失败 解码超时并且复位失败 | 常见错误打印：; • 返回值-1/-23：日志 “Decode abnormal, abnormal status:xx decode error! engine id:xx”硬件上报异常中断(图片格式不正确等码流异常导致)。; • 返回值-2/-24：日志 “Decode abnormal, abnormal status:xx decode over time!, engine id:xx”解码超时(总线繁忙，系统缺页等导致)。 |
-| VPC | -22 -11 -14 -16 -35 -512 -32 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码超时 等待解码时被异常中断 硬件解码失败驱动捕捉到异常 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时(总线繁忙、异常缺页等导致)。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误(码流异常等导致)。 |
-
-| 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
-| --- | --- | --- | --- |
-| VPC_cmdlist | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时(总线繁忙、异常缺页等导致)。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误(码流异常等导致)。 |
+| JPEGD | -22 | 参数错误或者不支持或者解码成功但是重置寄存器失败 | 常见错误打印：; • 返回值-1/-23：日志 “Decode abnormal, abnormal status:xx decode error! engine id:xx”硬件上报异常中断(图片格式不正确等码流异常导致)。; • 返回值-2/-24：日志 “Decode abnormal, abnormal status:xx decode over time!, engine id:xx”解码超时(总线繁忙，系统缺页等导致)。 |
+|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
+|  | -16 | 申请引擎失败 |  |
+|  | -1 | 解码失败且复位成功 |  |
+|  | -2/-3 | 解码超时且复位成功 |  |
+|  | -23 | 解码失败并且复位失败 |  |
+|  | -24/-25 | 解码超时并且复位失败 |  |
+| VPC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时(总线繁忙、异常缺页等导致)。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误(码流异常等导致)。 |
 |  | -11 | 引擎处理异常， 需要重试 |  |
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
 |  | -35 | 解码超时 |  |
-|  | -512 | 等待解码时被异常中断 |  |
-|  | -32 | 硬件解码失败 |  |
-| VENC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “wait timeout, Ret value is xx”未等到完成中断，编码失败(执行器配置参数错误或者总线繁忙等导致)。; • 返回值-61：日志 “venc err interrupt state = xx, wait_time_remain = xx”编码失败(执行器配置参数错误)。 |
-|  | -11 | 引擎处理异常， 需要重试 |  |
-|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
-|  | -16 | 申请引擎失败 |  |
-|  | -35 | 未等到完成中断，编码失败 |  |
-|  | -61 | 上报编码超时中断 |  |
+|  | -512 -32 | 等待解码时被异常中断 硬件解码失败驱动捕捉到异常 |  |
+| VPC_cmdlist | -22 -11 -14 -16 -35 -512 -32 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码超时 等待解码时被异常中断 硬件解码失败 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时(总线繁忙、异常缺页等导致)。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误(码流异常等导致)。 |
+| VENC | -22 -11 -14 -16 -35 -61 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 未等到完成中断，编码失败 上报编码超时中断 | 常见错误打印：; • 返回值-35：日志 “wait timeout, Ret value is xx”未等到完成中断，编码失败(执行器配置参数错误或者总线繁忙等导致)。; • 返回值-61：日志 “venc err interrupt state = xx, wait_time_remain = xx”编码失败(执行器配置参数错误)。 |
+
+| 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
+| --- | --- | --- | --- |
 | VDEC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “VDM wait time out,wait_time_remain = xx ,engine_id:xx”解码超时(码流异常、总线繁忙等导致)。; • 返回值=-61：日志 “wait_time_remain = xx,have vdm_error,p_vdm_bac kup_state->VdmState=xx ,engin e_id:xx”上报解码错误中断(码流异常等导致)。 |
 |  | -11 | 引擎处理异常， 需要重试 |  |
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
 |  | -35 | 解码超时 |  |
-|  | -61 -4 | 上报解码错误中断 等待解码被异常中断 |  |
+|  | -61 | 上报解码错误中断 |  |
+|  | -4 | 等待解码被异常中断 |  |
 
-5.6.2 两个版本的DVPP 接口混用导致应用程序报错退出
+5.5.2 两个版本的DVPP 接口混用导致应用程序报错退出
 
 问题现象
 
@@ -5337,9 +4846,9 @@ acl and himpi mode is incompatible, please check! used channel-num: 10
 
 排查业务代码流程，检查V1、V2两套接口混用的情形，目前无论是多线程还是多进程场景，均不支持两套接口混用。
 
-5.6.3 VPC 图片处理
+5.5.3 VPC 图片处理
 
-5.6.3.1 调用错误的内存申请接口，导致内存地址校验出错
+5.5.3.1 调用错误的内存申请接口，导致内存地址校验出错
 
 现象描述
 
@@ -5347,7 +4856,7 @@ acl and himpi mode is incompatible, please check! used channel-num: 10
 
 -  日志示例1 device 0, vpc address is illegal, please make sure it has been allocated with hi_mpi_dvpp_malloc or acldvppMalloc.
 
--  日志示例2 dvpp_check_mem_usable [Line]:85 mem:0x****f000****4020 is not usable, please check:1. mem not alloced or has been freed;2. make sure mem actual size should be:8017920
+-  日志示例2 dvpp_check_mem_usable [Line]:85 mem:0x****f000****4020 is not usable, please check:1. mem not allocated or has been freed;2. make sure mem actual size should be:8017920
 
 可能原因
 
@@ -5357,7 +4866,7 @@ acl and himpi mode is incompatible, please check! used channel-num: 10
 
 检查代码，是否使用媒体数据处理V1版本中的acldvppMalloc接口/媒体数据处理V2版本中的hi_mpi_dvpp_malloc接口申请存放VPC输入或输出数据的内存。
 
-5.6.3.2 使用正确的内存申请接口，但内存大小传值错误
+5.5.3.2 使用正确的内存申请接口，但内存大小传值错误
 
 现象描述
 
@@ -5367,7 +4876,7 @@ acl and himpi mode is incompatible, please check! used channel-num: 10
 
 -  日志示例2 device 0, vpc end address is illegal, check allocated buffer size: configured buffer size: 3110400, current pic: format 3 width_stride 1920 height_stride 1080.
 
--  日志示例3 dvpp_check_mem_usable [Line]:85 mem:0x****f000****4020 is not usable, please check:1. mem not alloced or has been freed;2. make sure mem actual size should be:8017920
+-  日志示例3 dvpp_check_mem_usable [Line]:85 mem:0x****f000****4020 is not usable, please check:1. mem not allocated or has been freed;2. make sure mem actual size should be:8017920
 
 可能原因
 
@@ -5377,11 +4886,11 @@ acl and himpi mode is incompatible, please check! used channel-num: 10
 
 解决方法
 
-1. 检查代码，根据《AscendCL应用软件开发指南 (C&C++）》中的“AscendCL API参考>媒体数据处理V1”或“AscendCL API参考>媒体数据处理V2”章节下的VPC功能约束，检查对应格式的内存大小要求;
+1. 检查代码，根据《AscendCL应用开发指南 (C&C++)》中的“AscendCL API参考 > 媒体数据处理V1 > VPC图像处理功能”或“AscendCL API参考 > 媒体数据处理V2 > VPC图像处理功能”，检查对应格式的内存大小要求;
 
 2. 在代码中增加打印内存长度的日志，检查VPC任务接口传入的buffer size是否与实际申请的内存长度一致。
 
-5.6.3.3 读/写内存地址无效，导致异常中断
+5.5.3.3 读/写内存地址无效，导致异常中断
 
 现象描述
 
@@ -5403,7 +4912,7 @@ Device侧内核态日志报错VPC异常（不同版本的报错日志可能存�
 
 2. 在释放DVPP内存的接口处增加打印日志，检查VPC任务完成之前是否存在内存被提前释放的情况。
 
-5.6.3.4 VPC 调用失败
+5.5.3.4 VPC 调用失败
 
 现象描述
 
@@ -5419,7 +4928,7 @@ Output bufferSize(65536) should not be smaller than widthStride(256) * heightStr
 
 日志信息（3）：
 
-Input widthStride(300) is not right, it should be 16 algined! Input widthStride(16) is not right, it should not be smaller than 32!
+Input widthStride(300) is not right, it should be 16 aligned! Input widthStride(16) is not right, it should not be smaller than 32!
 
 日志信息（4）：
 
@@ -5434,8 +4943,10 @@ allocated by acldvppMalloc!
 
 日志信息（6）：
 
-RoiNum(0): inputConfigure cropArea, leftOffset(26) should be smaller than rightOffset(25)! RoiNum(0): inputConfigure cropArea, upOffset(80) should be smaller than downOffset(79)! RoiNum(0): inputConfigure cropArea, cropWidth(1931) should not be bigger than width(1920)! RoiNum(0): inputConfigure cropArea, cropHeight(1270) should not be bigger than height(1088)! RoiNum(0):
-inputConfigure cropArea, cropWidth(9) should be between [10, 8192]! RoiNum(0): inputConfigure cropArea, cropHeight(4) should be between [6, 8192]! RoiNum(0): inputConfigure cropArea, rightOffset(1921) should be smaller than width(1920)! RoiNum(0): inputConfigure cropArea, downOffset(1089) should be smaller than height(1088)!
+RoiNum(0): inputConfigure cropArea, leftOffset(26) should be smaller than rightOffset(25)! RoiNum(0): inputConfigure cropArea, upOffset(80) should be smaller than downOffset(79)! RoiNum(0): inputConfigure cropArea, cropWidth(1931) should not be bigger than width(1920)!
+
+RoiNum(0): inputConfigure cropArea, cropHeight(1270) should not be bigger than height(1088)! RoiNum(0): inputConfigure cropArea, cropWidth(9) should be between [10, 8192]! RoiNum(0): inputConfigure cropArea, cropHeight(4) should be between [6, 8192]! RoiNum(0): inputConfigure cropArea, rightOffset(1921) should be smaller than width(1920)! RoiNum(0): inputConfigure cropArea,
+downOffset(1089) should be smaller than height(1088)!
 
 日志信息（7）：
 
@@ -5463,7 +4974,7 @@ RoiNum(0): scale must be in [1/32, 16], cropWidth(1920), pasteWidth(10)! RoiNum(
 
 1. 根据日志描述的错误信息，找到VPC对应的配置参数，根据提示进行修改。
 
-2. 根据日志描述的错误信息，参考《AscendCL应用软件开发指南 (C&C++）》中的 “AscendCL API参考>媒体数据处理V1”或“AscendCL API参考>媒体数据处理 V2”章节下的VPC功能约束修改。
+2. 根据日志描述的错误信息，参考《AscendCL应用开发指南 (C&C++)》中的 “AscendCL API参考 > 媒体数据处理V1 > VPC图像处理功能”或“AscendCL API 参考 > 媒体数据处理V2 > VPC图像处理功能”章节的约束修改。
 
 解决方法
 
@@ -5487,7 +4998,7 @@ RoiNum(0): scale must be in [1/32, 16], cropWidth(1920), pasteWidth(10)! RoiNum(
 
 ----结束
 
-5.6.3.5 VPC 参数校验失败
+5.5.3.5 VPC 参数校验失败
 
 现象描述
 
@@ -5541,7 +5052,7 @@ buffer address is null
 
 1. 根据日志描述的错误信息，找到VPC对应的配置参数，根据提示进行修改。
 
-2. 根据日志描述的错误信息，参考《AscendCL应用软件开发指南 (C&C++）》中的 “AscendCL API参考>媒体数据处理V1”或“AscendCL API参考>媒体数据处理 V2”章节下的VPC功能约束修改。
+2. 根据日志描述的错误信息，参考《AscendCL应用开发指南 (C&C++)》中的 “AscendCL API参考 > 媒体数据处理V1 > VPC图像处理功能”或“AscendCL API 参考 > 媒体数据处理V2 > VPC图像处理功能”章节的约束修改。
 
 解决方法
 
@@ -5559,7 +5070,7 @@ buffer address is null
 
 ----结束
 
-5.6.3.6 VPC 创建通道失败
+5.5.3.6 VPC 创建通道失败
 
 现象描述
 
@@ -5585,7 +5096,7 @@ dev 0 chnl 0 is busy
 
 2、或者使用hi_mpi_vpc_sys_create_chn，调用完成后系统会分配一个未被使用过的通道号。
 
-5.6.3.7 VPC 获取结果失败
+5.5.3.7 VPC 获取结果失败
 
 现象描述
 
@@ -5607,7 +5118,7 @@ taskId:8845 does not exist
 
 将功能接口中传出的task id传入hi_mpi_vpc_get_process_result。
 
-5.6.3.8 VPC 输出图片存在花屏/绿边等
+5.5.3.8 VPC 输出图片存在花屏/绿边等
 
 问题现象
 
@@ -5629,9 +5140,9 @@ taskId:8845 does not exist
 
 2. 如果使用抠图缩放贴图功能，当抠图缩放大小与输出图片不一致时，需检查输出内存是否提前做过memset_s，通过初始化内存去除随机值的影响。
 
-5.6.4 JPEGD 图片解码/VDEC 视频解码
+5.5.4 JPEGD 图片解码/VDEC 视频解码
 
-5.6.4.1 调用错误的内存申请接口，导致内存地址校验出错
+5.5.4.1 调用错误的内存申请接口，导致内存地址校验出错
 
 现象描述
 
@@ -5658,7 +5169,7 @@ memory; 2. current buffer size 3110400 may be larger than actually allocated.
 
 2. 对于DVPP内存申请接口，增加日志打印内存大小及地址，检查接口 hi_mpi_vdec_get_frame/aclvdecSendFrame/acldvppJpegDecodeAsync送入的buffer size是否超出了实际申请的内存区域。
 
-5.6.4.2 内存被提前释放，导致解码数据花屏
+5.5.4.2 内存被提前释放，导致解码数据花屏
 
 现象描述
 
@@ -5678,7 +5189,7 @@ memory; 2. current buffer size 3110400 may be larger than actually allocated.
 
 2. 在DVPP内存释放接口处、以及hi_mpi_vdec_get_frame/aclvdecCallback/acldvppJpegDecodeAsync接口处，增加内存大小及地址的打印日志，确认内存释放时序，是否存在内存地址解码完成前被提前释放的情况。
 
-5.6.4.3 JPEGD 图像解码进程超时退出
+5.5.4.3 JPEGD 图像解码进程超时退出
 
 现象描述
 
@@ -5713,7 +5224,7 @@ OpenCV）进行解码。
 
 ----结束
 
-5.6.4.4 JPEGD 图片解码失败
+5.5.4.4 JPEGD 图片解码失败
 
 现象描述
 
@@ -5759,7 +5270,7 @@ JPEGD只支持huffman编码(colorspace: yuv, subsample: 444/422/420/400 )，不�
 
 ----结束
 
-5.6.4.5 VDEC 视频解码丢帧/丢包
+5.5.4.5 VDEC 视频解码丢帧/丢包
 
 现象描述
 
@@ -5926,7 +5437,7 @@ pstLogicFs->IsDummyFs == 0 fail
 
 ----结束
 
-5.6.4.6 VDEC 视频解码花屏
+5.5.4.6 VDEC 视频解码花屏
 
 现象描述
 
@@ -5954,11 +5465,11 @@ pstLogicFs->IsDummyFs == 0 fail
 
 -  通过对应版本的sample，解码这段保留下来的码流，验证码流是否正常或VDEC是否支持该格式。
 
-如果sample 解码正常，那就是开发本身的代码逻辑有问题，可以参考 《AscendCL应用软件开发指南 (C&C++）》中的媒体数据处理章节下的VDEC示例代码优化代码逻辑。
+如果sample 解码正常，那就是开发本身的代码逻辑有问题，可以参考 《AscendCL应用开发指南 (C&C++)》中的媒体数据处理（含图像/视频等） >DVPP图像/视频处理（媒体数据处理V1）>VDEC视频解码或媒体数据处理（含图像/视频等）>DVPP图像/视频处理（媒体数据处理V2）>VDEC视频解码章节优化代码逻辑。
 
 ----结束
 
-5.6.4.7 VDEC 视频解码性能问题
+5.5.4.7 VDEC 视频解码性能问题
 
 现象描述
 
@@ -5992,13 +5503,15 @@ VDEC解码性能下降，小于VDEC对外发布的性能规格，导致发生卡
 
 ----结束
 
-5.6.4.8 输入码流不符合要求导致VDEC 视频解码失败
+5.5.4.8 输入码流不符合要求导致VDEC 视频解码失败
 
 现象描述
 
 视频解码失败，日志中打印如下所示的异常信息，不同版本日志信息可能有所不同：
 
--  日志信息：Invalid width or height [HiDvpp][A618] [Vfmw] vdec_drv_check_video_wh [Line]:127 device 0 chn 0 type(255) pic size(32x32) is out of range[128,128]x[4096,4096]. 或
+-  日志信息：Invalid width or height [HiDvpp][A618] [Vfmw] vdec_drv_check_video_wh [Line]:127 device 0 chn 0 type(255) pic size(32x32) is out of range[128,128]x[4096,4096].
+
+或
 
 ```
 [ERROR] DVPP:2020-12-31-20:50:51.318.218 [VDEC][IsValidResolution:639][T56] Invalid width or
@@ -6006,7 +5519,7 @@ height, valid range (w:128~4096) (h:128~4096), current width = 32, height = 32, 
 realHeight = 18
 [ERROR] DVPP:2020-12-31-20:50:51.318.365 [VDEC][upgrade_picture_info_in_detail:679][T56] check
 condition: ret == OMX_ErrorNone fail
-[ERROR] DVPP:2020-12-31-20:50:51.318.429 [VDEC][EventHandLer:386][T56] Dynamic Resouces
+[ERROR] DVPP:2020-12-31-20:50:51.318.429 [VDEC][EventHandLer:386][T56] Dynamic Resources
 Unavailable now
 [ERROR] DVPP:2020-12-31-20:50:51.368.106 [VDEC][hanlde_release_instance:1352][T56] wait
 Componment Exit Message Thread
@@ -6032,9 +5545,9 @@ hevc only support 8 or 10 bit depth.
 
 处理步骤
 
-根据《AscendCL应用软件开发指南 (C&C++）》中的“AscendCL API参考>媒体数据处理V1”或“AscendCL API参考>媒体数据处理V2”章节下的VDEC功能约束，使用第三方工具（如：eseye u等）对输入码流进行检查，查看码流类型、码流宽高等信息是否符合要求。如果码流不满足要求，请替换符合要求的码流。
+根据《AscendCL应用开发指南 (C&C++)》中的“AscendCL API参考>媒体数据处理 V1”或“AscendCL API参考>媒体数据处理V2”章节下的VDEC功能约束，使用第三方工具（如：eseye u等）对输入码流进行检查，查看码流类型、码流宽高等信息是否符合要求。如果码流不满足要求，请替换符合要求的码流。
 
-5.6.4.9 VDEC 视频帧解码失败不触发回调函数
+5.5.4.9 VDEC 视频帧解码失败不触发回调函数
 
 现象描述
 
@@ -6074,7 +5587,7 @@ hevc only support 8 or 10 bit depth.
 
 ----结束
 
-5.6.4.10 VDEC 视频解码异常导致进程卡死，无法退出
+5.5.4.10 VDEC 视频解码异常导致进程卡死，无法退出
 
 现象描述
 
@@ -6107,9 +5620,9 @@ Device内存不足，AI CPU无法处理VDEC解码任务，导致任务超时。
 
 处理步骤
 
-步骤1 在使用媒体数据处理V1版本的VDEC视频解码功能前，可查看《AscendCL应用软件开
+步骤1 在使用媒体数据处理V1版本的VDEC视频解码功能前，可查看《AscendCL应用开发指
 
-发指南 (C&C++）》中的“AscendCL API参考>媒体数据处理V1”或“AscendCL API 参考>媒体数据处理V2”章节下的VDEC功能约束，参考“每路VDEC解码的内存消耗计算公式”，预估需使用的Device内存，并合理规划Device上的内存。
+南 (C&C++)》中的“AscendCL API参考>媒体数据处理V1”或“AscendCL API参考> 媒体数据处理V2”章节下的VDEC功能约束，参考“每路VDEC解码的内存消耗计算公式”，预估需使用的Device内存，并合理规划Device上的内存。
 
 步骤2 优化应用程序的代码逻辑，增加异常处理机制，获取VDEC解码异常信息，强制退出进
 
@@ -6148,7 +5661,7 @@ if(taskId == 0xffffffff) || (streamId == 0xffffffff) {
 
 ----结束
 
-5.6.4.11 retCode 返回值设置错误，导致VDEC 视频解码异常
+5.5.4.11 retCode 返回值设置错误，导致VDEC 视频解码异常
 
 现象描述
 
@@ -6185,7 +5698,7 @@ errCount is 4. total count is 4.
 
 如果存在复用output输出图片描述信息的场景，需先调用acldvppSetPicDescRetCode 设置为0，防止前一帧解码异常的状态影响后续解码。
 
-5.6.4.12 VDEC 视频解码无报错，但无解码结果数据、CPU 占用率高
+5.5.4.12 VDEC 视频解码无报错，但无解码结果数据、CPU 占用率高
 
 现象描述
 
@@ -6215,15 +5728,13 @@ void *ThreadFunc(aclrtContext sharedContext)
 INFO_LOG("thread start ");
     while (runFlag) {
         // Notice: timeout 1000ms
-        (void)aclrtProcessReport(1000);
+(void)aclrtProcessReport(1000);
     }
     return (void*)0;
 }
-3.
-如果触发回调函数的接口调用逻辑正确，则在aclrtProcessReport接口处增加日志
-打印，判断应用运行过程中线程是否成功调用了aclrtProcessReport接口，只有成
-功调用aclrtProcessReport接口，才会触发回调函数。
 ```
+
+3. 如果触发回调函数的接口调用逻辑正确，则在aclrtProcessReport接口处增加日志打印，判断应用运行过程中线程是否成功调用了aclrtProcessReport接口，只有成功调用aclrtProcessReport接口，才会触发回调函数。
 
 示例代码如下：
 
@@ -6259,7 +5770,7 @@ aclrtProcessReport failed, ret = 107012
 
 -  释放资源时，依次销毁通道、销毁通道描述信息后，才可以销毁中用户创建的新线程。
 
-5.6.4.13 复用输出图片描述类型，VDEC 视频解码报错，提示有不支持的图片格式
+5.5.4.13 复用输出图片描述类型，VDEC 视频解码报错，提示有不支持的图片格式
 
 问题现象
 
@@ -6293,9 +5804,7 @@ synchronize sendFrameStream, runtime errorCode = 507018, channelId = 0.
 
 原因分析
 
-检查应用代码，发现循环解码视频中的每一帧码流时，复用aclvdecSendFrame接口的输出图片描述类型acldvppPicDesc，但在下一次解码前没有重新设置输出图片 format、width、height、widthStride、heightStride，这时，如果前一帧解码失败，
-
-acldvppPicDesc的参数format、width、height、widthStride、heightStride变成默认值0，width、height、widthStride、heightStride为0时，vdec会以实际图片宽高解码输出，但format为0，表示YUV400格式，vdec不支持解码输出该格式，会导致下一帧参数不合法解码失败。
+检查应用代码，发现循环解码视频中的每一帧码流时，复用aclvdecSendFrame接口的输出图片描述类型acldvppPicDesc，但在下一次解码前没有重新设置输出图片 format、width、height、widthStride、heightStride，这时，如果前一帧解码失败， acldvppPicDesc的参数format、width、height、widthStride、heightStride变成默认值0，width、height、widthStride、heightStride为0时，vdec会以实际图片宽高解码输出，但format为0，表示YUV400格式，vdec不支持解码输出该格式，会导致下一帧参数不合法解码失败。
 
 解决方法
 
@@ -6359,7 +5868,7 @@ height、widthStride、heightStride参数值
 认值0，
     // width、height、widthStride、heightStride为0时，vdec会以实际图片宽高解码输出，但Format为0，表示
 YUV400格式，vdec不支持解码输出该格式，会导致本帧参数不合法解码失败
-ret = acldvppMalloc(&g_picOutBufferDev, dataSize);
+        ret = acldvppMalloc(&g_picOutBufferDev, dataSize);
         ret = acldvppSetPicDescData(picOutputDesc, g_picOutBufferDev);
         ret = acldvppSetPicDescSize(picOutputDesc, dataSize);
         ret = aclvdecSendFrame(vdecChannelDesc, streamInputDesc, picOutputDesc, nullptr, nullptr);
@@ -6367,7 +5876,7 @@ ret = acldvppMalloc(&g_picOutBufferDev, dataSize);
     }
 ```
 
-5.6.4.14 异常码流导致VDEC 视频解码失败
+5.5.4.14 异常码流导致VDEC 视频解码失败
 
 问题现象
 
@@ -6432,7 +5941,7 @@ frame_flag = 1解码失败，一般是由于送给VDEC视频解码模板的输�
 
 2. 使用第三方工具查看保存下来的input_stream码流，检查是否存在异常，例如花屏、报错提示等。
 
-5.6.4.15 非annex-B 格式的码流导致VDEC 视频解码失败
+5.5.4.15 非annex-B 格式的码流导致VDEC 视频解码失败
 
 问题现象
 
@@ -6454,7 +5963,7 @@ VDEC视频解码模块目前只支持annex-B格式的裸码流，不支持其它
 
 annex-B格式裸码流，码流样式如下，固定以0x00000001开始（以H264为例），建议用户使用第三方工具打开码流，以16进制方式查看码流并排查格式。
 
-5.6.4.16 不支持的协议字段0x31 导致JPEGD 图片解码结果异常
+5.5.4.16 不支持的协议字段0x31 导致JPEGD 图片解码结果异常
 
 问题现象
 
@@ -6497,7 +6006,7 @@ and software decode are both failed!
 
 2. 如果存在0x31的标记，则更换图片，重新解码。
 
-5.6.4.17 码流大小校验失败导致VDEC 视频解码失败
+5.5.4.17 码流大小校验失败导致VDEC 视频解码失败
 
 问题现象
 
@@ -6513,7 +6022,7 @@ and software decode are both failed!
 
 检查代码中的stream->len参数值，发现len为0，修改参数赋值代码逻辑。
 
-5.6.4.18 实际码流类型与接口中设置的解码器类型不一致导致VDEC 视频解码失败
+5.5.4.18 实际码流类型与接口中设置的解码器类型不一致导致VDEC 视频解码失败
 
 问题现象
 
@@ -6529,9 +6038,9 @@ pid 2487 usr chn 4 device 0 video format unsupport at event chn 4
 
 说明
 
-EP模式下，运行解码进程后，登录Host，在有读、写、执行权限的目录下执行msnpureport -a 命令，可导出Device的日志信息。
+Ascend EP形态下，运行解码进程后，登录Host，在有读、写、执行权限的目录下执行 msnpureport -a命令，可导出Device的日志信息。
 
-RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出解码相关信息。
+Ascend RC形态下，登录板端环境，执行cat /proc/umap/vdec命令，可导出解码相关信息。
 
 原因分析
 
@@ -6541,7 +6050,7 @@ RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出�
 
 需排查hi_mpi_vdec_create_chn接口传入的入参，attr->type是HI_PT_H264还是 HI_PT_H265，并和码流实际类型做对比。
 
-5.6.4.19 多帧码流当一帧送入解码导致VDEC 视频解码异常
+5.5.4.19 多帧码流当一帧送入解码导致VDEC 视频解码异常
 
 问题现象
 
@@ -6565,7 +6074,7 @@ VDEC视频解码当前仅支持按帧发送模式，因此调用hi_mpi_vdec_send
 
 需排查代码逻辑，检查hi_mpi_vdec_send_stream接口的输入码流内存（stream->addr参数）中是否一次读入多帧数据，若是则需调整代码逻辑。
 
-5.6.4.20 送帧太快，VDEC 视频解码发生OOM
+5.5.4.20 送帧太快，VDEC 视频解码发生OOM
 
 问题现象
 
@@ -6587,9 +6096,9 @@ RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出�
 
 解决方法
 
-参见《AscendCL应用软件开发指南 (C&C++）》中的“AscendCL API参考>媒体数据处理V1”或“AscendCL API参考>媒体数据处理V2”章节下的VDEC性能指标数据，自行调整送帧间隔。
+参见《AscendCL应用开发指南 (C&C++)》中的“AscendCL API参考>媒体数据处理 V1”或“AscendCL API参考>媒体数据处理V2”章节下的VDEC性能指标数据，自行调整送帧间隔。
 
-5.6.4.21 解码器帧存大小以及参考帧个数设置过小，VDEC 视频解码卡住
+5.5.4.21 解码器帧存大小以及参考帧个数设置过小，VDEC 视频解码卡住
 
 问题现象
 
@@ -6617,7 +6126,7 @@ RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出�
 
 在调用hi_mpi_vdec_create_chn接口创建解码通道时，调整传入的帧存大小和帧存个数的值，即attr->frame_buf_size、attr->frame_buf_cnt参数，或者直接这两个参数设置为0，由解码器内部自适应。
 
-5.6.4.22 昇腾虚拟化实例场景使用不含DVPP 的算力模板时，创建VDEC 通道失败
+5.5.4.22 昇腾虚拟化实例场景使用不含DVPP 的算力模板时，创建VDEC 通道失败
 
 问题现象
 
@@ -6641,9 +6150,9 @@ RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出�
 
 1. 查询算力模板资源信息。
 
-EP模式下，登录Host，在有读、写、执行权限的目录下执行msnpureport -a命令导出Device的日志信息，按导出时间，进入对应时间戳的目录下，打开 “module_info\dev-os-0\dvpp\dvpp_proc.log”日志查看对应vf 1下有几个vdec core。
+Ascend EP形态下，登录Host，在有读、写、执行权限的目录下执行 msnpureport -a命令导出Device的日志信息，按导出时间，进入对应时间戳的目录下，打开“module_info\dev-os-0\dvpp\dvpp_proc.log”日志查看对应vf 1下有几个vdec core。
 
-RC模式下，登录板端环境，执行”cat /proc/umap/sys”，查看对应vf 1下有几个 vdec core。
+Ascend RC形态下，登录板端环境，执行”cat /proc/umap/sys”，查看对应vf 1 下有几个vdec core。
 
 如下图所示，vf 1下没有分配vdec core，才会导致创建VDEC通道失败，这种情况下的报错属于正常情况。
 
@@ -6666,7 +6175,7 @@ RC模式下，登录板端环境，执行”cat /proc/umap/sys”，查看对应
 
 Atlas 推理系列产品的2P场景下，p0对应的算力模板名称如上表所示，p1对应的算力模板名称均多了p1的标记，比如：p1_vir04。
 
-5.6.4.23 昇腾虚拟化实例场景下VDEC 通道数量达到上限，无法创建通道
+5.5.4.23 昇腾虚拟化实例场景下VDEC 通道数量达到上限，无法创建通道
 
 问题现象
 
@@ -6709,9 +6218,9 @@ RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出�
 
 例如vir01模板，解码通道总数上限=(2 + 1) / (16 + 12) * 256 = 27
 
-5.6.5 JPEGE 图片编码/VENC 视频编码
+5.5.5 JPEGE 图片编码/VENC 视频编码
 
-5.6.5.1 调用错误的内存申请接口，导致内存地址校验出错
+5.5.5.1 调用错误的内存申请接口，导致内存地址校验出错
 
 现象描述
 
@@ -6733,7 +6242,7 @@ RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出�
 
 使用媒体数据处理V1版本中的acldvppMalloc接口/媒体数据处理V2版本中的 hi_mpi_dvpp_malloc接口申请DVPP内存，存放JPEGE图片编码/VENC视频编码输入或输出数据。
 
-5.6.5.2 使用正确的内存申请接口，但内存大小传值错误
+5.5.5.2 使用正确的内存申请接口，但内存大小传值错误
 
 现象描述
 
@@ -6749,7 +6258,7 @@ device:0 chan 0, output terminal address is invalid, maybe outBufSize:3110400 is
 
 如果内存申请接口使用正常，业务流程中dvpp内存申请接口增加地址及长度日志，检查接口hi_mpi_venc_send_frame/hi_mpi_venc_send_jpege_frame/aclvencSendFrame/acldvppJpegEncodeAsync传入buffer长度是否一致。
 
-5.6.5.3 内存被提前释放，导致VENC 编码数据花屏
+5.5.5.3 内存被提前释放，导致VENC 编码数据花屏
 
 现象描述
 
@@ -6763,7 +6272,7 @@ VENC输入内存是YUV图片数据，输入内存被踩或者被提前释放。
 
 在DVPP内存释放接口处、以及hi_mpi_venc_get_stream/aclvencCallback/acldvppJpegEncodeAsync接口处，增加内存大小及地址的打印日志，确认内存释放时序，是否存在输入内存在编码完成前被提前释放的情况。
 
-5.6.5.4 VENC 创建通道失败
+5.5.5.4 VENC 创建通道失败
 
 现象描述
 
@@ -6799,7 +6308,7 @@ VENC输入内存是YUV图片数据，输入内存被踩或者被提前释放。
 
 这种情况建议用户排查代码逻辑：（1）创建通道后是否销毁；（2）是否使用同一个通道ID创建通道。
 
-5.6.5.5 VENC 送入待编码图像帧失败
+5.5.5.5 VENC 送入待编码图像帧失败
 
 现象描述
 
@@ -6825,13 +6334,13 @@ VENC输入内存是YUV图片数据，输入内存被踩或者被提前释放。
 
 -  如果是0xa008800d，则说明VENC的输入空闲队列已满，此时无法再继续往内部送入数据帧，这种问题一般是由于用户送帧的频率太快，大于了芯片处理的速度，导致输入队列堆积，VENC的输入空闲队列长度为6帧，只要堆积到了6帧再继续往里送就会出现这个报错。这种情况建议用户控制调用 hi_mpi_venc_send_frame的时间间隔，比如编码帧率30fps，调用的间隔可以控制在33ms一帧。
 
-5.6.5.6 buf_size 参数设置不合理导致视频编码异常
+5.5.5.6 buf_size 参数设置不合理导致视频编码异常
 
 视频编码场景下，需通过hi_venc_attr结构体中buf_size参数值来设置编码缓冲区的内存大小，buf_size参数值设置地不合理，可能会导致视频编码耗时长或编码失败。
 
 现象及可能原因（Ascend RC）
 
-视频编码耗时长或编码失败的场景下，使用proc命令排查问题，proc查询结果中关键信息含义如下：EncStart表示启动编码的帧数，EndSuccessed表示成功编码的帧数， Lost和Disc（Disacrd）表示编码失败的帧数，Recode表示重编的次数。
+视频编码耗时长或编码失败的场景下，使用proc命令排查问题，proc查询结果中关键信息含义如下：EncStart表示启动编码的帧数，EndSuccessed表示成功编码的帧数， Lost和Disc（Discard）表示编码失败的帧数，Recode表示重编的次数。
 
 1. 编码进程运行过程中，登录Device。
 
@@ -6843,13 +6352,11 @@ VENC输入内存是YUV图片数据，输入内存被踩或者被提前释放。
 
 – 出现类似下面红框的现象：Lost和Disc的数量比较大，同时Recode的数量也比较大，表示有比较多的帧编码失败了。
 
-当实际的编码结果大小大于编码缓冲区中的可用内存大小时，编码模块会自动调整参数重编，减小编码结果数据大小。如果重编次数全部用完，但是编
-
-码结果大小依然大于编码缓冲区中的可用内存大小，此时编码模块会将该帧丢弃。因此buf_size设置的太小，缓冲帧数少，导致出现重编的概率高，丢帧概率高。
+当实际的编码结果大小大于编码缓冲区中的可用内存大小时，编码模块会自动调整参数重编，减小编码结果数据大小。如果重编次数全部用完，但是编码结果大小依然大于编码缓冲区中的可用内存大小，此时编码模块会将该帧丢弃。因此buf_size设置的太小，缓冲帧数少，导致出现重编的概率高，丢帧概率高。
 
 现象及可能原因（Ascend EP）
 
-视频编码耗时长或编码失败的场景下，使用dvpp的proc信息排查问题，proc信息中关键信息含义如下：EncStart表示启动编码的帧数，EndSuccessed表示成功编码的帧数，Lost和Disc（Disacrd）表示编码失败的帧数，Recode表示重编的次数。
+视频编码耗时长或编码失败的场景下，使用dvpp的proc信息排查问题，proc信息中关键信息含义如下：EncStart表示启动编码的帧数，EndSuccessed表示成功编码的帧数，Lost和Disc（Discard）表示编码失败的帧数，Recode表示重编的次数。
 
 1. 运行编码进程后，登录Host，在有读、写、执行权限的目录下执行msnpureport -a命令，导出Device的日志信息。
 
@@ -6857,7 +6364,9 @@ VENC输入内存是YUV图片数据，输入内存被踩或者被提前释放。
 
 – 出现类似下面红框的现象：Lost和Disc的数量为0或很低，但是Recode的数量比较大，表示大部分帧能够编码成功，但是重编次数太多。
 
-当实际的编码结果大小大于编码缓冲区中的可用内存大小时，编码模块会自动调整参数重编，减小编码结果数据大小。因此buf_size设置的太小，缓冲帧数少，导致出现重编的概率高，进而导致编码时延增加，帧率变低，性能下降。
+当实际的编码结果大小大于编码缓冲区中的可用内存大小时，编码模块会自动调整参数重编，减小编码结果数据大小。因此buf_size设置的太小，缓冲帧
+
+数少，导致出现重编的概率高，进而导致编码时延增加，帧率变低，性能下降。
 
 – 出现类似下面红框的现象：Lost和Disc的数量比较大，同时Recode的数量也比较大，表示有比较多的帧编码失败了。
 
@@ -6867,7 +6376,7 @@ VENC输入内存是YUV图片数据，输入内存被踩或者被提前释放。
 
 创建编码通道时，合理设置buf_size参数，具体参见hi_venc_attr结构体中buf_size成员的说明。
 
-5.6.5.7 VENC 编码无输出
+5.5.5.7 VENC 编码无输出
 
 现象描述
 
@@ -6887,20 +6396,15 @@ VENC通道创建，发送帧都成功，但调用VENC获取码流的接口 hi_mp
 
 针对分析的可能原因，请参考以下方法处理：
 
--  查看日志是否有出现看门狗相关的打印，如下图所示，如果出现看门狗，基本可以确认是内存使用存在问题
-
-```
-[Chnl]:chnl_watch_dog_timer_isr [Line]:1141 find VEDU_0  down,now reset it
-[Chnl]:chnl_watch_dog_blackbox [Line]:1097 vpu_id is 0, venc watchdog fail enter blackbx
-```
+-  查看日志是否有出现看门狗相关的打印，如下图所示，如果出现看门狗，基本可以确认是内存使用存在问题 [Chnl]:chnl_watch_dog_timer_isr [Line]:1141 find VEDU_0  down,now reset it [Chnl]:chnl_watch_dog_blackbox [Line]:1097 vpu_id is 0, venc watchdog fail enter blackbx
 
 -  排查用户代码中输入图像帧的内存申请方式，如果不是使用dvpp内存申请接口 hi_mpi_dvpp_malloc申请的，VENC芯片将无法正常访问该内存，导致编码无输出，需要修改为使用hi_mpi_dvpp_malloc申请输入内存。
 
 -  排查输入图像帧的内存和分辨率是否不匹配，比如NV12或NV21格式的YUV，一帧图像大小为宽x高x1.5，如果实际送给VENC的内存大小比设置的分辨率宽x高 x1.5小的话，会产生访问越界等不可预期的行为，也会导致编码无输出。需要保证申请的内存大小和实际设置的分辨率参数匹配。
 
--  如果以上排查都不存在问题，可能是OS的内存管理出现问题，您可以通过https://gitee.com/ascend网站提交issue获取帮助。
+-  如果以上排查都不存在问题，可能是OS的内存管理出现问题。您可以获取日志后单击Link联系技术支持。
 
-5.6.5.8 播放VENC 编码的码流，亮暗与原始YUV 不一致
+5.5.5.8 播放VENC 编码的码流，亮暗与原始YUV 不一致
 
 现象描述
 
@@ -6962,11 +6466,11 @@ H.265码流中VUI字段的video_full_range_flag = 0表示源YUV是limited_range�
 
 ---
 
-## 5.7 Camera处理图片问题
+## 5.6 Camera处理图片问题
 
-5.7 Camera 处理图片问题
+5.6 Camera 处理图片问题
 
-5.7.1 Camera 找不到设备
+5.6.1 Camera 找不到设备
 
 适用场景
 
@@ -6996,7 +6500,7 @@ insmod /var/davinci/driver/drv_isp.ko
 
 ----结束
 
-5.7.2 Camera 不出图
+5.6.2 Camera 不出图
 
 适用场景
 
@@ -7030,7 +6534,7 @@ sensor没有安装好，或者sensor型号与预期设置不匹配。
 
 ----结束
 
-5.7.3 Camera 一直丢帧，无图片dump 出来
+5.6.3 Camera 一直丢帧，无图片dump 出来
 
 适用场景
 
@@ -7058,7 +6562,7 @@ depth大于零即可。
 
 ----结束
 
-5.7.4 Camera 出图效果不对
+5.6.4 Camera 出图效果不对
 
 适用场景
 
@@ -7088,11 +6592,11 @@ dump图片后发现图片为花图。
 
 ---
 
-## 5.8 Audio处理声音问题
+## 5.7 Audio处理声音问题
 
-5.8 Audio 处理声音问题
+5.7 Audio 处理声音问题
 
-5.8.1 无法正常播音
+5.7.1 无法正常播音
 
 适用场景
 
@@ -7122,7 +6626,7 @@ insmod /var/davinci/driver/drv_ao.ko
 
 ----结束
 
-5.8.2 播音属性设置无效
+5.7.2 播音属性设置无效
 
 适用场景
 
@@ -7152,7 +6656,7 @@ sample_comm_audio_start_ao: hi_mpi_ao_set_pub_attr(2) failed with 0xa0168003!
 
 ----结束
 
-5.8.3 播音音调、语速不对
+5.7.3 播音音调、语速不对
 
 适用场景
 
@@ -7184,7 +6688,7 @@ sample_comm_audio_start_ao: hi_mpi_ao_set_pub_attr(2) failed with 0xa0168003!
 
 ----结束
 
-5.8.4 音量调节失效
+5.7.4 音量调节失效
 
 适用场景
 
@@ -7218,11 +6722,11 @@ sample_comm_audio_start_ao: hi_mpi_ao_set_pub_attr(2) failed with 0xa0168003!
 
 ---
 
-## 5.9 HDMI显示数据问题
+## 5.8 HDMI显示数据问题
 
-5.9 HDMI 显示数据问题
+5.8 HDMI 显示数据问题
 
-5.9.1 HDMI OPEN 失败
+5.8.1 HDMI OPEN 失败
 
 适用场景
 
@@ -7253,7 +6757,7 @@ sample_comm_audio_start_ao: hi_mpi_ao_set_pub_attr(2) failed with 0xa0168003!
 
 ----结束
 
-5.9.2 HDMI 与VO 模块多进程时报错
+5.8.2 HDMI 与VO 模块多进程时报错
 
 适用场景
 
@@ -7285,7 +6789,7 @@ sample_comm_audio_start_ao: hi_mpi_ao_set_pub_attr(2) failed with 0xa0168003!
 
 ----结束
 
-5.9.3 HDMI 接口无显示
+5.8.3 HDMI 接口无显示
 
 适用场景
 
@@ -7327,15 +6831,15 @@ hi_hdmi_attr里面的时序参数（timing_mode）、像素时钟参数（pix_cl
 
 ---
 
-## 5.10 编译/执行AI应用问题
+## 5.9 编译/执行AI应用问题
 
-5.10 编译/执行AI 应用问题
+5.9 编译/执行AI 应用问题
 
-5.10.1 编译运行应用样例报错，提示找不到头文件或库文件
+5.9.1 编译运行应用样例报错，提示找不到头文件或库文件
 
 问题现象
 
-获取昇腾samples仓的样例代码（以图片分类应用为例）：
+获取samples仓的样例代码（以图片分类应用为例）：
 
 ```
 ●
@@ -7430,7 +6934,7 @@ export NPU_HOST_LIB=$DDK_PATH/runtime/lib64/stub
 
 ----结束
 
-5.10.2 执行应用程序的权限不足导致AscendCL 初始化报错
+5.9.2 执行应用程序的权限不足导致AscendCL 初始化报错
 
 问题现象
 
@@ -7514,7 +7018,7 @@ d. 使用msnpureport工具，获取指定Device上的Debug日志。
 
 msnpureport -g debug -d deviceID
 
-5.10.3 AscendCL 接口执行无输出无报错
+5.9.3 AscendCL 接口执行无输出无报错
 
 现象描述
 
@@ -7530,9 +7034,9 @@ AscendCL执行过程中，无接口报错，但是没得到预期结果。
 
 针对第一种情况：使用ldd命令查看执行文件链接的so是否正确，保证链接了有效的 so。
 
-针对第二种情况：请参考《AscendCL应用软件开发指南 (C&C++）》手册中 “AscendCL API参考”章节的“aclmdlExecuteAsync”接口介绍，排查代码。
+针对第二种情况：对于异步接口，主机线程调用异步接口后仅代表下发任务，在任务未完成前，异步接口已向主机线程返回成功。用户需要调用显式同步接口（例如 aclrtSynchronizeStream）阻塞主机线程，等待任务完成，否则可能会导致训练或推理等业务异常、Device断链掉卡等未知情况。
 
-5.10.4 APP 使用dvpp 接口编译失败
+5.9.4 APP 使用dvpp 接口编译失败
 
 问题现象
 
@@ -7620,7 +7124,7 @@ ascendcl acl_dvpp stdc++)
 
 – O：AMCT
 
-– Z：算子公共错误码
+– Z：算子公共错误码和算子API执行接口错误码（例如aclnn类算子API）
 
 -  剩下4位表示错误码，0000~8999为用户类错误，9000~9999为内部错误码。
 
@@ -8284,11 +7788,11 @@ Solution
 
 Remove either of them and try again.
 
-6.2.45 E10048 Invalid --input_shape_range Argument
+6.2.45 E10048 Invalid --input_shape_range or dynamic_inputs_shape_range Argument
 
 Symptom
 
-Value [%s] for parameter [--input_shape_range] is invalid. Reason: %s. The value must be formatted as [%s].
+Value [%s] for parameter [--input_shape_range] or [dynamic_inputs_shape_range] is invalid. Reason: %s The value must be formatted as [%s].
 
 Possible Cause
 
@@ -8372,7 +7876,7 @@ N/A
 
 Symptom
 
-The requied parameter [%s] for ATC is empty. Another possible reason is that the value of some parameter is not enclosed by quotation marks ("").
+The required parameter [%s] for ATC is empty. Another possible reason is that the value of some parameter is not enclosed by quotation marks ("").
 
 Possible Cause
 
@@ -9282,7 +8786,7 @@ Analyze the failure reason mentioned above. Below are some typical solutions for
 
 Symptom
 
-The error information is not fixed. Check the error information according to the specific prompt.
+Unknown error occurred. Please check the log.
 
 Possible Cause
 
@@ -9348,11 +8852,11 @@ Value [%s] for environment variable [%s] is invalid when %s.
 
 Possible Cause
 
-N/A
+The current value of environment variable is not effective.
 
 Solution
 
-Reset the environment variable by referring to the Installation Guide.
+Reset the environment variable by referring to the Installation guide.
 
 6.3.3 E20003 Invalid Content
 
@@ -9376,7 +8880,7 @@ Failed to run graph fusion pass [%s]. The pass type is [%s]
 
 Possible Cause
 
-N/A
+The matched scenes exceed the processing range.
 
 Solution
 
@@ -9392,11 +8896,11 @@ Value [%s] for parameter [%s] is invalid. Reason: %s.
 
 Possible Cause
 
-N/A
+Parameter usage error.
 
 Solution
 
-N/A
+Adjust the parameters according to the error message.
 
 6.3.6 E20103 Invalid Platform Initialization Argument
 
@@ -9406,11 +8910,11 @@ Value [%s] for parameter [%s] is invalid. The value must be in the range of (0, 
 
 Possible Cause
 
-N/A
+Platform parameter usage error.
 
 Solution
 
-N/A
+Adjust the parameters to the specified range according to the error message.
 
 6.3.7 E21001 File Opening Failure
 
@@ -9442,7 +8946,7 @@ Failed to read file [%s]. Reason: %s.
 
 Possible Cause
 
-N/A
+File configuration path does not exist.
 
 Solution
 
@@ -9456,11 +8960,11 @@ Compile result is not found for Op [%s, %s].
 
 Possible Cause
 
-N/A.
+A segmentation error occurred in the compilation process or the main process.
 
 Solution
 
-N/A.
+Check the process cause of the segmentation fault.
 
 ---
 
@@ -9510,7 +9014,7 @@ Possible Cause
 
 Solution
 
-1.Restart the device.
+1. Restart the device.
 
 2. Submit an issue on Gitee at https://gitee.com/ascend.
 
@@ -9572,11 +9076,11 @@ The argument is invalid.
 
 Possible Cause
 
-N/A
+The parameter value is null or the parameter length is invalid.
 
 Solution
 
-Check the argument sent by the training service daemon (TSD).
+See the host log for details, and then check the parameter where the error log is reported.
 
 6.4.8 E39002 Driver Function Call Failure
 
@@ -9628,7 +9132,7 @@ Failed to send the OPP to the device.
 
 Possible Cause
 
-1.The HDCD process is abnormal.
+1. The HDCD process is abnormal.
 
 2. The device failed to be connected.
 
@@ -9644,7 +9148,7 @@ Starting a subprocess on the device timed out.
 
 Possible Cause
 
-1.The subprocess failed to be started.
+1. The subprocess failed to be started.
 
 2. HDC is abnormal.
 
@@ -9668,7 +9172,7 @@ Value [%s] for environment variable [%s] is invalid when %s.
 
 Possible Cause
 
-N/A
+The current value of environment variable is not effective.
 
 Solution
 
@@ -9682,11 +9186,11 @@ The current Python version is [%s]. The system supports only [%s] or later.
 
 Possible Cause
 
-An invalid argument is passed or the Python function has a bug.
+The current python version is too old for the system.
 
 Solution
 
-Check the Python version.
+Update Python to the support version.
 
 6.5.3 E40003 Failed to Open JSON File
 
@@ -9710,11 +9214,11 @@ Run your program again in a single-user environment (to ensure that no other use
 
 Symptom
 
-Failed to import Python module [%s].
+Failed to import Python module [%s] and Reason is [%s].
 
 Possible Cause
 
-N/A
+Some required python modules are not installed.
 
 Solution
 
@@ -9728,7 +9232,7 @@ Failed to compile Op [%s]. (oppath: [%s], optype: [%s])
 
 Possible Cause
 
-N/A
+Failed to compile op for some reasons."
 
 Solution
 
@@ -9742,11 +9246,11 @@ Value [%s] for parameter [%s] is invalid. The value must be in the range of [%s]
 
 Possible Cause
 
-N/A
+This parameter is not effective in the current value range.
 
 Solution
 
-N/A
+Modify the parameter according to the effective value range.
 
 6.5.7 E40023 Invalid Path
 
@@ -9760,9 +9264,9 @@ The path does not exist.
 
 Solution
 
-N/A
+Change the path to the effective value.
 
-6.5.8 E40024 Call Python Func or Method Expection
+6.5.8 E40024 Call Python Func or Method Exception
 
 Symptom
 
@@ -9820,11 +9324,11 @@ Value [%s] for parameter [%s] is invalid. The value must be in the range of [%s]
 
 Possible Cause
 
-N/A
+This parameter is not effective in the current value range.
 
 Solution
 
-N/A
+Modify the parameter according to the effective value range.
 
 ---
 
@@ -9894,7 +9398,7 @@ Primitives check failed. Reason: %s
 
 Possible Cause
 
-1.The Primitives are not properly usedor not aligned.
+1. The Primitives are not properly used or not aligned.
 
 2. Incorrect parameter types are used.
 
@@ -9978,9 +9482,9 @@ N/A
 
 Solution
 
-1.Check the IP and port values in the config.json file in the ${install_path}/python/site-packages/auto_tune/estimate/python/ directory.
+1. Check the IP and port values in the config.json file in the ${install_path}/python/site-packages/auto_tune/estimate/python/ directory.
 
-2.Check whether the remote device is normal.
+2. Check whether the remote device is normal.
 
 6.9.2 EC0001 Remote Device Login Failure
 
@@ -10048,7 +9552,7 @@ Value [%s] for parameter [--soc_version] is invalid or the config.json is not se
 
 Possible Cause
 
-The SoC version doesn't match the device or the config.json is not set correctly.
+The SoC version does not match the device or the config.json is not set correctly.
 
 Solution
 
@@ -10222,9 +9726,9 @@ N/A
 
 Solution
 
-1.Check the input parameter range of the function.
+1. Check the input parameter range of the function.
 
-2.Check the function invocation relationship.
+2. Check the function invocation relationship.
 
 6.11.2 EE1002 Stream synchronize timeout
 
@@ -10264,9 +9768,9 @@ Failed to unbind the stream to the model. %s
 
 Possible Cause
 
-1.The stream to be unbound is not bound to the model.
+1. The stream to be unbound is not bound to the model.
 
-2.The model is running.
+2. The model is running.
 
 Solution
 
@@ -10526,11 +10030,11 @@ The attribute _process_node_engine_id marked as %s for node %s (%s) is invalid.
 
 Possible Cause
 
-The attribute _process_node_engine_id is marked with value other than "NPU" for the node.
+The attribute _process_node_engine_id is marked with value other than 'NPU' for the node.
 
 Solution
 
-Unset the attribute _process_node_engine_id in the compute graph or set the value to "NPU".
+Unset the attribute _process_node_engine_id in the compute graph or set the value to 'NPU'.
 
 6.12.18 EF1012 Invalid Graph Parallel Option Configuration
 
@@ -10562,7 +10066,7 @@ The format of ge.exec.dataInputsOptimizeShape is incorrect.
 
 Solution
 
-Make sure the format of ge.exec.dataInputsOptimizeShape is correct. For example, ge.exec.dataInputsOptimizeShape="input0:[1,10],input1:[8,1,10],input2: [1,10,10],input3:[1,10]"
+Make sure the format of ge.exec.dataInputsOptimizeShape is correct. For example, ge.exec.dataInputsOptimizeShape='input0:[100,16];input1:[100,100,16];input2: [100,100,16]'
 
 6.12.20 EF1014 Incorrect Value of the mode Argument
 
@@ -10680,7 +10184,7 @@ N/A
 
 Solution
 
-N/A
+Run the aoe -h command to view the usage. For more details, refer to AOE Tool User Guide.
 
 6.13.2 EG0001 Invalid Configuration Argument
 
@@ -10724,7 +10228,21 @@ Solution
 
 N/A
 
-6.13.5 EG0010 Directory Operation Failure
+6.13.5 EG0004 Invalid Command Line Argument
+
+Symptom
+
+The command line argument is invalid. Reason: %s.
+
+Possible Cause
+
+N/A
+
+Solution
+
+For more details, refer to AOE Tool User Guide.
+
+6.13.6 EG0010 Directory Operation Failure
 
 Symptom
 
@@ -10738,7 +10256,7 @@ Solution
 
 N/A
 
-6.13.6 EG0011 File Operation Failure
+6.13.7 EG0011 File Operation Failure
 
 Symptom
 
@@ -10752,7 +10270,7 @@ Solution
 
 N/A
 
-6.13.7 EG0012 Invalid Component
+6.13.8 EG0012 Invalid Component
 
 Symptom
 
@@ -10766,7 +10284,7 @@ Solution
 
 N/A
 
-6.13.8 EG0013 Device Operation Failure
+6.13.9 EG0013 Device Operation Failure
 
 Symptom
 
@@ -10780,7 +10298,7 @@ Solution
 
 N/A
 
-6.13.9 EG10000 Network Communication Failure
+6.13.10 EG10000 Network Communication Failure
 
 Symptom
 
@@ -10794,7 +10312,7 @@ Solution
 
 N/A
 
-6.13.10 EG10001 Private Key/Certificate Verification Failure
+6.13.11 EG10001 Private Key/Certificate Verification Failure
 
 Symptom
 
@@ -10808,7 +10326,7 @@ Solution
 
 N/A
 
-6.13.11 WG0000 Memory Insufficient
+6.13.12 WG0000 Memory Insufficient
 
 Symptom
 
@@ -10936,7 +10454,7 @@ Try again with valid environment variable configuration.
 
 Symptom
 
-The wait execution of the Notify register times out. Reason: The Notify register has not received the Notify record from remote rank: [%s]. base information: [%s]. task information: [%s]. group infomation: [%s]
+The wait execution of the Notify register times out. Reason: The Notify register has not received the Notify record from remote rank: [%s]. base information: [%s]. task information: [%s]. group information: [%s]
 
 Possible Cause
 
@@ -11016,7 +10534,7 @@ Solution
 
 2. If this error is reported for all NPUs, check whether the time difference between the earliest and latest errors is greater than the connect timeout interval (120s by default). If so, adjust the timeout interval by using the HCCL_CONNECT_TIMEOUT environment variable.
 
-3. Check the connectivity of the communication link between nodes.
+3. Check the connectivity of the communication link between nodes. (For example, run the 'hccn_tool -i $devid -tls -g' command to check the TLS status of each NPU).
 
 6.15.7 EI0007 Allocation Failure
 
@@ -11050,7 +10568,7 @@ Install the same CANN version.
 
 Symptom
 
-Transport Init Error. Reason: %s
+Transport init Error. Reason: %s
 
 Possible Cause
 
@@ -11236,15 +10754,15 @@ N/A
 
 Symptom
 
-Device not found.
+Device not found or invalid.
 
 Possible Cause
 
-N/A
+Device is not exist or abnormal.
 
 Solution
 
-N/A
+Check the error messages in the log.
 
 6.18.2 EL0002 Invalid Device ID
 
@@ -11722,7 +11240,7 @@ Solution
 
 2. Dump GE Graph, find error node in graph and check the shape.
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC工具使用指南》中的 “dump图详细信息”章节。
+如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
 6.22.2 EZ0002 Invalid Attr
 
@@ -11768,7 +11286,7 @@ Solution
 
 2. Dump GE Graph and check the input in graph.
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC工具使用指南》中的 “dump图详细信息”章节。
+如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
 6.22.5 EZ0005 Invalid Input ShapeSize
 
@@ -11786,7 +11304,7 @@ Solution
 
 2. Dump GE Graph, find error node in graph and check input dimension.
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC工具使用指南》中的 “dump图详细信息”章节。
+如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
 6.22.6 EZ0006 Invalid Input Format
 
@@ -11804,7 +11322,7 @@ Solution
 
 2. Dump GE Graph, find error node in graph and check input format.
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC工具使用指南》中的 “dump图详细信息”章节。
+如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
 6.22.7 EZ0007 Invalid Input Dtype
 
@@ -11822,7 +11340,7 @@ Solution
 
 2. Dump GE Graph, find error node in graph and check input dtype.
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC工具使用指南》中的 “dump图详细信息”章节。
+如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
 6.22.8 EZ0501 Unsupported Operator
 
