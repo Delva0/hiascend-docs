@@ -1,4 +1,4 @@
-# HDK 24.1.0 Atlas A2 Blackbox Error Code Dictionary (ZH)
+# HDK 25.0.RC1 Atlas A2 Blackbox Error Code Dictionary (ZH)
 
 ## 错误码描述表
 

@@ -1,6 +1,6 @@
-# HDK 24.1.0 Atlas A3 HCCN Tool Interface Reference (ZH)
+# HDK 25.0.RC1 Atlas A3 HCCN Tool Interface Reference (ZH)
 
-> Version: `HDK 24.1.0` | Sections: 130 | Source: HDK 24.1.0 Atlas A3 HCCN Tool Interface Reference (ZH) (HDK 24.1.0, official PDF)
+> Version: `HDK 25.0.RC1` | Sections: 142 | Source: HDK 25.0.RC1 Atlas A3 HCCN Tool Interface Reference (ZH) (HDK 25.0.RC1, official PDF)
 
 ## Table of Contents
 
@@ -12,7 +12,7 @@
 6. 2.5 查询RoCE网卡MAC地址接口
 7. 2.6 查询LLDP接口
 8. 2.7 查询配置恢复状态
-9. 2.8 查询网口Link状态
+9. 2.8 查询网口link状态
 10. 2.9 查看网口实时带宽
 11. 2.10 查询网口速率
 12. 2.11 查询双工模式
@@ -47,8 +47,8 @@
 41. 2.40 RoCE带宽时延测试
 42. 2.41 查询网口状态信息
 43. 2.42 查询Device侧进程信息
-44. 2.43 获取vnic IP及Link状态
-45. 2.44 获取RoCE的udp端口号
+44. 2.43 获取vnic IP及link状态
+45. 2.44 获取RoCE的UDP端口号
 46. 2.45 获取网口在offline状态下的自检结果
 47. 2.46 获取网口link历史状态
 48. 2.47 获取QP和CQ和MR等资源使用统计信息
@@ -74,66 +74,78 @@
 68. 2.67 查询CA证书信息
 69. 2.68 查询CDR寄存器信息
 70. 2.69 Dump光模块寄存器信息到日志
-71. 3.1 配置RoCE网卡IP地址和子网掩码
-72. 3.2 配置RoCE网卡默认网关接口
-73. 3.3 配置网络检测对象IP
-74. 3.4 设置RoCE网卡MAC地址
-75. 3.5 配置恢复功能接口
-76. 3.6 设置RoCE网卡MTU
-77. 3.7 Shut down网口
-78. 3.8 设置DSCP与TC的映射关系
-79. 3.9 配置网口队列优先级与TC的映射
-80. 3.10 配置使能PFC优先级队列
-81. 3.11 配置网卡TC Buffer和PFC上水线
-82. 3.12 设置免费ARP报文发送周期
-83. 3.13 设置免费ARP报文发送功能
-84. 3.14 配置光模块环回
-85. 3.15 设置RoCE网卡限速
-86. 3.16 恢复所有RoCE网卡配置功能
-87. 3.17 配置FEC模式
-88. 3.18 替换证书套件
-89. 3.19 使能或关闭TLS
-90. 3.20 配置TLS证书过期告警阈值
-91. 3.21 配置RoCE的udp端口号
-92. 3.22 配置RoCE的udp端口号为自动模式
-93. 3.23 网口切速
-94. 3.24 网口自适应切速
-95. 3.25 使用udhcpc获取IP
-96. 3.26 使用udhcpc释放IP
-97. 3.27 使能或关闭DCQCN
-98. 3.28 配置DCQCN的cnp_dscp信息
-99. 3.29 配置DCQCN信息
-100. 3.30 配置和查询CDR相关信息
-101. 3.31 配置光模块复位信息
-102. 3.32 Link Up网口
-103. 3.33 配置本端LLDP信息中Port ID类型
-104. 3.34 配置降lane信息
-105. 3.35 配置BAD_THD阈值
-106. 3.36 配置风暴检测watchdog信息
-107. 3.37 配置导入CA证书
-108. 4.1 添加邻接表
-109. 4.2 添加ARP表项
-110. 4.3 添加路由表项
-111. 4.4 添加ip rule规则
-112. 4.5 添加ip route表项
-113. 5.1 删除邻接表
-114. 5.2 删除ARP表项
-115. 5.3 删除路由表项
-116. 5.4 删除TLS证书信息
-117. 5.5 删除基于IP对配置的RoCE udp端口号
-118. 5.6 删除ip rule规则
-119. 5.7 删除ip route表项
-120. 5.8 删除CA证书
-121. 6.1 清除路由表
-122. 6.2 清零网卡报文统计信息
-123. 6.3 清零网口link历史状态信息
-124. 6.4 清除基于IP对配置的RoCE udp端口号
-125. 6.5 清零网口扩展统计信息
-126. 6.6 清零PFC反压持续累计时间以及检测计数
-127. 6.7 清零TC统计信息
-128. 7.1 使用NPU打流工具打流之后hccn_tool工具查询NPU网口建链状态为down
-129. A 缩略语
-130. B RoCE带宽测试结果说明
+71. 2.70 获取光模块指定page页的寄存器信息
+72. 2.71 获取光模块DFX配置信息
+73. 2.72 获取光模块V2信息
+74. 2.73 查询网口DOWN告警滤抖时间
+75. 3.1 配置RoCE网卡IP地址和子网掩码
+76. 3.2 配置RoCE网卡默认网关接口
+77. 3.3 配置网络检测对象IP
+78. 3.4 设置RoCE网卡MAC地址
+79. 3.5 配置恢复功能接口
+80. 3.6 设置RoCE网卡MTU
+81. 3.7 Shut down网口
+82. 3.8 设置DSCP与TC的映射关系
+83. 3.9 配置网口队列优先级与TC的映射
+84. 3.10 配置使能PFC优先级队列
+85. 3.11 配置网卡TC Buffer和PFC上水线
+86. 3.12 设置免费ARP报文发送周期
+87. 3.13 设置免费ARP报文发送功能
+88. 3.14 配置光模块环回
+89. 3.15 设置RoCE网卡限速
+90. 3.16 恢复所有RoCE网卡配置功能
+91. 3.17 配置FEC模式
+92. 3.18 替换证书套件
+93. 3.19 使能或关闭TLS
+94. 3.20 配置TLS证书过期告警阈值
+95. 3.21 配置RoCE的UDP端口号
+96. 3.22 配置RoCE的UDP端口号为自动模式
+97. 3.23 网口切速
+98. 3.24 网口自适应切速
+99. 3.25 使用udhcpc获取IP
+100. 3.26 使用udhcpc释放IP
+101. 3.27 使能或关闭DCQCN
+102. 3.28 配置DCQCN的cnp_dscp信息
+103. 3.29 配置DCQCN信息
+104. 3.30 配置和查询CDR相关信息
+105. 3.31 配置光模块复位信息
+106. 3.32 Link Up网口
+107. 3.33 配置本端LLDP信息中Port ID类型
+108. 3.34 配置降lane信息
+109. 3.35 配置BAD_THD阈值
+110. 3.36 配置风暴检测watchdog信息
+111. 3.37 配置导入CA证书
+112. 3.38 配置光模块硬复位
+113. 3.39 配置光模块软复位
+114. 3.40 配置光模块关光
+115. 3.41 配置光模块开光
+116. 3.42 配置光模块高功耗
+117. 3.43 配置光模块低功耗
+118. 3.44 配置网口DOWN滤抖时间
+119. 4.1 添加邻接表
+120. 4.2 添加ARP表项
+121. 4.3 添加路由表项
+122. 4.4 添加ip rule规则
+123. 4.5 添加ip route表项
+124. 5.1 删除邻接表
+125. 5.2 删除ARP表项
+126. 5.3 删除路由表项
+127. 5.4 删除TLS证书信息
+128. 5.5 删除基于IP对配置的RoCE UDP端口号
+129. 5.6 删除ip rule规则
+130. 5.7 删除ip route表项
+131. 5.8 删除CA证书
+132. 6.1 清除路由表
+133. 6.2 清零网卡报文统计信息
+134. 6.3 清零网口link历史状态信息
+135. 6.4 清除基于IP对配置的RoCE UDP端口号
+136. 6.5 清零网口扩展统计信息
+137. 6.6 清零PFC反压持续累计时间以及检测计数
+138. 6.7 清零TC统计信息
+139. 7.1 使用NPU打流工具打流之后hccn_tool工具查询NPU网口建链状态为down
+140. 7.2 RoCE带宽测试结果说明
+141. 7.3 如何区分产品超节点组网场景和非超节点组网场景
+142. A 缩略语
 
 ---
 
@@ -185,9 +197,11 @@ hccn_tool是集群网络工具，包括配置RoCE网卡的IP、网关，配置�
 
 -  对于ipv6命令：
 
-– 仅Atlas 900 A3 SuperPoD 超节点支持。
+– Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持。
 
 – 命令中涉及的例如用20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34替代的地址，请替换为实际的ipv6地址。
+
+-  本文“部署场景”中的“Y”表示支持，“N”表示不支持，“NA”表示不涉及。
 
 ---
 
@@ -195,11 +209,11 @@ hccn_tool是集群网络工具，包括配置RoCE网卡的IP、网关，配置�
 
 2.1 获取hccn_tool 帮助提示信息
 
-命令原型
+命令格式
 
 hccn_tool -h
 
-命令功能
+功能说明
 
 获取hccn_tool可用的命令帮助和提示信息。
 
@@ -213,13 +227,16 @@ hccn_tool -h
 
 表2-1 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组（非 root用户） | N root用户 |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -h
 
@@ -230,7 +247,7 @@ hccn_tool -i devid -ip
        address %s       : set IPv4 ip address, such as x.x.x.x
        netmask %s       : set IPv4 ip netmask, such as x.x.x.x
        ipv6_address  %s : set IPv6 ip address, such as x:x:x:x:x:x:x:x
-       prefix_length %d : set prefix length of IPv6 address, [0 ~ 128]
+prefix_length %d : set prefix length of IPv6 address, [0 ~ 128]
    [-g]                 : get ip address and netmask/prefix_length
 ...
 ```
@@ -245,7 +262,7 @@ hccn_tool -i devid -ip
 
 2.2 获取IP 地址和子网掩码
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -255,7 +272,7 @@ hccn_tool [-i %d] -ip -g
 
 hccn_tool [-i %d] -ip -inet6 -g
 
-命令功能
+功能说明
 
 获取IP地址、子网掩码。
 
@@ -263,26 +280,29 @@ hccn_tool [-i %d] -ip -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ip | 指定IP属性。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -g | 获取属性。 |
 
 使用指南
 
-仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持IPv6命令。
 
 表2-2 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
--  ipv4使用样例
+-  ipv4使用示例
 
 hccn_tool -i 0 -ip -g
 
@@ -293,7 +313,7 @@ ipaddr:172.16.2.10
 netmask:255.255.255.0
 ```
 
--  ipv6使用样例
+-  ipv6使用示例
 
 hccn_tool -i 0 -ip -inet6 -g
 
@@ -321,7 +341,7 @@ prefix_length:64
 
 2.3 获取RoCE 网卡默认网关
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -331,7 +351,7 @@ hccn_tool [-i %d] -gateway -g
 
 hccn_tool [-i %d] -gateway -inet6 -g
 
-命令功能
+功能说明
 
 获取RoCE网卡的默认网关。
 
@@ -339,26 +359,29 @@ hccn_tool [-i %d] -gateway -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -gateway | 指定网关属性。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -g | 获取属性。 |
 
 使用指南
 
-仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持IPv6命令。
 
 表2-4 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
--  ipv4使用样例
+-  ipv4使用示例
 
 hccn_tool -i 0 -gateway -g
 
@@ -366,7 +389,7 @@ hccn_tool -i 0 -gateway -g
 
 default gateway:172.16.2.1, Iface:eth0
 
--  ipv6使用样例
+-  ipv6使用示例
 
 hccn_tool -i 0 -gateway -inet6 -g
 
@@ -390,7 +413,7 @@ gateway:20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxff
 
 2.4 查询网络检测对象IP
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -400,7 +423,7 @@ hccn_tool [-i %d] -netdetect -g
 
 hccn_tool [-i %d] -netdetect -inet6 -g
 
-命令功能
+功能说明
 
 查询网络检测对象IP。
 
@@ -408,26 +431,29 @@ hccn_tool [-i %d] -netdetect -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -netdetect | 指定网络检测对象IP属性。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -g | 获取属性。 |
 
 使用指南
 
-仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持IPv6命令。
 
 表2-6 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
--  ipv4使用样例
+-  ipv4使用示例
 
 hccn_tool -i 0 -netdetect -g
 
@@ -435,7 +461,7 @@ hccn_tool -i 0 -netdetect -g
 
 netdetect address: 172.16.2.11
 
--  ipv6使用样例
+-  ipv6使用示例
 
 hccn_tool -i 0 -netdetect -inet6 -g
 
@@ -457,11 +483,11 @@ netdetect address: 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
 
 2.5 查询RoCE 网卡MAC 地址接口
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -mac -g
 
-命令功能
+功能说明
 
 查询RoCE网卡的MAC地址信息。
 
@@ -469,25 +495,28 @@ hccn_tool [-i %d] -mac -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -mac | 指定mac属性。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -mac | 指定MAC属性。 |
 | -g | 获取属性。 |
 
 使用指南
 
 表2-8 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -mac -g
 
-获取Davinci0的mac地址。
+获取Davinci0的MAC地址。
 
 mac addr: xx:xx:xx:xx:xx:xx
 
@@ -497,7 +526,7 @@ mac addr: xx:xx:xx:xx:xx:xx
 
 | 字段 | 说明 |
 | --- | --- |
-| mac addr | mac地址。 |
+| mac addr | MAC地址。 |
 
 ---
 
@@ -505,11 +534,11 @@ mac addr: xx:xx:xx:xx:xx:xx
 
 2.6 查询LLDP 接口
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -lldp -g
 
-命令功能
+功能说明
 
 查询对端LLDP信息。LLDP，即Link Layer Discovery Protocol，链路层发现协议。可以查询服务器网口对应的网线另一端的信息。如查询对应交换机口的ID信息。
 
@@ -517,29 +546,32 @@ hccn_tool [-i %d] -lldp -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -lldp | 指定lldp属性。 |
 | -g | 获取属性。 |
 
 使用指南
 
--  当网口Link状态为down时，不支持查询。
+-  当网口link状态为down时，不支持查询。
 
 -  lldp支持最大帧长度为网卡的MTU值，超出帧长度的TLV将被废弃；lldp报文最大帧长度1500，获取lldp信息时建议设置MTU值大于1500。
 
 -  若已配置网口队列优先级与TC的映射，则使用3.8 设置DSCP与TC的映射关系 （hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置参数tc值小于或等于hccn_tool [-i %d] -prio_tc -s [map %s]命令所使能的参数map任意值，再执行该命令查询对端LLDP接口信息。
 
--  部分邻居信息修改（如修改mac信息等），需要网口down/up生效。
+-  部分邻居信息修改（如修改MAC信息等），需要网口down/up生效。
 
 表2-10 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -lldp -g
 
@@ -553,7 +585,7 @@ Port ID TLV
 Time to Live TLV
         120
 System Name TLV
-        Switch
+Switch
 System Description TLV
         Versatile Routing Platform Software
 VRP (R) software, Version 8.211 (DX511 V200R021C10SPC600)
@@ -620,11 +652,11 @@ End of LLDPDU TLV
 
 2.7 查询配置恢复状态
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -cfg status
 
-命令功能
+功能说明
 
 查询配置恢复的状态。网络支持持久化配置。这些配置会在驱动加载时自动配置。用户在部署网络业务前可以通过查询status确定是否正确完成配置。配置未完成，业务运行很可能会失败。
 
@@ -632,7 +664,7 @@ hccn_tool [-i %d] -cfg status
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -cfg | 指定cfg属性。 |
 | status | 查询配置恢复状态。 查询成功后，会在命令界面显示如下状态： NONE：未启动recovery。 START：启动recovery但recovery未完成。 FAIL：recovery失败。 SUCCESS：recovery成功。 |
 
@@ -642,13 +674,16 @@ hccn_tool [-i %d] -cfg status
 
 表2-12 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -cfg status
 
@@ -666,23 +701,23 @@ config status: SUCCESS
 
 ---
 
-## 2.8 查询网口Link状态
+## 2.8 查询网口link状态
 
-2.8 查询网口Link 状态
+2.8 查询网口link 状态
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -link -g
 
-命令功能
+功能说明
 
-获取网口Link状态。
+获取网口link状态。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -link | 指定link属性。 |
 | -g | 获取属性。 |
 
@@ -692,17 +727,20 @@ hccn_tool [-i %d] -link -g
 
 表2-14 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -link -g
 
-获取Davinci0的Link状态。
+获取Davinci0的link状态。
 
 link status: DOWN
 
@@ -720,11 +758,11 @@ link status: DOWN
 
 2.9 查看网口实时带宽
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -bandwidth -g [time %d]
 
-命令功能
+功能说明
 
 获取网口实时带宽，单位：MB/sec。
 
@@ -732,10 +770,10 @@ hccn_tool [-i %d] -bandwidth -g [time %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -bandwidth | 指定bandwidth属性。 |
 | -g | 获取属性。 |
-| time | 指定测量具体时间段内的带宽，取值范围： 100~10000，单位：ms。不指定time时，默认查询1000ms（1s）内的带宽值。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| time | 指定测量具体时间段内的带宽，取值范围： 100~10000，单位：ms。不指定time时，默认查询1000ms（1s）内的带宽值。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 
 使用指南
 
@@ -745,13 +783,16 @@ hccn_tool [-i %d] -bandwidth -g [time %d]
 
 表2-16 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -bandwidth -g time 10000
 
@@ -777,11 +818,11 @@ Bandwidth RX: 11405.93 MB/sec
 
 2.10 查询网口速率
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -speed -g
 
-命令功能
+功能说明
 
 获取网口速率。默认速率为200000Mb/s。
 
@@ -789,23 +830,26 @@ hccn_tool [-i %d] -speed -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -speed | 指定speed属性。 |
 | -g | 获取属性。 |
 
 使用指南
 
-若使用2.8 查询网口Link状态命令查询到的网口状态为DOWN，使用该命令查询网口速率会返回“Speed: Unknown！”提示信息。
+若使用2.8 查询网口link状态命令查询到的网口状态为DOWN，使用该命令查询网口速率会返回“Speed: Unknown！”提示信息。
 
 表2-18 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -speed -g
 
@@ -827,11 +871,11 @@ Speed:100000 Mb/s
 
 2.11 查询双工模式
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -duplex -g
 
-命令功能
+功能说明
 
 获取网口双工模式。默认双工模式为Full。
 
@@ -839,7 +883,7 @@ hccn_tool [-i %d] -duplex -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -duplex | 指定duplex属性。 |
 | -g | 获取属性。 |
 
@@ -847,13 +891,16 @@ hccn_tool [-i %d] -duplex -g
 
 表2-20 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -duplex -g
 
@@ -875,11 +922,11 @@ Duplex: Full
 
 2.12 获取RoCE 网卡MTU
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -mtu -g
 
-命令功能
+功能说明
 
 获取RoCE网卡MTU。
 
@@ -887,7 +934,7 @@ hccn_tool [-i %d] -mtu -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -mtu | 指定MTU属性。 |
 | -g | 获取属性。 |
 
@@ -895,13 +942,16 @@ hccn_tool [-i %d] -mtu -g
 
 表2-22 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -mtu -g
 
@@ -923,11 +973,11 @@ mtu:4096
 
 2.13 获取网络健康状态
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -net_health -g
 
-命令功能
+功能说明
 
 本功能支持用户执行命令获取网络健康状态（本端与所配置的检测IP之间的连通状态），用户可指定上报的状态信息名称。使用本功能前，请先参见3.3 配置网络检测对象IP配置对象IP地址。
 
@@ -935,23 +985,26 @@ hccn_tool [-i %d] -net_health -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -net_health | 指定网络健康状态属性。 |
 | -g | 获取属性。 |
 
 使用指南
 
-当“Server Index”小于等于47时，192.x.x.x网段IP用于板内vnic网络通信；当 “Server Index”大于47时，192.168.0.0/21网段IP用于板内vnic网络通信，若使用3.1 配置RoCE网卡IP地址和子网掩码、3.3 配置网络检测对象IP命令配置这些IP后，获取网络健康状态时，net health status会回显为“Receive timeout”。可使用《Atlas A3 中心推理和训练硬件 npu-smi 命令参考》中的“查询超节点信息”章节获取 “Server Index”值。
+对于超节点组网场景的产品（参考7.3 如何区分产品超节点组网场景和非超节点组网场景），子网IP 192.x.x.x用于板内vnic网络通信使用，不支持配置；对于非超节点组网场景的产品，子网IP 192.168.0.x~192.168.7.x用于板内vnic网络通信使用，不支持配置。若使用3.3 配置网络检测对象IP命令配置这些IP后，获取网络健康状态时，net health status会回显为“Receive timeout”。
 
 表2-24 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -net_health -g
 
@@ -973,7 +1026,7 @@ net health status: Init
 
 2.14 获取指定设备到目的地址的ping 结果
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -983,7 +1036,7 @@ hccn_tool [-i %d] -ping -g [address %s] [pkt %d]
 
 hccn_tool [-i %d] -ping -inet6 -g [ipv6_address %s] [pkt %d]
 
-命令功能
+功能说明
 
 获取指定设备到目的地址的ping结果。
 
@@ -991,12 +1044,12 @@ hccn_tool [-i %d] -ping -inet6 -g [ipv6_address %s] [pkt %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ping | 指定PING功能。 |
 | -g | 获取属性。 |
 | address | 指定ping的目的IPv4地址。 |
-| -inet6 | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
-| ipv6_address | 指定ping的目的IPv6地址。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
+| ipv6_address | 指定ping的目的IPv6地址。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | pkt | 可选参数。指定ping的数据包的数据大小，取值范围：0~65507，默认值为4096。 |
 
 使用指南
@@ -1007,27 +1060,28 @@ hccn_tool [-i %d] -ping -inet6 -g [ipv6_address %s] [pkt %d]
 
 -  如果ping发送的IP包大小大于MTU大小，则ping失败。IP包大小 = ping的数据包大小（pkt大小）+ IP包报文头部（IPv4场景时为20Byte，IPv6场景时为40Byte） + ICMP包报文头部（8Byte）。
 
--  仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持IPv6命令。
 
--  Atlas 900 A3 SuperPoD 超节点同一个NPU的两个chip需配置成不同网段的IP。当同一个NPU的两个chip配置成同网段IP时，会导致HCCN Tool ping不通。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器同一个NPU的两个chip需配置成不同网段的 IP。当同一个NPU的两个chip配置成同网段IP时，会导致HCCN Tool ping不通。
 
--  Atlas 900 A3 SuperPoD 超节点不支持获取同一个NPU两个chip间的ping结果。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器不支持获取同一个NPU两个chip间的ping结果。
 
 -  若已配置网口队列优先级与TC的映射，则需使用3.8 设置DSCP与TC的映射关系 （hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置参数tc值小于或等于hccn_tool [-i %d] -prio_tc -s [map %s]命令所使能的参数map任意值，再执行该命令获取指定设备到目的地址的ping结果。
 
--  当“Server Index”小于等于47时，192.x.x.x网段IP用于板内vnic网络通信；当 “Server Index”大于47时，192.168.0.0/21网段IP用于板内vnic网络通信，若使用3.1 配置RoCE网卡IP地址和子网掩码命令配置这些IP后，执行ping命令会超时。可使用《Atlas A3 中心推理和训练硬件 npu-smi 命令参考》中的“查询超节点信息”章节获取“Server Index”值。
-
 表2-26 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
--  ipv4使用样例
+-  ipv4使用示例
 
 hccn_tool -i 0 -ping -g address 172.16.2.1 pkt 128
 
@@ -1041,7 +1095,7 @@ recv seq=2,time=0.001000ms
 3 packets transmitted, 3 received, 0.00% packet loss
 ```
 
--  ipv6使用样例
+-  ipv6使用示例
 
 hccn_tool -i 0 -ping -inet6 -g ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 pkt 128
 
@@ -1070,11 +1124,11 @@ recv seq=2,time=0.001000ms
 
 2.15 获取超节点下指定设备到目的设备的ping 结果
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -hccs_ping -g [address/sdid %s ] [pkt %d] [cnt %d] [interval %d] [timeout %d]
 
-命令功能
+功能说明
 
 获取超节点下，指定设备到目的设备的ping结果。
 
@@ -1082,37 +1136,45 @@ hccn_tool [-i %d] -hccs_ping -g [address/sdid %s ] [pkt %d] [cnt %d] [interval %
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -hccs_ping | 指定HCCS PING功能。 |
 | -g | 获取属性。 |
+
+| 参数 | 说明 |
+| --- | --- |
 | address | 指定ping的IP目的地址。; • IP地址格式：[192].[Server ID].[2 + Chip ID]. [199 - Phy ID]（其中Chip ID，Phy ID可使用 npu-smi info命令获取。）; • 可直接通过获取vnic IP及Link状态命令查询该 IP地址。 |
 | sdid | 指定ping设备的sdid值。指定目的地址时，参数 sdid和address二选一。 sdid数值格式共32位，依次为10位Server ID，4位 NPU ID，2位Chip ID，16位Phy ID。其中NPU ID，Chip ID，Phy ID可使用npu-smi info命令获取。 |
-| pkt（可选） | 可选参数。指定ping的数据包的数据大小，取值范围：1792~3000，单位：bytes，默认值为 1792。 |
+| pkt（可选） | ping的数据包的数据大小。取值范围： 1792~3000，单位：Byte。 |
 | cnt（可选） | 指定ping的数据包数量。取值范围：1~1000。默认值为3。 |
 | interval（可选） | 指定ping的延迟发包间隔时间。取值范围： 0~10，单位：ms。默认值为0，表示收到应答后立即发送。 |
-| timeout（可选） | 指定ping的每包超时等待时间。取值范围： 1~20000，单位：ms。默认值为10。 |
+| timeout（可选） | ping的每包超时等待时间。取值范围： 1~20000，单位：ms。配置不生效。 |
 
 使用指南
 
 -  指定设备与目的设备的NPU驱动版本号需保持一致。
 
--  cnt * (interval + timeout) <= 20000ms
-
--  device侧支持的并发ping操作（-ping命令和-hccs_ping命令）不大于8个。
-
 -  目的地址需要开启ping功能才能准确获取其网络状态信息。
 
--  如果ping发送的IP包大小大于默认MTU大小（3000byte），则ping失败。IP包大小 = ping的数据包大小（pkt大小）+ IP包报文头部（IPv4场景时为20字节，IPv6 场景时为40字节）+ ICMP包报文头部（8字节）。
+-  同一device不允许并发操作，若执行并发操作，会提示“The device is occupied. Please try again later.”。
+
+-  受链路质量影响，执行该命令后，最大等待60s返回结果。
+
+-  pkt校验方法：
+
+其中报文头大小为1024Byte，后续1025Byte~pkt字段进行正确性校验，每 1024Byte的字段类型分布为：0xFF（256Byte）、0x00（256Byte）、0xAA （256Byte）、0x55（256Byte）。
 
 表2-28 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -hccs_ping -g address 192.x.x.x pkt 1792
 
@@ -1120,14 +1182,18 @@ hccn_tool -i 0 -hccs_ping -g address 192.x.x.x pkt 1792
 
 ```
 device 0 PING 192.x.x.x
-recv seq 0, time = 0.000000ms
-recv seq 1, time = 0.000000ms
-recv seq 2, time = 0.000000ms
-10 packets transmitted, 3 received, 70.00% packet loss
-max time 0.000000ms
-min time 0.000000ms
-average time 0.000000ms
-TP95 time 0.000000ms
+This pkt ping success!
+recv seq 0, time = 49.140us
+This pkt ping success!
+recv seq 1, time = 3.940us
+This pkt ping success!
+recv seq 2, time = 3.580us
+3 packets transmitted, 3 received, 0.00% packets loss
+max time 49.140us
+min time 3.580us
+average time 18.886us
+TP95 time 49.140us
+Cmd executed successfully!
 ```
 
 输出说明
@@ -1149,11 +1215,11 @@ TP95 time 0.000000ms
 
 2.16 获取DSCP 与TC 的映射关系
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -dscp_to_tc -g [dscp %u]
 
-命令功能
+功能说明
 
 获取DSCP与TC的映射关系。
 
@@ -1161,7 +1227,7 @@ hccn_tool [-i %d] -dscp_to_tc -g [dscp %u]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -dscp_to_tc | 指定DSCP与TC的映射属性。 |
 | -g | 获取属性。 |
 | dscp | DSCP值。取值范围：0~63。 |
@@ -1170,13 +1236,16 @@ hccn_tool [-i %d] -dscp_to_tc -g [dscp %u]
 
 表2-30 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -dscp_to_tc -g
 
@@ -1215,11 +1284,11 @@ dscp      tc
 
 2.17 获取网口队列优先级与TC 的映射
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -prio_tc -g
 
-命令功能
+功能说明
 
 获取网口队列优先级与TC的映射。
 
@@ -1227,25 +1296,28 @@ hccn_tool [-i %d] -prio_tc -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -prio_tc | 指定网口队列优先级与TC的映射。 |
 | -g | 获取属性。 |
 
 使用指南
 
--  当网口Link状态为down时，不支持查询。
+-  当网口link状态为down时，不支持查询。
 
 -  当使用3.9 配置网口队列优先级与TC的映射命令后，需等待网口自动从Link Down恢复为Link Up生效配置（建议等待5s以上），再使用该命令查询。
 
 表2-32 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -prio_tc -g
 
@@ -1273,11 +1345,11 @@ TC         3 3 3 2 2 1 0 3
 
 2.18 获取使能PFC 优先级队列
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -pfc -g
 
-命令功能
+功能说明
 
 获取使能PFC优先级队列。
 
@@ -1285,25 +1357,28 @@ hccn_tool [-i %d] -pfc -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -pfc | 指定PFC优先级使能。 |
 | -g | 获取属性。 |
 
 使用指南
 
--  当网口Link状态为down时，不支持查询。
+-  当网口link状态为down时，不支持查询。
 
 -  当使用3.10 配置使能PFC优先级队列命令后，需等待网口自动从Link Down恢复为Link Up生效配置（建议等待5s以上），再使用该命令查询。
 
 表2-34 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -pfc -g
 
@@ -1329,11 +1404,11 @@ enabled    0 0 0 0 1 0 0 0
 
 2.19 获取网卡TC Buffer 和PFC 水线
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tc_cfg -g
 
-命令功能
+功能说明
 
 获取网卡TC Buffer和PFC水线。
 
@@ -1341,7 +1416,7 @@ hccn_tool [-i %d] -tc_cfg -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tc_cfg | 指定TC的配置。 |
 | -g | 获取属性。 |
 
@@ -1349,13 +1424,16 @@ hccn_tool [-i %d] -tc_cfg -g
 
 表2-36 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -tc_cfg -g
 
@@ -1387,11 +1465,11 @@ Low waterline  768384 39808 39808 774528 0 0 0 0
 
 2.20 获取网卡当前已记录的最大的TC Buffer
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -cur_tc_buf -g [tc %d]
 
-命令功能
+功能说明
 
 获取网卡当前已记录的最大的TC Buffer，该命令调用后会做值清除操作。
 
@@ -1399,7 +1477,7 @@ hccn_tool [-i %d] -cur_tc_buf -g [tc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -cur_tc_buf | 指定当前已记录的TC Buffer大小。 |
 | -g | 获取属性。 |
 | tc | 指定要获取的TC。取值范围：0~7。 |
@@ -1410,13 +1488,16 @@ hccn_tool [-i %d] -cur_tc_buf -g [tc %d]
 
 表2-38 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -cur_tc_buf -g tc 0
 
@@ -1438,11 +1519,11 @@ Current TC used buffer:    256
 
 2.21 获取免费ARP 报文配置信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -send_arp -g
 
-命令功能
+功能说明
 
 获取免费ARP报文配置信息。
 
@@ -1450,7 +1531,7 @@ hccn_tool [-i %d] -send_arp -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -send_arp | 指定send_arp属性。 |
 | -g | 获取属性。 |
 
@@ -1458,13 +1539,16 @@ hccn_tool [-i %d] -send_arp -g
 
 表2-40 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -send_arp -g
 
@@ -1492,11 +1576,11 @@ gratuitous arp period: 120
 
 2.22 获取邻接表
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -neigh -inet6 -g
 
-命令功能
+功能说明
 
 获取邻接表表项。
 
@@ -1504,26 +1588,29 @@ hccn_tool [-i %d] -neigh -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -neigh | 指定邻接表属性。 |
 | -inet6 | 表示使用IPv6协议。 |
 | -g | 获取属性。 |
 
 使用指南
 
--  当刚配置完ip后，缓存机制可能导致查询到的部分neigh表项为FAILED。当一分钟后有网络活动（例如ping）时，可恢复正常。
+-  当刚配置完IP后，缓存机制可能导致查询到的部分neigh表项为FAILED。当一分钟后有网络活动（例如ping）时，可恢复正常。
 
--  仅Atlas 900 A3 SuperPoD 超节点支持该命令功能。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该命令功能。
 
 表2-42 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | N | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -neigh -inet6 -g
 
@@ -1548,11 +1635,11 @@ xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx dev eth0 lladdr e8:a6:60:de:f2:ff PERMAN
 
 2.23 获取ARP 表项
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -arp -g
 
-命令功能
+功能说明
 
 获取ARP表项。
 
@@ -1560,7 +1647,7 @@ hccn_tool [-i %d] -arp -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -arp | 指定ARP属性。 |
 | -g | 获取属性。 |
 
@@ -1568,13 +1655,16 @@ hccn_tool [-i %d] -arp -g
 
 表2-44 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -arp -g
 
@@ -1599,7 +1689,7 @@ arp table:
 
 2.24 获取路由表
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -1609,7 +1699,7 @@ hccn_tool [-i %d] -route -g
 
 hccn_tool [-i %d] -route -inet6 -g
 
-命令功能
+功能说明
 
 获取路由表。
 
@@ -1617,26 +1707,29 @@ hccn_tool [-i %d] -route -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -route | 指定路由表属性。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -g | 获取属性。 |
 
 使用指南
 
-仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持IPv6命令。
 
 表2-46 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
--  ipv4使用样例
+-  ipv4使用示例
 
 hccn_tool -i 0 -route -g
 
@@ -1646,12 +1739,12 @@ hccn_tool -i 0 -route -g
 Routing table:
 Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 127.0.0.1       *               255.255.255.255 UH    0      0        0 lo
-172.16.2.0      *               255.255.255.0   U     0      0        0 end1v0
-172.16.3.0      *               255.255.255.0   U     0      0        0 end1v0
-172.16.4.0      *               255.255.255.0   U     0      0        0 eth0
+172.16.2.0     *               255.255.255.0   U     0      0        0 end1v0
+172.16.3.0     *               255.255.255.0   U     0      0        0 end1v0
+172.16.4.0    *               255.255.255.0   U     0      0        0 eth0
 ```
 
--  ipv6使用样例
+-  ipv6使用示例
 
 hccn_tool -i 0 -route -inet6 -g
 
@@ -1688,11 +1781,11 @@ fexx:xxxx::/64                             20xx:xxxx:xxxx::xxxx:xxxx:xx35       
 
 2.25 获取PCI 设备信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -pci -g
 
-命令功能
+功能说明
 
 获取PCI设备信息。
 
@@ -1700,7 +1793,7 @@ hccn_tool [-i %d] -pci -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -pci | 指定PCI设备属性。 |
 | -g | 获取属性。 |
 
@@ -1708,13 +1801,16 @@ hccn_tool [-i %d] -pci -g
 
 表2-48 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -pci -g
 
@@ -1741,11 +1837,11 @@ pci:
 
 2.26 获取QPC 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -context -g [qpc %d]
 
-命令功能
+功能说明
 
 获取QPC信息。
 
@@ -1755,7 +1851,7 @@ hccn_tool [-i %d] -context -g [qpc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | qpc | number。 |
@@ -1764,13 +1860,16 @@ hccn_tool [-i %d] -context -g [qpc %d]
 
 表2-50 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -context -g qpc 0
 
@@ -1780,11 +1879,11 @@ hccn_tool -i 0 -context -g qpc 0
 
 2.27 获取AEQC 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -context -g [aeqc %d]
 
-命令功能
+功能说明
 
 获取AEQC信息。
 
@@ -1794,7 +1893,7 @@ hccn_tool [-i %d] -context -g [aeqc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | aeqc | number。 |
@@ -1803,13 +1902,16 @@ hccn_tool [-i %d] -context -g [aeqc %d]
 
 表2-51 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -context -g aeqc 0
 
@@ -1819,11 +1921,11 @@ hccn_tool -i 0 -context -g aeqc 0
 
 2.28 获取CEQC 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -context -g [ceqc %d]
 
-命令功能
+功能说明
 
 获取CEQC信息。
 
@@ -1833,7 +1935,7 @@ hccn_tool [-i %d] -context -g [ceqc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | ceqc | number。 |
@@ -1842,13 +1944,16 @@ hccn_tool [-i %d] -context -g [ceqc %d]
 
 表2-52 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -context -g ceqc 0
 
@@ -1858,11 +1963,11 @@ hccn_tool -i 0 -context -g ceqc 0
 
 2.29 获取CQC 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -context -g [cqc %d]
 
-命令功能
+功能说明
 
 获取CQC信息。
 
@@ -1872,7 +1977,7 @@ hccn_tool [-i %d] -context -g [cqc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | cqc | number。 |
@@ -1881,13 +1986,16 @@ hccn_tool [-i %d] -context -g [cqc %d]
 
 表2-53 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -context -g cqc 0
 
@@ -1897,11 +2005,11 @@ hccn_tool -i 0 -context -g cqc 0
 
 2.30 获取MPT 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -context -g [mpt %d]
 
-命令功能
+功能说明
 
 获取MPT信息。
 
@@ -1911,7 +2019,7 @@ hccn_tool [-i %d] -context -g [mpt %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | mpt | number。 |
@@ -1920,13 +2028,16 @@ hccn_tool [-i %d] -context -g [mpt %d]
 
 表2-54 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -context -g mpt 0
 
@@ -1936,11 +2047,11 @@ hccn_tool -i 0 -context -g mpt 0
 
 2.31 获取光模块信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -optical -g
 
-命令功能
+功能说明
 
 获取光模块信息。
 
@@ -1948,23 +2059,28 @@ hccn_tool [-i %d] -optical -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -optical | 指定光模块属性。 |
 | -g | 获取属性。 |
 
 使用指南
 
-铜缆场景下不支持温度和功率。
+-  铜缆场景下不支持温度和功率。
+
+-  执行光模块复位命令后，光模块会进行初始化，初始化过程中不支持获取光模块信息。
 
 表2-55 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -optical -g
 
@@ -2016,6 +2132,8 @@ Media SNR Lane1      : 25.6406 dB
 Media SNR Lane2      : 25.6406 dB
 Media SNR Lane3      : 25.6406 dB
 Physical Code        : NA
+vendor rev           : C0
+Specification compliance: 0x80 0x00 0x00 0x00 0x00 0x00 0x00 0x00
 ```
 
 输出说明
@@ -2053,7 +2171,12 @@ Physical Code        : NA
 | Rx LoL Flag | 光模块接收端信号失锁的标志位。当光模块不在位或为铜缆时，该回显字段不显示。 |
 | Host SNR Lane | host侧（电侧）信噪比。当光模块不在位或为铜缆时，该回显字段不显示。 |
 | Media SNR Lane | media侧（光侧）信噪比。当光模块不在位或为铜缆时，该回显字段不显示。 |
+
+| 字段 | 说明 |
+| --- | --- |
 | Physical Code | 回显字段有3种：UPC、APC、NA。; • UPC：Ultra Physical Contact，超物理接触。; • APC：Angled Physical Contact，斜面物理接触。; • NA：非华为部件编码的光模块。 当光模块不在位或为铜缆时，该回显字段不显示。 |
+| vendor rev | 设备供应商的修订版本信息。当光模块不在位或为铜缆时，该回显字段不显示。 |
+| Specification compliance | 设备对各种规范的支持情况。当光模块不在位或为铜缆时，该回显字段不显示。 |
 
 ---
 
@@ -2061,11 +2184,11 @@ Physical Code        : NA
 
 2.32 获取寄存器信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -reg -g
 
-命令功能
+功能说明
 
 获取寄存器信息。
 
@@ -2073,7 +2196,7 @@ hccn_tool [-i %d] -reg -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -reg | 指定寄存器属性。 |
 | -g | 获取属性。 |
 
@@ -2081,13 +2204,16 @@ hccn_tool [-i %d] -reg -g
 
 表2-57 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -reg -g
 
@@ -2131,11 +2257,11 @@ ROCEE reg info:
 
 2.33 获取Network 寄存器值
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -reg -a [%d]
 
-命令功能
+功能说明
 
 获取Network寄存器的值。
 
@@ -2143,7 +2269,7 @@ hccn_tool [-i %d] -reg -a [%d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -reg | 指定寄存器属性。 |
 | -a | 指定寄存器地址偏移。 |
 
@@ -2151,13 +2277,16 @@ hccn_tool [-i %d] -reg -a [%d]
 
 表2-59 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -reg -a 0x10000000
 
@@ -2180,11 +2309,11 @@ addr: 0x10000000; value:0x2
 
 2.34 获取统计信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -stat -g
 
-命令功能
+功能说明
 
 获取统计信息。
 
@@ -2192,7 +2321,7 @@ hccn_tool [-i %d] -stat -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -stat | 指定统计属性。 |
 | -g | 获取属性。 |
 
@@ -2204,13 +2333,16 @@ hccn_tool [-i %d] -stat -g
 
 表2-61 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -stat -g
 
@@ -2302,7 +2434,7 @@ nic_rx_all_oct_num:0
 | mac_rx_total_oct_num | MAC接收的总报文字节数。 |
 | mac_rx_bad_pkt_num | MAC接收的坏包总报文数。 |
 | mac_rx_bad_oct_num | MAC接收的坏包总报文字节数。 |
-| mac_rx_fcs_err_pkt_num | MAC接收的FCS错误报文数。FCS：帧校验序列。; • 字段值为0时，表示情况正常。; • 字段值为非0时，表示当前网络通信质量不佳。 网络通信质量不佳不一定会导致FCS位出现值，只有特定的错误（上一个检查点到本端传输过程中，报文内容发生改变）会反映在FCS 上。 Atlas A3 中心推理和训练硬件产品中，仅Atlas 900 A3 SuperPoD 超节点有该回显字段。 |
+| mac_rx_fcs_err_pkt_num | MAC接收的FCS错误报文数。FCS：帧校验序列。; • 字段值为0时，表示情况正常。; • 字段值为非0时，表示当前网络通信质量不佳。 网络通信质量不佳不一定会导致FCS位出现值，只有特定的错误（上一个检查点到本端传输过程中，报文内容发生改变）会反映在FCS 上。 Atlas A3 中心推理和训练硬件产品中，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、 Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器有该回显字段。 |
 | roce_rx_rc_pkt_num | RoCEE接收的RC类型报文数。 |
 | roce_rx_all_pkt_num | RoCEE接收的总报文数。 |
 | roce_rx_err_pkt_num | RoCEE接收的坏包总报文数。 |
@@ -2317,10 +2449,7 @@ nic_rx_all_oct_num:0
 | roce_verification_err_num | RoCEE接收的域段校验错误的报文数，如：icrc、 报文长度、目的端口号等校验失败。 |
 | roce_qp_status_err_num | RoCEE接收的QP连接状态异常产生的报文数。 |
 | roce_new_pkt_rty_num | RoCEE发送的重传的数量统计。 |
-
-| 字段 | 说明 |
-| --- | --- |
-| roce_ecn_db_num | RoCEE接收的存在ECN标记位的报文数。ECN：拥塞控制标记。; • 字段值为0时，表示网段内不曾发生过拥塞。; • 字段值为非0时，表示网段内发生拥塞，需注意网段内是否存在组网的设计问题，或是否有某个节点故障导致了拥塞的产生。 Atlas A3 中心推理和训练硬件产品中，仅Atlas 900 A3 SuperPoD 超节点有该回显字段。 |
+| roce_ecn_db_num | RoCEE接收的存在ECN标记位的报文数。ECN：拥塞控制标记。; • 字段值为0时，表示网段内不曾发生过拥塞。; • 字段值为非0时，表示网段内发生拥塞，需注意网段内是否存在组网的设计问题，或是否有某个节点故障导致了拥塞的产生。 Atlas A3 中心推理和训练硬件产品中，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、 Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器有该回显字段。 |
 | nic_tx_all_pkg_num | NIC发送的总报文数。 |
 | nic_tx_all_oct_num | NIC发送的总报文字节数。 |
 | nic_rx_all_pkg_num | NIC接收的总报文数。 |
@@ -2333,11 +2462,11 @@ nic_rx_all_oct_num:0
 
 2.35 获取RoCE 网卡限速信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -shaping -g
 
-命令功能
+功能说明
 
 获取RoCE网卡限速信息。
 
@@ -2345,7 +2474,7 @@ hccn_tool [-i %d] -shaping -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -shaping | 指定限速属性。 |
 | -g | 获取属性。 |
 
@@ -2355,13 +2484,16 @@ hccn_tool [-i %d] -shaping -g
 
 表2-63 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -shaping -g
 
@@ -2375,7 +2507,7 @@ bw_limit[50000 Mbps], bw_max[100000 Mbps], bw_cur[50000 Mbps]
 | --- | --- |
 | bw_limit | 设置的带宽限速。 |
 | bw_max | 当前最大物理带宽。 |
-| bw_cur | 当前有效带宽，该字段值为bw_limit和 bw_max两者中的最小值。该字段在 24.1.RC3.2版本支持。 |
+| bw_cur | 当前有效带宽，该字段值为bw_limit和 bw_max两者中的最小值。 |
 
 ---
 
@@ -2383,11 +2515,11 @@ bw_limit[50000 Mbps], bw_max[100000 Mbps], bw_cur[50000 Mbps]
 
 2.36 获取Network 版本号信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -version -g
 
-命令功能
+功能说明
 
 获取Network版本号信息。
 
@@ -2395,7 +2527,7 @@ hccn_tool [-i %d] -version -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -version | 指定版本属性。 |
 | -g | 获取属性。 |
 
@@ -2403,13 +2535,16 @@ hccn_tool [-i %d] -version -g
 
 表2-65 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -version -g
 
@@ -2435,11 +2570,11 @@ Network Firmware Version:  2.9.5.51
 
 2.37 获取SERDES 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -serdes -g
 
-命令功能
+功能说明
 
 获取SERDES信息。
 
@@ -2447,7 +2582,7 @@ hccn_tool [-i %d] -serdes -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -serdes | 指定SERDES属性。 |
 | -g | 获取属性。 |
 
@@ -2455,13 +2590,16 @@ hccn_tool [-i %d] -serdes -g
 
 表2-67 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -serdes -g
 
@@ -2481,7 +2619,7 @@ npu serdes lane3 : 00577319
 
 | 字段 | 说明 |
 | --- | --- |
-| npu serdes lane | npu serdes 通道信噪比，非分贝值。 |
+| npu serdes lane | npu serdes通道信噪比，非分贝值。 |
 
 ---
 
@@ -2489,11 +2627,11 @@ npu serdes lane3 : 00577319
 
 2.38 获取FEC 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -fec -g
 
-命令功能
+功能说明
 
 获取FEC信息。
 
@@ -2509,13 +2647,16 @@ hccn_tool [-i %d] -fec -g
 
 表2-69 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
+| Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | N | N | N | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -fec -g
 
@@ -2533,11 +2674,11 @@ This device does not support switching fec mode.
 
 2.39 获取TLS 证书信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tls -g [host]
 
-命令功能
+功能说明
 
 获取TLS开关使能状态，初始证书标记，证书过期告警时间阈值。
 
@@ -2553,7 +2694,7 @@ hccn_tool [-i %d] -tls -g [host]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -g | 获取属性。 |
 | host | 查询host侧的TLS证书信息的标志，命令不带 “host”时，查询Device侧的TLS证书信息。 |
@@ -2568,13 +2709,16 @@ hccn_tool [-i %d] -tls -g [host]
 
 表2-70 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | Y（Device侧、 Host侧证书） |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） |
+| Atlas 800T A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -tls -g
 
@@ -2584,7 +2728,7 @@ hccn_tool -i 0 -tls -g
 dev_id:0, tls switch[0](0:disable, 1:enable), tls preconfigured[1](0:non-preset, 1:preset), tls alarm time
 threshold[60]days
 dev_id:0, [pub cert] info:
-         subject[/C=CN/O=Huawei/CN=www.huawei.com]
+subject[/C=CN/O=Huawei/CN=www.huawei.com]
          issuer[/C=CN/O=Huawei/CN=Huawei IT Product CA]
          start_time[Thu Jan 16 07:31:51 2020 GMT]
          end_time[Sat Jun 29 07:31:51 2071 GMT]
@@ -2628,7 +2772,7 @@ dev_id:0, [ca2 cert] info:
 
 2.40 RoCE 带宽时延测试
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -2638,7 +2782,7 @@ hccn_tool [-i %d] [-roce_test %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l 
 
 hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l %d] [-m %d] [-ib %d] [-p %d] [-q %d] [-Q %d] [-t %d] [-u %d] [-V] [-x %d][-n %d] [-tclass %d] [address %s] [-tcp]
 
-命令功能
+功能说明
 
 进行RoCE带宽/时延测试。
 
@@ -2646,10 +2790,7 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-
-| 参数 | 说明 |
-| --- | --- |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -roce_test | 指定roce_test属性，支持ib_read_bw/ib_read_lat/ib_send_bw/ib_send_lat/ib_write_bw/ib_write_lat/reset。; • ib_read_bw：读操作带宽测试。; • ib_write_bw：写操作带宽测试。; • ib_send_bw：发送操作带宽测试。; • ib_read_lat：读操作时延测试。; • ib_write_lat：写操作时延测试。; • ib_send_lat：发送操作时延测试。; • reset：复位指令，可终止对应device OS的所有 roce_test进程。当roce_test测试异常时，需要使用此指令结束device OS的测试进程。 |
 | -d（可选） | 指定昇腾芯片网卡设备。Chip ID为0取值hns_0、 Chip ID为1取值hns_1。 |
 | -s（可选） | 指定msg包的大小。取值范围：1~874736000。单位：B。 |
@@ -2660,10 +2801,13 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 | -l（可选） | 使用指定大小的WQE（Work Queue Element）列表进行测试。取值范围：1~1024，默认值为1。该参数为非默认值时仅支持与-roce_test参数取 ib_read_bw/ib_send_bw/ib_write_bw同时使用。; • 当同时设置-n、-l时，-n值需设置为-l值的整倍数。; • 当同时设置-t和-l时，-t取值需大于等于-l值。 |
 | -m（可选） | 指定MTU大小，可取256、512、1024、2048、 4096。 |
 | -ib（可选） | 使用指定的IB设备端口号，取值：1。 |
-| -p（可选） | 指定udp端口号，端口号范围是从0~65535，建议取值范围：4097~65535，默认为18515。 |
+| -p（可选） | 指定UDP端口号，端口号范围是从0~65535，建议取值范围：4097~65535，默认为18515。 |
 | -q（可选） | 指定QP（Queue Pair）数量。取值范围： 1~100，默认值为1。该参数仅支持与-roce_test参数取ib_read_bw/ib_send_bw/ib_write_bw同时使用。 |
 | -Q（可选） | 指定每隔多少次完成一个CQE（Completion Queue Entry）。取值范围：1~1024，默认值为 100。; • 当-l取2~1024值时，-Q取-l的值。; • 当-l取值为1时： – 配置-a时，-Q取默认值100。 – 不配置-a和-Q时，-Q取1。 – 配置-Q时，-Q取-Q、-n、-t三者中的最小值。 |
 | -t（可选） | 指定发送队列的大小。取值范围：1~15000。; • 当设置-t和-l时，-t取值应大于等于-l值。; • 当-roce_test参数取ib_read_bw/ib_send_bw/ib_write_bw，默认为128。; • 当-roce_test参数取/ib_send_lat/ib_write_lat/ib_write_lat，默认为1。 |
+
+| 参数 | 说明 |
+| --- | --- |
 | -u（可选） | • 指定QP超时时间，数值计算方式为4*2u，单位：usec。u取值范围：0~255，默认为14。; • 指定QP超时时间大于等于总的超时时间，即 4*2u ≥ 3.8*m*q/带宽值。 – m为指定MTU大小。 – q为指定QP数量。 – 带宽为200G时，带宽值取200；带宽为 100G时，带宽值取100。 |
 | -V（可选） | 显示版本号（当指定参数V时，其他可选参数无效）。 |
 | -x（可选） | 指定使用的GID（Global IDentifier）索引，取值范围：0~5。; • 该参数选值已在hccn_tool工具中适配，建议不配置此参数。; • 若配置此参数后，执行命令后回显中有 “Found Incompatibility issue with GID types.”的提示，请尝试配置范围内的其他取值。 |
@@ -2671,7 +2815,7 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 | -tclass（可选） | 指定trafcfi class，取值范围：0~255，RoCE报文中该字段共8bit，其中bit0~bit1用于存储ECN值， bit2~bit7用于存储DSCP值，DSCP值为tclass值除以4的结果的整数部分。 |
 | address | 指定对端服务器昇腾芯片网卡设备IP地址。; • 对于IPv4，可以通过hccn_tool -i x -ip -g命令查询（x为对应的设备ID）。; • 对于IPv6，可以通过hccn_tool -i x -ip -inet6 -g命令查询（x为对应的设备ID）。 |
 | -tcp | 指定建链方式为tcp建链。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 
 使用指南
 
@@ -2681,7 +2825,7 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 
 -  若执行强制中断host侧的指令，则还需执行hccn_tool [-i %d] -roce_test reset 命令结束device侧进程，-i参数的值可根据实际情况替换为对应的设备ID。
 
--  RoCE带宽测试命令查询出来的结果是以业务数据测算的，所以比有效带宽低，有效带宽需加上包头包尾等。RoCE带宽测试结果说明请参见B RoCE带宽测试结果说明。
+-  RoCE带宽测试命令查询出来的结果是以业务数据测算的，所以比有效带宽低，有效带宽需加上包头包尾等。RoCE带宽测试结果说明请参见7.2 RoCE带宽测试结果说明。
 
 -  在RoCE网卡设置IPv4和IPv6的地址时，GID index生成方式按照RoCE V1占用0、 2、4，RoCE V2占用1、3、5，本地链路地址优先占用0和1。打流使用RoCE V2版本，根据IPv4和IPv6地址配置顺序，GID index占用3和5。
 
@@ -2691,11 +2835,11 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 
 -  在IPv6场景下，需预先配置IPv4地址。
 
--  仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持IPv6命令。
 
--  Atlas 900 A3 SuperPoD 超节点同一个NPU的两个chip需配置成不同网段的IP。当同一个NPU的两个chip配置成同网段IP时，会导致HCCN Tool roce_test打流不通。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器同一个NPU的两个chip需配置成不同网段的 IP。当同一个NPU的两个chip配置成同网段IP时，会导致HCCN Tool roce_test打流不通。
 
--  Atlas 900 A3 SuperPoD 超节点不支持在同一个NPU两个chip间进行HCCN Tool roce_test打流。不支持同一个NPU的两个chip同时做HCCN Tool roce_test server 端或者同时做HCCN Tool roce_test client端。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器不支持在同一个NPU两个chip间进行HCCN Tool roce_test打流。不支持同一个NPU的两个chip同时做HCCN Tool roce_test server端或者同时做HCCN Tool roce_test client端。
 
 -  由于roce_test带宽测试指令时首先会进行tcp通信，该tcp报文使用DSCP 0优先级，不受参数tclass控制，因此需保证使用3.8 设置DSCP与TC的映射关系 （hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置参数tc值小于或等于使用3.9 配置网口队列优先级与TC的映射（hccn_tool [-i %d] -prio_tc -s [map %s]）命令所使能的参数map任意值。
 
@@ -2705,89 +2849,47 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 
 表2-72 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
--  ipv4使用样例1：显示版本号。
+-  ipv4使用示例1：显示版本号。
 
 hccn_tool -i 0 -roce_test ib_write_bw -d hns_0 -s 874736000 -n 19456 -tclass 255 -ib 1 -D 500 -f 249 -l 1024 -m 4096 -p 65535 -q 100 -Q 1024 -t
 15000 -u 255 -x 3 -V -tcp
 
 ```
-Dsmi get perftest status end.  (status=l)
+Dsmi get perftest status end. (status=l)
 Dsmi get perftest status end. (status=l)
 Dsmi start roce perftest end. (out=l)
-Dsmi get perftest status end. (status=l
+Dsmi get perftest status end. (status=l)
 roce_report:
 Version: 5.60
 ```
 
--  ipv4使用样例2：发送操作带宽测试。
+-  ipv4使用示例2：发送操作带宽测试。
 
 说明
 
 xxx.xxx.xxx.xxx请替换为接收端实际的ipv4地址。
 
-```
-a.
-在接收端执行hccn_tool -i 0 -roce_test ib_send_bw -s 1048576 -n 1000 -
-tclass 132 -tcp命令，进入等待连接状态。
-...
----------------------------------------------------------------------------------------
-                    Send BW Test
- Dual-port       : OFF          Device         : hns_0
- Number of qps   : 1            Transport type : IB
- Connection type : RC           Using SRQ      : OFF
- RX depth        : 512
- CQ Moderation   : 100
- Mtu             : 4096[B]
- Link type       : Ethernet
- GID index       : 5
- Max inline data : 0[B]
- rdma_cm QPs     : OFF
- Data ex. method : Ethernet
----------------------------------------------------------------------------------------
- local address: LID 0000 QPN 0x0002 PSN 0x4ffb44
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
- remote address: LID 0000 QPN 0x0003 PSN 0x926bbf
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
----------------------------------------------------------------------------------------
- #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
- 1048576      1000             23265.74               23256.69            0.023257
----------------------------------------------------------------------------------------
-b.
-在发送端执行hccn_tool -i 0 -roce_test ib_send_bw -s 1048576 -n 1000 -
-tclass 132 address xxx.xxx.xxx.xxx -tcp命令。
----------------------------------------------------------------------------------------
-                    Send BW Test
- Dual-port       : OFF          Device         : hns_0
- Number of qps   : 1            Transport type : IB
- Connection type : RC           Using SRQ      : OFF
- TX depth        : 128
- CQ Moderation   : 100
- Mtu             : 4096[B]
- Link type       : Ethernet
- GID index       : 5
- Max inline data : 0[B]
- rdma_cm QPs     : OFF
- Data ex. method : Ethernet
----------------------------------------------------------------------------------------
- local address: LID 0000 QPN 0x0003 PSN 0x926bbf
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
- remote address: LID 0000 QPN 0x0002 PSN 0x4ffb44
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
----------------------------------------------------------------------------------------
- #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
- 1048576      1000             23266.07            23256.94                   0.023257
----------------------------------------------------------------------------------------
-```
+a. 在接收端执行hccn_tool -i 0 -roce_test ib_send_bw -s 1048576 -n 1000 -tclass 132 -tcp命令，进入等待连接状态。 ... ---------------------------------------------------------------------------------------Send BW Test Dual-port       : OFF          Device         : hns_0 Number of qps   : 1            Transport type : IB Connection type : RC           Using SRQ      : OFF RX depth        : 512 CQ
+Moderation   : 100 Mtu             : 4096[B] Link type       : Ethernet GID index       : 5 Max inline data : 0[B] rdma_cm QPs     : OFF Data ex. method : Ethernet ---------------------------------------------------------------------------------------local address: LID 0000 QPN 0x0002 PSN 0x4ffb44 GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 remote address: LID 0000
+QPN 0x0003 PSN 0x926bbf GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 ---------------------------------------------------------------------------------------#bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
+1048576      1000             23265.74               23256.69            0.023257 ---------------------------------------------------------------------------------------b. 在发送端执行hccn_tool -i 0 -roce_test ib_send_bw -s 1048576 -n 1000 -tclass 132 address xxx.xxx.xxx.xxx -tcp命令。 ---------------------------------------------------------------------------------------Send BW Test
+Dual-port       : OFF          Device         : hns_0 Number of qps   : 1            Transport type : IB Connection type : RC           Using SRQ      : OFF TX depth        : 128 CQ Moderation   : 100 Mtu             : 4096[B] Link type       : Ethernet GID index       : 5 Max inline data : 0[B] rdma_cm QPs     : OFF Data ex. method : Ethernet
+---------------------------------------------------------------------------------------local address: LID 0000 QPN 0x0003 PSN 0x926bbf GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 remote address: LID 0000 QPN 0x0002 PSN 0x4ffb44 GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
+---------------------------------------------------------------------------------------#bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
+1048576      1000             23266.07            23256.94                   0.023257 ---------------------------------------------------------------------------------------
 
--  ipv6使用样例1：发送操作带宽测试。
+-  ipv6使用示例1：发送操作带宽测试。
 
 说明
 
@@ -2801,55 +2903,17 @@ a.
 ---------------------------------------------------------------------------------------
                     Send BW Test
  Dual-port       : OFF          Device         : hns_0
- Number of qps   : 1            Transport type : IB
- Connection type : RC           Using SRQ      : OFF
- RX depth        : 512
- CQ Moderation   : 100
- Mtu             : 4096[B]
- Link type       : Ethernet
-GID index       : 5
- Max inline data : 0[B]
- rdma_cm QPs     : OFF
- Data ex. method : Ethernet
----------------------------------------------------------------------------------------
- local address: LID 0000 QPN 0x0002 PSN 0x4ffb44
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
- remote address: LID 0000 QPN 0x0003 PSN 0x926bbf
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
----------------------------------------------------------------------------------------
- #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
- 1048576      1000             23265.74               23256.69            0.023257
----------------------------------------------------------------------------------------
-b.
-在发送端执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s 1048576 -n
-1000 -tclass 132 address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 -tcp
-命令。部分回显如下。
-...
----------------------------------------------------------------------------------------
-                    Send BW Test
- Dual-port       : OFF          Device         : hns_0
- Number of qps   : 1            Transport type : IB
- Connection type : RC           Using SRQ      : OFF
- TX depth        : 128
- CQ Moderation   : 100
- Mtu             : 4096[B]
- Link type       : Ethernet
- GID index       : 5
- Max inline data : 0[B]
- rdma_cm QPs     : OFF
- Data ex. method : Ethernet
----------------------------------------------------------------------------------------
- local address: LID 0000 QPN 0x0003 PSN 0x926bbf
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
- remote address: LID 0000 QPN 0x0002 PSN 0x4ffb44
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
----------------------------------------------------------------------------------------
- #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
- 1048576      1000             23266.07            23256.94                   0.023257
----------------------------------------------------------------------------------------
 ```
 
--  ipv6使用样例2：发送操作时延测试。
+Number of qps   : 1            Transport type : IB Connection type : RC           Using SRQ      : OFF RX depth        : 512 CQ Moderation   : 100 Mtu             : 4096[B] Link type       : Ethernet GID index       : 5 Max inline data : 0[B] rdma_cm QPs     : OFF Data ex. method : Ethernet
+---------------------------------------------------------------------------------------local address: LID 0000 QPN 0x0002 PSN 0x4ffb44 GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 remote address: LID 0000 QPN 0x0003 PSN 0x926bbf GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
+---------------------------------------------------------------------------------------#bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
+1048576      1000             23265.74               23256.69            0.023257 ---------------------------------------------------------------------------------------b. 在发送端执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s 1048576 -n
+1000 -tclass 132 address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 -tcp 命令。部分回显如下。 ... ---------------------------------------------------------------------------------------Send BW Test Dual-port       : OFF          Device         : hns_0 Number of qps   : 1            Transport type : IB Connection type : RC           Using SRQ      : OFF TX depth        : 128 CQ Moderation
+: 100 Mtu             : 4096[B] Link type       : Ethernet GID index       : 5 Max inline data : 0[B] rdma_cm QPs     : OFF Data ex. method : Ethernet ---------------------------------------------------------------------------------------local address: LID 0000 QPN 0x0003 PSN 0x926bbf GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 remote address: LID 0000 QPN 0x0002
+PSN 0x4ffb44 GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 ---------------------------------------------------------------------------------------#bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
+1048576      1000             23266.07            23256.94                   0.023257 ---------------------------------------------------------------------------------------
+-  ipv6使用示例2：发送操作时延测试。
 
 ```
 a.
@@ -2874,7 +2938,7 @@ tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
  remote address: LID 0000 QPN 0x0024 PSN 0xef8175
  GID: 00:01:00:00:00:00:00:00:00:00:00:00:00:00:01:03
 ---------------------------------------------------------------------------------------
- #bytes #iterations    t_min[usec]    t_max[usec]  t_typical[usec]    t_avg[usec]    t_stdev[usec]
+#bytes #iterations    t_min[usec]    t_max[usec]  t_typical[usec]    t_avg[usec]    t_stdev[usec]
 99% percentile[usec]   99.9% percentile[usec]
  2       1000          3.29           47.03        3.61                3.76             0.92
 6.40                    47.03
@@ -2929,9 +2993,6 @@ hccn_tool -i 0 -roce_test reset
 | Transport type | 传输类型。 |
 | Connection type | 连接类型。 |
 | Using SRQ | 使用SRQ。 |
-
-| 字段 | 说明 |
-| --- | --- |
 | TX depth | 发送队列中可以同时处理的未完成发送操作的数量。; • 当-roce_test参数取ib_read_bw/ib_send_bw/ib_write_bw，“TX depth”字段值为128；当-roce_test参数取/ib_send_lat/ib_write_bw/ib_write_lat，“TX depth”字段值为 1。; • 当-t参数取值小于或等于-n参数的值时，“TX depth”字段值为-t的取值；-t参数取值大于-n参数值时， “TX depth”字段值为-n的取值。 |
 | RX depth | 接收队列中可以同时处理的未完成接收操作的数量。仅当-roce_test参数取 ib_send_bw/ib_send_lat，有“RX depth”字段，“RX depth”字段值默认为512，若-n参数取值小于512时，“RX depth”字段值为-n参数的取值。 |
 | Post List | WQE列表个数。 |
@@ -2964,11 +3025,11 @@ hccn_tool -i 0 -roce_test reset
 
 2.41 查询网口状态信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -status -g
 
-命令功能
+功能说明
 
 查询网口状态信息。
 
@@ -2976,7 +3037,7 @@ hccn_tool [-i %d] -status -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -status | 网口状态信息。 |
 | -g | 获取属性。 |
 
@@ -2984,13 +3045,16 @@ hccn_tool [-i %d] -status -g
 
 表2-74 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | N | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -status -g
 
@@ -3020,7 +3084,7 @@ Netdev status:Settings for eth0:
         Supports auto-negotiation: No
         Supported FEC modes: None        RS      LLRS
         Advertised link modes:  Not reported
-Advertised pause frame use: No
+        Advertised pause frame use: No
         Advertised auto-negotiation: No
         Advertised FEC modes: None       RS      LLRS
         Speed: 200000Mb/s
@@ -3068,11 +3132,11 @@ Advertised pause frame use: No
 
 2.42 查询Device 侧进程信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -process -g
 
-命令功能
+功能说明
 
 查询Device侧进程信息。
 
@@ -3080,7 +3144,7 @@ hccn_tool [-i %d] -process -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -process | 指定获取进程信息。 |
 | -g | 获取属性。 |
 
@@ -3088,13 +3152,16 @@ hccn_tool [-i %d] -process -g
 
 表2-76 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -process -g
 
@@ -3112,15 +3179,15 @@ device hccp process: not exist
 
 ---
 
-## 2.43 获取vnic IP及Link状态
+## 2.43 获取vnic IP及link状态
 
-2.43 获取vnic IP 及Link 状态
+2.43 获取vnic IP 及link 状态
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -vnic -g
 
-命令功能
+功能说明
 
 获取vnic IP地址及link状态。
 
@@ -3128,7 +3195,7 @@ hccn_tool [-i %d] -vnic -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -vnic | 指定vnic。 |
 | -g | 获取属性。 |
 
@@ -3136,13 +3203,16 @@ hccn_tool [-i %d] -vnic -g
 
 表2-78 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -vnic -g
 
@@ -3170,63 +3240,66 @@ vnic IP地址格式为[192].[server_id].[2+local_id].[199-dev_id]。
 
 ---
 
-## 2.44 获取RoCE的udp端口号
+## 2.44 获取RoCE的UDP端口号
 
-2.44 获取RoCE 的udp 端口号
+2.44 获取RoCE 的UDP 端口号
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -udp -g [sip %s] [dip %s]
 
-命令功能
+功能说明
 
-获取RoCE的udp端口号。
+获取RoCE的UDP端口号。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -udp | 指定udp。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -udp | 指定UDP。 |
 | -g | 获取属性。 |
-| sip（可选） | 源IP地址，用于配置基于IP对的RoCE udp端口号。 |
-| dip（可选） | 目的IP地址，用于配置基于IP对的RoCE udp端口号。 |
+| sip（可选） | 源IP地址，用于配置基于IP对的RoCE UDP端口号。 |
+| dip（可选） | 目的IP地址，用于配置基于IP对的RoCE UDP端口号。 |
 
 使用指南
 
 表2-80 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -udp -g
 
-获取Davinci0的udp端口号信息。（已配置过基于IP对的udp端口号）
+获取Davinci0的UDP端口号信息。（已配置过基于IP对的UDP端口号）
 
 ```
 udp_port: 4791
 status: custom
 UDP port list(based on IP pair):
 index   src_ip                                  dst_ip                                  udp_port
-0       172.16.0.1                             172.16.0.2                             4567
-1       172.16.0.1                             172.16.0.3                             4568
+0       172.16.2.1                             172.16.2.2                             4567
+1       172.16.2.1                             172.16.2.3                             4568
 ```
 
-hccn_tool -i 0 -udp -g sip 172.16.0.1 dip 172.16.0.2
+hccn_tool -i 0 -udp -g sip 172.16.2.1 dip 172.16.2.2
 
-获取Davinci0某个IP对(源IP：172.16.0.1；目的IP：172.16.0.2)配置的udp端口号信息。
+获取Davinci0某个IP对(源IP：172.16.2.1；目的IP：172.16.2.2)配置的UDP端口号信息。
 
 ```
 udp_port:4791
 status:custom
 UDP port list(based on IP pair):
 index   src_ip                                  dst_ip                                  udp_port
-0       172.16.0.1                             172.16.0.2                             4567
+0       172.16.2.1                             172.16.2.2                             4567
 ```
 
 输出说明
@@ -3236,12 +3309,9 @@ index   src_ip                                  dst_ip                          
 | 字段 | 说明 |
 | --- | --- |
 | udp_port | 一个介于4097~65535之间的数字或 Unknown。 |
-
-| 字段 | 说明 |
-| --- | --- |
-| status | custom或auto。; • custom：udp端口处于固定模式，由用户进行配置的端口，为 [4097,65535]内的值。; • auto：udp端口处于非固定模式，会使用[4097,65535]内的任意端口，此时获取到的udp_port为上次使用的udp端口。若设备刚启动未进行过udp报文发送操作，此时不会获取到上次使用的 udp端口信息，会出现Unknown的结果。 |
-| UDP port list(based on IP pair) | udp端口号列表（基于IP对）。 |
-| index | 基于IP对的udp端口列表成员索引，为 [0,127]范围内的值。 |
+| status | custom或auto。; • custom：UDP端口处于固定模式，由用户进行配置的端口，为 [4097,65535]内的值。; • auto：UDP端口处于非固定模式，会使用[4097,65535]内的任意端口，此时获取到的udp_port为上次使用的 UDP端口。若设备刚启动未进行过 UDP报文发送操作，此时不会获取到上次使用的UDP端口信息，会出现 Unknown的结果。 |
+| UDP port list(based on IP pair) | UDP端口号列表（基于IP对）。 |
+| index | 基于IP对的UDP端口列表成员索引，为 [0,127]范围内的值。 |
 | src_ip | 源IP地址。 |
 | dst_ip | 目的IP地址。 |
 
@@ -3251,11 +3321,11 @@ index   src_ip                                  dst_ip                          
 
 2.45 获取网口在offline 状态下的自检结果
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -eth_test -g offline
 
-命令功能
+功能说明
 
 获取网口在offline状态下的自检结果。若网口此时状态为online，自检过程中会短暂的关闭网口服务，但不切断物理链接。在网口正常运行时频繁调用该命令，会造成网口频繁断开连接，可能触发交换机的故障隔离，该命令的重复执行时间需间隔10s及以上。建议在网口未工作时使用该命令。
 
@@ -3263,7 +3333,7 @@ hccn_tool [-i %d] -eth_test -g offline
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -eth_test | 网口自检测试。 |
 | -g | 获取属性。 |
 | offline | 离线状态。 |
@@ -3274,17 +3344,20 @@ hccn_tool [-i %d] -eth_test -g offline
 
 -  若执行该命令时资源抢占失败，即回显中提示“I2c is busy. Please try again.”， 需继续执行几次方可成功。对于非100G光模块，未成功执行该命令时，需执行 hccn_tool [-i %d] -scdr -t 1命令恢复配置建链动作。
 
--  该命令的操作日志记录在hccn_config.log文件中。
+-  该命令的操作日志记录在hccn_config文件中。
 
 表2-82 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -eth_test -g offline
 
@@ -3319,11 +3392,11 @@ Serdes   parallel Loopback test    0
 
 2.46 获取网口link 历史状态
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -link_stat -g
 
-命令功能
+功能说明
 
 获取网口link历史状态信息。
 
@@ -3331,7 +3404,7 @@ hccn_tool [-i %d] -link_stat -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -link_stat | 指定link历史状态属性。 |
 | -g | 获取属性。 |
 
@@ -3339,13 +3412,16 @@ hccn_tool [-i %d] -link_stat -g
 
 表2-84 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -link_stat -g
 
@@ -3381,11 +3457,11 @@ hccn_tool -i 0 -link_stat -g
 
 2.47 获取QP 和CQ 和MR 等资源使用统计信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -hw_stats -g
 
-命令功能
+功能说明
 
 获取系统内当前QP、CQ、MR等资源使用情况。
 
@@ -3393,7 +3469,7 @@ hccn_tool [-i %d] -hw_stats -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -hw_stats | 使用资源使用情况统计属性。 |
 | -g | 获取属性。 |
 
@@ -3401,13 +3477,16 @@ hccn_tool [-i %d] -hw_stats -g
 
 表2-86 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -hw_stats -g
 
@@ -3457,11 +3536,11 @@ hccn_tool -i 0 -hw_stats -g
 
 2.48 获取DCQCN 的status 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -dcqcn -g status
 
-命令功能
+功能说明
 
 获取DCQCN的使能状态信息和算法模式信息。
 
@@ -3469,7 +3548,7 @@ hccn_tool [-i %d] -dcqcn -g status
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -dcqcn | 指定dcqcn。 |
 | -g | 获取属性。 |
 | status | 使能状态。 |
@@ -3478,17 +3557,20 @@ hccn_tool [-i %d] -dcqcn -g status
 
 表2-88 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -dcqcn -g status
 
-获取Davinci0的DCQCN status信息。
+获取Davinci0的status信息。
 
 ```
 dcqcn enable status: enable
@@ -3510,11 +3592,11 @@ dcqcn enable alg mode: 0
 
 2.49 获取DCQCN 的cnp_dscp 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -dcqcn -g cnp_dscp
 
-命令功能
+功能说明
 
 获取DCQCN的cnp_dscp信息。
 
@@ -3522,7 +3604,7 @@ hccn_tool [-i %d] -dcqcn -g cnp_dscp
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -dcqcn | 指定dcqcn。 |
 | -g | 获取属性。 |
 | cnp_dscp | cnp的dscp报文优先级。合理范围：0~63。 |
@@ -3531,17 +3613,20 @@ hccn_tool [-i %d] -dcqcn -g cnp_dscp
 
 表2-90 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -dcqcn -g cnp_dscp
 
-获取Davinci0的DCQCN cnp_dscp信息。
+获取Davinci0的cnp_dscp信息。
 
 cnp_dscp : 20
 
@@ -3559,11 +3644,11 @@ cnp_dscp : 20
 
 2.50 获取DCQCN 的算法参数信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -dcqcn -g param [alg_mode %d]
 
-命令功能
+功能说明
 
 获取DCQCN的算法参数信息。
 
@@ -3571,7 +3656,7 @@ hccn_tool [-i %d] -dcqcn -g param [alg_mode %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -dcqcn | 指定dcqcn。 |
 | -g | 获取属性。 |
 | param | 参数信息。 |
@@ -3581,17 +3666,20 @@ hccn_tool [-i %d] -dcqcn -g param [alg_mode %d]
 
 表2-92 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -dcqcn -g param alg_mode 0
 
-获取Davinci0的DCQCN算法参数信息。
+获取Davinci0的算法参数信息。
 
 ```
 f              : 5
@@ -3633,11 +3721,11 @@ max_des_shift  : 7
 
 2.51 获取网口down 时刻DFX 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -down_data -g
 
-命令功能
+功能说明
 
 获取网口down时刻DFX信息。网口历史link down信息最多记录5次，对应[time 0]~[time 4]，[time 0]为最近一次网口down时刻DFX信息。仅有网口从up变为down 的操作后才会有down_data记录。
 
@@ -3645,7 +3733,7 @@ hccn_tool [-i %d] -down_data -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -down_data | 指定网口历史down状态属性。 |
 | -g | 获取属性。 |
 
@@ -3653,13 +3741,16 @@ hccn_tool [-i %d] -down_data -g
 
 表2-94 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -down_data -g
 
@@ -3690,12 +3781,12 @@ hccn_tool -i 0 -down_data -g
 | link down record | 网口down时刻DFX信息。 |
 | ber_cnt | 比特错误统计。 |
 | err_block_cnt | 错误块计数。 |
-| e_blk_cnt | 错误CODE(/E/) 统计。 |
+| e_blk_cnt | 错误CODE(/E/)统计。 |
 | dec_err_blk_cnt | 解码错误块统计。 |
 | test_err_cnt | 测试错误统计。 |
 | lane_bip_err_cnt | bip错误统计。 |
 | pcs_link | pcs层link状态。 |
-| mac_link | mac层link状态。 |
+| mac_link | MAC层link状态。 |
 | rf_lf | remote fault或local fault，即远端错误或本端错误。 |
 
 ---
@@ -3704,7 +3795,7 @@ hccn_tool -i 0 -down_data -g
 
 2.52 获取路由途径和各网关响应时间
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -3714,7 +3805,7 @@ hccn_tool [-i %d] -traceroute [reset] -g [-m %d] [-t %d] [-sport %d] [-w %d] [-d
 
 hccn_tool [-i %d] -traceroute [reset] -inet6 -g [-m %d] [-t %d] [-sport %d] [-w %d] [-dport %d] [-d %s]
 
-命令功能
+功能说明
 
 配置探测报文参数，获取路由途径和各网关响应时间。
 
@@ -3722,51 +3813,54 @@ hccn_tool [-i %d] -traceroute [reset] -inet6 -g [-m %d] [-t %d] [-sport %d] [-w 
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -traceroute | 指定traceroute属性。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -g | 查询属性。 |
 | -m（可选） | 探测报文的最大跳数。取值范围：1~255，默认为 30。 |
 | -t（可选） | • IPv4设置TOS优先级，取值范围：0~63，默认为0，数值越大优先级越高。; • IPv6设置流量控制值，取值范围：0~255，默认为0。 |
 | -sport（可选） | 设置源端口号。取值范围：0~65535，默认值为大于30000的随机值。 |
 | -w（可选） | 设置等待探测响应的时间。取值范围：1~60，单位：s，默认为3s。 |
 | -d | 目标主机IP。 |
-| reset（可选） | 终止device侧traceroute所有后台进程，当 traceroute测试异常时使用此指令结束device侧进程。 命令原型为：hccn_tool [-i %d] -traceroute reset |
+| reset（可选） | 终止device侧traceroute所有后台进程，当 traceroute测试异常时使用此指令结束device侧进程。 命令格式为：hccn_tool [-i %d] -traceroute reset |
 | -dport（可选） | 设置目的端口号。取值范围：0~65535，默认值为大于30000的随机值。 |
 
 使用指南
 
--  防止由于ICMP报文被丢弃出现traceroute指令停止相应的情况，IPv4的两条指令之间建议间隔3s执行。
+-  防止由于ICMP报文被丢弃出现traceroute指令停止响应的情况，IPv4的两条指令之间建议间隔3s执行。
 
 -  若强制中断host侧指令或执行指令时提示“Traceroute is running, please kill the running process and start a new one.”，则需执行hccn_tool [-i %d] -traceroute reset命令结束device侧进程，-i参数的值可根据实际情况替换为对应的设备ID。
 
 -  Traceroute指令结束后，建议使用reset指令结束device侧相关进程，防止进程持续运行影响NPU性能。
 
--  仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持IPv6命令。
 
 -  端口号设置为0时，系统会使用大于30000的随机值。
 
 表2-96 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv4使用样例
+-  ipv4使用示例
 
-hccn_tool -i 0 -traceroute -g -m 5 -t 8 -sport 40000 -w 4 -dport 30000 -d 172.16.0.2
+hccn_tool -i 0 -traceroute -g -m 5 -t 8 -sport 40000 -w 4 -dport 30000 -d 172.16.2.2
 
-执行如上命令获取Davinci0到172.16.0.2的路由途径信息，等待路由探测结束。
+执行如上命令获取Davinci0到172.16.2.2的路由途径信息，等待路由探测结束。
+
+– 执行成功返回如下回显信息。
 
 ```
-–
-执行成功返回如下回显信息。
-traceroute to 172.16.0.2 (172.16.0.2), 5 hops max, 46 byte packets
-1  172.16.0.2 (172.16.0.2)  0.139 ms  0.033 ms  0.023 ms
+traceroute to 172.16.2.2 (172.16.2.2), 5 hops max, 46 byte packets
+1  172.16.2.2 (172.16.2.2)  0.139 ms  0.033 ms  0.023 ms
 2  *  *  *
 ```
 
@@ -3774,7 +3868,7 @@ traceroute to 172.16.0.2 (172.16.0.2), 5 hops max, 46 byte packets
 
 hccn_tool [-i %d] -traceroute reset
 
--  ipv6使用样例
+-  ipv6使用示例
 
 hccn_tool -i 0 -traceroute -inet6 -g -m 255 -t 1 -sport 3000 -w 1 -dport
 30000 -d 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
@@ -3796,8 +3890,8 @@ hops max, 80 byte packets
 
 | 字段 | 说明 |
 | --- | --- |
-| 172.16.0.2 | 目标npu名称，默认为ip地址。 |
-| (172.16.0.2) | 目标npu的ip。 |
+| 172.16.2.2 | 目标NPU名称，默认为IP地址。 |
+| (172.16.2.2) | 目标NPU的IP。 |
 | hops max | 最大路由跳数。 |
 | 0.139 ms | 发送的UDP报文的响应时间。 |
 | packets | 发送的数据包大小。 |
@@ -3810,11 +3904,11 @@ hops max, 80 byte packets
 
 2.53 获取网口扩展统计信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -stat_extra -g
 
-命令功能
+功能说明
 
 获取网口扩展统计信息。
 
@@ -3822,7 +3916,7 @@ hccn_tool [-i %d] -stat_extra -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -stat_extra | 指定网口扩展统计信息。 |
 | -g | 获取属性。 |
 
@@ -3830,13 +3924,16 @@ hccn_tool [-i %d] -stat_extra -g
 
 表2-98 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -stat_extra -g
 
@@ -3883,11 +3980,11 @@ correcting_bit_rate    : 0
 
 2.54 获取光模块复位配置基础信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -xsfp_reset -g
 
-命令功能
+功能说明
 
 获取光模块复位配置基础信息。
 
@@ -3903,13 +4000,16 @@ hccn_tool [-i %d] -xsfp_reset -g
 
 表2-100 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
+| Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | N | N | N | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -xsfp_reset -g
 
@@ -3927,11 +4027,11 @@ The command is not supported on this product.
 
 2.55 获取ip rule 规则
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -ip_rule -g
 
-命令功能
+功能说明
 
 获取ip rule规则。
 
@@ -3939,7 +4039,7 @@ hccn_tool [-i %d] -ip_rule -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ip_rule | 指定ip rule。 |
 | -g | 获取属性。 |
 
@@ -3947,13 +4047,16 @@ hccn_tool [-i %d] -ip_rule -g
 
 表2-101 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -ip_rule -g
 
@@ -3981,11 +4084,11 @@ ip rule table:
 
 2.56 获取ip route 表项
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -ip_route -g [table %s]
 
-命令功能
+功能说明
 
 获取ip route表项。
 
@@ -3993,7 +4096,7 @@ hccn_tool [-i %d] -ip_route -g [table %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ip_route | 指定ip route。 |
 | -g | 获取属性。 |
 | table | 指定路由表的位置（0~255）。 |
@@ -4002,17 +4105,20 @@ hccn_tool [-i %d] -ip_route -g [table %s]
 
 表2-103 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -ip_route -g table 116
 
-获取Davinci0的ip route表项。
+获取Davinci0的ip route规则。
 
 ```
 ip route table:
@@ -4033,11 +4139,11 @@ ip route table:
 
 2.57 获取CDR 厂家、型号、固件版本号
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -scdr -g
 
-命令功能
+功能说明
 
 获取CDR厂家、型号、固件版本号。
 
@@ -4045,7 +4151,7 @@ hccn_tool [-i %d] -scdr -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -scdr | 指定scdr属性。 |
 | -g | 获取属性。 |
 
@@ -4053,13 +4159,16 @@ hccn_tool [-i %d] -scdr -g
 
 表2-105 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -scdr -g
 
@@ -4070,6 +4179,7 @@ CDR info:
 Manufacturer:  Huawei
 Chip Model  :  SD5901L
 Chip Version: x.x.x.x - x.x.x.x
+Reset Switch: not supported
 ```
 
 输出说明
@@ -4082,6 +4192,7 @@ Chip Version: x.x.x.x - x.x.x.x
 | Manufacturer | CDR芯片厂家。有“Huawei”和 “HUYANG024”两种芯片厂家。 |
 | Chip Model | CDR芯片型号。 |
 | Chip Version | CDR固件版本号。 |
+| Reset Switch | CDR复位自恢复开关状态，暂不支持。（该字段在 25.0.RC1.3版本新增。） |
 
 ---
 
@@ -4089,11 +4200,11 @@ Chip Version: x.x.x.x - x.x.x.x
 
 2.58 查询本地LLDP 接口
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -local_lldp -g
 
-命令功能
+功能说明
 
 查询本地LLDP信息。
 
@@ -4101,27 +4212,28 @@ hccn_tool [-i %d] -local_lldp -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -local_lldp | 指定local_lldp属性。 |
 | -g | 获取属性。 |
 
 使用指南
 
--  当网口Link状态为down时，不支持查询。
+-  当网口link状态为down时，不支持查询。
 
 -  当使用3.9 配置网口队列优先级与TC的映射命令或3.10 配置使能PFC优先级队列命令后，需等待网口自动从Link Down恢复为Link Up生效配置（建议等待5s以上），再使用该命令查询。
 
--  物理机映射容器场景（普通容器和特权容器）支持。
-
 表2-107 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -local_lldp -g
 
@@ -4135,7 +4247,7 @@ Port ID TLV
 Time to Live TLV
         120
 Port Description TLV
-        Interface   3 as eth5
+Interface   3 as eth5
 System Name TLV
         hw
 System Description TLV
@@ -4183,7 +4295,7 @@ End of LLDPDU TLV
 | Link Aggregation TLV | 标识接口是否支持链路聚合以及是否已启用链路聚合。 |
 | Aggregated Port ID | 聚合端口标识符。 |
 | Maximum Frame Size TLV | 标识接口支持的最大帧长度，取接口的最大传输单元MTU。 |
-| IEEE 8021QAZ ETS Configuration TLV | 标识接口是否支持以及是否启用IEEE 802.1QAZ ETS协议。 |
+| IEEE 8021QAZ ETS Configuration TLV | 标识接口是否支持以及是否启用IEEE 8021QAZ ETS协议。 |
 | Willing | 设备是否愿意接受和处理ETS配置。 |
 | CBS | 设备允许在规定时间间隔内发送的最大数据量。 |
 | MAX_TCS | 设备支持的最大流量类别数。 |
@@ -4203,11 +4315,11 @@ End of LLDPDU TLV
 
 2.59 获取FEC 错误直方统计信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -fec_err -g
 
-命令功能
+功能说明
 
 获取FEC错误直方统计信息。
 
@@ -4215,13 +4327,11 @@ hccn_tool [-i %d] -fec_err -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -fec_err | 指定FEC错误直方统计信息。 |
 | -g | 获取属性。 |
 
 使用指南
-
--  物理机映射容器场景（普通容器和特权容器）支持。
 
 -  该命令获取的FEC错误直方统计信息为当前命令执行到上一次命令执行时间间隔内的统计值，即每次读清。
 
@@ -4229,13 +4339,16 @@ hccn_tool [-i %d] -fec_err -g
 
 表2-109 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -fec_err -g
 
@@ -4282,11 +4395,11 @@ cw15_sym_err_cnt: 0
 
 2.60 获取降lane 开关与实际状态
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -auto_downgrade -g
 
-命令功能
+功能说明
 
 获取降lane开关与实际状态。
 
@@ -4294,23 +4407,24 @@ hccn_tool [-i %d] -auto_downgrade -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -auto_downgrade | 指定降lane属性。 |
 | -g | 获取属性。 |
 
 使用指南
 
-物理机映射容器场景（普通容器和特权容器）支持。
-
 表2-111 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -auto_downgrade -g
 
@@ -4340,11 +4454,11 @@ downgrade status : not downgrade
 
 2.61 获取PFC 反压持续累计时间以及检测计数
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -pfc_stat -g
 
-命令功能
+功能说明
 
 获取设备发送端/接收端每一个优先级队列暂停发送数据的持续累计时间以及PFC风暴检测watchdog的告警和差错计数。
 
@@ -4352,23 +4466,24 @@ hccn_tool [-i %d] -pfc_stat -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -pfc_stat | 指定pfc_stat，pfc统计信息。 |
 | -g | 获取属性。 |
 
 使用指南
 
-物理机映射容器场景（普通容器和特权容器）支持。
-
 表2-113 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -pfc_stat -g
 
@@ -4426,11 +4541,11 @@ tx_pfc7_duration_err_cnt: 0
 
 2.62 查询TC 统计信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tc_stat -g
 
-命令功能
+功能说明
 
 查询TC统计信息。
 
@@ -4438,25 +4553,26 @@ hccn_tool [-i %d] -tc_stat -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tc_stat | 指定tc_stat，TC统计信息。 |
 | -g | 获取属性。 |
 
 使用指南
 
--  物理机映射容器场景（普通容器和特权容器）支持。
-
--  执行重启、复位等操作，NPU已有的TC统计信息会清零。
+执行重启、复位等操作，NPU已有的TC统计信息会清零。
 
 表2-115 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -tc_stat -g
 
@@ -4497,11 +4613,11 @@ tc_rx_pkt_num[7]:0
 
 2.63 查询QP context 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -qp_info -g
 
-命令功能
+功能说明
 
 查询QP context信息。
 
@@ -4509,23 +4625,24 @@ hccn_tool [-i %d] -qp_info -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -qp_info | 指定QP信息。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -qp_info | 指定-qp_info。 |
 | -g | 获取属性。 |
 
 使用指南
 
-物理机映射容器场景（普通容器和特权容器）支持。
-
 表2-117 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -qp_info -g
 
@@ -4559,11 +4676,11 @@ total_qp_count: 1
 
 2.64 查询Hilink 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -hilink_info [-t %d]
 
-命令功能
+功能说明
 
 查询Hilink信息。
 
@@ -4571,23 +4688,24 @@ hccn_tool [-i %d] -hilink_info [-t %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -hilink_info | 指定hilink_info。 |
 | -t | type类型，用于指定稳态查询或闪断记录查询模式，取值0、1。; • 0：稳态查询，实时获取寄存器信息。; • 1：闪断记录查询，输出上一次闪断时的寄存器信息。 |
 
 使用指南
 
-物理机映射容器场景（普通容器和特权容器）支持。
-
 表2-119 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -hilink_info -t 0
 
@@ -4674,11 +4792,11 @@ dp coef read indx: 4
 
 2.65 查询BAD_THD 阈值
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -bad_thd -g
 
-命令功能
+功能说明
 
 获取BAD_THD阈值。
 
@@ -4686,23 +4804,24 @@ hccn_tool [-i %d] -bad_thd -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -bad_thd | 指定bad_thd信息。 |
 | -g | 获取属性。 |
 
 使用指南
 
-物理机映射容器场景（普通容器和特权容器）支持。
-
 表2-120 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -bad_thd -g
 
@@ -4724,11 +4843,11 @@ cw_bad_cnt_thd: 3
 
 2.66 查询PFC 风暴检测watchdog 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -pfc_storm -g
 
-命令功能
+功能说明
 
 查询PFC风暴watchdog的配置参数，包括工作模式、PFC自动关闭时间、风暴检测周期、告警门限、差错门限。
 
@@ -4736,23 +4855,24 @@ hccn_tool [-i %d] -pfc_storm -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -pfc_storm | 指定PFC风暴检测信息。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -pfc_storm | 指定pfc_storm。 |
 | -g | 获取属性。 |
 
 使用指南
 
-物理机映射容器场景（普通容器和特权容器）支持。
-
 表2-122 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -pfc_storm -g
 
@@ -4785,11 +4905,11 @@ err_threshold: 90%
 
 2.67 查询CA 证书信息
 
-命令原型
+命令格式
 
 hccn_tool -i %d -tlsca -showcert { alias %s | all }
 
-命令功能
+功能说明
 
 查询设备CA证书库中的CA证书信息。该特性在24.1.RC3.2及之后版本支持。
 
@@ -4797,7 +4917,7 @@ hccn_tool -i %d -tlsca -showcert { alias %s | all }
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tlsca | 指定CA证书库功能。 |
 | -showcert | 指定查询CA证书库中的CA证书信息。 |
 | alias | 指定查询CA证书库中别名对应的CA证书，长度为 1~63，可在大写字母、小写字母、数字、中划线、下划线格式中任选一种或几种或全部。 |
@@ -4807,13 +4927,16 @@ hccn_tool -i %d -tlsca -showcert { alias %s | all }
 
 表2-124 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组（非 root用户） | N root用户 |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 -  查询Davinci设备0的CA证书库中别名为2041_CA1的CA证书。
 
@@ -4883,11 +5006,11 @@ dev_id:0, alias:2099_CA2, info:
 
 2.68 查询CDR 寄存器信息
 
-命令原型
+命令格式
 
 hccn_tool -i %d -scdr -reg_read address %s [nums %s]
 
-命令功能
+功能说明
 
 查询CDR寄存器信息。该特性在24.1.RC3.3及之后版本支持。
 
@@ -4895,7 +5018,7 @@ hccn_tool -i %d -scdr -reg_read address %s [nums %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -scdr | 指定scdr属性。 |
 | -reg_read | 指定读取寄存器。 |
 | address | 寄存器地址，地址格式需为十六进制，以0x或0X 开头，取值范围为：0x02000000~0x02079FFF、 0x04000000~0x0400FFFF、 0x08000000~0x080FFFFF，该地址值需能被4整除。 |
@@ -4909,17 +5032,18 @@ hccn_tool -i %d -scdr -reg_read address %s [nums %s]
 
 -  执行该命令，若回显提示“The command is not supported on this product.”， 表示当前产品不支持使用该命令功能。
 
--  物理机映射容器场景（普通容器和特权容器）支持。
-
 表2-126 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -scdr -reg_read address 0x08090288 nums 17
 
@@ -4961,44 +5085,43 @@ The valid result of the reg read address from 0x8090288  to 0x80902c8  is as fol
 
 2.69 Dump 光模块寄存器信息到日志
 
-命令原型
+命令格式
 
 hccn_tool -i %d -optical -dump all
 
-命令功能
+功能说明
 
-Dump光模块的寄存器信息到日志。该特性在24.1.RC3.3及之后版本支持。
+Dump光模块的寄存器信息到日志。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -optical | 指定光模块属性。 |
 | -dump | 指定dump属性，读取光模块寄存器信息。 |
 | all | 获取光模块的所有寄存器信息，并打印到日志中。 |
 
 使用指南
 
--  若执行该命令时资源抢占失败，即回显中提示“I2c is busy. Please try again.”， 需继续执行几次方可成功。
-
 -  支持在光模块、铜缆、AOC线缆场景下Dump寄存器信息到日志。
+
+-  若执行该命令时资源抢占失败，即回显中提示“I2c is busy. Please try again.”， 需继续执行几次方可成功。
 
 -  执行该命令后提示“Cmd executed successfully!”，表示命令执行成功。需执行 msnpureport -f搜集NPU侧日志，会在当前路径下生成一个以时间命名的日志文件夹，在该日志文件夹的路径/slog/device-X/debug/device-X的NPU-IMP日志里查看目标寄存器信息。
 
--  物理机映射容器场景（普通容器和特权容器）支持、直通虚拟机容器场景（普通容器和特权容器）支持。
-
--  当使用2.31 获取光模块信息查询到的“xsfp identifier”字段回显为 “QSFP_DD”或“QSFP+ or later”时，支持Dump寄存器信息到日志。
-
 表2-128 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组（非 root用户） | N root用户 |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -optical -dump all
 
@@ -5012,11 +5135,323 @@ Cmd executed successfully!
 
 ---
 
+## 2.70 获取光模块指定page页的寄存器信息
+
+2.70 获取光模块指定page 页的寄存器信息
+
+命令格式
+
+hccn_tool -i %d -optical -dump page %x
+
+功能说明
+
+获取光模块指定page页的寄存器信息。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -dump | 指定dump属性，读取光模块寄存器信息。 |
+| page | 获取光模块指定page页的寄存器信息。page页取值：[0x0~0xFF]。 |
+
+使用指南
+
+-  支持在光模块、铜缆、AOC线缆场景下获取指定page页的寄存器信息。铜缆场景下，仅支持获取page 00h页寄存器信息。
+
+-  page 00h页包含Low Memory和High Memory，其他页仅有High Memory。
+
+表2-129 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+
+使用示例
+
+-  hccn_tool -i 0 -optical -dump page 0
+
+获取光模块指定page 00h页的寄存器信息。
+
+```
+Dump Optical Register: Page 00h
+Page 00h Low Memory : 0 - 127
+[128]: 63 85 00 01 00 32 32 23 00 00 42 68 07 d0 24 f0
+[144]: 68 00 46 00 00 00 9d 18 00 fa 77 2a 02 07 06 03
+[160]: 07 09 3d 57 0f 8f 80 44 44 00 00 00 00 00 00 00
+[176]: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[192]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[208]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[224]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[240]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 78
+Page 00h High Memory : 128 - 255
+[128]: 63 85 00 01 00 32 32 23 00 00 42 68 07 d0 24 f0
+[144]: 68 00 46 00 00 00 9d 18 00 fa 77 2a 02 07 06 03
+[160]: 07 09 3d 57 0f 8f 80 44 44 00 00 00 00 00 00 00
+[176]: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[192]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[208]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[224]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[240]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 78
+```
+
+-  hccn_tool -i 0 -optical -dump page 1
+
+获取光模块指定page页 01h的寄存器信息。
+
+```
+Dump Optical Register: Page 01h
+Page 01h : 128 - 255
+[128]: 63 85 00 01 00 32 32 23 00 00 42 68 07 d0 24 f0
+[144]: 68 00 46 00 00 00 9d 18 00 fa 77 2a 02 07 06 03
+[160]: 07 09 3d 57 0f 8f 80 44 44 00 00 00 00 00 00 00
+[176]: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[192]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[208]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[224]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[240]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 78
+```
+
+输出说明
+
+表2-130 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Dump Optical Register | 指定page页的寄存器信息。 |
+
+---
+
+## 2.71 获取光模块DFX配置信息
+
+2.71 获取光模块DFX 配置信息
+
+命令格式
+
+hccn_tool -i %d -optical -g dfx_cfg
+
+功能说明
+
+获取光模块DFX配置信息。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -g | 获取属性。 |
+| dfx_cfg | DFX配置信息。 |
+
+使用指南
+
+若执行该命令时资源抢占失败，即回显中提示“I2c is busy. Please try again.”，需继续执行几次方可成功。
+
+表2-131 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+
+使用示例
+
+hccn_tool -i 0 -optical -g dfx_cfg
+
+获取光模块DFX配置信息。
+
+```
+loopback status   : host side input loopback mode
+tx disable status : 0xff
+```
+
+输出说明
+
+表2-132 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| loopback status | 存在以下5种状态：; • no loopback mode：无环回模式。; • host side input loopback mode： host侧input环回。; • media side output loopback mode： media侧output环回。; • host side output loopback mode： host侧output环回。; • media side input loopback mode： media侧input环回。 |
+| tx disable status | 控制光模块信号发送开关。该值为8bit， 每bit表示光模块lane0~lane7开关光情况，1表示关光，0表示开光。 |
+
+---
+
+## 2.72 获取光模块V2信息
+
+2.72 获取光模块V2 信息
+
+命令格式
+
+hccn_tool -i %d -optical -g v2
+
+功能说明
+
+获取光模块V2的信息。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -g | 获取属性。 |
+| v2 | 指定版本号。 |
+
+使用指南
+
+执行光模块复位命令后，光模块会进行初始化，初始化过程中不支持获取光模块V2信息。
+
+表2-133 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+
+使用示例
+
+hccn_tool -i 0 -optical -g v2
+
+获取Davinci设备0的光模块V2信息。
+
+```
+======================================================================================
+======
+State-flag Diagnostic Monitoring:
+--------------------------------------------------------------------------------------------
+Items            Status
+--------------------------------------------------------------------------------------------
+TxFault Flag     Normal    | Normal    | Normal    | Normal
+RxLos Flag       Normal    | Normal    | Normal    | Normal
+TxLos Flag       Normal    | Normal    | Normal    | Normal
+TxLol Flag       Normal    | Normal    | Normal    | Normal
+RxLol Flag       Normal    | Normal    | Normal    | Normal
+High power enable reg: enabled
+--------------------------------------------------------------------------------------------
+======================================================================================
+======
+Digital Diagnostic Monitoring:
+--------------------------------------------------------------------------------------------
+Items                Value       HighAlarm   HighWarn    LowAlarm    LowWarn     Status
+Temperature(C)      54.00       80.00       70.00       -10.00      0.00        -
+Voltage(V)          3.24        3.63        3.46        2.97        3.13        -
+Bias lane0(mA)      7.93        15.00       12.00       0.00        0.00        -
+Bias lane1(mA)      7.93        15.00       12.00       0.00        0.00        -
+Bias lane2(mA)      7.93        15.00       12.00       0.00        0.00        -
+Bias lane3(mA)      7.93        15.00       12.00       0.00        0.00        -
+RxPower Lane0(dBm)  1.31        7.00        5.50        -11.40      -8.40       -
+RxPower Lane1(dBm)  1.64        7.00        5.50        -11.40      -8.40       -
+RxPower Lane2(dBm)  1.53        7.00        5.50        -11.40      -8.40       -
+RxPower Lane3(dBm)  1.27        7.00        5.50        -11.40      -8.40       -
+TxPower Lane0(dBm)  0.84        7.00        5.50        -8.50       -5.50       -
+TxPower Lane1(dBm)  0.91        7.00        5.50        -8.50       -5.50       -
+TxPower Lane2(dBm)  1.03        7.00        5.50        -8.50       -5.50       -
+TxPower Lane3(dBm)  1.14        7.00        5.50        -8.50       -5.50       -
+MediaSNR Lane0(dB)  24.09       -           -           -           -           -
+MediaSNR Lane1(dB)  23.68       -           -           -           -           -
+MediaSNR Lane2(dB)  23.30       -           -           -           -           -
+MediaSNR Lane3(dB)  23.88       -           -           -           -           -
+HostSNR Lane0(dB)   -           -           -           -           -           -
+HostSNR Lane1(dB)   -           -           -           -           -           -
+HostSNR Lane2(dB)   -           -           -           -           -           -
+HostSNR Lane3(dB)   -           -           -           -           -           -
+```
+
+输出说明
+
+表2-134 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| State-flag Diagnostic Monitoring | 光模块状态标志监测。 |
+| TxFault Flag | 光模块发送端错误标志位。 |
+| RxLos Flag | 光模块接收端光功率丢失的标志位。 |
+| TxLos Flag | 光模块发送端光功率丢失的标志位。 |
+| TxLol Flag | 光模块发送端信号失锁的标志位。 |
+| RxLol Flag | 光模块接收端信号失锁的标志位。 |
+| High power enable reg | 高功耗使能寄存器状态。 |
+| Digital Diagnostic Monitoring | 光模块数据监测。 |
+| Temperature(C) | 光模块温度。 |
+| Voltage(V) | 光模块电源电压。 |
+| Bias lane0(mA) | 偏置电流。 |
+| RxPower Lane0(dBm) | 光模块接收功率。 |
+| TxPower Lane0(dBm) | 光模块发送功能。 |
+| MediaSNR Lane0(dB) | media侧（光侧）信噪比。 |
+| HostSNR Lane0(dB) | host侧（电侧）信噪比。 |
+
+---
+
+## 2.73 查询网口DOWN告警滤抖时间
+
+2.73 查询网口DOWN 告警滤抖时间
+
+命令格式
+
+hccn_tool -i %d -link -g down_fault_time
+
+功能说明
+
+查询网口DOWN告警的滤抖时间。持续时间小于该值的网口DOWN事件会被视为正常的网口抖动被过滤，不会在npu-smi和BMC页面上产生告警，但2.46 获取网口link历史状态命令仍会记录所有网口状态变化。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -link | 指定网口link状态。 |
+| -g | 获取属性。 |
+| down_fault_time | 网口DOWN事件滤抖时间。 |
+
+使用指南
+
+表2-135 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+
+使用示例
+
+hccn_tool -i 0 -link -g down_fault_time
+
+获取Davinci设备0的网口DOWN滤抖时间。
+
+down_fault_time: 1s
+
+输出说明
+
+表2-136 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| down_fault_time | 网口DOWN告警的滤抖时间，持续时间小于该值的网口DOWN事件会被视为正常的网口抖动被过滤，不会在npu-smi和 BMC页面上产生告警。 |
+
+---
+
 ## 3.1 配置RoCE网卡IP地址和子网掩码
 
 3.1 配置RoCE 网卡IP 地址和子网掩码
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -5026,7 +5461,7 @@ hccn_tool [-i %d] -ip -s [address %s] [netmask %s]
 
 hccn_tool [-i %d] -ip -inet6 -s [ipv6_address %s] [prefix_length %d]
 
-命令功能
+功能说明
 
 配置RoCE网卡的IP地址、子网掩码。
 
@@ -5034,52 +5469,47 @@ hccn_tool [-i %d] -ip -inet6 -s [ipv6_address %s] [prefix_length %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ip | 指定IP属性。 |
 | -s | 设置属性。 |
 | address | IPv4地址。 |
 | netmask | IPv4子网掩码。 |
-| -inet6 | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
-| ipv6_address | IPv6地址。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
-| prefix_length | IPv6地址的前缀长度。取值范围：0~128。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
+| ipv6_address | IPv6地址。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
+| prefxi_length | IPv6地址的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 
 使用指南
 
--  192.168.1.X用于板内网络通信使用，不支持配置。
-
--  不建议配置广播地址和多播地址，否则会导致HCCN Tool roce_test打流不通。
-
--  Atlas 900 A3 SuperPoD 超节点同一个NPU的两个chip需配置成不同网段的IP。当同一个NPU的两个chip配置成同网段IP时，会导致HCCN Tool ping不通， roce_test打流不通。
-
--  配置IP时允许不同NPU配置为同一个IP，但此情况若连交换机，发送数据包会有异常。
-
--  IP地址格式为[192].[server_id].[2+local_id].[199-dev_id]时，用于超节点通信， 不建议配置。超节点通信可参见2.15 获取超节点下指定设备到目的设备的ping结果。
-
--  因IPv6协议中MTU的最小限制为1280字节，需在MTU值大于或等于1280时才能配置IPv6，否则会配置失败。
-
--  使用《Atlas A3 中心推理和训练硬件 npu-smi 命令参考》中的“查询超节点信息”章节获取“Server Index”值，当“Server Index”小于等于47时，192.x.x.x 网段IP用于板内vnic网络通信使用，不建议配置；当“Server Index”大于47时， 192.168.0.0/21网段IP用于板内vnic网络通信使用，不建议配置。
+-  对于超节点组网场景的产品（参考7.3 如何区分产品超节点组网场景和非超节点组网场景），子网IP 192.x.x.x用于板内vnic网络通信使用，不支持配置；对于非超节点组网场景的产品，子网IP 192.168.0.x~192.168.7.x用于板内vnic网络通信使用，不支持配置。
 
 -  可使用2.24 获取路由表查询已被Device侧OS使用的网段，已使用的网段不建议配置。
 
--  若配置指定NPU的IP为不同网段，需先使用5.7 删除ip route表项命令删除该NPU 已配置的全部ip route。
+-  不建议配置广播地址和多播地址，否则会导致HCCN Tool roce_test打流不通。
+
+-  因IPv6协议中MTU的最小限制为1280字节，需在MTU值大于或等于1280时才能配置IPv6，否则会配置失败。
+
+-  使用该命令配置指定NPU的IP时，系统会删除该NPU已配置的与新IP不同网段的 gateway、route和ip route。
 
 表3-1 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv4使用样例
+-  ipv4使用示例
 
 hccn_tool -i 0 -ip -s address 172.16.2.10 netmask 255.255.255.0
 
 Cmd executed successfully!
 
--  ipv6使用样例
+-  ipv6使用示例
 
 hccn_tool -i 0 -ip -inet6 -s ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 prefix_length 64
 
@@ -5091,7 +5521,7 @@ Cmd executed successfully!
 
 3.2 配置RoCE 网卡默认网关接口
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -5101,7 +5531,7 @@ hccn_tool [-i %d] -gateway -s [gateway %s]
 
 hccn_tool [-i %d] -gateway -inet6 -s [ipv6_gateway %s]
 
-命令功能
+功能说明
 
 设置RoCE网卡的默认网关。
 
@@ -5109,38 +5539,41 @@ hccn_tool [-i %d] -gateway -inet6 -s [ipv6_gateway %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -gateway | 指定网关属性。 |
 | -s | 设置属性。 |
 | gateway | 网关IPv4地址。 |
-| -inet6 | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
-| ipv6_gateway | 网关IPv6地址。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
+| ipv6_gateway | 网关IPv6地址。Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持该参数。 |
 
 使用指南
 
 -  设置的目标网关必须与当前Davinci设备IP在同一网段。
 
--  仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持IPv6命令。
 
--  对于Atlas 900 A3 SuperPoD 超节点，同一个NPU的两个chip需配置成不同的网关。
+-  对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器，同一个NPU的两个chip需配置成不同的网关。
 
 表3-2 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv4使用样例
+-  ipv4使用示例
 
 hccn_tool -i 0 -gateway -s gateway 172.16.2.1
 
 Cmd executed successfully!
 
--  ipv6使用样例
+-  ipv6使用示例
 
 hccn_tool -i 0 -gateway -inet6 -s ipv6_gateway 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxff
 
@@ -5152,7 +5585,7 @@ Cmd executed successfully!
 
 3.3 配置网络检测对象IP
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -5162,7 +5595,7 @@ hccn_tool [-i %d] -netdetect -s [address %s]
 
 hccn_tool [-i %d] -netdetect -inet6 -s [ipv6_address %s]
 
-命令功能
+功能说明
 
 配置网络检测对象IP。该功能主要用于检测网络状态，当多台服务器进行分布式训练时，可将检测对象IP配置为网段内的网关地址，服务器会定时检测和网关地址通信是否正常，从而实现检测服务器参数面网络状态是否正常的效果。该功能需配合2.13 获取网络健康状态使用。
 
@@ -5172,34 +5605,37 @@ IPv4和IPv6命令使用Device侧同一个后台进程进行网络检测，指定
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -netdetect | 指定网络检测对象IP属性。 |
 | -s | 设置属性。 |
 | address | IPv4地址。 |
-| -inet6 | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
-| ipv6_address | IPv6地址。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
+| ipv6_address | IPv6地址。Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持该参数。 |
 
 使用指南
 
-仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持IPv6命令。
 
 表3-3 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv4使用样例：
+-  ipv4使用示例：
 
 hccn_tool -i 0 -netdetect -s address 172.16.2.11
 
 Cmd executed successfully!
 
--  ipv6使用样例：
+-  ipv6使用示例：
 
 hccn_tool -i 0 -netdetect -inet6 -s ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
 
@@ -5211,11 +5647,11 @@ Cmd executed successfully!
 
 3.4 设置RoCE 网卡MAC 地址
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -mac -s [mac %s]
 
-命令功能
+功能说明
 
 设置RoCE网卡的MAC地址信息。
 
@@ -5223,7 +5659,7 @@ hccn_tool [-i %d] -mac -s [mac %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -mac | 指定MAC属性 |
 | -s | 设置属性 |
 | mac | MAC地址 |
@@ -5232,13 +5668,16 @@ hccn_tool [-i %d] -mac -s [mac %s]
 
 表3-4 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -mac -s mac xx:xx:xx:xx:xx:xx
 
@@ -5254,11 +5693,11 @@ xx:xx:xx:xx:xx:xx请替换为实际的MAC地址。
 
 3.5 配置恢复功能接口
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -cfg recovery
 
-命令功能
+功能说明
 
 恢复200GE网卡的配置功能，包含：IP地址、子网掩码、网关地址、网络检测IP地址等保存在配置文件中的功能。
 
@@ -5266,7 +5705,7 @@ hccn_tool [-i %d] -cfg recovery
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -cfg | 指定cfg属性。 |
 | recovery | 恢复属性。 |
 
@@ -5276,13 +5715,16 @@ hccn_tool [-i %d] -cfg recovery
 
 表3-5 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -cfg recovery
 
@@ -5294,11 +5736,11 @@ Cmd executed successfully!
 
 3.6 设置RoCE 网卡MTU
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -mtu -s [size %d]
 
-命令功能
+功能说明
 
 设置RoCE网卡MTU。
 
@@ -5306,10 +5748,10 @@ hccn_tool [-i %d] -mtu -s [size %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -mtu | 指定MTU属性。 |
 | -s | 设置属性。 |
-| size | MTU值。Atlas 900 A3 SuperPoD 超节点的MTU 取值范围：68~9702，Atlas 9000 A3 SuperPoD 集群算力系统MTU取值范围：68~4192。 |
+| size | MTU值。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的MTU取值范围： 68~9702，Atlas 9000 A3 SuperPoD 集群算力系统MTU取值范围：68~4192。 |
 
 使用指南
 
@@ -5321,13 +5763,16 @@ hccn_tool [-i %d] -mtu -s [size %d]
 
 表3-6 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -mtu -s size 4096
 
@@ -5339,20 +5784,20 @@ Cmd executed successfully!
 
 3.7 Shut down 网口
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -link -s down
 
-命令功能
+功能说明
 
 关闭网口。可配合3.1 配置RoCE网卡IP地址和子网掩码命令使网口状态为UP，或使用
-3.32 Link Up网口命令恢复网口状态为UP，使用2.8 查询网口Link状态命令查询网口状态。
+3.32 Link Up网口命令恢复网口状态为UP，使用2.8 查询网口link状态命令查询网口状态。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -link | 指定link属性。 |
 | -s | 设置属性。 |
 | down | shut down属性。 |
@@ -5367,17 +5812,22 @@ hccn_tool [-i %d] -link -s down
 
 -  使用该命令Shut down网口，拔插光模块后，使用2.31 获取光模块信息命令查询到的Tx Power和Rx Power字段值为0。使用3.32 Link Up网口命令恢复网口Up 后，查询到的Tx Power和Rx Power值在正常范围内。
 
+-  使用该命令Shut down网口，执行3.43 配置光模块低功耗命令配置低功耗，再执行3.42 配置光模块高功耗命令配置高功耗后，使用2.31 获取光模块信息命令查询到的Tx Power和Rx Power字段值为0。使用3.32 Link Up网口命令恢复网口Up 后，查询到的Tx Power和Rx Power值在正常范围内。
+
 -  使用该命令Shut down网口后，已配置的网关、ip route表项、路由表项会丢失， 可执行3.5 配置恢复功能接口、3.32 Link Up网口命令恢复丢失的网关、ip route 表项、路由表项。
 
 表3-7 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -link -s down
 
@@ -5393,11 +5843,11 @@ Cmd executed successfully!
 
 3.8 设置DSCP 与TC 的映射关系
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]
 
-命令功能
+功能说明
 
 设置DSCP与TC的映射关系。
 
@@ -5405,7 +5855,7 @@ hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -dscp_to_tc | 指定DSCP与TC的映射属性。 |
 | -s | 设置属性。 |
 | dscp | DSCP值。取值范围：0~63。 |
@@ -5415,13 +5865,16 @@ hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]
 
 表3-8 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -dscp_to_tc -s dscp 0 tc 0
 
@@ -5433,11 +5886,11 @@ Cmd executed successfully!
 
 3.9 配置网口队列优先级与TC 的映射
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -prio_tc -s [map %s]
 
-命令功能
+功能说明
 
 配置网口队列优先级与TC的映射。
 
@@ -5445,28 +5898,29 @@ hccn_tool [-i %d] -prio_tc -s [map %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -prio_tc | 指定网口队列优先级与TC的映射。 |
 | -s | 设置属性。 |
 | map | 优先级与TC的映射配置。共有8个优先级，每个优先级映射的TC序号的取值范围为0~3。 |
 
 使用指南
 
--  使用该命令配置网口队列优先级与TC的映射后，若执行对端类命令（例如2.6 查询LLDP接口、2.14 获取指定设备到目的地址的ping结果和2.40 RoCE带宽时延测
-
-试等），需使用3.8 设置DSCP与TC的映射关系（hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置参数tc值小于或等于当前hccn_tool [-i %d] -prio_tc -s [map %s]命令所使能的参数map任意值。
+-  使用该命令配置网口队列优先级与TC的映射后，若执行对端类命令（例如2.6 查询LLDP接口、2.14 获取指定设备到目的地址的ping结果和2.40 RoCE带宽时延测试等），需使用3.8 设置DSCP与TC的映射关系（hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置参数tc值小于或等于当前hccn_tool [-i %d] -prio_tc -s [map %s]命令所使能的参数map任意值。
 
 -  执行该命令会触发网口Link Down后恢复网口Link Up，生效配置。
 
 表3-9 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -prio_tc -s map 3,3,3,2,2,1,0,3
 
@@ -5478,11 +5932,11 @@ Cmd executed successfully!
 
 3.10 配置使能PFC 优先级队列
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -pfc -s [bitmap %s]
 
-命令功能
+功能说明
 
 配置使能PFC优先级队列。
 
@@ -5490,7 +5944,7 @@ hccn_tool [-i %d] -pfc -s [bitmap %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -pfc | 指定PFC优先级使能。 |
 | -s | 设置属性。 |
 | bitmap | PFC优先级队列使能配置，每个bit位对应一个优先级队列，共有8个优先级队列，对应位为1表示使能PFC，0表示不使能。最多同时配置使能4位PFC 优先级队列。 |
@@ -5503,13 +5957,16 @@ hccn_tool [-i %d] -pfc -s [bitmap %s]
 
 表3-10 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -pfc -s bitmap 0,0,0,0,1,0,0,0
 
@@ -5521,11 +5978,11 @@ Cmd executed successfully!
 
 3.11 配置网卡TC Buffer 和PFC 上水线
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tc_cfg -s [size %s] [waterline %s]
 
-命令功能
+功能说明
 
 配置网卡RX TC Buffer和PFC上水线，下水线值为PFC上水线值减去6144字节。配置的值会以128字节为单位取整。
 
@@ -5533,7 +5990,7 @@ hccn_tool [-i %d] -tc_cfg -s [size %s] [waterline %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -tc_cfg | 指定TC的配置。 |
 | -s | 设置属性。 |
 | size | 要配置的TC缓冲区大小，所有TC缓冲区总和不能超过 1797120。共有8个TC缓冲区，每一个TC缓冲区非0时值必须不小于6272。TC缓冲区取值范围： 0~1797120，单位：B。 |
@@ -5543,13 +6000,16 @@ hccn_tool [-i %d] -tc_cfg -s [size %s] [waterline %s]
 
 表3-11 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -tc_cfg -s size 816512,81792,81792,816384,0,0,0,0 waterline 774528,45952,45952,780672,0,0,0,0
 
@@ -5561,11 +6021,11 @@ Cmd executed successfully!
 
 3.12 设置免费ARP 报文发送周期
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -send_arp -s [period %d]
 
-命令功能
+功能说明
 
 设置免费ARP报文发送周期。
 
@@ -5573,7 +6033,7 @@ hccn_tool [-i %d] -send_arp -s [period %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -send_arp | 指定send_arp属性。 |
 | -s | 设置属性。 |
 | period | 发送周期，取值范围：1~3600，单位：s。若未配置ARP发送周期，默认为60s。 |
@@ -5582,13 +6042,16 @@ hccn_tool [-i %d] -send_arp -s [period %d]
 
 表3-12 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -send_arp -s period 120
 
@@ -5600,11 +6063,11 @@ Cmd executed successfully!
 
 3.13 设置免费ARP 报文发送功能
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -send_arp -s [enable %d]
 
-命令功能
+功能说明
 
 设置免费ARP报文发送功能。
 
@@ -5612,24 +6075,25 @@ hccn_tool [-i %d] -send_arp -s [enable %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -send_arp | 指定send_arp属性。 |
 | -s | 设置属性。 |
 | enable | 是否使能功能。取值：0或1。0表示禁用，1表示使能。默认值为0。 |
 
 使用指南
 
-使用该命令配置参数enable值为1，使能报文发送功能，若使用3.1 配置RoCE网卡IP地址和子网掩码修改指定NPU的IP，会导致报文发送功能不能正常使用。若需继续使用报文发送功能，需使用该命令重新配置参数enable值为1，即可正常使用报文发送功能。
-
 表3-13 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -send_arp -s enable 1
 
@@ -5641,43 +6105,67 @@ Cmd executed successfully!
 
 3.14 配置光模块环回
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -optical [-t %d]
 
-命令功能
+功能说明
 
-配置光模块环回。当设备具有光模块且光模块本身有环回能力时，该命令才能配置成功。
+配置光模块环回。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -optical | 指定光模块属性。 |
-| -t | type类型，用于指定光模块环回模式，取值0、 1、2。; • 0：解除回环。; • 1：设置电信号环回。; • 2：设置光信号环回。 |
+| -t | type类型，用于指定光模块环回模式，取值0、 1、2、3、4。; • 0：解除回环。; • 1：设置host侧电信号input环回。; • 2：设置media侧光信号output环回。; • 3：设置host侧电信号output环回。; • 4：设置media侧光信号input环回。 |
 
 使用指南
 
+-  铜缆条件下，不支持该命令功能。
+
+-  当设备具有光模块且光模块本身有环回能力时，该命令才能配置成功。
+
 -  光模块的环回能力由厂家自行决定，若该光模块不支持环回，命令会执行失败， 并告知用户该光模块不支持环回。
 
--  光模块环回模式设置完毕到网口UP的时间视光模块情况而定，软件无法保证。
+-  执行该命令配置光模块环回，当参数t取值1、2时，环回完毕后对端网口状态UP 或DOWN视光模块情况而定；当参数t取值3、4时，环回完毕后本端网口状态UP 或DOWN视光模块情况而定。
+
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器，两张NPU卡共用一个光模块，一方设置环回模式，另一方也同步被设置。
 
 -  执行命令后，若提示“Loopback can not be operated, because the xsfp has already been auto-downgraded. Please retry after disable the auto-downgrade switch.”，表示当前已触发降lane，不可配置环回。降lane状态下， 需使用3.34 配置降lane信息命令关闭降lane，再进行环回配置。
 
 -  若使用3.7 Shut down网口命令配置网口DOWN后，配置光模块环回（参数t取值 1、2时），无法使网口UP。
 
+-  光模块环回配置（参数t取值1、2、3、4）之间存在互斥，光模块同一时刻仅能配置一种环回模式，环回模式如图3-1。例如先设置host侧电信号input环回（参数t 取值1），再设置media侧光信号input环回（参数t取值4），会解除host侧电信号 input环回的配置，生效media侧光信号input环回的配置，使用2.71 获取光模块 DFX配置信息查询当前的环回状态为“media side input loopback mode”。
+
+-  执行该命令且二次确认后，若回显提示“Running...”，表示资源正在抢占或底层周转。
+
+图3-1 环回模式
+
 表3-14 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -optical -t 0
+
+```
+[WARNING]This optical module set mode will influence co-groups.
+[WARNING]Running this command may cause errors to other programs that are using the network port.
+Please ensure that all other programs are stopped before proceeding with this command.
+Are you sure you want to continue?(y/n)
+y
+Cmd executed successfully!
+```
 
 ---
 
@@ -5685,11 +6173,11 @@ hccn_tool -i 0 -optical -t 0
 
 3.15 设置RoCE 网卡限速
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -shaping -s [bw_limit %d]
 
-命令功能
+功能说明
 
 设置RoCE网卡限速功能。
 
@@ -5697,7 +6185,7 @@ hccn_tool [-i %d] -shaping -s [bw_limit %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -shaping | 指定限速属性 |
 | -s | 设置属性。 |
 | bw_limit | 带宽值，取值范围为10000~200000，单位： Mb/s。 |
@@ -5708,15 +6196,20 @@ hccn_tool [-i %d] -shaping -s [bw_limit %d]
 
 表3-15 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -shaping -s bw_limit 100000
+
+Cmd executed successfully!
 
 ---
 
@@ -5724,11 +6217,11 @@ hccn_tool -i 0 -shaping -s bw_limit 100000
 
 3.16 恢复所有RoCE 网卡配置功能
 
-命令原型
+命令格式
 
 hccn_tool -a -cfg recovery
 
-命令功能
+功能说明
 
 恢复所有RoCE网卡的保存在配置文件中的配置信息功能。
 
@@ -5746,13 +6239,16 @@ hccn_tool -a -cfg recovery
 
 表3-16 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -a -cfg recovery
 
@@ -5770,11 +6266,11 @@ Cmd executed successfully!
 
 3.17 配置FEC 模式
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -fec -s [encoding %s]
 
-命令功能
+功能说明
 
 配置FEC模式。
 
@@ -5791,13 +6287,16 @@ hccn_tool [-i %d] -fec -s [encoding %s]
 
 表3-17 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
+| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | N | N | N | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -fec -s encoding rs
 
@@ -5825,11 +6324,11 @@ This device does not support switching fec mode.
 
 - Host侧不支持配置超过2048字节的证书；Device侧不支持配置超过3072字节的证书。
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tls -s [path %s] [pri %s] [pub %s] [ca1 %s] [ca2 %s] ... [ca14 %s] [crl %s] [host]
 
-命令功能
+功能说明
 
 证书套件的替换。
 
@@ -5845,7 +6344,7 @@ hccn_tool [-i %d] -tls -s [path %s] [pri %s] [pub %s] [ca1 %s] [ca2 %s] ... [ca1
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -s | 设置属性。 |
 | path | 指定证书/私钥/吊销列表的存放路径（建议放在执行该命令的用户的家目录下，避免文件被非法用户篡改或删除），建议使用绝对路径。 |
@@ -5863,7 +6362,7 @@ hccn_tool [-i %d] -tls -s [path %s] [pri %s] [pub %s] [ca1 %s] [ca2 %s] ... [ca1
 
 -  文件大小：
 
-– 证书：最大2048个字节。
+– 证书：Device侧最大3072个字节，Host侧最大2048个字节。
 
 – 私钥：最大4096个字节。
 
@@ -5899,13 +6398,16 @@ hccn_tool [-i %d] -tls -s [path %s] [pri %s] [pub %s] [ca1 %s] [ca2 %s] ... [ca1
 
 表3-18 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | Y（Host侧证书） |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
+| Atlas 800T A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
 
-使用样例
+使用示例
 
 示例1:
 
@@ -5929,11 +6431,11 @@ Cmd executed successfully!
 
 3.19 使能或关闭TLS
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tls -s [enable %d] [host]
 
-命令功能
+功能说明
 
 使能或关闭TLS。设备出厂时预置的证书可能存在安全风险，建议用户使用3.18 替换证书套件命令替换成自己的数字证书。在用户启用预置的数字证书时，程序也会给出安全风险的提示。
 
@@ -5941,7 +6443,7 @@ hccn_tool [-i %d] -tls -s [enable %d] [host]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -s | 设置属性。 |
 | enable | 使能开关。0：关闭；1：使能。 |
@@ -5957,13 +6459,16 @@ hccn_tool [-i %d] -tls -s [enable %d] [host]
 
 表3-19 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | Y（Device侧、 Host侧证书） |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） |
+| Atlas 800T A3 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -tls -s enable 1
 
@@ -5971,17 +6476,19 @@ Cmd executed successfully!
 
 hccn_tool -i 0 -tls -s enable 1 host
 
+Cmd executed successfully!
+
 ---
 
 ## 3.20 配置TLS证书过期告警阈值
 
 3.20 配置TLS 证书过期告警阈值
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tls -s [alarm %d] [host]
 
-命令功能
+功能说明
 
 配置TLS证书过期告警阈值。
 
@@ -5993,7 +6500,7 @@ hccn_tool [-i %d] -tls -s [alarm %d] [host]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -s | 设置属性。 |
 | alarm | 证书有效期阈值（单位：天），范围：[7, 180]。 |
@@ -6011,13 +6518,16 @@ hccn_tool [-i %d] -tls -s [alarm %d] [host]
 
 表3-20 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | Y（Host侧证书） |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
+| Atlas 800T A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -tls -s alarm 60
 
@@ -6029,91 +6539,97 @@ Cmd executed successfully!
 
 ---
 
-## 3.21 配置RoCE的udp端口号
+## 3.21 配置RoCE的UDP端口号
 
-3.21 配置RoCE 的udp 端口号
+3.21 配置RoCE 的UDP 端口号
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -udp -s [port %d] [sip %s] [dip %s]
 
-命令功能
+功能说明
 
-配置RoCE的udp端口号。
+配置RoCE的UDP端口号。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -udp | 指定udp。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -udp | 指定UDP。 |
 | -s | 设置属性。 |
-| port | udp端口号。默认为4791，取值范围： 4097-65535。 |
-| sip（可选） | 源IP地址，用于配置基于IP对的RoCE udp端口号。 |
-| dip（可选） | 目的IP地址，用于配置基于IP对的RoCE udp端口号。 |
+| port | UDP端口号。默认为4791，取值范围： 4097-65535。 |
+| sip（可选） | 源IP地址，用于配置基于IP对的RoCE UDP端口号。 |
+| dip（可选） | 目的IP地址，用于配置基于IP对的RoCE UDP端口号。 |
 
 使用指南
 
--  基于IP对配置RoCE udp端口号仅在固定模式下生效。可通过2.44 获取RoCE的 udp端口号命令查询，若为“custom”，即为固定模式。
+-  基于IP对配置RoCE UDP端口号仅在固定模式下生效。可通过2.44 获取RoCE的 UDP端口号命令查询，若为“custom”，即为固定模式。
 
--  基于IP对配置RoCE udp端口号最多支持配置128个。
+-  基于IP对配置RoCE UDP端口号最多支持配置128个。
 
--  服务器节点重启和NPU热复位后基于IP对配置的RoCE udp端口号信息会丢失。
+-  服务器节点重启和NPU热复位后基于IP对配置的RoCE UDP端口号信息会丢失。
 
 表3-21 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -udp -s port 4791
 
 Cmd executed successfully!
 
-hccn_tool -i 0 -udp -s port 4567 sip 172.16.0.1 dip 172.16.0.2
+hccn_tool -i 0 -udp -s port 4567 sip 172.16.2.1 dip 172.16.2.2
 
 Cmd executed successfully!
 
 ---
 
-## 3.22 配置RoCE的udp端口号为自动模式
+## 3.22 配置RoCE的UDP端口号为自动模式
 
-3.22 配置RoCE 的udp 端口号为自动模式
+3.22 配置RoCE 的UDP 端口号为自动模式
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -udp -s auto
 
-命令功能
+功能说明
 
-配置RoCE的udp端口为自动模式。
+配置RoCE的UDP端口为自动模式。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -udp | 指定udp。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -udp | 指定UDP。 |
 | -s | 设置属性。 |
-| auto | udp端口为自动模式，会在4097~65535之间浮动。 |
+| auto | UDP端口为自动模式，会在4097~65535之间浮动。 |
 
 使用指南
 
-使用3.21 配置RoCE的udp端口号配置任意端口，即可将udp端口从自动模式恢复到固定模式。
+使用3.21 配置RoCE的UDP端口号配置任意端口，即可将UDP端口从自动模式恢复到固定模式。
 
 表3-22 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -udp -s auto
 
@@ -6125,11 +6641,11 @@ Cmd executed successfully!
 
 3.23 网口切速
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -generic -s [static_speed %d]
 
-命令功能
+功能说明
 
 网口切速功能，仅在铜缆条件下支持该命令功能。
 
@@ -6156,13 +6672,16 @@ hccn_tool [-i %d] -generic -s [static_speed %d]
 
 表3-23 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
+| Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | N | N | N | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -generic -s static_speed 100000
 
@@ -6174,11 +6693,11 @@ The command is not supported on this product.
 
 3.24 网口自适应切速
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -generic -s auto_adapt
 
-命令功能
+功能说明
 
 网口自适应切速功能，仅在非铜缆条件下支持该命令功能。
 
@@ -6203,13 +6722,16 @@ hccn_tool [-i %d] -generic -s auto_adapt
 
 表3-24 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
+| Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | N | N | N | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -generic -s auto_adapt
 
@@ -6221,7 +6743,7 @@ The command is not supported on this product.
 
 3.25 使用udhcpc 获取IP
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -6231,7 +6753,7 @@ hccn_tool [-i %d] -udhcpc -a [timeout %d] [quit]
 
 hccn_tool [-i %d] -udhcpc -inet6 -a [timeout %d] [quit]
 
-命令功能
+功能说明
 
 使用udhcpc命令从DHCP服务器获取IP地址、掩码和默认网关（IPv6命令不支持配置网关）并配置到对应网卡上。若使用quit参数，在获取IP等信息成功时将不会保留背景进程，不会自动续租。使用该命令后，后续配置IP、路由、网关、ARP表项、ip rule和ip route时，不支持持久化。
 
@@ -6239,16 +6761,16 @@ hccn_tool [-i %d] -udhcpc -inet6 -a [timeout %d] [quit]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -udhcpc | 使用udhcpc。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -a | 获取属性。 |
 | timeout | 超时时长，默认为3s，取值范围：1~300。 |
 | quit | 是否保留背景进程标志位。 默认为获取IP等信息成功后保留背景进程（不加 quit参数）。 |
 
 使用指南
 
--  仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持IPv6命令。
 
 -  使用该命令前，需连接到dhcp服务器。
 
@@ -6264,15 +6786,18 @@ hccn_tool [-i %d] -udhcpc -inet6 -a [timeout %d] [quit]
 
 表3-25 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv4使用样例：
+-  ipv4使用示例：
 
 hccn_tool -i 0 -udhcpc -a timeout 3 quit
 
@@ -6287,7 +6812,7 @@ udhcpc-script[16272]: adding router x.x.x.x
 udhcpc-script[16272]: regenerating /etc/resolv.conf
 ```
 
--  ipv6使用样例：
+-  ipv6使用示例：
 
 hccn_tool -i 0 -udhcpc -inet6 -a timeout 3 quit
 
@@ -6337,7 +6862,7 @@ udhcpc6-script[12668]: adding nameserver x:x:x:x:x:x:x:x
 
 3.26 使用udhcpc 释放IP
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -6347,7 +6872,7 @@ hccn_tool [-i %d] -udhcpc -r
 
 hccn_tool [-i %d] -udhcpc -inet6 -r
 
-命令功能
+功能说明
 
 通过udhcpc释放从dhcp服务器得到的IP地址。
 
@@ -6355,14 +6880,14 @@ hccn_tool [-i %d] -udhcpc -inet6 -r
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -udhcpc | 使用udhcpc。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -r | 释放属性。 |
 
 使用指南
 
--  仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持IPv6命令。
 
 -  当执行该命令成功，后续配置IP、路由、网关、ARP表项、ip rule和ip route时， 支持持久化。
 
@@ -6372,21 +6897,24 @@ hccn_tool [-i %d] -udhcpc -inet6 -r
 
 表3-28 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv4使用样例：
+-  ipv4使用示例：
 
 hccn_tool -i 0 -udhcpc -r
 
 device:0:release success!
 
--  ipv6使用样例：
+-  ipv6使用示例：
 
 hccn_tool -i 0 -udhcpc -inet6 -r
 
@@ -6399,7 +6927,7 @@ device:0:release success!
 | 字段 | 说明 |
 | --- | --- |
 | device | Davinci设备。 |
-| release success | 成功释放租到的IP地址。 |
+| release success | 成功释放获取到的IP地址。 |
 
 ---
 
@@ -6407,11 +6935,11 @@ device:0:release success!
 
 3.27 使能或关闭DCQCN
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -dcqcn -s [enable %d] [alg_mode %d]
 
-命令功能
+功能说明
 
 使能或关闭DCQCN。
 
@@ -6419,7 +6947,7 @@ hccn_tool [-i %d] -dcqcn -s [enable %d] [alg_mode %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -dcqcn | 指定dcqcn。 |
 | -s | 设置属性。 |
 | enable | 使能开关。取值0、1，默认值为0。 0：关闭；1：使能。 |
@@ -6429,13 +6957,16 @@ hccn_tool [-i %d] -dcqcn -s [enable %d] [alg_mode %d]
 
 表3-30 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -dcqcn -s enable 1 alg_mode 0
 
@@ -6447,11 +6978,11 @@ Cmd executed successfully!
 
 3.28 配置DCQCN 的cnp_dscp 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -dcqcn -s [cnp_dscp %d]
 
-命令功能
+功能说明
 
 配置DCQCN的cnp的dscp报文优先级信息。
 
@@ -6459,7 +6990,7 @@ hccn_tool [-i %d] -dcqcn -s [cnp_dscp %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -dcqcn | 指定dcqcn。 |
 | -s | 设置属性。 |
 | cnp_dscp | cnp的dscp报文优先级。取值范围：0~63，默认值为48。 |
@@ -6468,13 +6999,16 @@ hccn_tool [-i %d] -dcqcn -s [cnp_dscp %d]
 
 表3-31 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -dcqcn -s cnp_dscp 10
 
@@ -6486,13 +7020,13 @@ Cmd executed successfully!
 
 3.29 配置DCQCN 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -dcqcn -s [alg_mode %d] [f %d] [g_shift %d] [al %d] [tkp %d] [max_speed %d] [ai %d] [tmp %d] [alp %d] [cnp_time %d]
 
 [alp_shift %d] [max_des_shift %d]
 
-命令功能
+功能说明
 
 设置DCQCN信息。alg_mode 1默认不开启，首次配置算法模式1参数时，至少需配置 max_speed。
 
@@ -6504,7 +7038,7 @@ DCQCN具有记忆功能，可使用3.5 配置恢复功能接口恢复，可恢�
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -dcqcn | 指定dcqcn。 |
 | -s | 设置属性。 |
 | alg_mode | 算法模式。取值0、1，默认值为0。必选项且为配置参数第一项。 0：DCQCN；1：预留。 |
@@ -6524,13 +7058,16 @@ DCQCN具有记忆功能，可使用3.5 配置恢复功能接口恢复，可恢�
 
 表3-32 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -dcqcn -s alg_mode 0 f 5 g_shift 7 al 64 tkp 3 max_speed
 200000 ai 100 tmp 6 alp 32 cnp_time 10 alp_shift 10 max_des_shift 7
@@ -6543,11 +7080,11 @@ Cmd executed successfully!
 
 3.30 配置和查询CDR 相关信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -scdr [-t %s]
 
-命令功能
+功能说明
 
 配置和查询CDR相关信息。
 
@@ -6555,9 +7092,9 @@ hccn_tool [-i %d] -scdr [-t %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -scdr | 指定scdr属性。 |
-| -t | 指定命令类型，取值0、1、2、3、4、5。; • 0：停止配置建链; • 1：恢复配置建链; • 2：解除CDR回环; • 3：配置CDR回环; • 4：获取CDR寄存器信息; • 5：获取CDR SNR和历史SNR信息 |
+| -t | 指定命令类型，取值0、1、2、3、4、5、6、7。; • 0：停止配置建链; • 1：恢复配置建链; • 2：解除CDR环回; • 3：配置CDR环回; • 4：获取CDR寄存器信息; • 5：获取CDR SNR和历史SNR信息; • 6：使能CDR复位自恢复，暂不支持（该参数在 25.0.RC1.3版本新增）; • 7：去使能CDR复位自恢复，暂不支持（该参数在25.0.RC1.3版本新增） |
 
 使用指南
 
@@ -6573,33 +7110,41 @@ hccn_tool -i 0 -scdr -t 2
 
 hccn_tool -i 0 -scdr -t 1
 
--  当解除CDR环回或配置CDR环回（参数t取值2或3），若回显提示“Loopback can not be operated, because the xsfp has already been auto-downgraded. Please retry after disable the auto-downgrade switch.”，表示当前已触发降lane，不可配置环回。降lane状态下，需使用3.34 配置降lane信息命令关闭降lane，再进行环回配置。
+-  当解除CDR环回或配置CDR环回（参数t取值2或3），若回显提示“Loopback can not be operated, because the xsfp has already been auto-downgraded. Please retry after disable the auto-downgrade switch.”，表示当前已触发降lane，不
+
+可配置环回。降lane状态下，需使用3.34 配置降lane信息命令关闭降lane，再进行环回配置。
 
 -  配置CDR环回后不可进行NPU热复位操作，否则可能会导致网口Down。若需执行 NPU热复位操作，请先解除CDR环回。
 
 -  配置CDR环回需光模块在位，可使用2.31 获取光模块信息命令查看光模块在位情况。
 
--  当Atlas 900 A3 SuperPoD 超节点的CDR生产厂家为“HUYANG024”时，获取 CDR SNR和历史SNR信息命令hccn_tool -i d% -scdr -t 5不支持获取“Cdr His Host SNR Lane”和“Cdr His Media SNR Lane”信息。可使用2.57 获取CDR厂家、型号、固件版本号命令获取当前CDR厂家信息。
+-  当Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的CDR生产厂家为“HUYANG024”时，获取 CDR SNR和历史SNR信息命令hccn_tool -i d% -scdr -t 5不支持获取“Cdr His Host SNR Lane”和“Cdr His Media SNR Lane”信息。可使用2.57 获取CDR厂家、型号、固件版本号命令获取当前CDR厂家信息。
 
 -  若使用3.7 Shut down网口命令配置网口DOWN后，配置CDR环回（参数t取值3 时），无法使网口UP。
 
 表3-33 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
 表3-34 部署场景（当参数t 取值为5 时）
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -scdr -t 0
 
@@ -6657,10 +7202,10 @@ Cdr His Media SNR Lane4    : not supported
 
 | 字段 | 说明 |
 | --- | --- |
-| Cdr Host SNR Lane | Cdr Host侧（电侧）每个采样周期（1s）内的平均信噪比，回显中的无单位数值为非分贝值。 |
-| Cdr Media SNR Lane | Cdr Media侧（光侧）每个采样周期（1s）内的平均信噪比，回显中的无单位数值为非分贝值。 |
-| Cdr His Host SNR Lane | Cdr Host侧（电侧）每个采样周期（1s）内的最小信噪比，非分贝值。 |
-| Cdr His Media SNR Lane | Cdr Media侧（光侧）每个采样周期（1s）内的最小信噪比，非分贝值。 |
+| Cdr Host SNR Lane | CDR Host侧（电侧）每个采样周期（1s）内的平均信噪比，回显中的无单位数值为非分贝值。 |
+| Cdr Media SNR Lane | CDR Media侧（光侧）每个采样周期（1s）内的平均信噪比，回显中的无单位数值为非分贝值。 |
+| Cdr His Host SNR Lane | CDR Host侧（电侧）每个采样周期（1s）内的最小信噪比，非分贝值。 |
+| Cdr His Media SNR Lane | CDR Media侧（光侧）每个采样周期（1s）内的最小信噪比，非分贝值。 |
 
 ---
 
@@ -6668,11 +7213,11 @@ Cdr His Media SNR Lane4    : not supported
 
 3.31 配置光模块复位信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -xsfp_reset -s [max_times %d] [wait_times %d]
 
-命令功能
+功能说明
 
 配置光模块复位信息。
 
@@ -6684,19 +7229,24 @@ hccn_tool [-i %d] -xsfp_reset -s [max_times %d] [wait_times %d]
 | -xsfp_reset | 指定光模块复位自恢复。 |
 | -s | 设置属性。 |
 | max_times（可选） | 设置光模块最大复位自恢复次数。默认值为0，取值范围：0~30。值为0时禁止光模块复位自恢复， 非0时使能光模块复位自恢复。 |
-| wait_times（可选） | 设置光模块复位自恢复等待时间节拍。默认值为 7，取值范围：0~40。光模块复位自恢复最大等待时间为wait_times*1.5s。恢复等待时间设置低于默认值时，可能会导致网口复位时间变长。 |
+| wait_times（可选） | 设置光模块复位自恢复等待时间节拍。默认值为 7，取值范围：0~40。光模块复位自恢复最大等待时间为wait_times*1.5s。 |
 
 使用指南
 
+恢复等待时间设置低于默认值时，可能会导致网口复位时间变长。
+
 表3-36 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
+| Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | N | N | N | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -xsfp_reset -s max_times 10 wait_times 18
 
@@ -6708,11 +7258,11 @@ The command is not supported on this product.
 
 3.32 Link Up 网口
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -link -s up
 
-命令功能
+功能说明
 
 使网口状态为UP。
 
@@ -6720,24 +7270,25 @@ hccn_tool [-i %d] -link -s up
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -link | 指定link属性。 |
 | -s | 设置属性。 |
 | up | up属性。 |
 
 使用指南
 
-物理机映射容器场景（仅特权容器）支持。
-
 表3-37 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -link -s up
 
@@ -6749,11 +7300,11 @@ Cmd executed successfully!
 
 3.33 配置本端LLDP 信息中Port ID 类型
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -local_lldp -s [subtype %s]
 
-命令功能
+功能说明
 
 配置本端LLDP信息中Port ID类型。
 
@@ -6761,7 +7312,7 @@ hccn_tool [-i %d] -local_lldp -s [subtype %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -local_lldp | 指定local_lldp属性。 |
 | -s | 设置属性。 |
 | subtype | 本端LLDP信息的Port ID TLV类型配置，可配置 mac或ifname类型。 |
@@ -6770,19 +7321,20 @@ hccn_tool [-i %d] -local_lldp -s [subtype %s]
 
 -  命令执行成功后，可使用2.58 查询本地LLDP接口命令，在回显“Port ID TLV” 字段处可看到配置情况。
 
--  本地信息修改（如修改mac信息等）。
-
--  物理机映射容器场景（仅特权容器）支持。
+-  本地信息修改（如修改MAC信息等）。
 
 表3-38 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -local_lldp -s subtype ifname
 
@@ -6794,11 +7346,11 @@ Cmd executed successfully!
 
 3.34 配置降lane 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -auto_downgrade -s [enable %d] [filter_time %d]
 
-命令功能
+功能说明
 
 配置降lane信息。配置命令时，至少配置参数enable和filter_time中的其中一项。
 
@@ -6806,15 +7358,13 @@ hccn_tool [-i %d] -auto_downgrade -s [enable %d] [filter_time %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -auto_downgrade | 指定降lane属性。 |
 | -s | 设置属性。 |
-| enable（可选） | 使能开关。0：关闭；1：使能。对端设备需配置为同一使能状态。 |
+| enable（可选） | 开关状态。0：关闭；1：开启。本端与对端设备需配置为同一状态。未配置时，默认为关闭。; • 如果本端与对端设备状态不一致，可能导致一端降lane成功，另一端无法降lane的异常。; • 如果本端与对端设备均为开启状态，则要求通过2.60 获取降lane开关与实际状态命令查询两端光模块的ability支持能力，均为support状态。否则可能导致一端降lane成功，另一端无法降lane的异常。 |
 | filter_time（可选） | 滤抖时间。24.1.RC3.3及之后默认为7s，取值范围：3~8。检测到光模块接收端光功率丢失或信号失锁（仅在未降lane且网口为down状态时检测），且持续时间达到设置的滤抖时间后，会触发降lane。; • 对端设备需配置为同一滤抖时间，建议两端设备的滤抖时间都配置成7s。; • 配置的滤抖时间值较小，可以缩短网口down到通过触发降lane重新up的时间，反之则会延长。; • 若滤抖时间配置值过小，可能会在网络正常波动情况下触发降lane，影响网络状态稳定性。; • 若滤抖时间配置值过大，可能存在网口down到通过触发降lane重新up的时间超过RDMA重传时间的情况。 |
 
 使用指南
-
--  物理机映射容器场景（仅特权容器）支持。
 
 -  若已触发降lane，可通过以下任意一种措施进行降lane恢复：
 
@@ -6826,13 +7376,16 @@ hccn_tool [-i %d] -auto_downgrade -s [enable %d] [filter_time %d]
 
 表3-39 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组（非 root用户） | N root用户 |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -auto_downgrade -s enable 1 filter_time 7
 
@@ -6848,11 +7401,11 @@ Cmd executed successfully!
 
 3.35 配置BAD_THD 阈值
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -bad_thd -s [high_limit %d]
 
-命令功能
+功能说明
 
 配置BAD_THD阈值。
 
@@ -6860,14 +7413,12 @@ hccn_tool [-i %d] -bad_thd -s [high_limit %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -bad_thd | 指定bad_thd信息。 |
 | -s | 设置属性。 |
 | high_limit | 最大阈值，取值范围为：3~14，默认值为3。 IEEE Std 802.3-2022协议的第119.2.6.3条规定参数cw_bad_cnt_thd阈值为3，不建议修改；若修改则存在协议兼容性风险，可能会影响业务性能和稳定性。 |
 
 使用指南
-
--  物理机映射容器场景（仅特权容器）支持。
 
 -  执行该命令会触发网口Link Down后恢复网口Link Up，生效配置。
 
@@ -6877,13 +7428,16 @@ hccn_tool [-i %d] -bad_thd -s [high_limit %d]
 
 表3-40 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -bad_thd -s high_limit 6
 
@@ -6900,11 +7454,11 @@ Cmd executed successfully!
 
 3.36 配置风暴检测watchdog 信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -pfc_storm -s [mode %d] [close_time %d] [detect_period %d] [warn_thrd %d] [err_thrd %d]
 
-命令功能
+功能说明
 
 配置PFC风暴检测watchdog的信息。必须至少选配一个参数。
 
@@ -6912,10 +7466,10 @@ hccn_tool [-i %d] -pfc_storm -s [mode %d] [close_time %d] [detect_period %d] [wa
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -pfc_storm | 指定PFC风暴检测信息。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -pfc_storm | 指定pfc_storm信息。 |
 | -s | 设置属性。 |
-| mode（可选） | PFC风暴检测工作模式，取值0、1、2，默认值为 0。; • 0：关闭PFC风暴检测。; • 1：开启PFC风暴检测，仅统计告警和差错的计数，不关闭PFC。; • 2：开启PFC风暴检测，两次检测TX方向PFC反压累计时间差与检测间隔的比到达差错门限时，关闭PFC（仅关闭出现差错的PFC优先级队的TX方向的PFC使能，不可通过hccn_tool [-i %d] -pfc -g命令查询关闭情况）。 |
+| mode（可选） | PFC风暴检测工作模式，取值0、1、2，默认值为 0。; • 0：关闭PFC风暴检测。; • 1：开启PFC风暴检测，仅统计告警和差错的计数，不关闭PFC。; • 2：开启PFC风暴检测，两次检测TX方向PFC反压累计时间差与检测间隔的比到达差错门限时，关闭PFC（仅关闭出现差错的PFC优先级队列的TX方向的PFC使能，不可通过hccn_tool [-i %d] -pfc -g命令查询关闭情况）。 |
 | close_time（可选） | PFC使能关闭时间。在mode 2模式时，若某一队列反压累计时间百分比到达差错门限，该队列TX 方向的PFC使能被暂时关闭的时间。 取值范围：0~100，单位为100ms，默认值为1。 参数值配置时应满足：close_time ≤ detect_period。 |
 | detect_period（可选） | 风暴检测周期。取值范围：10~100，单位为 100ms，默认值为20。参数值配置时应满足： close_time ≤ detect_period。 |
 | warn_thrd（可选） | 告警门限，warn级别反压累计时间百分比。取值范围：40~80，单位%，默认值为50。参数值配置时应满足：warn_thrd < err_thrd。 |
@@ -6923,21 +7477,22 @@ hccn_tool [-i %d] -pfc_storm -s [mode %d] [close_time %d] [detect_period %d] [wa
 
 使用指南
 
--  物理机映射容器场景（仅特权容器）支持。
-
 -  当PFC反压累计时间差与检测间隔的比大于等于warn_thrd参数值且小于err_thrd 参数值时触发告警。
 
 -  当使用该命令修改detect_period、warn_thrd 、err_thrd中任意一个参数值后，回显信息会提示确认参数值修改；若设置的参数值与已配置的参数值相同则不会出现提示信息。
 
 表3-41 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -pfc_storm -s mode 1
 
@@ -6964,19 +7519,19 @@ Cmd executed successfully!
 
 3.37 配置导入CA 证书
 
-命令原型
+命令格式
 
 hccn_tool -i %d -tlsca -importcert alias %s path %s
 
-命令功能
+功能说明
 
-导入CA证书到设备CA证书库中，适用于建立不同类型设备及不同证书之间的安全通道。当多台设备上使用了不同类型的TLS证书并需要进行集合通信时，需要使用该功能进行CA证书库中不同CA证书的配置。该特性在24.1.RC3.2及之后版本支持。
+导入CA证书到设备CA证书库中，适用于建立不同类型设备及不同证书之间的安全通道。当多台设备上使用了不同类型的TLS证书并需要进行集合通信时，需要使用该功能进行CA证书库中不同CA证书的配置。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tlsca | 指定CA证书库功能。 |
 | -importcert | 指定将CA证书导入CA证书库功能。 |
 | alias | 指定CA证书库中CA证书别名，长度为1~63，可在大写字母、小写字母、数字、中划线、下划线格式中任选一种或几种或全部，例如2041_CA1。 |
@@ -6990,13 +7545,16 @@ hccn_tool -i %d -tlsca -importcert alias %s path %s
 
 表3-42 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | N |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | N | N | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | N | N | N |
 
-使用样例
+使用示例
 
 导入CA证书到Davinci设备0的CA证书库中。
 
@@ -7006,15 +7564,393 @@ Cmd executed successfully!
 
 ---
 
+## 3.38 配置光模块硬复位
+
+3.38 配置光模块硬复位
+
+命令格式
+
+hccn_tool -i %d -optical -s hard_reset
+
+功能说明
+
+硬复位光模块。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -s | 设置属性。 |
+| hard_reset | 光模块硬复位。 |
+
+使用指南
+
+表3-43 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
+| Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
+
+使用示例
+
+hccn_tool -i 0 -optical -s hard_reset The command is not supported on this product.
+
+---
+
+## 3.39 配置光模块软复位
+
+3.39 配置光模块软复位
+
+命令格式
+
+hccn_tool -i %d -optical -s soft_reset
+
+功能说明
+
+配置光模块软复位。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -s | 设置属性。 |
+| soft_reset | 光模块软复位。 |
+
+使用指南
+
+-  铜缆条件下，不支持该命令功能。
+
+-  该命令需用户二次确认后才能执行成功，执行该命令后会触发网口Link Down， 进行光模块软复位，需最多等待60s恢复网口Link Up。
+
+-  两张NPU卡共用一个光模块，一方配置光模块软复位，另一方也同步被配置。
+
+-  执行命令后，若提示“Can not operate, because the xsfp has already been auto-downgraded. Please retry after disable the auto-downgrade switch.”， 表示当前已触发降lane，不可配置光模块软复位。降lane状态下，需使用3.34 配置降lane信息命令关闭降lane，再进行光模块软复位配置。
+
+表3-44 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+
+使用示例
+
+```
+hccn_tool -i 0 -optical -s soft_reset
+[WARNING] This optical module set mode will influence co-groups.
+[WARNING]Running this command may cause errors to other programs that are using the network port.
+Please ensure that all other programs are stopped before proceeding with this command.
+Are you sure you want to continue?(y/n)
+y
+Cmd executed successfully!
+```
+
+---
+
+## 3.40 配置光模块关光
+
+3.40 配置光模块关光
+
+命令格式
+
+hccn_tool -i %d -optical -s tx_disable all
+
+功能说明
+
+光模块停止发送光信号。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -s | 设置属性。 |
+| tx_disable | 停止发送信号。 |
+| all | 指定所有lane。 |
+
+使用指南
+
+-  铜缆条件下，不支持该命令功能。
+
+-  该命令需用户二次确认后才能执行成功。
+
+-  两张NPU卡共用一个光模块，一方配置光模块关光，另一方也同步被配置。
+
+-  需和3.41 配置光模块开光命令间隔5s执行。
+
+-  执行命令后，若提示“Can not operate, because the xsfp has already been auto-downgraded. Please retry after disable the auto-downgrade switch.”， 表示当前已触发降lane，不可配置光模块关光。降lane状态下，需使用3.34 配置降lane信息命令关闭降lane，再进行光模块关光配置。
+
+-  执行命令后，若提示“The system is in optical module initializing, please try again later.”，表示当前光模块初始化未完成，不允许配置。
+
+表3-45 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+
+使用示例
+
+hccn_tool -i 0 -optical -s tx_disable all
+
+```
+[WARNING] This optical module set mode will influence co-groups.
+[WARNING]Running this command may cause errors to other programs that are using the network port.
+Please ensure that all other programs are stopped before proceeding with this command.
+Are you sure you want to continue?(y/n)
+y
+Cmd executed successfully!
+```
+
+---
+
+## 3.41 配置光模块开光
+
+3.41 配置光模块开光
+
+命令格式
+
+hccn_tool -i %d -optical -s tx_enable all
+
+功能说明
+
+光模块开始发送光信号。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -s | 设置属性。 |
+| tx_enable | 开始发送信号。 |
+| all | 指定所有lane。 |
+
+使用指南
+
+-  铜缆条件下，不支持该命令功能。
+
+-  该命令需用户二次确认后才能执行成功。
+
+-  两张NPU卡共用一个光模块，一方配置光模块开光，另一方也同步被配置。
+
+-  需和3.40 配置光模块关光命令间隔5s执行，执行该命令后，需最多等待60s，可以将3.40 配置光模块关光命令触发的网口DOWN恢复为UP。
+
+-  执行命令后，若提示“Can not operate, because the xsfp has already been auto-downgraded. Please retry after disable the auto-downgrade switch.”， 表示当前已触发降lane，不可配置光模块开光。降lane状态下，需使用3.34 配置降lane信息命令关闭降lane，再进行光模块开光配置。
+
+-  执行命令后，若提示“The system is in optical module initializing, please try again later.”，表示当前光模块初始化未完成，不允许配置。
+
+表3-46 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+
+使用示例
+
+hccn_tool -i 0 -optical -s tx_enable all
+
+```
+[WARNING] This optical module set mode will influence co-groups.
+Are you sure you want to continue?(y/n)
+y
+Cmd executed successfully!
+```
+
+---
+
+## 3.42 配置光模块高功耗
+
+3.42 配置光模块高功耗
+
+命令格式
+
+hccn_tool -i %d -optical -s high_power
+
+功能说明
+
+配置光模块高功耗。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -s | 设置属性。 |
+| high_power | 光模块高功耗。 |
+
+使用指南
+
+-  铜缆条件下，不支持该命令功能。
+
+-  该命令需用户二次确认后才能执行成功。
+
+-  两张NPU卡共用一个光模块，一方配置光模块高功耗，另一方也同步被配置。
+
+-  该命令执行后，需最多等待60s，可以将3.43 配置光模块低功耗命令触发的网口 DOWN恢复为UP。
+
+-  执行命令后，若提示“The system is in optical module initializing, please try again later.”，表示当前光模块初始化未完成，不允许配置。
+
+表3-47 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+
+使用示例
+
+hccn_tool -i 0 -optical -s high_power
+
+```
+[WARNING] This optical module set mode will influence co-groups.
+Are you sure you want to continue?(y/n)
+y
+Cmd executed successfully!
+```
+
+---
+
+## 3.43 配置光模块低功耗
+
+3.43 配置光模块低功耗
+
+命令格式
+
+hccn_tool -i %d -optical -s low_power
+
+功能说明
+
+配置光模块低功耗。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -optical | 指定光模块属性。 |
+| -s | 设置属性。 |
+| low_power | 光模块低功耗。 |
+
+使用指南
+
+-  铜缆条件下，不支持该命令功能。
+
+-  该命令需用户二次确认后才能执行成功。
+
+-  两张NPU卡共用一个光模块，一方配置光模块低功耗，另一方也同步被配置。
+
+-  执行命令后，若提示“Can not operate, because the xsfp has already been auto-downgraded. Please retry after disable the auto-downgrade switch.”， 表示当前已触发降lane，不可配置光模块低功耗。降lane状态下，需使用3.34 配置降lane信息命令关闭降lane，再进行光模块低功耗配置。
+
+-  执行命令后，若提示“The system is in optical module initializing, please try again later.”，表示当前光模块初始化未完成，不允许配置。
+
+-  执行该命令后，再执行3.42 配置光模块高功耗命令配置高功耗后，使用2.31 获取光模块信息命令查询到的部分字段值为0。
+
+表3-48 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+
+使用示例
+
+hccn_tool -i 0 -optical -s low_power
+
+```
+[WARNING] This optical module set mode will influence co-groups.
+[WARNING]Running this command may cause errors to other programs that are using the network port.
+Please ensure that all other programs are stopped before proceeding with this command.
+Are you sure you want to continue?(y/n)
+y
+Cmd executed successfully!
+```
+
+---
+
+## 3.44 配置网口DOWN滤抖时间
+
+3.44 配置网口DOWN 滤抖时间
+
+命令格式
+
+hccn_tool -i %d -link -s down_fault_time %d
+
+功能说明
+
+配置网口DOWN告警的滤抖时间，持续时间小于该值的网口DOWN事件会被视为正常的网口抖动被过滤，不会在npu-smi和BMC页面上产生告警，但2.46 获取网口link历史状态命令仍会记录所有网口状态变化。该命令支持配置持久化。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -link | 指定网口link状态。 |
+| -s | 设置属性。 |
+| down_fault_time | • 网口DOWN告警的滤抖时间，持续时间小于该值的网口DOWN事件会被视为正常的网口抖动被过滤，不会在npu-smi和BMC页面上产生告警。; • 单位为秒，范围：0~3。未配置时 down_fault_time默认为0，0表示任何网口 DOWN事件都会上报不会过滤。; • 建议配置down_fault_time为1s。 |
+
+使用指南
+
+表3-49 部署场景
+
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+
+使用示例
+
+hccn_tool -i 0 -link -s down_fault_time 1
+
+Cmd executed successfully!
+
+---
+
 ## 4.1 添加邻接表
 
 4.1 添加邻接表
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -neigh -inet6 -a [dev %s] [ipv6_address %s] [mac %s]
 
-命令功能
+功能说明
 
 添加邻接表表项。
 
@@ -7022,25 +7958,28 @@ hccn_tool [-i %d] -neigh -inet6 -a [dev %s] [ipv6_address %s] [mac %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -neigh | 指定邻接表属性。 |
 | -inet6 | 表示使用IPv6协议。 |
 | -a | 添加属性。 |
 | dev | 指定邻接表应用到的网络设备，如eth0。 |
 | ipv6_address | IPv6地址。 |
-| mac | 指定邻接表的mac地址。 |
+| mac | 指定邻接表的MAC地址。 |
 
 使用指南
 
 表4-1 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -neigh -inet6 -a dev eth0 ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 mac xx:xx:xx:xx:xx:xx
 
@@ -7058,11 +7997,11 @@ Cmd executed successfully!
 
 4.2 添加ARP 表项
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -arp -a [dev %s] [ip %s] [mac %s]
 
-命令功能
+功能说明
 
 添加ARP表项。
 
@@ -7070,24 +8009,27 @@ hccn_tool [-i %d] -arp -a [dev %s] [ip %s] [mac %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -arp | 指定ARP属性。 |
 | -a | 添加属性。 |
 | dev | 指定ARP表项应用到的网络设备，如eth0。 |
-| ip | 指定ARP表项的ip地址。 |
-| mac | 指定ARP表项的mac地址。 |
+| ip | 指定ARP表项的IP地址。 |
+| mac | 指定ARP表项的MAC地址。 |
 
 使用指南
 
 表4-2 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -arp -a dev eth0 ip 172.16.100.101 mac xx:xx:xx:xx:xx:xx
 
@@ -7103,7 +8045,7 @@ xx:xx:xx:xx:xx:xx请替换为实际的MAC地址。
 
 4.3 添加路由表项
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -7113,7 +8055,7 @@ hccn_tool [-i %d] -route -a [address %s] [netmask %s] [gateway %s]
 
 hccn_tool [-i %d] -route -inet6 -a [ipv6_address %s] [prefix_length %d] [next_address %s]
 
-命令功能
+功能说明
 
 添加路由表项。
 
@@ -7121,16 +8063,16 @@ hccn_tool [-i %d] -route -inet6 -a [ipv6_address %s] [prefix_length %d] [next_ad
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -route | 指定路由表属性。 |
-| -inet6 | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -a | 添加属性。 |
 | address | 目的网段。 |
 | netmask | 目的网段子网掩码。 |
 | gateway | IPv4协议的本端网关IP。 |
-| ipv6_address | 目的网段。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
-| prefix_length | 目的网段的前缀长度。取值范围：0~128。仅 Atlas 900 A3 SuperPoD 超节点支持该参数。 |
-| next_address | IPv6协议的本端网关IP。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| ipv6_address | 目的网段。Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持该参数。 |
+| prefix_length | 目的网段的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
+| next_address | IPv6协议的本端网关IP。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 
 使用指南
 
@@ -7140,27 +8082,30 @@ hccn_tool [-i %d] -route -inet6 -a [ipv6_address %s] [prefix_length %d] [next_ad
 
 -  命令中目的网段的主机号需为0。
 
--  仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持IPv6命令。
 
--  对于Atlas 900 A3 SuperPoD 超节点，一个NPU的一个chip添加路由表项后，该 NPU的另一个chip即同时添加了相同的路由表项。
+-  对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器，一个NPU的一个chip添加路由表项后，该 NPU的另一个chip即同时添加了相同的路由表项。
 
 表4-3 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组（非 root用户） | N root用户 |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv4使用样例：
+-  ipv4使用示例：
 
 hccn_tool -i 0 -route -a address 172.16.10.0 netmask 255.255.255.0 gateway 172.16.2.2
 
 Cmd executed successfully!
 
--  ipv6使用样例：
+-  ipv6使用示例：
 
 hccn_tool -i 0 -route -inet6 -a ipv6_address fexx:xxxx:: prefix_length 64 next_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx35
 
@@ -7172,11 +8117,11 @@ Cmd executed successfully!
 
 4.4 添加ip rule 规则
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -ip_rule -a [dir %s] [ip %s] [table %s]
 
-命令功能
+功能说明
 
 添加ip rule规则。
 
@@ -7184,24 +8129,27 @@ hccn_tool [-i %d] -ip_rule -a [dir %s] [ip %s] [table %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ip_rule | 指定ip rule。 |
 | -a | 添加属性。 |
 | dir | 指定规则应用的报文方向，如from、to。 |
-| ip | 指定规则应用的ip地址。 |
+| ip | 指定规则应用的IP地址。 |
 | table | 指定规则应用的路由表地址（0~255）。 |
 
 使用指南
 
 表4-4 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -ip_rule -a dir from ip 172.16.100.116 table 116
 
@@ -7213,11 +8161,11 @@ Cmd executed successfully!
 
 4.5 添加ip route 表项
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -ip_route -a [ip %s] [ip_mask %s] [via %s] [dev %s] [table %s]
 
-命令功能
+功能说明
 
 添加ip route表项。
 
@@ -7225,7 +8173,7 @@ hccn_tool [-i %d] -ip_route -a [ip %s] [ip_mask %s] [via %s] [dev %s] [table %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ip_route | 指定ip route。 |
 | -a | 添加属性。 |
 | ip | 指定路由表的目的网段。 |
@@ -7236,17 +8184,20 @@ hccn_tool [-i %d] -ip_route -a [ip %s] [ip_mask %s] [via %s] [dev %s] [table %s]
 
 使用指南
 
-同一个NPU的两个chip不支持添加参数table、参数ip相同的ip route表项，当一个NPU 的一个chip添加ip route表项后，该NPU的另一个chip即同时添加了相同的ip route表项。
+同一个NPU的两个chip不支持添加参数table、参数IP相同的ip route表项，当一个NPU 的一个chip添加ip route表项后，该NPU的另一个chip即同时添加了相同的ip route表项。
 
 表4-5 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -ip_route -a ip 172.16.100.0 ip_mask 24 via 172.16.100.116 dev eth0 table 116
 
@@ -7258,11 +8209,11 @@ Cmd executed successfully!
 
 5.1 删除邻接表
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -neigh -inet6 -d [dev %s] [ipv6_address %s]
 
-命令功能
+功能说明
 
 删除邻接表表项。
 
@@ -7270,7 +8221,7 @@ hccn_tool [-i %d] -neigh -inet6 -d [dev %s] [ipv6_address %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -neigh | 指定邻接表属性。 |
 | -inet6 | 表示使用IPv6协议。 |
 | -d | 删除属性。 |
@@ -7281,13 +8232,16 @@ hccn_tool [-i %d] -neigh -inet6 -d [dev %s] [ipv6_address %s]
 
 表5-1 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -neigh -inet6 -d dev eth0 ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
 
@@ -7299,11 +8253,11 @@ Cmd executed successfully!
 
 5.2 删除ARP 表项
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -arp -d [dev %s] [ip %s]
 
-命令功能
+功能说明
 
 删除ARP表项。
 
@@ -7311,23 +8265,26 @@ hccn_tool [-i %d] -arp -d [dev %s] [ip %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -arp | 指定ARP属性。 |
 | -d | 删除属性。 |
 | dev | 指定ARP表项应用到的网络设备，如eth0。 |
-| ip | 指定ARP表项的ip地址。 |
+| ip | 指定ARP表项的IP地址。 |
 
 使用指南
 
 表5-2 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -arp -d dev eth0 ip 172.16.100.101
 
@@ -7339,7 +8296,7 @@ Cmd executed successfully!
 
 5.3 删除路由表项
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -7349,7 +8306,7 @@ hccn_tool [-i %d] -route -d [address %s] [netmask %s]
 
 hccn_tool [-i %d] -route -inet6 -d [ipv6_address %s] [prefix_length %d]
 
-命令功能
+功能说明
 
 删除路由表项。
 
@@ -7357,40 +8314,45 @@ hccn_tool [-i %d] -route -inet6 -d [ipv6_address %s] [prefix_length %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -route | 指定路由表属性。 |
-| -inet6 | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -d | 删除属性。 |
 | address | 目的网段。 |
 | netmask | 目的网段子网掩码。 |
-| ipv6_address | 目的网段。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
-| prefix_length | 目的网段的前缀长度。取值范围：0~128。仅 Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| ipv6_address | 目的网段。Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持该参数。 |
+| prefix_length | 目的网段的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 
 使用指南
 
--  仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持IPv6命令。
 
--  对于Atlas 900 A3 SuperPoD 超节点，一个NPU的一个chip的路由表项被删除后，该NPU的另一个chip中的此路由表项也被删除。
+-  对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器，一个NPU的一个chip的路由表项被删除后，该NPU的另一个chip中的此路由表项也被删除。
 
 表5-3 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv6使用样例：
+-  ipv6使用示例：
 
 hccn_tool -i 0 -route -inet6 -d ipv6_address fexx:xxxx:: prefix_length 64
 
 Cmd executed successfully!
 
--  ipv4使用样例：
+-  ipv4使用示例：
 
 hccn_tool -i 0 -route -d address 172.16.10.0 netmask 255.255.255.0
+
+Cmd executed successfully!
 
 ---
 
@@ -7398,11 +8360,11 @@ hccn_tool -i 0 -route -d address 172.16.10.0 netmask 255.255.255.0
 
 5.4 删除TLS 证书信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tls -c [host]
 
-命令功能
+功能说明
 
 销毁TLS证书和私钥。
 
@@ -7410,7 +8372,7 @@ hccn_tool [-i %d] -tls -c [host]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tls | 指定tls相关命令。 |
 | -c | 清理证书、私钥信息。 |
 | host | 清理host侧的TLS证书信息的标志，命令不带 “host”时，清理Device侧的TLS证书信息。 |
@@ -7419,13 +8381,16 @@ hccn_tool [-i %d] -tls -c [host]
 
 表5-4 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y（Device侧、 Host侧证书） | Y（Host侧证书） | Y（Host侧证书） |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） |
+| Atlas 800T A3 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -tls -c
 
@@ -7433,44 +8398,49 @@ Cmd executed successfully!
 
 hccn_tool -i 0 -tls -c host
 
+Cmd executed successfully!
+
 ---
 
-## 5.5 删除基于IP对配置的RoCE udp端口号
+## 5.5 删除基于IP对配置的RoCE UDP端口号
 
-5.5 删除基于IP 对配置的RoCE udp 端口号
+5.5 删除基于IP 对配置的RoCE UDP 端口号
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -udp -d [port %d] [sip %s] [dip %s]
 
-命令功能
+功能说明
 
-删除基于IP对配置的RoCE udp端口号。
+删除基于IP对配置的RoCE UDP端口号。
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -udp | 指定udp。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -udp | 指定UDP。 |
 | -d | 删除属性。 |
-| port | 指定删除的udp端口号。默认为4791，取值范围： 4097-65535。 |
-| sip | 源IP地址，用于配置基于IP对的RoCE udp端口号。 |
-| dip | 目的IP地址，用于配置基于IP对的RoCE udp端口号。 |
+| port | 指定删除的UDP端口号。默认为4791，取值范围：4097-65535。 |
+| sip | 源IP地址，用于配置基于IP对的RoCE UDP端口号。 |
+| dip | 目的IP地址，用于配置基于IP对的RoCE UDP端口号。 |
 
 使用指南
 
 表5-5 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
-hccn_tool -i 0 -udp -d port 4567 sip 172.16.0.1 dip 172.16.0.2
+hccn_tool -i 0 -udp -d port 4567 sip 172.16.2.1 dip 172.16.2.2
 
 Cmd executed successfully!
 
@@ -7480,11 +8450,11 @@ Cmd executed successfully!
 
 5.6 删除ip rule 规则
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -ip_rule -d [dir %s] [ip %s]
 
-命令功能
+功能说明
 
 删除ip rule规则。
 
@@ -7492,25 +8462,30 @@ hccn_tool [-i %d] -ip_rule -d [dir %s] [ip %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ip_rule | 指定ip rule。 |
 | -d | 删除属性。 |
 | dir | 指定规则应用的报文方向，如from、to。 |
-| ip | 指定规则应用的ip地址。 |
+| ip | 指定规则应用的IP地址。 |
 
 使用指南
 
 表5-6 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -ip_rule -d dir from ip 172.16.100.116
+
+Cmd executed successfully!
 
 ---
 
@@ -7518,11 +8493,11 @@ hccn_tool -i 0 -ip_rule -d dir from ip 172.16.100.116
 
 5.7 删除ip route 表项
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -ip_route -d [ip %s] [ip_mask %s] [table %s]
 
-命令功能
+功能说明
 
 删除ip route表项。
 
@@ -7530,7 +8505,7 @@ hccn_tool [-i %d] -ip_route -d [ip %s] [ip_mask %s] [table %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -ip_route | 指定ip route。 |
 | -d | 删除属性。 |
 | ip | 指定路由表的目的网段。 |
@@ -7539,17 +8514,20 @@ hccn_tool [-i %d] -ip_route -d [ip %s] [ip_mask %s] [table %s]
 
 使用指南
 
-对于Atlas 900 A3 SuperPoD 超节点，一个NPU的一个chip的ip route表项被删除后， 该NPU的另一个chip中的此ip route表项也被删除。
+对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器，一个NPU的一个chip的ip route表项被删除后，该 NPU的另一个chip中的此ip route表项也被删除。
 
 表5-7 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -ip_route -d ip 172.16.100.0 ip_mask 24 table 116
 
@@ -7561,11 +8539,11 @@ Cmd executed successfully!
 
 5.8 删除CA 证书
 
-命令原型
+命令格式
 
 hccn_tool -i %d -tlsca -deletecert { alias %s | all }
 
-命令功能
+功能说明
 
 删除设备CA证书库中的CA证书。该特性在24.1.RC3.2及之后版本支持。
 
@@ -7573,7 +8551,7 @@ hccn_tool -i %d -tlsca -deletecert { alias %s | all }
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tlsca | 指定CA证书库功能。 |
 | -deletecert | 删除CA证书库中的CA证书。 |
 | alias | 指定删除CA证书库中该别名对应的CA证书，长度为1~63，可在大写字母、小写字母、数字、中划线、下划线格式中任选一种或几种或全部。 |
@@ -7583,21 +8561,24 @@ hccn_tool -i %d -tlsca -deletecert { alias %s | all }
 
 表5-8 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | N |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | N | N | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | N | N | N |
 
-使用样例
+使用示例
 
--  删除Davinci设备0的的CA证书库中别名为2041_CA1的CA证书。
+-  删除Davinci设备0的CA证书库中别名为2041_CA1的CA证书。
 
 hccn_tool -i 0 -tlsca -deletecert alias 2041_CA1
 
 Cmd executed successfully!
 
--  删除Davinci设备0的的CA证书库中的所有CA证书。
+-  删除Davinci设备0的CA证书库中的所有CA证书。
 
 hccn_tool -i 0 -tlsca -deletecert all
 
@@ -7609,7 +8590,7 @@ Cmd executed successfully!
 
 6.1 清除路由表
 
-命令原型
+命令格式
 
 -  ipv4命令如下：
 
@@ -7619,7 +8600,7 @@ hccn_tool [-i %d] -route -c
 
 hccn_tool [-i %d] -route -inet6 -c
 
-命令功能
+功能说明
 
 清除指定Device网口的静态路由。
 
@@ -7627,32 +8608,35 @@ hccn_tool [-i %d] -route -inet6 -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -route | 指定路由表属性。 |
-| -inet6（可选） | 表示使用IPv6协议。仅Atlas 900 A3 SuperPoD 超节点支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器支持该参数。 |
 | -c | 清除属性。 |
 
 使用指南
 
-仅Atlas 900 A3 SuperPoD 超节点支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、 A200T A3 Box8 超节点服务器支持IPv6命令。
 
 表6-1 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
--  ipv6使用样例：
+-  ipv6使用示例：
 
 hccn_tool -i 0 -route -inet6 -c
 
 Cmd executed successfully!
 
--  ipv4使用样例
+-  ipv4使用示例
 
 hccn_tool -i 0 -route -c
 
@@ -7664,11 +8648,11 @@ Cmd executed successfully!
 
 6.2 清零网卡报文统计信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -stat -c
 
-命令功能
+功能说明
 
 清零网卡报文统计信息。
 
@@ -7676,7 +8660,7 @@ hccn_tool [-i %d] -stat -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -stat | 指定统计属性。 |
 | -c | 清除属性。 |
 
@@ -7684,13 +8668,16 @@ hccn_tool [-i %d] -stat -c
 
 表6-2 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -stat -c
 
@@ -7702,11 +8689,11 @@ Cmd executed successfully!
 
 6.3 清零网口link 历史状态信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -link_stat -c
 
-命令功能
+功能说明
 
 清零网口link历史状态信息。
 
@@ -7714,7 +8701,7 @@ hccn_tool [-i %d] -link_stat -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -link_stat | 指定link历史状态属性。 |
 | -c | 清除属性。 |
 
@@ -7722,13 +8709,16 @@ hccn_tool [-i %d] -link_stat -c
 
 表6-3 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -link_stat -c
 
@@ -7736,37 +8726,40 @@ Cmd executed successfully!
 
 ---
 
-## 6.4 清除基于IP对配置的RoCE udp端口号
+## 6.4 清除基于IP对配置的RoCE UDP端口号
 
-6.4 清除基于IP 对配置的RoCE udp 端口号
+6.4 清除基于IP 对配置的RoCE UDP 端口号
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -udp -c
 
-命令功能
+功能说明
 
-清除基于IP对配置的RoCE udp端口号
+清除基于IP对配置的RoCE UDP端口号
 
 参数说明
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
-| -udp | 指定udp。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -udp | 指定UDP。 |
 | -c | 清除属性。 |
 
 使用指南
 
 表6-4 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -udp -c
 
@@ -7778,11 +8771,11 @@ Cmd executed successfully!
 
 6.5 清零网口扩展统计信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -stat_extra -c
 
-命令功能
+功能说明
 
 清零网口扩展统计信息。
 
@@ -7790,7 +8783,7 @@ hccn_tool [-i %d] -stat_extra -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -stat_extra | 指定网口扩展统计信息。 |
 | -c | 清除属性。 |
 
@@ -7798,13 +8791,16 @@ hccn_tool [-i %d] -stat_extra -c
 
 表6-5 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -stat_extra -c
 
@@ -7816,11 +8812,11 @@ Cmd executed successfully!
 
 6.6 清零PFC 反压持续累计时间以及检测计数
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -pfc_stat -c
 
-命令功能
+功能说明
 
 清零设备发送端/接收端每一个优先级队列暂停发送数据的持续累计时间，以及PFC风暴检测watchdog的告警和差错计数。
 
@@ -7828,23 +8824,24 @@ hccn_tool [-i %d] -pfc_stat -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
 | -pfc_stat | 指定pfc_stat。 |
 | -c | 清零属性。 |
 
 使用指南
 
-物理机映射容器场景（仅特权容器）支持。
-
 表6-6 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -pfc_stat -c
 
@@ -7856,11 +8853,11 @@ Cmd executed successfully!
 
 6.7 清零TC 统计信息
 
-命令原型
+命令格式
 
 hccn_tool [-i %d] -tc_stat -c
 
-命令功能
+功能说明
 
 清零TC统计信息。
 
@@ -7868,23 +8865,24 @@ hccn_tool [-i %d] -tc_stat -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点的取值范围：0~15。 |
+| -i | 指定Davinci设备，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 超节点、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
 | -tc_stat | 指定tc_stat。 |
 | -c | 清零属性。 |
 
 使用指南
 
-物理机映射容器场景（仅特权容器）支持。
-
 表6-7 部署场景
 
-| 硬件型号/场景 | 物理机场景 | 物理机场景 | 直通虚拟机场景 |
-| --- | --- | --- | --- |
-|  | root用户 | 运行用户组（非 root用户） | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y |
+| 硬件型号/场景 | 物理机场景 | 物理机场景 | 物理机映射容器特权容器场景 | 物理机映射容器普通容器场景 | 直通虚拟机场景 | 直通虚拟机容器特权容器场景 | 直通虚拟机容器普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
 
-使用样例
+使用示例
 
 hccn_tool -i 0 -tc_stat -c
 
@@ -7938,42 +8936,9 @@ hccn_tool [-i %d] -link_stat -g
 
 ---
 
-## A 缩略语
+## 7.2 RoCE带宽测试结果说明
 
-A 缩略语
-
-| RoCE | Remote Direct Memory Access over Converged Ethernet |
-| --- | --- |
-| MAC | Media Access Control |
-| LLDP | Link Layer Discovery Protocol |
-| MTU | Maximum Transfer Unit |
-| DSCP | Differentiated Services Code Point |
-| TC | Traffic Class |
-| PFC | Priority-based Flow Control |
-| ARP | Address Resolution Protocol |
-| PCI | Peripheral Component Interconnect |
-| QPC | Queue Pair Context |
-| AEQC | Asynchronous Event Queue Context |
-| CEQC | Completion Event Queue Context |
-| CQC | Completion Queue Context |
-| MPT | Memory Protection Table |
-| FEC | Forward Error Correction |
-| PCS | Physical Coding Sublayer |
-| TLS | Transport Layer Security |
-| UDP | User Datagram Protocol |
-| IMP | Instant Message Platform |
-| QP | Queue Pair |
-| CQ | Completion Queue |
-| MR | Memory Region |
-| DCQCN | Data Center Quantized Congestion Notification |
-| DFX | Design For X |
-| CDR | Clock Data Recovery |
-
----
-
-## B RoCE带宽测试结果说明
-
-B RoCE 带宽测试结果说明
+7.2 RoCE 带宽测试结果说明
 
 RoCE带宽测试结果是Payload传输速率（单位：MB/s）。由于完整的RoCE报文包含报文头、校验字段、帧间隙、前导码等开销，计算有效带宽利用率时需将这些开销纳入计算。
 
@@ -7997,7 +8962,7 @@ RoCE带宽测试结果是Payload传输速率（单位：MB/s）。由于完整�
 
 计算示例
 
-以msg包大小为65536Byte（RoCE带宽测试默认值）的ib_write_bw测试为例，数据会按照MTU（默认4096Byte）切分成多个报文传输。主要传输的报文类型为RDMA write middle，其完整以太网帧结构为：IFG(12Byte) + Preamble(8Byte) + ETH header(14Byte)+ IP header(20Byte)+ UDP header(8Byte+ IB-BTH(12Byte)+ Payload(4096Byte)+ ICRC(4Byte) + FCS(4Byte)。
+以msg包大小为65536Byte（RoCE带宽测试默认值）的ib_write_bw测试为例，数据会按照MTU（默认4096Byte）切分成多个报文传输。主要传输的报文类型为RDMA write middle，其完整以太网帧结构为：IFG(12Byte) + Preamble(8Byte) + ETH header(14Byte)+ IP header(20Byte)+ UDP header(8Byte)+ IB-BTH(12Byte)+ Payload(4096Byte)+ ICRC(4Byte) + FCS(4Byte)。
 
 其中，Payload为4096Byte，其它部分总开销为82Byte。
 
@@ -8007,4 +8972,55 @@ RoCE带宽测试结果是Payload传输速率（单位：MB/s）。由于完整�
 
 说明
 
-不同报文位置（First/Middle/Last）、不同操作类型（Write/Read/Send）以及不同网络类型 （IPv4/IPv6）的RoCE报文头域结构不同，导致导致开销字节长度存在差异。上述计算仅适用于 IPv4环境下的Write Middle报文场景。
+不同报文位置（First/Middle/Last）、不同操作类型（Write/Read/Send）以及不同网络类型 （IPv4/IPv6）的RoCE报文头域结构不同，导致开销字节长度存在差异。上述计算仅适用于IPv4 环境下的Write Middle报文场景。
+
+---
+
+## 7.3 如何区分产品超节点组网场景和非超节点组网场景
+
+7.3 如何区分产品超节点组网场景和非超节点组网场景
+
+本文档中涉及的超节点组网场景主要指多台同款Atlas A3 中心推理和训练硬件产品设备通过HCCS总线网络平面互连组成的超节点集群。
+
+使用《Atlas A3 中心推理和训练硬件 npu-smi 命令参考》中的“查询指定芯片超节点信息”章节获取“Server Index”值，当“Server Index”小于等于47时，即对应超节点组网场景；当“Server Index”大于47时，即对应非超节点组网场景。
+
+---
+
+## A 缩略语
+
+A 缩略语
+
+| 缩略语 | 英文全称 | 中文全称 |
+| --- | --- | --- |
+| AEQC | Asynchronous Event Queue Context | 异步事件队列上下文 |
+| ARP | Address Resolution Protocol | 地址解析协议 |
+| CDR | Clock Data Recovery | 时钟数据恢复 |
+| CEQC | Completion Event Queue Context | 完成事件队列上下文 |
+| CQ | Completion Queue | 完成队列 |
+| CQC | Completion Queue Context | CQ上下文 |
+| CRL | Certificate Revocation List | 证书吊销列表 |
+| DCQCN | Data Center Quantized Congestion Notification | 数据中心拥塞控制通告算法 |
+| DFX | Design For X | 面向X的设计 |
+| DSCP | Differentiated Services Code Point | 区分服务编码点 |
+| ECN | Explicit Congestion Notification | 显式拥塞通知 |
+| ETS | Enhanced Transmission Selection | 增强传输选择 |
+| FEC | Forward Error Correction | 前向纠错编码 |
+| IMP | Integrated Management Processor | 集成管理处理器 |
+| LLDP | Link Layer Discovery Protocol | 链路层发现协议 |
+| MAC | Media Access Control | 媒体接入控制 |
+| MPT | Memory Protection Table | 内存分区表 |
+| MR | Memory Region | 内存区域 |
+| MTU | Maximum Transfer Unit | 最大传输单元 |
+| NSLB | Network Scale Load Balancing | 网络服务负载均衡 |
+| PCI | Peripheral Component Interconnect | 外围组件互连 |
+| PCS | Physical Coding Sublayer | 物理编码子层 |
+| PFC | Priority-based Flow Control | 基于优先级的流量控制 |
+| PSN | Packet Sequence Numbers | 包序列号 |
+| QoS | Quality of Service | 服务质量 |
+| QP | Queue Pair | 队列对 |
+| QPC | Queue Pair Context | QP上下文 |
+| RA | Router Advertisement | 路由器通告 |
+| RoCE | Remote Direct Memory Access over Converged Ethernet | 基于融合以太的远程内存直接访问协议 |
+| TC | Traffic Class | 流量类别 |
+| TLS | Transport Layer Security | 传输层安全协议 |
+| UDP | User Datagram Protocol | 用户数据报协议 |

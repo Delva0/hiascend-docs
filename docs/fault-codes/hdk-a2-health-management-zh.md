@@ -1,4 +1,4 @@
-# HDK 24.1.0 Atlas A2 Health Management Fault Definitions (ZH)
+# HDK 25.0.RC1 Atlas A2 Health Management Fault Definitions (ZH)
 
 ## 如何获取EventID
 
@@ -9,143 +9,2878 @@
 
 ## 故障描述表
 
-| EventID | 故障事件名称 | 所属一级模块 | 所属二级模块 | 被检测对象 | 故障级别 | 通知类型 | 故障解释/可能原因 | 故障影响 | 故障自处理模式 | 故障处理建议(产品) | 检测使能条件 | 故障检测机制 | 检测周期 | 检测防抖机制 | 检测恢复机制 | 恢复时长 | 恢复防抖机制 | 故障字符串描述信息 | 日志路径 | 故障关键日志信息 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0x8C2FA001 | 系统内存超限 | 基础软件 | OS | OS_Linux/0x617 | 次要 | 故障事件 | 系统内存超限，分配系统内存空间给OS和基础进程使用，ProcMgr监控系统内存余量，系统free小于16M时上报故障； 通常是软件问题。 | 若内存持续占用，基础进程或OS可能无法正常提供服务 | 1.上报故障事件到设备管理（SMP模式下，故障会上报给所有的DeviceID） 2.记录错误日志 | 业务面： step1. 建议主动保存checkpoint文件； step2. 可选择继续训练，或复位NPU，重新执行AI任务； 运维面： step3. 建议客户排查业务内存空间，调整业务内存占用度。 | 正常运行 | ProcMgr定时检测系统内存余量，系统内存free小于16M时，上报故障事件给故障管理 | 60s | 连续型达到1次 | ProcMgr定时检测系统内存余量，系统内存free大于32M时，上报故障恢复 | 60s | 离散型达内存大于32M | node type=OS_Linux, sensor type=General Software, event state=memory over limit | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C2FA001] \|\| Event id=0x8C2FA001 |
-| 0x80C98000 | AICORE指令数据校验失败 | 芯片硬件 | AIC | AIC/0x64 | 次要 | 故障事件 | 1. icache数据与GM校验不一致。可能原因包括： 1）icache 数据跳变。 2）GM 数据被改写。 可能是软件或硬件问题。 | 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 建议使用ascend-dmi工具执行AIC压测，根据结果确认是否需要更换硬件，否则使用msaicerr工具排查软件问题，无法解决联系华为工程师。 | 正常运行 | 算子异常时，TS检测到错误时上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIC核成功后，上报故障恢复 | N/A | N/A | node type=AIC, sensor type=RAS State, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80C98000] \|\| Event id=0x80C98000 |
-| 0x80F78C02 | RTSQ资源挂死异常 | 芯片硬件 | HWTS/STARS | HWTS/0x7B | 重要 | 故障事件 | RTSQ检测失败，检测到RTSQ资源挂死异常； 可能是软件或硬件问题。 | RUNTIME软件的RTSQ停止响应，对应任务卡住 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 当检测到RTSQ卡在特定状态时，Driver上报事件给故障管理 | 3s | 连续型达到3次 | 不主动恢复 | N/A | N/A | node type=HWTS/Stars-TS, sensor type=Check Sensor, event state=RTSQ_check_fail; | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F78C02] \|\| Event id=0x80F78C02 |
-| 0x80F78C03 | ACSQ资源挂死异常 | 芯片硬件 | HWTS/STARS | HWTS/0x7B | 重要 | 故障事件 | ACSQ检测失败，检测到ACSQ资源挂死异常； 可能是软件或硬件问题。 | RUNTIME软件的ACSQ停止响应，对应任务卡住 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 当检测到ACSQ卡在特定状态时，Driver上报事件给故障管理 | 3s | 连续型达到3次 | 不主动恢复 | N/A | N/A | node type=HWTS/Stars-TS, sensor type=Check Sensor, event state=ACSQ_check_fail; | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F78C03] \|\| Event id=0x80F78C03 |
-| 0x80F78C04 | PCIE DMA通道资源挂死异常 | 芯片硬件 | HWTS/STARS | HWTS/0x7B | 重要 | 故障事件 | PCIE DMA检测失败，检测到PCIE DMA通道资源挂死异常； 可能是软件或硬件问题。 | RUNTIME软件的PCIE DMA通道停止响应，对应任务卡住 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 当检测到PCIE DMA通道卡在特定状态时，Driver上报事件给故障管理 | 3s | 连续型达到3次 | 不主动恢复 | N/A | N/A | node type=HWTS/Stars-TS, sensor type=Check Sensor, event state=PCIE_DMA_check_fail; | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F78C04] \|\| Event id=0x80F78C04 |
-| 0x8C464E00 | resource_mgr心跳检测异常 | 基础软件 | 进程 | resource_mgr/0x623 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，影响对应的算力切分功能，包括算力切分的常驻管理进程拉起和退出等。 | 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。 | 正常运行 | 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=resource_mgr, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C464E00] \|\| Event id=0x8C464E00 |
-| 0x812E4E00 | TSFW心跳检测异常 | 平台软件 | TS | TSFW/0x97 | 重要 | 故障事件 | 子图调度系统异常； 可能是软件或硬件问题，大多是软件问题。 | 导致子图调度子系统不可用 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | TSFW心跳检测MCU子系统，连续10次异常则上报故障事件给故障管理 | 500ms | 连续型达到10次 | TSFW心跳检测MCU子系统，连续1次成功 | 500ms | N/A | node type=TSFW, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x812E4E00] \|\| Event id=0x812E4E00 |
-| 0x81498004 | DVPP AA 配置错误 | 芯片硬件 | DVPP_AA | DVPPSUB_AA/0xA4 | 重要 | 故障事件 | DVPP AA 配置错误； 可能是软件或硬件问题，大多是软件问题。 | 可能出现系统停止响应或者数据被非法改写 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DVPP subsys aa, sensor type=RAS State, event state=config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81498004] \|\| Event id=0x81498004 |
-| 0x814D8006 | DVPP SMMU 单bit ecc错误 | 芯片硬件 | DVPP_SMMU | DVPPSUB_SMMU/0xA6 | 提示 | 故障事件 | DVPP SMMU 单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DVPP subsys smmu, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x814D8006] \|\| Event id=0x814D8006 |
-| 0x80E18005 | HBMC Ca Parity错误 | 芯片硬件 | HBMC | HBM/0x70 | 重要 | 故障事件 | HBMC Ca Parity错误； 通常是硬件问题。 | 返回错误数据，可能导致业务失败、软件停止响应 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBM, sensor type=RAS State, event state=parity error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E18005] \|\| Event id=0x80E18005 |
-| 0x40F84E00 | 跨板心跳检测异常 | 芯片硬件 | OS | BaseService/0x7C | 紧急 | 故障事件 | 1.设备侧系统软件停止响应 2.PCIe底层通道异常； 可能是软件或硬件问题。 | 昇腾AI处理器异常 | 触发Host通过PCIe的Bar空间，读取故障的故障内存，导出故障信息。 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | Host通过PCIe的Bar空间检测Device，连续若干次异常则上报故障给设备管理。 | 6000ms | 连续型达到4次 | 不主动恢复 | N/A | N/A | node type=BaseService, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/messages(欧拉arm)或 /var/log/syslog(ubuntu+x86)记录实际异常原因及异常时间戳。 | event_id: [0x40F84E00] \|\| Event id=0x40F84E00 |
-| 0x80A18005 | TaishanCore Parity错误 | 芯片硬件 | CPU core | CPU core/0x50 | 次要 | 故障事件 | CPU core片内SRAM parity错误； 通常是硬件问题。 | 1.Taishan L1-I Data是1 parity bit per 16 bits data，但parity是没有纠错功能的，Parity error是会invalidate对应cacheline，并在下次强制从L2取值；软件不感知，影响性能 2.多比特错有可能parity校验不出，此时则会导致不可预期错误，硬件无法处理，可能引起跑飞、停止响应等 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理，通过心跳检测告警进行处理； 运维面： 无需处理，通过心跳检测告警进行处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=CPU core, sensor type=RAS State, event state=parity error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80A18005] \|\| Event id=0x80A18005 |
-| 0x80A18006 | TaishanCore单bit ECC错误 | 芯片硬件 | CPU core | CPU core/0x50 | 提示 | 通知事件 | CPU core片内SRAM单bit ECC错误超门限（已纠错）； 通常是硬件问题。 | 偶尔出现无影响，持续出现影响性能，可能会引起多bit失效 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复，芯片单Bit ECC纠错 | N/A | N/A | node type=CPU core, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80A18006] \|\| Event id=0x80A18006 |
-| 0x80A18008 | TaishanCore多bit ECC错误 | 芯片硬件 | CPU core | CPU core/0x50 | 重要 | 故障事件 | CPU core片内SRAM多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=CPU core, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80A18008] \|\| Event id=0x80A18008 |
-| 0x80A38003 | L3D内部软件配置错误 | 芯片硬件 | L3D | L3D/0x51 | 提示 | 故障事件 | L3D软件配置错误（如访问越界、非法访问）； 可能是软件或硬件问题，大多是软件问题。 | 无法做出正确响应，Taishan域功能异常或终止 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=L3D, sensor type=RAS State, event state=internal config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80A38003] \|\| Event id=0x80A38003 |
-| 0x80A38006 | L3D单bit ECC错误 | 芯片硬件 | L3D | L3D/0x51 | 提示 | 通知事件 | L3D片内SRAM单bit ECC错误； 通常是硬件问题。 | 偶尔出现无影响，持续出现影响性能，可能会引起多bit失效 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复，芯片单Bit ECC纠错 | N/A | N/A | node type=L3D, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80A38006] \|\| Event id=0x80A38006 |
-| 0x80A58003 | L3T内部软件配置错误 | 芯片硬件 | L3T | L3T/0x52 | 提示 | 故障事件 | L3T软件配置错误（如访问越界、非法访问）； 可能是软件或硬件问题，大多是软件问题。 | 无法正常译码路由，Taishan域功能异常或终止 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=L3T, sensor type=RAS State, event state=internal config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80A58003] \|\| Event id=0x80A58003 |
-| 0x80A58006 | L3T单bit ECC错误 | 芯片硬件 | L3T | L3T/0x52 | 提示 | 通知事件 | L3T片内SRAM单bit ECC错误； 通常是硬件问题。 | 偶尔出现无影响，持续出现影响性能，可能会引起多bit失效 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复，芯片单Bit ECC纠错 | N/A | N/A | node type=L3T, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80A58006] \|\| Event id=0x80A58006 |
-| 0x80A58008 | L3T多bit ECC错误 | 芯片硬件 | L3T | L3T/0x52 | 重要 | 故障事件 | L3T片内SRAM多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=L3T, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80A58008] \|\| Event id=0x80A58008 |
-| 0x80B98000 | PCIE模块异常 | 芯片硬件 | PCIE | PCIE/0x5C | 重要 | 故障事件 | 对端发生异常，或者链路误码太多，流控异常； 可能是软件或硬件错误。 | PCIE的AP/DMA/DL功能异常 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PCIE, sensor type=RAS State, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80B98000] \|\| Event id=0x80B98000 |
-| 0x80B98008 | PCIE多bit ECC错误 | 芯片硬件 | PCIE | PCIE/0x5C | 重要 | 故障事件 | PCIE片内SRAM多bit ECC错误； 通常是硬件问题。 | 数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PCIE, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80B98008] \|\| Event id=0x80B98008 |
-| 0x80BB8008 | ROCE多bit ECC错误 | 芯片硬件 | ROCE | RoCE/0x5D | 重要 | 故障事件 | ROCE多bit ECC错误； 通常是硬件问题。 | 数据错误或可能出现一致性错误，断链，可能会导致模块停止响应 | 1.上报故障事件到设备管理 2.记录错误日志 3.优先ROCE Global复位 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | ROCE Global复位后，上报故障恢复 | 500ms | 连续型达到1次 | node type=RoCE, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80BB8008] \|\| Event id=0x80BB8008 |
-| 0x80BB8009 | ROCE总线访问异常 | 芯片硬件 | ROCE | RoCE/0x5D | 重要 | 故障事件 | ROCE AXI总线访问异常，包括读写总线错误、软件分配的地址错误或内部逻辑出错、系统总线相关模块出现ECC错误等； 可能是软件或硬件问题。 | 模块出现问题，或者总线出现问题 | 1.上报故障事件到设备管理 2.记录错误日志 3.优先ROCE Global复位 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | ROCE Global复位后，上报故障恢复 | 500ms | 连续型达到1次 | node type=RoCE, sensor type=RAS State, event state=bus error, probably caused by software | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80BB8009] \|\| Event id=0x80BB8009 |
-| 0x80BD8000 | NIC模块异常 | 芯片硬件 | NIC | NIC/0x5E | 重要 | 故障事件 | NIC模块SSU异常； 可能是软件或硬件问题。 | 可能存在错包，性能不准，网口停止响应 | 1.上报故障事件到设备管理 2.记录错误日志 3.NIC Global或单模块复位 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | NIC Global或单模块复位后，上报故障恢复 | 500ms | 连续型达到1次 | node type=NIC, sensor type=RAS State, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80BD8000] \|\| Event id=0x80BD8000 |
-| 0x80BD8008 | NIC多bit ECC错误 | 芯片硬件 | NIC | NIC/0x5E | 重要 | 故障事件 | NIC的SSU各MEMORY多bit ECC错误； 通常是硬件问题。 | 报文内容出错或丢失 | 1.上报故障事件到设备管理 2.记录错误日志 3.NIC Global复位 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | NIC Global复位后，上报故障恢复 | 500ms | 连续型达到1次 | node type=NIC, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80BD8008] \|\| Event id=0x80BD8008 |
-| 0x80C78008 | TS多bit ECC错误 | 芯片硬件 | TS | TS/0x63 | 重要 | 故障事件 | Doorbell内部SRAM多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=TS, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80C78008] \|\| Event id=0x80C78008 |
-| 0x80C98002 | AIC检测到外部输入错误 | 芯片硬件 | AIC | AIC/0x64 | 次要 | 故障事件 | APP输入错误； 通常是算子实现问题。 | 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。 | 业务面： step1. 建议重新执行AI任务； 运维面： step2. 如果重执行仍失败，使用msaicerr工具排查软件问题，无法解决联系华为工程师。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIC核成功后，上报故障恢复 | 500ms | 连续型达到1次 | node type=AIC, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80C98002] \|\| Event id=0x80C98002 |
-| 0x80C98008 | AIC多bit ECC错误 | 芯片硬件 | AIC | AIC/0x64 | 次要 | 故障事件 | 1. AIC内部RAM多bit ECC错误，包括： 1）I-Cache/D-Cache 2）Data buffer 通常是硬件问题。 | 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 建议使用ascend-dmi工具执行AIC压测，根据结果确认是否需要更换硬件。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIC核成功后，上报故障恢复 | 500ms | 连续型达到1次 | node type=AIC, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80C98008] \|\| Event id=0x80C98008 |
-| 0x80C98009 | AIC总线访问错误 | 芯片硬件 | AIC | AIC/0x64 | 次要 | 故障事件 | 总线译码错误； 可能是软件或硬件问题，大多是软件问题。 | 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 建议使用ascend-dmi工具执行AIC压测，根据结果确认是否需要更换硬件，否则使用msaicerr工具排查软件问题，无法解决联系华为工程师。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIC核成功后，上报故障恢复 | 500ms | 连续型达到1次 | node type=AIC, sensor type=RAS State, event state=bus error, probably caused by software | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80C98009] \|\| Event id=0x80C98009 |
-| 0x80CD8003 | L2BUFF内部软件配置错误 | 芯片硬件 | L2BUFF | L2BUFF/0x66 | 次要 | 故障事件 | 平台软件配置非预期错误，或硬件失效等导致地址非法； 可能是软件或硬件问题，大多是软件问题。 | 数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=L2BUFF, sensor type=RAS State, event state=internal config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80CD8003] \|\| Event id=0x80CD8003 |
-| 0x80CD8006 | L2BUFF单bit ECC错误 | 芯片硬件 | L2BUFF | L2BUFF/0x66 | 提示 | 通知事件 | L2BUFF片内SRAM单bit ECC错误； 通常是硬件问题。 | 偶尔出现无影响，持续出现影响性能，可能会引起多bit失效 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复，芯片单Bit ECC纠错 | N/A | N/A | node type=L2BUFF, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80CD8006] \|\| Event id=0x80CD8006 |
-| 0x80CD8008 | L2BUFF多bit ECC错误 | 芯片硬件 | L2BUFF | L2BUFF/0x66 | 重要 | 故障事件 | 片内SRAM软失效，导致L2BUFF多bit错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=L2BUFF, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80CD8008] \|\| Event id=0x80CD8008 |
-| 0x80CF8008 | SDMAM多bit ECC错误 | 芯片硬件 | SDMA | SDMA/0x67 | 次要 | 故障事件 | 片内SRAM颗粒失效； 通常是硬件问题。 | SDMA发生多bit ECC，单个任务执行失败 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=SDMA, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80CF8008] \|\| Event id=0x80CF8008 |
-| 0x80CF8009 | SDMA模块bus error | 芯片硬件 | SDMA | SDMA/0x67 | 次要 | 故障事件 | SDMA模块写CQE出现总线异常，导致硬件故障； 通常是硬件问题。 | SDMA发生bus error，单个任务执行失败 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=SDMA, sensor type=RAS State, event state=bus error, probably caused by software | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80CF8009] \|\| Event id=0x80CF8009 |
-| 0x80D38009 | JPEGD总线访问错误 | 芯片硬件 | JPEGD | JPEGD/0x69 | 次要 | 故障事件 | JPEGD总线访问错误； 可能是软件或硬件问题。 | 影响JPEGD解码性能 | 1.记录错误日志 2.重置JPEGD组件，清空总线 3.上报故障到故障管理 4.通过软件继续解码 5.上报错误后，芯片加速器成功后上报恢复 6.如果软解结果还是失败，获取结果API返回错误信息 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 芯片加速器复位成功后上报恢复 | 500ms | N/A | node type=JPEGD, sensor type=RAS State, event state=bus error, probably caused by software | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80D38009] \|\| Event id=0x80D38009 |
-| 0x80D58000 | JPEGE硬件编码异常 | 芯片硬件 | JPEGE | JPEGE/0x6A | 次要 | 故障事件 | JPEGE硬件编码异常； 可能是软件或硬件问题。 | 影响JPEGE编码 | 1.记录错误日志 2.重置JPEGE组件，清空总线 3.上报故障到故障管理 4.上报错误后，芯片加速器复位成功后上报恢复 5.获取结果API返回错误信息 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 芯片加速器复位成功后上报恢复 | 500ms | N/A | node type=JPEGE, sensor type=RAS State, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80D58000] \|\| Event id=0x80D58000 |
-| 0x80D58009 | JPEGE总线访问错误 | 芯片硬件 | JPEGE | JPEGE/0x6A | 次要 | 故障事件 | JPEGD总线访问错误； 可能是软件或硬件问题。 | 影响JPEGE编码 | 1.记录错误日志 2.重置JPEGE组件，清空总线 3.上报故障到故障管理 4.上报错误后，芯片加速器复位成功后上报恢复 5.获取结果API返回错误信息 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 芯片加速器复位成功后上报恢复 | 500ms | N/A | node type=JPEGE, sensor type=RAS State, event state=bus error, probably caused by software | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80D58009] \|\| Event id=0x80D58009 |
-| 0x80D98008 | VDEC多bit ECC错误 | 芯片硬件 | VDEC | VDEC/0x6C | 次要 | 故障事件 | VDEC内部SRAM多bit ECC错误； 通常硬件问题。 | 影响VDEC解码 | 1.记录错误日志 2.重置VDEC组件 3.上报故障到故障管理 4.上报错误后，芯片加速器复位成功后上报恢复 5.获取结果API返回错误信息 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 故障后连续5次中断正常，则上报故障恢复 | 500ms | 连续型达到5次 | node type=VDEC, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80D98008] \|\| Event id=0x80D98008 |
-| 0x80DD8000 | VPC功能异常 | 芯片硬件 | VPC | VPC/0x6E | 次要 | 故障事件 | VPC硬件模块错误、或地址访问异常、或VP口数据宽度非偶数； 可能是软件或硬件问题。 | 影响VPC图像处理处理 | 1.记录错误日志 2.上报故障到故障管理 3.重置VPC组件 4.上报错误后，芯片加速器复位成功后上报恢复 5.TSFW重试1次任务；若重试失败则重复2~4步 6.如果重试后业务还是失败，获取结果API返回错误信息 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 芯片加速器复位成功后上报恢复 | 500ms | N/A | node type=VPC, sensor type=RAS State, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80DD8000] \|\| Event id=0x80DD8000 |
-| 0x80DD8003 | VPC图像处理配置异常 | 芯片硬件 | VPC | VPC/0x6E | 次要 | 故障事件 | VPC图像处理配置异常，比如芯片寄存器配置顺序错误； 可能是软件或硬件问题。 | 影响VPC图像处理处理 | 1.记录错误日志 2.上报故障到故障管理 3.重置VPC组件 4.上报错误后，芯片加速器复位成功后上报恢复 5.TSFW重试1次任务；若重试失败则重复2~4步 6.如果重试后业务还是失败，获取结果API返回错误信息 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 芯片加速器复位成功后上报恢复 | 500ms | N/A | node type=VPC, sensor type=RAS State, event state=internal config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80DD8003] \|\| Event id=0x80DD8003 |
-| 0x80DD8007 | VPC单bit ECC错误不可纠错 | 芯片硬件 | VPC | VPC/0x6E | 提示 | 故障事件 | VPC单Bit ECC错误不可纠错； 通常是硬件问题。 | 偶尔出现无影响，持续出现影响性能，可能会引起多bit失效 | 1.记录错误日志 2.上报故障到故障管理 3.重置VPC组件 4.上报错误后，芯片加速器复位成功后上报恢复 5.TSFW重试1次任务；若重试失败则重复2~4步 6.如果重试后业务还是失败，获取结果API返回错误信息 | 业务面： 无需处理（第一次无需处理，第二次升级到隔离NPU）； 运维面： step1. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 芯片加速器复位成功后上报恢复 | 500ms | N/A | node type=VPC, sensor type=RAS State, event state=single bit ecc error not corrected | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80DD8007] \|\| Event id=0x80DD8007 |
-| 0x80DD8008 | VPC多bit ECC错误 | 芯片硬件 | VPC | VPC/0x6E | 次要 | 故障事件 | VPC多bit ECC错误； 通常是硬件问题。 | 影响VPC图像处理处理 | 1.记录错误日志 2.上报故障到故障管理 3.重置VPC组件 4.上报错误后，芯片加速器复位成功后上报恢复 5.TSFW重试1次任务；若重试失败则重复2~4步 6.如果重试后业务还是失败，获取结果API返回错误信息 | 业务面： 无需处理（第一次无需处理，第二次升级到隔离NPU）； 运维面： step1. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 芯片加速器复位成功后上报恢复 | 500ms | N/A | node type=VPC, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80DD8008] \|\| Event id=0x80DD8008 |
-| 0x80E01801 | HBM用户内存空间内存颗粒访问多bit ECC错误 | 芯片硬件 | HBM | HBM/0x70 | 紧急 | 故障事件 | HBM内存空间被访问，触发多bit ECC错误且地址热隔离失败，可能原因为HBM颗粒部分失效且失效地址仍被占用； 通常是硬件问题。 | 访问HBM返回错误数据，可能导致NPU启动失败或者业务失败 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 如果警码已清除，重新执行AI任务；否则，复位NPU，重新执行AI任务。 运维面： step2. 建议使用ascend-dmi诊断工具，根据结果进一步处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 隔离故障地址后，上报故障恢复 | 30s | 统计型，故障地址被上层业务引用的次数为0 | node type=HBM, sensor type=Memory, event state=Uncorrectable ECC / other uncorrectable memory error. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E01801] \|\| Event id=0x80E01801 |
-| 0x80E01809 | HBM内存颗粒巡检多bit ECC错误 | 芯片硬件 | HBM | HBM/0x70 | 提示 | 通知事件 | HBMC（HBM Control）巡检（Patrol Scrubbing和Demand Scrubbing）触发的多bit ECC错误，可能原因为HBM颗粒部分失效、HBM无法正常保持数据等； 通常是硬件问题。 | 1.启动过程中访问到错误地址，可能会启动失败 2.业务访问到错误地址会返回错误数据，可能导致业务失败3.业务未访问到错误地址，不会影响当前业务 | 1.上报通知事件到设备管理，记录错误地址，尝试在线隔离，重启后进行离线隔离 2.记录错误日志 | 业务面： 无需处理，表示巡检到HBM多bit ECC错误； 运维面： 无需处理，表示巡检到HBM多bit ECC错误。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBM, sensor type=Memory, event state=Scrub Uncorrectable ECC / other uncorrectable memory error. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E01809] \|\| Event id=0x80E01809 |
-| 0x80E18000 | HBMC模块故障 | 芯片硬件 | HBMC | HBM/0x70 | 重要 | 故障事件 | HBMC模块内部故障，包括超过欠刷新个数等； 通常是硬件问题。 | 可能导致系统卡死或返回错误数据 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBM, sensor type=RAS State, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E18000] \|\| Event id=0x80E18000 |
-| 0x80E18008 | HBMC多bit ECC错误 | 芯片硬件 | HBMC | HBM/0x70 | 重要 | 故障事件 | HBMC内部SRAM多bit ECC错误； 通常是硬件问题。 | 可能导致系统卡死或返回错误数据 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBM, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E18008] \|\| Event id=0x80E18008 |
-| 0x80E1800A | HBMC同上下游交互超时异常 | 芯片硬件 | HBMC | HBM/0x70 | 重要 | 故障事件 | HBMC同上下游(mesh、ring、hha等）交互超时错误，包括PHY读数据超时、DFI接口超时不返回等； 通常是硬件问题。 | 可能导致系统卡死或返回错误数据 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBM, sensor type=RAS State, event state=service timeout | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E1800A] \|\| Event id=0x80E1800A |
-| 0x80E18402 | 设备的HBM总的多bit ECC隔离行数达到64个 | 芯片硬件 | HBM | HBM/0x70 | 紧急 | 故障事件 | HBM总的多bit ECC隔离行数达到64个； 通常是硬件问题。 | HBM故障隔离行数达到64个，新增多bit错误将无法隔离，可能会导致启动失败或业务失败 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBM, sensor type=Memory Err Rec, event state=Uncorrectable ECC address count reached the upper limits. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E18402] \|\| Event id=0x80E18402 |
-| 0x80E20207 | SOC非致命高温异常告警(不包括DDR/HBM 颗粒) | 平台软件 | LPM | LPM/0x71 | 重要 | 故障事件 | 系统散热异常，低功耗软件检测芯片温度超过高温告警门限； 可能是环境或硬件问题。 | 温度继续上升可能会导致SOC掉电 | 1.系统调节AIcore频率进行温控 2.温度超过告警阈值上报故障到故障管理 3.记录错误日志 | 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，复位NPU，重新执行AI任务； 运维面： step1. 建议检查系统散热情况，加强散热，如果温度降低，则无需进一步处理； step2. 如果不能降低温度，建议通知业务面，建议隔离NPU，重新执行AI任务； step3. 重启故障NPU，重新检测温度，此时还不能降温，建议硬件送修 | 正常运行 | LPM固定周期轮询SOC Tsensor | 10ms | 温度降到阈值以下5摄氏度才会出现第二次 | 软件轮询超温则上报超温告警，如果温度恢复到阈值往下5℃，报温度恢复 | N/A | N/A | node type=LPM, sensor type=Temperature, event state=Crossed Upper non-critical going high | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E20207] \|\| Event id=0x80E20207 |
-| 0x80E21007 | 主电源过流告警 | 平台软件 | LPM | LPM/0x71 | 次要 | 通知事件 | 电路电流过大，瞬态电流超过器件设置过流门限； 可能是业务、软件或硬件问题。 | 可能触发供电电源断电保护 | 1.SOC ACG（或者POWERBRAKE，以产品分表为准）模块触发快速降频 2.LPM软件上报通知事件给故障管理 | 业务面： 无需处理，表示瞬态电流过大； 运维面： 无需处理，表示瞬态电流过大。 | 正常运行 | LPM软件收到瞬态过流中断，上报故障管理告警 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=LPM, sensor type=Power Supply, event state=Power Supply output out-of-range, but present. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E21007] \|\| Event id=0x80E21007 |
-| 0x80E21008 | 电源过流控制异常 | 平台软件 | LPM | LPM/0x71 | 重要 | 故障事件 | EDP参数不合理或者降电流手段使用完仍控制不住电流； 可能是软件或硬件问题。 | 有可能导致设备温度上升，影响电源硬件使用寿命 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | LPM软件周期检测电流，如果连续超过阈值5次，则上报故障 | 2ms | 连续型达到阈值大于5次 | 主动恢复，如果检测到电流回到正常规格内，则上报恢复 | 2ms | N/A | node type=LPM, sensor type=Power Supply, event state=Power Supply output SW control fail. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E21008] \|\| Event id=0x80E21008 |
-| 0x80E24E00 | LPM子系统心跳检测异常 | 平台软件 | LPM | LPM/0x71 | 重要 | 故障事件 | 1. 低功耗业务初始化失败； 2. BIOS加载LPFW镜像失败； 3. 运行业务出现LP子系统panic或者挂死； 4. IPC通道阻塞； 可能是软件或硬件问题。 | 低功耗所有业务不可用（温保，EDP，AVS，PMU异常管理） | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | Taishan LPMDrv往LPM子系统发心跳，LPMDrv判断一定时间内未收到心跳，上报故障事件给故障管理 | 3000ms | 连续型达到3次 | 心跳失联后，继续发送心跳IPC(每3s发送一次)，若收到ACK，则上报恢复 | 6000ms | N/A | node type=LPM, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E24E00] \|\| Event id=0x80E24E00 |
-| 0x80E39200 | LPM 检测到Tsensor模块异常 | 芯片硬件 | LPM | LPM/0x71 | 重要 | 故障事件 | SOC Tsensor模块异常； 通常是硬件问题。 | 获取温度失败，可能会导致系统超温 | 1.上报故障到故障管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=LPM, sensor type=Scheduler Sensor, event state=Tsensor signal timeout | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E39200] \|\| Event id=0x80E39200 |
-| 0x80E3A201 | LPM 检测到调压功能异常 | 芯片硬件 | LPM | LPM/0x71 | 重要 | 故障事件 | 电源模块异常或者总线异常，导致调频调压异常； 通常是硬件问题。 | 系统温保,EDP控制功能受影响，影响系统可靠性 | 1.软件记录故障原因寄存器，上报故障给故障管理框架 2.复位DVFS状态机恢复（当前不支持） | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=LPM, sensor type=Chip Hardware, event state=The voltage adjustment function is abnormal | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E3A201] \|\| Event id=0x80E3A201 |
-| 0x80E3A203 | LPM 检测到芯片电流检测功能异常 | 芯片硬件 | LPM | LPM/0x71 | 重要 | 故障事件 | 1. 电流探头访问异常； 2. 电源上报异常； 3. 软件配置错误； 可能是软件或硬件问题。 | 过流保护功能受影响，无法检测电流，对应电源域电流无法获取，过流无法触发软件电流控制。会影响业务的性能 | 1.上报故障到故障管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=LPM, sensor type=Chip Hardware, event state=The function of obtaining the current is abnormal | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E3A203] \|\| Event id=0x80E3A203 |
-| 0x80E58E02 | HSM密码算法模块错误 | 芯片硬件 | HSM | HSM/0x72 | 重要 | 故障事件 | HSM密码算法模块硬件Memory硬失效出现多bit ECC错误、读写总线错误等； 通常是硬件问题。 | 影响使用了HSM提供的密码算法加解密功能的业务，导致业务功能失败 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，复位NPU，重新执行AI任务； 运维面： step2. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，SCMI到泰山侧驱动，再由驱动上报故障事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HSM, sensor type=Security Sensor, event state=crypto algorithm module failure | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E58E02] \|\| Event id=0x80E58E02 |
-| 0x80E58E03 | HSM密钥管理模块错误 | 芯片硬件 | HSM | HSM/0x72 | 重要 | 故障事件 | HSM密钥管理模块硬件Memory硬失效出现多bit ECC错误、读写总线错误等； 通常是硬件问题。 | 影响使用HSM提供的密码派生等密钥功能的业务，导致业务无法使用相应的密钥 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，复位NPU，重新执行AI任务； 运维面： step2. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，SCMI到泰山侧驱动，再由驱动上报故障事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HSM, sensor type=Security Sensor, event state=KeyMgr module failure | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E58E03] \|\| Event id=0x80E58E03 |
-| 0x80E78000 | TEEDrv硬件模块错误 | 芯片硬件 | TEEDrv | TEEDrv/0x73 | 重要 | 故障事件 | SFC模块对Flash的擦写失败，Flash硬件故障； 通常是硬件问题。 | Flash操作失败，比如固件升级功能失败等 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发，上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=TeeDrv, sensor type=RAS State, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E78000] \|\| Event id=0x80E78000 |
-| 0x80E78008 | TEEDrv侧硬件多bit ECC错误 | 芯片硬件 | TEEDrv | TEEDrv/0x73 | 重要 | 故障事件 | SFC模块硬件Memory硬失效出现多bit ECC错误； 通常是硬件问题。 | Flash操作失败，比如固件升级功能失败等 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发，上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=TeeDrv, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E78008] \|\| Event id=0x80E78008 |
-| 0x80F2180D | HBMA/MATA镜像错误 | 芯片硬件 | HBMA | HBMA/0x79 | 重要 | 故障事件 | HBMA（HBM Agent）镜像主副空间均出现多bit ECC错误； 通常是硬件问题。 | 返回错误数据，可能导致业务失败、软件停止响应 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBMA, sensor type=Memory, event state=Mirror error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F2180D] \|\| Event id=0x80F2180D |
-| 0x80F38003 | HBMA内部软件配置错误 | 芯片硬件 | HBMA | HBMA/0x79 | 提示 | 故障事件 | HBMA配置错误，包括接收非法操作、跨安全域访问、MSD的invert/overlap/miss错误等； 可能是软件或硬件问题，大多是软件问题。 | 1.返回错误数据，可能会导致业务失败 2.可能会导致系统启动失败 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBMA, sensor type=RAS State, event state=internal config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F38003] \|\| Event id=0x80F38003 |
-| 0x80F38008 | HBMA多bit ECC错误 | 芯片硬件 | HBMA | HBMA/0x79 | 重要 | 故障事件 | HBMA内部SRAM多bit ECC错误； 通常是硬件问题。 | 可能导致系统卡死或返回错误数据 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HBMA, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F38008] \|\| Event id=0x80F38008 |
-| 0x80F78003 | HWTS内部软件配置错误 | 芯片硬件 | HWTS/STARS | HWTS/0x7B | 重要 | 故障事件 | 软件给HWTS分配资源冲突，比如将同一个AIC/AIV同时分配到多个POOL里面了； 可能是软件或硬件问题，大多是软件问题。 | AI资源使用冲突导致业务异常 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HWTS/Stars-TS, sensor type=RAS State, event state=internal config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F78003] \|\| Event id=0x80F78003 |
-| 0x80F78006 | HWTS单bit ECC错误 | 芯片硬件 | HWTS/STARS | HWTS/0x7B | 提示 | 通知事件 | HWTS模块内部内存单bit ECC错误； 通常是硬件问题。 | 偶尔出现无影响，持续出现影响性能，可能会引起多bit失效 | 1.TSFW通过TSDrv上报通知事件给故障管理 2.TSFW记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 不主动恢复，芯片单Bit ECC纠错 | N/A | N/A | node type=HWTS/Stars-TS, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F78006] \|\| Event id=0x80F78006 |
-| 0x80F78008 | HWTS多bit ECC错误 | 芯片硬件 | HWTS/STARS | HWTS/0x7B | 重要 | 故障事件 | HTS模块内部内存多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HWTS/Stars-TS, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F78008] \|\| Event id=0x80F78008 |
-| 0x80F78009 | HWTS总线访问错误 | 芯片硬件 | HWTS/STARS | HWTS/0x7B | 提示 | 故障事件 | HWTS的访问操作地址错误； 可能是软件或硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HWTS/Stars-TS, sensor type=RAS State, event state=bus error, probably caused by software | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80F78009] \|\| Event id=0x80F78009 |
-| 0x80FA4E00 | TS心跳检测异常 | 平台软件 | TS | TSCPU/0x7D | 重要 | 故障事件 | TS子系统异常； 可能是软件或硬件问题，大多是软件问题。 | TS子系统不可用，AI任务无法正常调度 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | Taishan TSDrv心跳检测TS子系统，连续3次异常则上报故障事件给故障管理 | 6000ms | 连续型达到3次 | 不主动恢复 | N/A | N/A | node type=TSCPU(A55/R52), sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80FA4E00] \|\| Event id=0x80FA4E00 |
-| 0x80FB8000 | TSCPU模块故障 | 芯片硬件 | TSCPU | TSCPU/0x7D | 提示 | 故障事件 | SFC模块硬件Memory硬失效出现多bit ECC错误； 通常是硬件问题。 | 总线或内存多bit不可纠错ECC错误，CPU处理可能停止响应或调度异常 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=TSCPU(A55/R52), sensor type=RAS State, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80FB8000] \|\| Event id=0x80FB8000 |
-| 0x81318006 | DSA 内部memory单bit ECC | 芯片硬件 | DSA | DSA/0x98 | 提示 | 通知事件 | 片内SRAM颗粒软失效； 通常是硬件问题。 | 偶尔出现无影响，持续出现影响性能，可能会引起多bit失效 | 1.DSA模块复位，并且上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | DSA模块复位 | N/A | N/A | node type=DSA, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81318006] \|\| Event id=0x81318006 |
-| 0x81318008 | DSA 内部memory两bit ECC | 芯片硬件 | DSA | DSA/0x98 | 次要 | 故障事件 | 片内SRAM颗粒失效； 通常是硬件问题。 | DSA随机数功能异常，影响使用DSA随机数的业务 | 1.DSA模块复位，并且上报故障事件和故障清除事件到设备管理 2.记录错误日志 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | DSA模块复位 | N/A | N/A | node type=DSA, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81318008] \|\| Event id=0x81318008 |
-| 0x81338002 | TS Dispatch输入错误 | 芯片硬件 | TS_DISP | TSSUB_DISP/0x99 | 重要 | 故障事件 | TS Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=TS subsys disp, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81338002] \|\| Event id=0x81338002 |
-| 0x81338004 | TS Dispatch配置错误 | 芯片硬件 | TS_DISP | TSSUB_DISP/0x99 | 提示 | 故障事件 | TS Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。 | 无法正常译码路由 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=TS subsys disp, sensor type=RAS State, event state=config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81338004] \|\| Event id=0x81338004 |
-| 0x81338006 | TS Dispatch单bit ECC错误 | 芯片硬件 | TS_DISP | TSSUB_DISP/0x99 | 提示 | 通知事件 | TS Dispatch单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=TS subsys disp, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81338006] \|\| Event id=0x81338006 |
-| 0x81338008 | TS Dispatch多bit ECC错误 | 芯片硬件 | TS_DISP | TSSUB_DISP/0x99 | 重要 | 故障事件 | TS Dispatch多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=TS subsys disp, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81338008] \|\| Event id=0x81338008 |
-| 0x813B8002 | AIC Dispatch输入错误 | 芯片硬件 | AIC_DISP | AICSUB_DISP/0x9D | 重要 | 故障事件 | AIC Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=AIC subsys disp, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x813B8002] \|\| Event id=0x813B8002 |
-| 0x813B8004 | AIC Dispatch配置错误 | 芯片硬件 | AIC_DISP | AICSUB_DISP/0x9D | 提示 | 故障事件 | AIC Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。 | 无法正常译码路由 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=AIC subsys disp, sensor type=RAS State, event state=config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x813B8004] \|\| Event id=0x813B8004 |
-| 0x813B8006 | AIC Dispatch单bit ECC错误 | 芯片硬件 | AIC_DISP | AICSUB_DISP/0x9D | 提示 | 通知事件 | AIC Dispatch单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=AIC subsys disp, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x813B8006] \|\| Event id=0x813B8006 |
-| 0x813B8008 | AIC Dispatch多bit ECC错误 | 芯片硬件 | AIC_DISP | AICSUB_DISP/0x9D | 重要 | 故障事件 | AIC Dispatch多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=AIC subsys disp, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x813B8008] \|\| Event id=0x813B8008 |
-| 0x81478002 | DVPP Dispatch输入错误 | 芯片硬件 | DVPP_DISP | DVPPSUB_DISP/0xA3 | 重要 | 故障事件 | DVPP Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DVPP subsys disp, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81478002] \|\| Event id=0x81478002 |
-| 0x81478004 | DVPP Dispatch配置错误 | 芯片硬件 | DVPP_DISP | DVPPSUB_DISP/0xA3 | 提示 | 故障事件 | DVPP Dispatch输入错误； 可能是软件或硬件问题，大多是软件问题。 | 无法正常译码路由 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DVPP subsys disp, sensor type=RAS State, event state=config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81478004] \|\| Event id=0x81478004 |
-| 0x81478006 | DVPP Dispatch单bit ECC错误 | 芯片硬件 | DVPP_DISP | DVPPSUB_DISP/0xA3 | 提示 | 通知事件 | DVPP Dispatch单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DVPP subsys disp, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81478006] \|\| Event id=0x81478006 |
-| 0x81478008 | DVPP Dispatch多bit ECC错误 | 芯片硬件 | DVPP_DISP | DVPPSUB_DISP/0xA3 | 重要 | 故障事件 | DVPP Dispatch多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DVPP subsys disp, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81478008] \|\| Event id=0x81478008 |
-| 0x815F8002 | PERI Dispatch输入错误 | 芯片硬件 | PERI_DISP | PERISUB_DISP/0xAF | 重要 | 故障事件 | PERI Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PERI subsys disp, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x815F8002] \|\| Event id=0x815F8002 |
-| 0x815F8004 | PERI Dispatch配置错误 | 芯片硬件 | PERI_DISP | PERISUB_DISP/0xAF | 提示 | 故障事件 | PERI Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。 | 无法正常译码路由 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PERI subsys disp, sensor type=RAS State, event state=config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x815F8004] \|\| Event id=0x815F8004 |
-| 0x815F8006 | PERI Dispatch单bit ECC错误 | 芯片硬件 | PERI_DISP | PERISUB_DISP/0xAF | 提示 | 通知事件 | PERI Dispatch单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PERI subsys disp, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x815F8006] \|\| Event id=0x815F8006 |
-| 0x815F8008 | PERI Dispatch多bit ECC错误 | 芯片硬件 | PERI_DISP | PERISUB_DISP/0xAF | 重要 | 故障事件 | PERI Dispatch多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PERI subsys disp, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x815F8008] \|\| Event id=0x815F8008 |
-| 0x81938002 | DSA Dispatch输入错误 | 芯片硬件 | DSA_DISP | DSASUB_DISP/0xC9 | 重要 | 故障事件 | DSA Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DSA subsys disp, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81938002] \|\| Event id=0x81938002 |
-| 0x81938004 | DSA Dispatch配置错误 | 芯片硬件 | DSA_DISP | DSASUB_DISP/0xC9 | 提示 | 故障事件 | DSA Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。 | 无法正常译码路由 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DSA subsys disp, sensor type=RAS State, event state=config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81938004] \|\| Event id=0x81938004 |
-| 0x81938006 | DSA Dispatch单bit ECC错误 | 芯片硬件 | DSA_DISP | DSASUB_DISP/0xC9 | 提示 | 通知事件 | DSA Dispatch单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DSA subsys disp, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81938006] \|\| Event id=0x81938006 |
-| 0x81938008 | DSA Dispatch多bit ECC错误 | 芯片硬件 | DSA_DISP | DSASUB_DISP/0xC9 | 重要 | 故障事件 | DSA Dispatch多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=DSA subsys disp, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81938008] \|\| Event id=0x81938008 |
-| 0x81958002 | NIC Dispatch输入错误 | 芯片硬件 | NIC_DISP | NICSUB_DISP/0xCA | 重要 | 故障事件 | NIC Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=NIC subsys disp, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81958002] \|\| Event id=0x81958002 |
-| 0x81958004 | NIC Dispatch配置错误 | 芯片硬件 | NIC_DISP | NICSUB_DISP/0xCA | 提示 | 故障事件 | NIC Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。 | 无法正常译码路由 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=NIC subsys disp, sensor type=RAS State, event state=config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81958004] \|\| Event id=0x81958004 |
-| 0x81958006 | NIC Dispatch单bit ECC错误 | 芯片硬件 | NIC_DISP | NICSUB_DISP/0xCA | 提示 | 通知事件 | NIC Dispatch单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=NIC subsys disp, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81958006] \|\| Event id=0x81958006 |
-| 0x81958008 | NIC Dispatch多bit ECC错误 | 芯片硬件 | NIC_DISP | NICSUB_DISP/0xCA | 重要 | 故障事件 | NIC Dispatch多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=NIC subsys disp, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81958008] \|\| Event id=0x81958008 |
-| 0x81978002 | PCIE Dispatch输入错误 | 芯片硬件 | PCIE_DISP | PCIESUB_DISP/0xCB | 重要 | 故障事件 | PCIE Dispatch输入错误; 通常是软件或硬件问题，大多是软件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PCIE subsys disp, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81978002] \|\| Event id=0x81978002 |
-| 0x81978004 | PCIE Dispatch配置错误 | 芯片硬件 | PCIE_DISP | PCIESUB_DISP/0xCB | 提示 | 故障事件 | PCIE Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。 | 无法正常译码路由 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PCIE subsys disp, sensor type=RAS State, event state=config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81978004] \|\| Event id=0x81978004 |
-| 0x81978006 | PCIE Dispatch单bit ECC错误 | 芯片硬件 | PCIE_DISP | PCIESUB_DISP/0xCB | 提示 | 通知事件 | PCIE Dispatch单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PCIE subsys disp, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81978006] \|\| Event id=0x81978006 |
-| 0x81978008 | PCIE Dispatch多bit ECC错误 | 芯片硬件 | PCIE_DISP | PCIESUB_DISP/0xCB | 重要 | 故障事件 | PCIE Dispatch多bit ECC错误； 通常是硬件问题。 | 系统停止响应，数据错误或可能出现一致性错误 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=PCIE subsys disp, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81978008] \|\| Event id=0x81978008 |
-| 0x819B8003 | HCCS配置错误 | 芯片硬件 | HCCS | HCCS/0xCD | 提示 | 通知事件 | HDLC信用证溢出中断状态寄存器，配置错误或对端返还包多（异常）， 可能是软件或硬件问题，大多是软件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需处理； 运维面： 无需处理。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=HCCS, sensor type=RAS State, event state=internal config error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x819B8003] \|\| Event id=0x819B8003 |
-| 0x819B8006 | HCCS单bit ECC错误 | 芯片硬件 | HCCS | HCCS/0xCD | 提示 | 通知事件 | HDLC(HLLC)/PA单bit ECC错误； 通常是硬件问题。 | 无影响，可自动纠错，可靠性可能受损 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需操作，单bit ECC错误可以自纠错； 运维面： 无需操作，单bit ECC错误可以自纠错。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | 不主动恢复，芯片单Bit ECC纠错 | N/A | N/A | node type=HCCS, sensor type=RAS State, event state=single bit ecc error exceeding the threshold | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x819B8006] \|\| Event id=0x819B8006 |
-| 0x8C03A000 | ProcMgr心跳检测异常 | 基础软件 | 进程 | process-manager/0x601 | 重要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 1.进程对应模块功能不可用，影响对应的功能，比如进程访问的鉴权 2.业务进程状态监测失效，比如对子进程进行监测和恢复 | 1.上报故障事件到设备管理（SMP模式下，故障会上报给所有的DeviceID） 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | Crontab轮训监测进程的进程状态，发现异常退出上报故障事件给故障管理 | 60s | 连续型达到1次 | 不主动恢复 | N/A | N/A | node type=process-manager, sensor type=General Software, event state=The process start failed or exit abnormally | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C03A000] \|\| Event id=0x8C03A000 |
-| 0x8C044E00 | Iammgr心跳检测异常 | 基础软件 | 进程 | iammgr/0x602 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，Group内进程状态监测失效，比如心跳检测等 | 1.上报故障事件到设备管理（SMP模式下，故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。 | 正常运行 | IAMMgr进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=iammgr, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C044E00] \|\| Event id=0x8C044E00 |
-| 0x8C064E00 | ProcLauncher心跳检测异常 | 基础软件 | 进程 | proclaucher/0x603 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 1.进程对应模块功能不可用，影响对应的功能 2.业务进程状态监测失效，比如心跳检测等 | 1.上报故障事件到设备管理（SMP模式下，故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。 | 正常运行 | ProcLaucher进程往ProcMgr发心跳，ProcMgr判断一定时间内未收到心跳或进程异常退出，上报故障给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=proc_launcher, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C064E00] \|\| Event id=0x8C064E00 |
-| 0x8C084E00 | adda心跳检测异常 | 基础软件 | 进程 | adda/0x604 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，影响对应的功能，包括采集device os的profiling数据等 | 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。 | 正常运行 | 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=adda, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C084E00] \|\| Event id=0x8C084E00 |
-| 0x8C0A4E00 | dmp_daemon心跳检测异常 | 基础软件 | 进程 | dmp_daemon/0x605 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，影响对应的设备管理功能，包括DSMI访问故障等 | 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。 | 正常运行 | 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=dmp_daemon, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C0A4E00] \|\| Event id=0x8C0A4E00 |
-| 0x8C0C4E00 | sklogd心跳检测异常 | 基础软件 | 进程 | sklogd/0x606 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，日志记录有影响，重启前的文件句柄都会失效 | 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。 | 正常运行 | 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=sklogd, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C0C4E00] \|\| Event id=0x8C0C4E00 |
-| 0x8C0E4E00 | slogd心跳检测异常 | 基础软件 | 进程 | slogd/0x607 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，日志记录有影响，重启前的文件句柄都会失效 | 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。 | 正常运行 | 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=slogd, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C0E4E00] \|\| Event id=0x8C0E4E00 |
-| 0x8C104E00 | log-daemon心跳检测异常 | 基础软件 | 进程 | log-daemon/0x608 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，日志记录有影响，重启前的文件句柄都会失效 | 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。 | 正常运行 | 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=log-daemon, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C104E00] \|\| Event id=0x8C104E00 |
-| 0x8C124E00 | hdcd心跳检测异常 | 基础软件 | 进程 | hdcd/0x609 | 次要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，影响对应的功能，比如：固件升级的镜像文件传输、自定义算子的文件传输 | 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。 | 正常运行 | 业务进程往PL发心跳，PL判断xx时间内未收到心跳或进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=hdcd, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C124E00] \|\| Event id=0x8C124E00 |
-| 0x8C17A005 | tsdaemon释放aicpu_scheduler业务进程普通资源失败 | 基础软件 | 进程 | aicpu_scheduler/0x60B | 次要 | 故障事件 | aicpu_scheduler业务进程状态异常，无法强制退出； 可能是软件或硬件问题，大多是软件问题。 | device部分软件资源被占用，造成部分资源消耗很大的网络无法执行 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。 | 正常运行 | tsdaemon首先通知业务进程退出，超时后会强杀进程，如果强杀失败则上报告警 | 事件触发 | NA | 不主动恢复 | NA | NA | node type=aicpu_scheduler, sensor type=General Software, event state=normal software resource recycle failed | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C17A005] \|\| Event id=0x8C17A005 |
-| 0x8C19A005 | tsdaemon释放queue_scheduler业务进程普通资源失败 | 基础软件 | 进程 | queue_scheduler/0x60C | 次要 | 故障事件 | queue_scheduler业务进程状态异常，无法强制退出； 可能是软件或硬件问题， 大多是软件问题。 | device部分软件资源被占用，造成部分资源消耗很大的网络无法执行 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。 | 正常运行 | tsdaemon首先通知业务进程退出，超时后会强杀进程，如果强杀失败则上报告警 | 事件触发 | NA | 不主动恢复 | NA | NA | node type=queue_scheduler, sensor type=General Software, event state=normal software resource recycle failed | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C19A005] \|\| Event id=0x8C19A005 |
-| 0x8C1DA005 | tsdaemon释放aicpu_cust_sd业务进程普通资源失败 | 基础软件 | 进程 | aicpu_cust_sd/0x60E | 次要 | 故障事件 | aicpu_cust_sd业务进程状态异常，无法强制退出； 可能是软件或硬件问题，大多是软件问题。 | device部分软件资源被占用，造成部分资源消耗很大的网络无法执行 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。 | 正常运行 | tsdaemon首先通知业务进程退出，超时后会强杀进程，如果强杀失败则上报告警 | 事件触发 | NA | 不主动恢复 | NA | NA | node type=aicpu_cust_sd, sensor type=General Software, event state=normal software resource recycle failed | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C1DA005] \|\| Event id=0x8C1DA005 |
-| 0x8C1FA006 | tsdaemon释放hccp业务进程关键资源失败 | 基础软件 | 进程 | hccp/0x60F | 重要 | 故障事件 | hccp业务进程状态异常，无法强制退出； 可能是软件或硬件问题， 大多是软件问题。 | device关键资源被占用，造成业务进程setdevice失败，无法执行 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | tsdaemon首先通知关键业务进程退出，超时15s后会强杀进程，如果强杀后再等待5s，若失败则上报告警 | 事件触发 | NA | 不主动恢复 | NA | NA | node type=hccp, sensor type=General Software, event state=critic software resource recycle failed | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81ab8008] \|\| Event id=0x81ab8008 |
-| 0x8C204E00 | tsdaemon心跳检测异常 | 基础软件 | 进程 | tsdaemon/0x610 | 重要 | 故障事件 | 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。 | 进程对应模块功能不可用，影响对应的功能，并会断开与Host侧的HDC会话链接。重启后tsdaemon进程后，会清除上次拉起的所有子进程 | 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复 | 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议复位NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 业务进程往PL发心跳，PL判断xx时间内未收到心跳或进程异常退出，上报故障事件给故障管理 | 进程异常：30ms 心跳异常：3000ms | 进程异常：连续型达到1次 心跳异常：连续型达到10次 | 重拉进程成功后，上报故障恢复 | 3000ms | 连续型达到1次 | node type=tsdaemon, sensor type=Heartbeat Sensor, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x8C204E00] \|\| Event id=0x8C204E00 |
-| 0x8C2FA009 | 芯片初始化启动完成 | 基础软件 | OS | OS_Linux/0x617 | 提示 | 通知事件 | 芯片OS初始化启动完成，包括冷复位和热复位； 通常是设备故障或版本升级导致的冷复位或热复位。 | 无影响 | 1.上报通知事件到设备管理 2.记录事件日志 | 业务面： 无需处理，表示NPU复位完成； 运维面： 无需处理，表示NPU复位完成。 | 启动自检 | OS加载成功后，上报芯片初始化启动事件 | 事件触发 | 离散型 | 不主动恢复 | N/A | N/A | node type=OS_Linux, sensor type=General Software, event state=OS init | N/A | event_id: [0x8C2FA009] \|\| Event id=0x8C2FA009 |
-| 0x80818C00 | aicpu检测到精度敏感特征异常 | 芯片硬件 | SoC | SoC/0x40 | 次要 | 故障事件 | 精度敏感特征异常导致训练失败； 可能是算子软件或硬件问题。 | 训练任务失败 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 首先使用ascend-dmi工具对该节点的NPU进行AIC压测，精准识别到故障卡； step3. 如果压测工具没有识别到故障，建议排查软件原因； | 正常运行 | AICPU检测算子检测到精度敏感特征异常时，上报错误码给TS，TS上报故障事件给故障管理 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=SOC, sensor type=Check Sensor, event state=check fail | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。 | event_id: [0x80818C00] \|\| Event id=0x80818C00 |
-| 0x81078603 | 网口Link状态变化，Up->Down | 芯片硬件 | ETH_PORT | ETH_PORT/0x83 | 次要 | 故障事件 | 1. 网口芯片检测到自身link状态故障； 2. 网口芯片检测到对端link状态故障； 通常是硬件问题。 | 超过ROCE超时时长，网口功能不可用 | 1.上报故障事件到故障管理 2.记录日志 | 业务面： step1. 如果linkdown伴随RDMA重传超次（0x8C1F8608），则隔离NPU，重新执行AI任务；否则，无需处理； 运维面： step2. 进行脏污松动检查和清理。清理后检查收发光和snr是否在正常范围； step3. 脏污松动检测后，还存在闪断，建议交叉测试，根据交叉测试结果，更换故障组件。 | 正常运行 | 当前不处于告警状态，且link状态发生link up->link down的变化，则上报link change告警，记录日志 | 事件触发 | 离散型 | 打开网口设备后，启动2s定时器定期检测，若检测时网口处于link up状态，且当前处于link change告警状态，则上报恢复，记录日志；否则等待下一次定时器超时检测； | N/A | 连续型 | node type=PORT, sensor type=Safety Sensor, event state=port link status change(up to down) | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81078603] \|\| Event id=0x81078603 |
-| 0x81A3880C | HCCS链路诊断异常 | 芯片硬件 | HCCS_PORT | HCCS_PORT/0xD1 | 提示 | 故障事件 | HCCS端口信噪比或眼图数据低于预期； 通常是硬件问题。 | HCCS互联通信质量出现异常 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，建议隔离NPU，重新执行AI任务； 运维 step2. 通过压测工具检查链路信噪比，根据工具建议进一步处理。 | 正常运行 | dmp启动时拉起常驻轮询线程，查询hccs链路serdes端口眼图与信噪比数据，当连续3次（5s/次）检测到低于预期值时，常驻线程上报给故障管理 | 5s | 5s一次，连续3次 | 查询hccs链路serdes端口眼图与信噪比数据，当连续3次（5s/次）检测到高于预期值时，上报故障恢复 | 15s | 5s一次，连续3次 | node type=HCCS_PORT, sensor type=Extend Sensor, event state=Link diagnosis exception | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x81A3880C] \|\| Event id=0x81A3880C |
-| 0x80818200 | 设备侧TLS证书即将过期 | 平台软件 | SoC | N/A | 次要 | 故障事件 | 证书即将过期/设备侧系统时间不正确； 通常是设备侧TLS证书问题。 | 无 | 无 | 业务面： 更新设备侧TLS证书； 运维面： 更新设备侧TLS证书。 | 正常运行 | 定时检测。 | 12小时 | N/A | N/A | N/A | N/A | node type=SoC, sensor type=Expiration Status, event state=About to expire. | /var/log/npu/slog/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80818200] \|\| Event id=0x80818200 |
-| 0x80818201 | 设备侧TLS证书已经过期 | 平台软件 | SoC | N/A | 重要 | 故障事件 | 证书已经过期/设备侧系统时间不正确； 通常是设备侧TLS证书问题。 | 与设备侧进行TLS通信安全性降低。 | 无 | 业务面： 更新设备侧TLS证书； 运维面： 更新设备侧TLS证书。 | 正常运行 | 定时检测。 | 12小时 | N/A | N/A | N/A | N/A | node type=SoC, sensor type=Expiration Status, event state=Has expired. | /var/log/npu/slog/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80818201] \|\| Event id=0x80818201 |
-| 0x80CB8009 | AIV总线访问错误 | 芯片硬件 | AIV | AIV/0x65 | 次要 | 故障事件 | 总线访问错误； 可能是软件或硬件问题。 | 当前推理任务失败，如果该AIV没有恢复正常，则后续推理任务也失败 | 1.TSFW上报故障到TS Driver 2.TSFW记录错误日志和黑匣子 3.TSFW通过业务面返回推理任务失败 4.TS Driver上报故障至故障管理 | 业务面： step1. 重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 建议使用ascend-dmi压测工具，根据结果确认是否硬件问题。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIV核成功后，上报故障恢复 | 500ms | 连续型达到1次 | node type=AIV, sensor type=RAS State, event state=bus error, probably caused by software | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80CB8009] \|\| Event id=0x80CB8009 |
-| 0x819B800A | HCCS超时错误 | 芯片硬件 | HCCS | HCCS/0xCD | 重要 | 故障事件 | 芯片失效，包括软失效与硬失效； 通常是硬件问题。 | FIFO操作错误，导致报文内容出错或丢失。 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片故障中断触发。 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=HCCS, sensor type=RAS State, event state=service timeout | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。 | event_id: [0x819B800A] \|\| Event id=0x819B800A |
-| 0x819B800D | HCCS链路错误 | 芯片硬件 | HCCS | HCCS/0xCD | 次要 | 通知事件 | 1. 链路突发误码； 2. 断链进行retraining重建链； 通常是硬件问题。 | 触发HPCS重新训练或者报文无法收发。 | 1.上报通知事件到设备管理 2.记录错误日志 | 业务面： 无需处理，表示链路存在闪断； 运维面： 无需处理，表示链路存在闪断。 | 正常运行 | 芯片故障中断触发 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=HCCS, sensor type=RAS State, event state=link error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x819B800D] \|\| Event id=0x819B800D |
-| 0x819B8605 | HCCS端口部分LANE故障 | 芯片硬件 | HCCS | HCCS/0xCD | 次要 | 故障事件 | HCCS Port lane信号异常； 通常是硬件问题。 | 影响HCCS端口的性能 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，建议隔离NPU，重新执行AI任务； 运维面： step2. 查看模组间是否存在松动，交叉两个存在降lane的故障模组，通过命令行查看是否恢复； step3 如果恢复，请执行p2p带宽测试，并查看眼图和snr是否在正常范围； step4. 如果还存在降lane，通过lane id确认故障跟随哪个模组，然后进行替换。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=HCCS, sensor type=Safety State, event state=port lane drop | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。 | event_id: [0x819B8605] \|\| Event id=0x819B8605 |
-| 0x80CB8008 | AIV多bit ECC错误 | 芯片硬件 | AIV | AIV/0x65 | 次要 | 故障事件 | 1. AIV内部RAM多bit ECC错误，包括： 1）I-Cache/D-Cache 2）Data buffer 通常是硬件问题。 | 当前推理任务失败，如果该AIV没有恢复正常，则后续推理任务也失败 | 1.TSFW上报故障至TS Driver 2.TSFW记录错误日志和黑匣子 3.TSFW通过业务面返回推理任务失败 4.TS Driver上报故障至故障管理 | 业务面： step1. 重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIV核成功后，上报故障恢复 | 500ms | 连续型达到1次 | node type=AIV, sensor type=RAS State, event state=multiple bit ecc error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80CB8008] \|\| Event id=0x80CB8008 |
-| 0x80CB8002 | AIV检测到外部输入错误 | 芯片硬件 | AIV | AIV/0x65 | 次要 | 故障事件 | APP输入错误； 通常是算子实现问题。 | 当前推理任务失败，如果该AIV没有恢复正常，则后续推理任务也失败 | 修改算子或输入的数据，尝试修复故障 | 业务面： step1. 重新执行AI任务； 运维面： step2. 如果重执行仍失败，使用msaicerr工具排查算子问题，无法解决联系华为工程师。 | 正常运行 | 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIV核成功后，上报故障恢复 | 500ms | 连续型达到1次 | node type=AIV, sensor type=RAS State, event state=input error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80CB8002] \|\| Event id=0x80CB8002 |
-| 0x80818C05 | 硬件计算检测高风险异常 | 芯片硬件 | SoC | SoC/0x40 | 重要 | 故障事件 | 芯片硬件故障； 通常是硬件问题。 | 训练任务异常 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 | 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 返厂维修。 | 正常运行 | 硬件计算压测 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=SOC, sensor type=Check Sensor, event state=stress check fail | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。 | event_id: [0x80818C05] \|\| Event id=0x80818C05 |
-| 0x80CB800A | AIV Timeout | 芯片硬件 | AIV | AIV/0x65 | 次要 | 故障事件 | AIV任务运行超时； 通常是算子实现问题。 | 当前AI任务失败，如果该AIV没有恢复正常，则后续AI任务也失败 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIV，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。 | 业务面： step1. 建议重新执行AI任务； 运维面： step2. 如果重执行仍失败，使用msaicerr工具排查算子问题，无法解决联系华为工程师。 | 正常运行 | 算子执行超时，TS检测到错误时上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIV核成功后，上报故障恢复 | N/A | N/A | node type=AIV,sensor type=RAS State, sensor name=aic, event state=service timeout | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳 | event_id: [0x80CB800A] \|\| Event id=0x80CB800A |
-| 0x80C9800A | AIC Timeout | 芯片硬件 | AIC | AIC/0x64 | 次要 | 故障事件 | AIC任务运行超时； 通常是算子实现问题。 | 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。 | 业务面： step1. 建议重新执行AI任务； 运维面： step2. 如果重执行仍失败，使用msaicerr工具排查软件问题，无法解决联系华为工程师。 | 正常运行 | 算子执行超时，TS检测到错误时上报故障事件给故障管理 | 事件触发 | 离散型 | 复位AIC核成功后，上报故障恢复 | N/A | N/A | node type=AIC,sensor type=RAS State, sensor name=aic, event state=service timeout | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳 | event_id: [0x80C9800A] \|\| Event id=0x80C9800A |
-| 0x81078605 | RoCE端口部分LANE故障 | 芯片硬件 | ETH_PORT | ETH_PORT/0x83 | 次要 | 故障事件 | RoCE Port lane信号异常； 通常是硬件问题。 | 影响RoCE端口的性能 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，建议隔离NPU，重新执行AI任务； 运维面： step2. 24小时内第一次故障，进行脏污松动检查和清理。清理后检查收发光和snr是否在正常范围。 step3. 24小时内第二次故障，端面检测仪拍照记录，确认上次是否清理干净，如果脏污请再次清理，如果无脏污，需要联系华为服务器和交换机的工程师定位是否存在故障。 | 正常运行 | IMP轮询检测到错误时Driver上报事件给故障管理 | 100ms | 离散型 | N/A | N/A | N/A | node type=PORT, sensor type=Safety Sensor, event state=port lane drop | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。 | event_id: [0x81078605] \|\| Event id=0x81078605 |
-| 0x8C1F8608 | RDMA重传超次（Device） | 基础软件 | ROCE | hccp_service/0x60F | 次要 | 通知事件 | 因为网络问题（包括端侧和网络侧）导致RDMA重传失败； 通常是硬件问题。 | 当前业务任务失败 | 1.上报通知事件到故障管理 2.记录日志 | 业务面： step1. 如果本节点伴随link down等硬件故障告警，建议隔离该节点，重新执行AI任务；否则，重新执行AI任务； 运维面： step2. 排查本节点link down原因或外部网络故障原因。 | 正常运行 | HCCP软件模块收到芯片上报ERROR CQE，且故障码为重传超次，则上报告警，记录日志 | 事件触发 | 离散型 | RDMA重传失败，当次任务执行失败。需要通过重新拉起任务或算子级重试尝试恢复 | N/A | 连续型 | node type=PORT, sensor type=Safety Sensor, event state=port retry timeout exception error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x4C1F8608] \|\| Event id=0x4C1F8608 |
-| 0x4C1F8608 | RDMA重传超次（Host） | 基础软件 | ROCE | hccp_service/0x60F | 次要 | 通知事件 | 因为网络问题（包括端侧和网络侧）导致RDMA重传失败； 通常是硬件问题。 | 当前业务任务失败 | 1.上报通知事件到故障管理 2.记录日志 | 业务面： step1. 如果本节点伴随link down等硬件故障告警，建议隔离该节点，重新执行AI任务；否则，重新执行AI任务； 运维面： step2. 排查本节点link down原因或外部网络故障原因。 | 正常运行 | HCCP软件模块收到芯片上报ERROR CQE，且故障码为重传超次，则上报告警，记录日志 | 事件触发 | 离散型 | RDMA重传失败，当次任务执行失败。需要通过重新拉起任务或算子级重试尝试恢复 | N/A | 连续型 | node type=PORT, sensor type=Safety Sensor, event state=port retry timeout exception error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x4C1F8608] \|\| Event id=0x4C1F8608 |
-| 0x80E18404 | HBM UCE故障风暴屏蔽 | 芯片硬件 | HBM | HBM/0x70 | 重要 | 故障事件 | HBM UCE上报故障达到风暴屏蔽门限，则进行UCE故障屏蔽，待3分钟后主动解屏蔽； 通常是硬件问题。 | 在HBM UCE故障风暴屏蔽期间，接受不到HBM UCE故障事件。 | 1.上报故障事件到设备管理 2.记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | 驱动接收到HBM UCE故障中断上报时，检测HBM UCE屏蔽状态，若为屏蔽状态则上报事件给故障管理 | 事件触发 | 离散型 | 屏蔽3分钟后主动解屏蔽，并上报故障清除。 | 180s | N/A | node type=HBM, sensor type=Memory Err Rec, event state=Memory UCE Interrupt mask | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E18404] \|\| Event id=0x80E18404 |
-| 0x80CB8001 | AIV复位失败 | 芯片硬件 | AIV | AIV/0x65 | 重要 | 故障事件 | AIV复位失败； 可能是软件或硬件问题。 | 可能导致后续任务无法执行 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 。 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | 算子执行超时，TS检测到错误时上报故障事件给故障管理 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=AIV,sensor type=RAS State, sensor name=aic, event state=module error can not be fixed | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳 | event_id: [0x80CB8001] \|\| Event id=0x80CB8001 |
-| 0x80C98001 | AIC复位失败 | 芯片硬件 | AIC | AIC/0x64 | 重要 | 故障事件 | AIC复位失败； 可能是软件或硬件问题。 | 可能导致后续任务无法执行 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。 | 正常运行 | TS获取AIC状态寄存器判定复位状态 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=AIC,sensor type=RAS State, sensor name=aic, event state=module error can not be fixed | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳 | event_id: [0x80C98001] \|\| Event id=0x80C98001 |
-| 0x80818C06 | 硬件计算检测低风险异常 | 芯片硬件 | SoC | SoC/0x40 | 提示 | 故障事件 | 芯片硬件故障； 通常是硬件问题。 | 训练任务异常 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 | 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，建议隔离NPU，重新执行AI任务； 运维面： step2. 返厂维修。 | 正常运行 | 硬件计算压测 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=SOC, sensor type=Check Sensor, event state=stress check abnormal | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。 | event_id: [0x80818C06] \|\| Event id=0x80818C06 |
-| 0x80CF8000 | SDMA复位失败 | 芯片硬件 | SDMA | SDMA/0x67 | 重要 | 故障事件 | SDMA channel复位失败； 通常是硬件问题。 | 可能导致后续SDMA任务无法执行 | 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 | 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。 | 正常运行 | TS获取SDMA DFX寄存器判定复位状态 | 事件触发 | 离散型 | N/A | N/A | N/A | node type=SDMA,sensor type=RAS State, sensor name=sdma, event state=module error | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳 | event_id: [0x80CF8000] \|\| Event id=0x80CF8000 |
-| 0x80E44E00 | HSM子系统心跳检测异常 | 平台软件 | HSM | HSM/0x72 | 重要 | 故障事件 | 运行业务出现HISS子系统panic或挂死； 可能是软件或硬件问题。 | HSM所有业务不可用（固件升级、远程证明） | 1.HSM通过HSMDrv上报故障事件到故障管理 2.HSM记录错误日志 | 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，复位NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。 | 正常运行 | 1.HSMDrv往HISS子系统发心跳，HSMDrv判断一定时间内未收到心跳，上报故障事件给故障管理框架。 2.HSM固件在CPU挂死回调中主动发消息通知HSMDrv驱动，由驱动上报故障事件给故障管理。 | 4min | 离散型 | 不主动恢复 | N/A | N/A | node type=HSM, sensor type=Heartbeat, event state=Heartbeat Lost. | /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。 | event_id: [0x80E44E00] \|\| Event id=0x80E44E00 |
+- **0x8C2FA001**
+  - **故障事件名称**: 系统内存超限
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: OS
+  - **被检测对象**: OS_Linux/0x617
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 系统内存超限，分配系统内存空间给OS和基础进程使用，ProcMgr监控系统内存余量，系统free小于16M时上报故障； 通常是软件问题。
+  - **故障影响**: 若内存持续占用，基础进程或OS可能无法正常提供服务
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，故障会上报给所有的DeviceID） 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议主动保存checkpoint文件； step2. 可选择继续训练，或复位NPU，重新执行AI任务； 运维面： step3. 建议客户排查业务内存空间，调整业务内存占用度。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: ProcMgr定时检测系统内存余量，系统内存free小于16M时，上报故障事件给故障管理
+  - **检测周期**: 60s
+  - **检测防抖机制**: 连续型达到1次
+  - **检测恢复机制**: ProcMgr定时检测系统内存余量，系统内存free大于32M时，上报故障恢复
+  - **恢复时长**: 60s
+  - **恢复防抖机制**: 离散型达内存大于32M
+  - **故障字符串描述信息**: node type=OS_Linux, sensor type=General Software, event state=memory over limit
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C2FA001] \|\| Event id=0x8C2FA001
+- **0x80C98000**
+  - **故障事件名称**: AICORE指令数据校验失败
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC
+  - **被检测对象**: AIC/0x64
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: icache数据与GM校验不一致。可能原因包括： 1）icache 数据跳变。 2）GM 数据被改写。 可能是软件或硬件问题。
+  - **故障影响**: 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 建议使用ascend-dmi工具执行AIC压测，根据结果确认是否需要更换硬件，否则使用msaicerr工具排查软件问题，无法解决联系华为工程师。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 算子异常时，TS检测到错误时上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIC核成功后，上报故障恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=AIC, sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80C98000] \|\| Event id=0x80C98000
+- **0x80F78C02**
+  - **故障事件名称**: RTSQ资源挂死异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HWTS/STARS
+  - **被检测对象**: HWTS/0x7B
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: RTSQ检测失败，检测到RTSQ资源挂死异常； 可能是软件或硬件问题。
+  - **故障影响**: RUNTIME软件的RTSQ停止响应，对应任务卡住
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 当检测到RTSQ卡在特定状态时，Driver上报事件给故障管理
+  - **检测周期**: 3s
+  - **检测防抖机制**: 连续型达到3次
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HWTS/Stars-TS, sensor type=Check Sensor, event state=RTSQ_check_fail;
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F78C02] \|\| Event id=0x80F78C02
+- **0x80F78C03**
+  - **故障事件名称**: ACSQ资源挂死异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HWTS/STARS
+  - **被检测对象**: HWTS/0x7B
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: ACSQ检测失败，检测到ACSQ资源挂死异常； 可能是软件或硬件问题。
+  - **故障影响**: RUNTIME软件的ACSQ停止响应，对应任务卡住
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 当检测到ACSQ卡在特定状态时，Driver上报事件给故障管理
+  - **检测周期**: 3s
+  - **检测防抖机制**: 连续型达到3次
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HWTS/Stars-TS, sensor type=Check Sensor, event state=ACSQ_check_fail;
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F78C03] \|\| Event id=0x80F78C03
+- **0x80F78C04**
+  - **故障事件名称**: PCIE DMA通道资源挂死异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HWTS/STARS
+  - **被检测对象**: HWTS/0x7B
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: PCIE DMA检测失败，检测到PCIE DMA通道资源挂死异常； 可能是软件或硬件问题。
+  - **故障影响**: RUNTIME软件的PCIE DMA通道停止响应，对应任务卡住
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 当检测到PCIE DMA通道卡在特定状态时，Driver上报事件给故障管理
+  - **检测周期**: 3s
+  - **检测防抖机制**: 连续型达到3次
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HWTS/Stars-TS, sensor type=Check Sensor, event state=PCIE_DMA_check_fail;
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F78C04] \|\| Event id=0x80F78C04
+- **0x8C464E00**
+  - **故障事件名称**: resource_mgr心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: resource_mgr/0x623
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，影响对应的算力切分功能，包括算力切分的常驻管理进程拉起和退出等。
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=resource_mgr, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C464E00] \|\| Event id=0x8C464E00
+- **0x812E4E00**
+  - **故障事件名称**: TSFW心跳检测异常
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: TS
+  - **被检测对象**: TSFW/0x97
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 子图调度系统异常； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 导致子图调度子系统不可用
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: TSFW心跳检测MCU子系统，连续10次异常则上报故障事件给故障管理
+  - **检测周期**: 500ms
+  - **检测防抖机制**: 连续型达到10次
+  - **检测恢复机制**: TSFW心跳检测MCU子系统，连续1次成功
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TSFW, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x812E4E00] \|\| Event id=0x812E4E00
+- **0x81498004**
+  - **故障事件名称**: DVPP AA 配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: DVPP_AA
+  - **被检测对象**: DVPPSUB_AA/0xA4
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: DVPP AA 配置错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 可能出现系统停止响应或者数据被非法改写
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DVPP subsys aa, sensor type=RAS State, event state=config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81498004] \|\| Event id=0x81498004
+- **0x80E18005**
+  - **故障事件名称**: HBMC Ca Parity错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBMC
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBMC Ca Parity错误； 通常是硬件问题。
+  - **故障影响**: 返回错误数据，可能导致业务失败、软件停止响应
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBM, sensor type=RAS State, event state=parity error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E18005] \|\| Event id=0x80E18005
+- **0x40F84E00**
+  - **故障事件名称**: 跨板心跳检测异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: OS
+  - **被检测对象**: BaseService/0x7C
+  - **故障级别**: 紧急
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 1.设备侧系统软件停止响应 2.PCIe底层通道异常； 可能是软件或硬件问题。
+  - **故障影响**: 昇腾AI处理器异常
+  - **故障自处理模式**: 触发Host通过PCIe的Bar空间，读取故障的故障内存，导出故障信息。
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: Host通过PCIe的Bar空间检测Device，连续若干次异常则上报故障给设备管理。
+  - **检测周期**: 6000ms
+  - **检测防抖机制**: 连续型达到4次
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=BaseService, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/messages(欧拉arm)或 /var/log/syslog(ubuntu+x86)记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x40F84E00] \|\| Event id=0x40F84E00
+- **0x80A18005**
+  - **故障事件名称**: TaishanCore Parity错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: CPU core
+  - **被检测对象**: CPU core/0x50
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: CPU core片内SRAM parity错误； 通常是硬件问题。
+  - **故障影响**: 1.Taishan L1-I Data是1 parity bit per 16 bits data，但parity是没有纠错功能的，Parity error是会invalidate对应cacheline，并在下次强制从L2取值；软件不感知，影响性能 2.多比特错有可能parity校验不出，此时则会导致不可预期错误，硬件无法处理，可能引起跑飞、停止响应等
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理，通过心跳检测告警进行处理； 运维面： 无需处理，通过心跳检测告警进行处理。
+  - **业务影响**: 单 parity bit 错误，业务性能受损； 多 parity bit 错误，业务中断。
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=CPU core, sensor type=RAS State, event state=parity error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80A18005] \|\| Event id=0x80A18005
+- **0x80A18008**
+  - **故障事件名称**: TaishanCore多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: CPU core
+  - **被检测对象**: CPU core/0x50
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: CPU core片内SRAM多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=CPU core, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80A18008] \|\| Event id=0x80A18008
+- **0x80A38003**
+  - **故障事件名称**: L3D内部软件配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: L3D
+  - **被检测对象**: L3D/0x51
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: L3D软件配置错误（如访问越界、非法访问）； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法做出正确响应，Taishan域功能异常或终止
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=L3D, sensor type=RAS State, event state=internal config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80A38003] \|\| Event id=0x80A38003
+- **0x80A58003**
+  - **故障事件名称**: L3T内部软件配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: L3T
+  - **被检测对象**: L3T/0x52
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: L3T软件配置错误（如访问越界、非法访问）； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法正常译码路由，Taishan域功能异常或终止
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=L3T, sensor type=RAS State, event state=internal config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80A58003] \|\| Event id=0x80A58003
+- **0x80A58008**
+  - **故障事件名称**: L3T多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: L3T
+  - **被检测对象**: L3T/0x52
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: L3T片内SRAM多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=L3T, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80A58008] \|\| Event id=0x80A58008
+- **0x80B98000**
+  - **故障事件名称**: PCIE模块异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: PCIE
+  - **被检测对象**: PCIE/0x5C
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 对端发生异常，或者链路误码太多，流控异常； 可能是软件或硬件错误。
+  - **故障影响**: PCIE的AP/DMA/DL功能异常
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PCIE, sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80B98000] \|\| Event id=0x80B98000
+- **0x80B98008**
+  - **故障事件名称**: PCIE多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: PCIE
+  - **被检测对象**: PCIE/0x5C
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: PCIE片内SRAM多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PCIE, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80B98008] \|\| Event id=0x80B98008
+- **0x80BB8008**
+  - **故障事件名称**: ROCE多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: ROCE
+  - **被检测对象**: RoCE/0x5D
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: ROCE多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 数据错误或可能出现一致性错误，断链，可能会导致模块停止响应
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志 3.优先ROCE Global复位
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: ROCE Global复位后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=RoCE, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80BB8008] \|\| Event id=0x80BB8008
+- **0x80BB8009**
+  - **故障事件名称**: ROCE总线访问异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: ROCE
+  - **被检测对象**: RoCE/0x5D
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: ROCE AXI总线访问异常，包括读写总线错误、软件分配的地址错误或内部逻辑出错、系统总线相关模块出现ECC错误等； 可能是软件或硬件问题。
+  - **故障影响**: 模块出现问题，或者总线出现问题
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志 3.优先ROCE Global复位
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: ROCE Global复位后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=RoCE, sensor type=RAS State, event state=bus error, probably caused by software
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80BB8009] \|\| Event id=0x80BB8009
+- **0x80BD8000**
+  - **故障事件名称**: NIC模块异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: NIC
+  - **被检测对象**: NIC/0x5E
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: NIC模块SSU异常； 可能是软件或硬件问题。
+  - **故障影响**: 可能存在错包，性能不准，网口停止响应
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志 3.NIC Global或单模块复位
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: NIC Global或单模块复位后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=NIC, sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80BD8000] \|\| Event id=0x80BD8000
+- **0x80BD8008**
+  - **故障事件名称**: NIC多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: NIC
+  - **被检测对象**: NIC/0x5E
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: NIC的SSU各MEMORY多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 报文内容出错或丢失
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志 3.NIC Global复位
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: NIC Global复位后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=NIC, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80BD8008] \|\| Event id=0x80BD8008
+- **0x80C78008**
+  - **故障事件名称**: TS多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: TS
+  - **被检测对象**: TS/0x63
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: Doorbell内部SRAM多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TS, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80C78008] \|\| Event id=0x80C78008
+- **0x80C98002**
+  - **故障事件名称**: AIC检测到外部输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC
+  - **被检测对象**: AIC/0x64
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: APP输入错误； 通常是算子实现问题。
+  - **故障影响**: 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； 运维面： step2. 如果重执行仍失败，使用msaicerr工具排查软件问题，无法解决联系华为工程师。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIC核成功后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=AIC, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80C98002] \|\| Event id=0x80C98002
+- **0x80C98008**
+  - **故障事件名称**: AIC多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC
+  - **被检测对象**: AIC/0x64
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIC内部RAM多bit ECC错误，包括： 1）I-Cache/D-Cache 2）Data buffer 通常是硬件问题。
+  - **故障影响**: 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 建议使用ascend-dmi工具执行AIC压测，根据结果确认是否需要更换硬件。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIC核成功后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=AIC, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80C98008] \|\| Event id=0x80C98008
+- **0x80C98009**
+  - **故障事件名称**: AIC总线访问错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC
+  - **被检测对象**: AIC/0x64
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 总线译码错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 建议使用ascend-dmi工具执行AIC压测，根据结果确认是否需要更换硬件，否则使用msaicerr工具排查软件问题，无法解决联系华为工程师。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIC核成功后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=AIC, sensor type=RAS State, event state=bus error, probably caused by software
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80C98009] \|\| Event id=0x80C98009
+- **0x80CD8003**
+  - **故障事件名称**: L2BUFF内部软件配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: L2BUFF
+  - **被检测对象**: L2BUFF/0x66
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 平台软件配置非预期错误，或硬件失效等导致地址非法； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=L2BUFF, sensor type=RAS State, event state=internal config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80CD8003] \|\| Event id=0x80CD8003
+- **0x80CD8008**
+  - **故障事件名称**: L2BUFF多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: L2BUFF
+  - **被检测对象**: L2BUFF/0x66
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 片内SRAM软失效，导致L2BUFF多bit错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=L2BUFF, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80CD8008] \|\| Event id=0x80CD8008
+- **0x80CF8008**
+  - **故障事件名称**: SDMAM多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SDMA
+  - **被检测对象**: SDMA/0x67
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 片内SRAM颗粒失效； 通常是硬件问题。
+  - **故障影响**: SDMA发生多bit ECC，单个任务执行失败
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=SDMA, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80CF8008] \|\| Event id=0x80CF8008
+- **0x80CF8009**
+  - **故障事件名称**: SDMA模块bus error
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SDMA
+  - **被检测对象**: SDMA/0x67
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: SDMA模块写CQE出现总线异常，导致硬件故障； 通常是硬件问题。
+  - **故障影响**: SDMA发生bus error，单个任务执行失败
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=SDMA, sensor type=RAS State, event state=bus error, probably caused by software
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80CF8009] \|\| Event id=0x80CF8009
+- **0x80D38009**
+  - **故障事件名称**: JPEGD总线访问错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: JPEGD
+  - **被检测对象**: JPEGD/0x69
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: JPEGD总线访问错误； 可能是软件或硬件问题。
+  - **故障影响**: 影响JPEGD解码性能
+  - **故障自处理模式**: 1.记录错误日志 2.重置JPEGD组件，清空总线 3.上报故障到故障管理 4.通过软件继续解码 5.上报错误后，芯片加速器成功后上报恢复 6.如果软解结果还是失败，获取结果API返回错误信息
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 芯片加速器复位成功后上报恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=JPEGD, sensor type=RAS State, event state=bus error, probably caused by software
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80D38009] \|\| Event id=0x80D38009
+- **0x80D58000**
+  - **故障事件名称**: JPEGE硬件编码异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: JPEGE
+  - **被检测对象**: JPEGE/0x6A
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: JPEGE硬件编码异常； 可能是软件或硬件问题。
+  - **故障影响**: 影响JPEGE编码
+  - **故障自处理模式**: 1.记录错误日志 2.重置JPEGE组件，清空总线 3.上报故障到故障管理 4.上报错误后，芯片加速器复位成功后上报恢复 5.获取结果API返回错误信息
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 芯片加速器复位成功后上报恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=JPEGE, sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80D58000] \|\| Event id=0x80D58000
+- **0x80D58009**
+  - **故障事件名称**: JPEGE总线访问错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: JPEGE
+  - **被检测对象**: JPEGE/0x6A
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: JPEGD总线访问错误； 可能是软件或硬件问题。
+  - **故障影响**: 影响JPEGE编码
+  - **故障自处理模式**: 1.记录错误日志 2.重置JPEGE组件，清空总线 3.上报故障到故障管理 4.上报错误后，芯片加速器复位成功后上报恢复 5.获取结果API返回错误信息
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 芯片加速器复位成功后上报恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=JPEGE, sensor type=RAS State, event state=bus error, probably caused by software
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80D58009] \|\| Event id=0x80D58009
+- **0x80D98008**
+  - **故障事件名称**: VDEC多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: VDEC
+  - **被检测对象**: VDEC/0x6C
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: VDEC内部SRAM多bit ECC错误； 通常硬件问题。
+  - **故障影响**: 影响VDEC解码
+  - **故障自处理模式**: 1.记录错误日志 2.重置VDEC组件 3.上报故障到故障管理 4.上报错误后，芯片加速器复位成功后上报恢复 5.获取结果API返回错误信息
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 故障后连续5次中断正常，则上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到5次
+  - **故障字符串描述信息**: node type=VDEC, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80D98008] \|\| Event id=0x80D98008
+- **0x80DD8000**
+  - **故障事件名称**: VPC功能异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: VPC
+  - **被检测对象**: VPC/0x6E
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: VPC硬件模块错误、或地址访问异常、或VP口数据宽度非偶数； 可能是软件或硬件问题。
+  - **故障影响**: 影响VPC图像处理处理
+  - **故障自处理模式**: 1.记录错误日志 2.上报故障到故障管理 3.重置VPC组件 4.上报错误后，芯片加速器复位成功后上报恢复 5.TSFW重试1次任务；若重试失败则重复2~4步 6.如果重试后业务还是失败，获取结果API返回错误信息
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 芯片加速器复位成功后上报恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=VPC, sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80DD8000] \|\| Event id=0x80DD8000
+- **0x80DD8003**
+  - **故障事件名称**: VPC图像处理配置异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: VPC
+  - **被检测对象**: VPC/0x6E
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: VPC图像处理配置异常，比如芯片寄存器配置顺序错误； 可能是软件或硬件问题。
+  - **故障影响**: 影响VPC图像处理处理
+  - **故障自处理模式**: 1.记录错误日志 2.上报故障到故障管理 3.重置VPC组件 4.上报错误后，芯片加速器复位成功后上报恢复 5.TSFW重试1次任务；若重试失败则重复2~4步 6.如果重试后业务还是失败，获取结果API返回错误信息
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 芯片加速器复位成功后上报恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=VPC, sensor type=RAS State, event state=internal config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80DD8003] \|\| Event id=0x80DD8003
+- **0x80DD8007**
+  - **故障事件名称**: VPC单bit ECC错误不可纠错
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: VPC
+  - **被检测对象**: VPC/0x6E
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: VPC单Bit ECC错误不可纠错； 通常是硬件问题。
+  - **故障影响**: 偶尔出现无影响，持续出现影响性能，可能会引起多bit失效
+  - **故障自处理模式**: 1.记录错误日志 2.上报故障到故障管理 3.重置VPC组件 4.上报错误后，芯片加速器复位成功后上报恢复 5.TSFW重试1次任务；若重试失败则重复2~4步 6.如果重试后业务还是失败，获取结果API返回错误信息
+  - **故障处理建议**: 业务面： 无需处理（第一次无需处理，第二次升级到隔离NPU）； 运维面： step1. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 芯片加速器复位成功后上报恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=VPC, sensor type=RAS State, event state=single bit ecc error not corrected
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80DD8007] \|\| Event id=0x80DD8007
+- **0x80DD8008**
+  - **故障事件名称**: VPC多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: VPC
+  - **被检测对象**: VPC/0x6E
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: VPC多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 影响VPC图像处理处理
+  - **故障自处理模式**: 1.记录错误日志 2.上报故障到故障管理 3.重置VPC组件 4.上报错误后，芯片加速器复位成功后上报恢复 5.TSFW重试1次任务；若重试失败则重复2~4步 6.如果重试后业务还是失败，获取结果API返回错误信息
+  - **故障处理建议**: 业务面： 无需处理（第一次无需处理，第二次升级到隔离NPU）； 运维面： step1. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 芯片加速器复位成功后上报恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=VPC, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80DD8008] \|\| Event id=0x80DD8008
+- **0x80E01801**
+  - **故障事件名称**: HBM用户内存空间内存颗粒访问多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBM
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 紧急
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBM内存空间被访问，触发多bit ECC错误且地址热隔离失败，可能原因为HBM颗粒部分失效且失效地址仍被占用； 通常是硬件问题。
+  - **故障影响**: 访问HBM返回错误数据，可能导致NPU启动失败或者业务失败
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 如果警码已清除，重新执行AI任务；否则，复位NPU，重新执行AI任务。 运维面： step2. 建议使用ascend-dmi诊断工具，根据结果进一步处理。
+  - **业务影响**: 可能业务中断或精度受损
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 隔离故障地址后，上报故障恢复
+  - **恢复时长**: 30s
+  - **恢复防抖机制**: 统计型，故障地址被上层业务引用的次数为0
+  - **故障字符串描述信息**: node type=HBM, sensor type=Memory, event state=Uncorrectable ECC / other uncorrectable memory error.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E01801] \|\| Event id=0x80E01801
+- **0x80E01809**
+  - **故障事件名称**: HBM内存颗粒巡检多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBM
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 提示
+  - **通知类型**: 通知事件
+  - **故障解释/可能原因**: HBMC（HBM Control）巡检（Patrol Scrubbing和Demand Scrubbing）触发的多bit ECC错误，可能原因为HBM颗粒部分失效、HBM无法正常保持数据等； 通常是硬件问题。
+  - **故障影响**: 1.启动过程中访问到错误地址，可能会启动失败 2.业务访问到错误地址会返回错误数据，可能导致业务失败3.业务未访问到错误地址，不会影响当前业务
+  - **故障自处理模式**: 1.上报通知事件到设备管理，记录错误地址，尝试在线隔离，重启后进行离线隔离 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理，表示巡检到HBM多bit ECC错误； 运维面： 无需处理，表示巡检到HBM多bit ECC错误。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBM, sensor type=Memory, event state=Scrub Uncorrectable ECC / other uncorrectable memory error.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E01809] \|\| Event id=0x80E01809
+- **0x80E18000**
+  - **故障事件名称**: HBMC模块故障
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBMC
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBMC模块内部故障，包括超过欠刷新个数等； 通常是硬件问题。
+  - **故障影响**: 可能导致系统卡死或返回错误数据
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBM, sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E18000] \|\| Event id=0x80E18000
+- **0x80E18008**
+  - **故障事件名称**: HBMC多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBMC
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBMC内部SRAM多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 可能导致系统卡死或返回错误数据
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBM, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E18008] \|\| Event id=0x80E18008
+- **0x80E1800A**
+  - **故障事件名称**: HBMC同上下游交互超时异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBMC
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBMC同上下游(mesh、ring、hha等）交互超时错误，包括PHY读数据超时、DFI接口超时不返回等； 通常是硬件问题。
+  - **故障影响**: 可能导致系统卡死或返回错误数据
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBM, sensor type=RAS State, event state=service timeout
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E1800A] \|\| Event id=0x80E1800A
+- **0x80E18402**
+  - **故障事件名称**: 设备的HBM总的多bit ECC隔离行数达到64个
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBM
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 紧急
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBM总的多bit ECC隔离行数达到64个； 通常是硬件问题。
+  - **故障影响**: HBM故障隔离行数达到64个，新增多bit错误将无法隔离，可能会导致启动失败或业务失败
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 返厂维修。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBM, sensor type=Memory Err Rec, event state=Uncorrectable ECC address count reached the upper limits.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E18402] \|\| Event id=0x80E18402
+- **0x80E20207**
+  - **故障事件名称**: SOC非致命高温异常告警(不包括DDR/HBM 颗粒)
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: LPM
+  - **被检测对象**: LPM/0x71
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 系统散热异常，低功耗软件检测芯片温度超过高温告警门限； 可能是环境或硬件问题。
+  - **故障影响**: 温度继续上升可能会导致SOC掉电
+  - **故障自处理模式**: 1.系统调节AIcore频率进行温控 2.温度超过告警阈值上报故障到故障管理 3.记录错误日志
+  - **故障处理建议**: 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，复位NPU，重新执行AI任务； 运维面： step1. 建议检查系统散热情况，加强散热，如果温度降低，则无需进一步处理； step2. 如果不能降低温度，建议通知业务面，建议隔离NPU，重新执行AI任务； step3. 重启故障NPU，重新检测温度，此时还不能降温，建议硬件送修
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: LPM固定周期轮询SOC Tsensor
+  - **检测周期**: 10ms
+  - **检测防抖机制**: 温度降到阈值以下5摄氏度才会出现第二次
+  - **检测恢复机制**: 软件轮询超温则上报超温告警，如果温度恢复到阈值往下5℃，报温度恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=LPM, sensor type=Temperature, event state=Crossed Upper non-critical going high
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E20207] \|\| Event id=0x80E20207
+- **0x80E21007**
+  - **故障事件名称**: 主电源过流告警
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: LPM
+  - **被检测对象**: LPM/0x71
+  - **故障级别**: 次要
+  - **通知类型**: 通知事件
+  - **故障解释/可能原因**: 电路电流过大，瞬态电流超过器件设置过流门限； 可能是业务、软件或硬件问题。
+  - **故障影响**: 可能触发供电电源断电保护
+  - **故障自处理模式**: 1.SOC ACG（或者POWERBRAKE，以产品分表为准）模块触发快速降频 2.LPM软件上报通知事件给故障管理
+  - **故障处理建议**: 业务面： 无需处理，表示瞬态电流过大； 运维面： 无需处理，表示瞬态电流过大。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: LPM软件收到瞬态过流中断，上报故障管理告警
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=LPM, sensor type=Power Supply, event state=Power Supply output out-of-range, but present.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E21007] \|\| Event id=0x80E21007
+- **0x80E21008**
+  - **故障事件名称**: 电源过流控制异常
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: LPM
+  - **被检测对象**: LPM/0x71
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: EDP参数不合理或者降电流手段使用完仍控制不住电流； 可能是软件或硬件问题。
+  - **故障影响**: 有可能导致设备温度上升，影响电源硬件使用寿命
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: LPM软件周期检测电流，如果连续超过阈值5次，则上报故障
+  - **检测周期**: 2ms
+  - **检测防抖机制**: 连续型达到阈值大于5次
+  - **检测恢复机制**: 主动恢复，如果检测到电流回到正常规格内，则上报恢复
+  - **恢复时长**: 2ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=LPM, sensor type=Power Supply, event state=Power Supply output SW control fail.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E21008] \|\| Event id=0x80E21008
+- **0x80E24E00**
+  - **故障事件名称**: LPM子系统心跳检测异常
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: LPM
+  - **被检测对象**: LPM/0x71
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 1.低功耗业务初始化失败； 2.BIOS加载LPFW镜像失败； 3.运行业务出现LP子系统panic或者挂死； 4.IPC通道阻塞； 可能是软件或硬件问题。
+  - **故障影响**: 低功耗所有业务不可用（温保，EDP，AVS，PMU异常管理）
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: Taishan LPMDrv往LPM子系统发心跳，LPMDrv判断一定时间内未收到心跳，上报故障事件给故障管理
+  - **检测周期**: 3000ms
+  - **检测防抖机制**: 连续型达到3次
+  - **检测恢复机制**: 心跳失联后，继续发送心跳IPC(每3s发送一次)，若收到ACK，则上报恢复
+  - **恢复时长**: 6000ms
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=LPM, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E24E00] \|\| Event id=0x80E24E00
+- **0x80E39200**
+  - **故障事件名称**: LPM 检测到Tsensor模块异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: LPM
+  - **被检测对象**: LPM/0x71
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: SOC Tsensor模块异常； 通常是硬件问题。
+  - **故障影响**: 获取温度失败，可能会导致系统超温
+  - **故障自处理模式**: 1.上报故障到故障管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=LPM, sensor type=Scheduler Sensor, event state=Tsensor signal timeout
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E39200] \|\| Event id=0x80E39200
+- **0x80E3A201**
+  - **故障事件名称**: LPM 检测到调压功能异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: LPM
+  - **被检测对象**: LPM/0x71
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 电源模块异常或者总线异常，导致调频调压异常； 通常是硬件问题。
+  - **故障影响**: 系统温保,EDP控制功能受影响，影响系统可靠性
+  - **故障自处理模式**: 1.软件记录故障原因寄存器，上报故障给故障管理框架 2.复位DVFS状态机恢复（当前不支持）
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 返厂维修。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=LPM, sensor type=Chip Hardware, event state=The voltage adjustment function is abnormal
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E3A201] \|\| Event id=0x80E3A201
+- **0x80E3A203**
+  - **故障事件名称**: LPM 检测到芯片电流检测功能异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: LPM
+  - **被检测对象**: LPM/0x71
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 1. 电流探头访问异常； 2. 电源上报异常； 3. 软件配置错误； 可能是软件或硬件问题。
+  - **故障影响**: 过流保护功能受影响，无法检测电流，对应电源域电流无法获取，过流无法触发软件电流控制。会影响业务的性能
+  - **故障自处理模式**: 1.上报故障到故障管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=LPM, sensor type=Chip Hardware, event state=The function of obtaining the current is abnormal
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E3A203] \|\| Event id=0x80E3A203
+- **0x80E58E02**
+  - **故障事件名称**: HSM密码算法模块错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HSM
+  - **被检测对象**: HSM/0x72
+  - **故障级别**: 重要+78:7852:8052:7952:8052:8152:8252:106
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HSM密码算法模块硬件Memery硬失效出现多bit ECC错误、读写总线错误等； 通常是硬件问题。
+  - **故障影响**: 影响使用了HSM提供的密码算法加解密功能的业务，导致业务功能失败
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，复位NPU，重新执行AI任务； 运维面： step2. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，SCMI到泰山侧驱动，再由驱动上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HSM, sensor type=Security Sensor, event state=crypto algorithm module failure
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E58E02] \|\| Event id=0x80E58E02
+- **0x80E58E03**
+  - **故障事件名称**: HSM密钥管理模块错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HSM
+  - **被检测对象**: HSM/0x72
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HSM密钥管理模块硬件Memery硬失效出现多bit ECC错误、读写总线错误等； 通常是硬件问题。
+  - **故障影响**: 影响使用HSM提供的密码派生等密钥功能的业务，导致业务无法使用相应的密钥
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，复位NPU，重新执行AI任务； 运维面： step2. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，SCMI到泰山侧驱动，再由驱动上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HSM, sensor type=Security Sensor, event state=KeyMgr module failure
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E58E03] \|\| Event id=0x80E58E03
+- **0x80E78000**
+  - **故障事件名称**: TEEDrv硬件模块错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: TEEDrv
+  - **被检测对象**: TEEDrv/0x73
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: SFC模块对Flash的擦写失败，Flash硬件故障； 通常是硬件问题。
+  - **故障影响**: Flash操作失败，比如固件升级功能失败等
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发，上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TeeDrv, sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E78000] \|\| Event id=0x80E78000
+- **0x80E78008**
+  - **故障事件名称**: TEEDrv侧硬件多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: TEEDrv
+  - **被检测对象**: TEEDrv/0x73
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: SFC模块硬件Memery硬失效出现多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: Flash操作失败，比如固件升级功能失败等
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发，上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TeeDrv, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E78008] \|\| Event id=0x80E78008
+- **0x80F2180D**
+  - **故障事件名称**: HBMA/MATA镜像错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBMA
+  - **被检测对象**: HBMA/0x79
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBMA（HBM Agent）镜像主副空间均出现多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 返回错误数据，可能导致业务失败、软件停止响应
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBMA, sensor type=Memory, event state=Mirror error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F2180D] \|\| Event id=0x80F2180D
+- **0x80F38003**
+  - **故障事件名称**: HBMA内部软件配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBMA
+  - **被检测对象**: HBMA/0x79
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBMA配置错误，包括接收非法操作、跨安全域访问、MSD的invert/overlap/miss错误等； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 1.返回错误数据，可能会导致业务失败 2.可能会导致系统启动失败
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBMA, sensor type=RAS State, event state=internal config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F38003] \|\| Event id=0x80F38003
+- **0x80F38008**
+  - **故障事件名称**: HBMA多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBMA
+  - **被检测对象**: HBMA/0x79
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBMA内部SRAM多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 可能导致系统卡死或返回错误数据
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBMA, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F38008] \|\| Event id=0x80F38008
+- **0x80F78003**
+  - **故障事件名称**: HWTS内部软件配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HWTS/STARS
+  - **被检测对象**: HWTS/0x7B
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 软件给HWTS分配资源冲突，比如将同一个AIC/AIV同时分配到多个POOL里面了； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: AI资源使用冲突导致业务异常
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HWTS/Stars-TS, sensor type=RAS State, event state=internal config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F78003] \|\| Event id=0x80F78003
+- **0x80F78008**
+  - **故障事件名称**: HWTS多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HWTS/STARS
+  - **被检测对象**: HWTS/0x7B
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HTS模块内部内存多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HWTS/Stars-TS, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F78008] \|\| Event id=0x80F78008
+- **0x80F78009**
+  - **故障事件名称**: HWTS总线访问错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HWTS/STARS
+  - **被检测对象**: HWTS/0x7B
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HWTS的访问操作地址错误； 可能是软件或硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HWTS/Stars-TS, sensor type=RAS State, event state=bus error, probably caused by software
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80F78009] \|\| Event id=0x80F78009
+- **0x80FA4E00**
+  - **故障事件名称**: TS心跳检测异常
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: TS
+  - **被检测对象**: TSCPU/0x7D
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: TS子系统异常； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: TS子系统不可用，AI任务无法正常调度
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: Taishan TSDrv心跳检测TS子系统，连续3次异常则上报故障事件给故障管理
+  - **检测周期**: 6000ms
+  - **检测防抖机制**: 连续型达到3次
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TSCPU(A55/R52), sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80FA4E00] \|\| Event id=0x80FA4E00
+- **0x80FB8000**
+  - **故障事件名称**: TSCPU模块故障
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: TSCPU
+  - **被检测对象**: TSCPU/0x7D
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: SFC模块硬件Memery硬失效出现多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 总线或内存多bit不可纠错ECC错误，CPU处理可能停止响应或调度异常
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TSCPU(A55/R52), sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80FB8000] \|\| Event id=0x80FB8000
+- **0x81318008**
+  - **故障事件名称**: DSA 内部memory两bit ECC
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: DSA
+  - **被检测对象**: DSA/0x98
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 片内SRAM颗粒失效； 通常是硬件问题。
+  - **故障影响**: DSA随机数功能异常，影响使用DSA随机数的业务
+  - **故障自处理模式**: 1.DSA模块复位，并且上报故障事件和故障清除事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: DSA模块复位
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DSA, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81318008] \|\| Event id=0x81318008
+- **0x81338002**
+  - **故障事件名称**: TS Dispatch输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: TS_DISP
+  - **被检测对象**: TSSUB_DISP/0x99
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: TS Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TS subsys disp, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81338002] \|\| Event id=0x81338002
+- **0x80E44E00**
+  - **故障事件名称**: HSM子系统心跳检测异常
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: HSM
+  - **被检测对象**: HSM/0x72
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 运行业务出现HISS子系统panic或挂死； 可能是软件或硬件问题。
+  - **故障影响**: HSM所有业务不可用（固件升级、远程证明）
+  - **故障自处理模式**: 1.HSM通过HSMDrv上报故障事件到故障管理 2.HSM记录错误日志
+  - **故障处理建议**: 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，复位NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 通常业务无影响（如果业务使用秘钥模块，则受影响）
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 1.HSMDrv往HISS子系统发心跳，HSMDrv判断一定时间内未收到心跳，上报故障事件给故障管理框架。 2.HSM固件在CPU挂死回调中主动发消息通知HSMDrv驱动，由驱动上报故障事件给故障管理。
+  - **检测周期**: 4min
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HSM, sensor type=Heartbeat, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E44E00] \|\| Event id=0x80E44E00
+- **0x81338004**
+  - **故障事件名称**: TS Dispatch配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: TS_DISP
+  - **被检测对象**: TSSUB_DISP/0x99
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: TS Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法正常译码路由
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TS subsys disp, sensor type=RAS State, event state=config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81338004] \|\| Event id=0x81338004
+- **0x81338008**
+  - **故障事件名称**: TS Dispatch多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: TS_DISP
+  - **被检测对象**: TSSUB_DISP/0x99
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: TS Dispatch多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TS subsys disp, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81338008] \|\| Event id=0x81338008
+- **0x813B8002**
+  - **故障事件名称**: AIC Dispatch输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC_DISP
+  - **被检测对象**: AICSUB_DISP/0x9D
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIC Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=AIC subsys disp, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x813B8002] \|\| Event id=0x813B8002
+- **0x813B8004**
+  - **故障事件名称**: AIC Dispatch配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC_DISP
+  - **被检测对象**: AICSUB_DISP/0x9D
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIC Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法正常译码路由
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=AIC subsys disp, sensor type=RAS State, event state=config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x813B8004] \|\| Event id=0x813B8004
+- **0x813B8008**
+  - **故障事件名称**: AIC Dispatch多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC_DISP
+  - **被检测对象**: AICSUB_DISP/0x9D
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIC Dispatch多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=AIC subsys disp, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x813B8008] \|\| Event id=0x813B8008
+- **0x81478002**
+  - **故障事件名称**: DVPP Dispatch输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: DVPP_DISP
+  - **被检测对象**: DVPPSUB_DISP/0xA3
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: DVPP Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DVPP subsys disp, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81478002] \|\| Event id=0x81478002
+- **0x81478004**
+  - **故障事件名称**: DVPP Dispatch配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: DVPP_DISP
+  - **被检测对象**: DVPPSUB_DISP/0xA3
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: DVPP Dispatch输入错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法正常译码路由
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DVPP subsys disp, sensor type=RAS State, event state=config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81478004] \|\| Event id=0x81478004
+- **0x81478008**
+  - **故障事件名称**: DVPP Dispatch多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: DVPP_DISP
+  - **被检测对象**: DVPPSUB_DISP/0xA3
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: DVPP Dispatch多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DVPP subsys disp, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81478008] \|\| Event id=0x81478008
+- **0x815F8002**
+  - **故障事件名称**: PERI Dispatch输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: PERI_DISP
+  - **被检测对象**: PERISUB_DISP/0xAF
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: PERI Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PERI subsys disp, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x815F8002] \|\| Event id=0x815F8002
+- **0x815F8004**
+  - **故障事件名称**: PERI Dispatch配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: PERI_DISP
+  - **被检测对象**: PERISUB_DISP/0xAF
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: PERI Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法正常译码路由
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PERI subsys disp, sensor type=RAS State, event state=config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x815F8004] \|\| Event id=0x815F8004
+- **0x815F8008**
+  - **故障事件名称**: PERI Dispatch多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: PERI_DISP
+  - **被检测对象**: PERISUB_DISP/0xAF
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: PERI Dispatch多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PERI subsys disp, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x815F8008] \|\| Event id=0x815F8008
+- **0x81938002**
+  - **故障事件名称**: DSA Dispatch输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: DSA_DISP
+  - **被检测对象**: DSASUB_DISP/0xC9
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: DSA Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DSA subsys disp, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81938002] \|\| Event id=0x81938002
+- **0x81938004**
+  - **故障事件名称**: DSA Dispatch配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: DSA_DISP
+  - **被检测对象**: DSASUB_DISP/0xC9
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: DSA Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法正常译码路由
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DSA subsys disp, sensor type=RAS State, event state=config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81938004] \|\| Event id=0x81938004
+- **0x81938008**
+  - **故障事件名称**: DSA Dispatch多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: DSA_DISP
+  - **被检测对象**: DSASUB_DISP/0xC9
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: DSA Dispatch多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DSA subsys disp, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81938008] \|\| Event id=0x81938008
+- **0x81958002**
+  - **故障事件名称**: NIC Dispatch输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: NIC_DISP
+  - **被检测对象**: NICSUB_DISP/0xCA
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: NIC Dispatch输入错误； 通常是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=NIC subsys disp, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81958002] \|\| Event id=0x81958002
+- **0x81958004**
+  - **故障事件名称**: NIC Dispatch配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: NIC_DISP
+  - **被检测对象**: NICSUB_DISP/0xCA
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: NIC Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法正常译码路由
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=NIC subsys disp, sensor type=RAS State, event state=config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81958004] \|\| Event id=0x81958004
+- **0x81958008**
+  - **故障事件名称**: NIC Dispatch多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: NIC_DISP
+  - **被检测对象**: NICSUB_DISP/0xCA
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: NIC Dispatch多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=NIC subsys disp, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81958008] \|\| Event id=0x81958008
+- **0x81978002**
+  - **故障事件名称**: PCIE Dispatch输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: PCIE_DISP
+  - **被检测对象**: PCIESUB_DISP/0xCB
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: PCIE Dispatch输入错误; 通常是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PCIE subsys disp, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81978002] \|\| Event id=0x81978002
+- **0x81978004**
+  - **故障事件名称**: PCIE Dispatch配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: PCIE_DISP
+  - **被检测对象**: PCIESUB_DISP/0xCB
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: PCIE Dispatch配置错误； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无法正常译码路由
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PCIE subsys disp, sensor type=RAS State, event state=config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81978004] \|\| Event id=0x81978004
+- **0x81978008**
+  - **故障事件名称**: PCIE Dispatch多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: PCIE_DISP
+  - **被检测对象**: PCIESUB_DISP/0xCB
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: PCIE Dispatch多bit ECC错误； 通常是硬件问题。
+  - **故障影响**: 系统停止响应，数据错误或可能出现一致性错误
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 可能业务中断或挂起
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PCIE subsys disp, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81978008] \|\| Event id=0x81978008
+- **0x819B8003**
+  - **故障事件名称**: HCCS配置错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HCCS
+  - **被检测对象**: HCCS/0xCD
+  - **故障级别**: 提示
+  - **通知类型**: 通知事件
+  - **故障解释/可能原因**: HDLC信用证溢出中断状态寄存器，配置错误或对端返还包多（异常）， 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 无影响，可自动纠错，可靠性可能受损
+  - **故障自处理模式**: 1.上报通知事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HCCS, sensor type=RAS State, event state=internal config error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x819B8003] \|\| Event id=0x819B8003
+- **0x8C03A000**
+  - **故障事件名称**: ProcMgr心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: process-manager/0x601
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 1.进程对应模块功能不可用，影响对应的功能，比如进程访问的鉴权 2.业务进程状态监测失效，比如对子进程进行监测和恢复
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，故障会上报给所有的DeviceID） 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: Crontab轮训监测进程的进程状态，发现异常退出上报故障事件给故障管理
+  - **检测周期**: 60s
+  - **检测防抖机制**: 连续型达到1次
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=process-manager, sensor type=General Software, event state=The process start failed or exit abnormally
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C03A000] \|\| Event id=0x8C03A000
+- **0x8C044E00**
+  - **故障事件名称**: Iammgr心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: iammgr/0x602
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，Group内进程状态监测失效，比如心跳检测等
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: IAMMgr进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=iammgr, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C044E00] \|\| Event id=0x8C044E00
+- **0x8C064E00**
+  - **故障事件名称**: ProcLauncher心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: proclaucher/0x603
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 1.进程对应模块功能不可用，影响对应的功能 2.业务进程状态监测失效，比如心跳检测等
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: ProcLaucher进程往ProcMgr发心跳，ProcMgr判断一定时间内未收到心跳或进程异常退出，上报故障给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=proc_launcher, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C064E00] \|\| Event id=0x8C064E00
+- **0x8C084E00**
+  - **故障事件名称**: adda心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: adda/0x604
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，影响对应的功能，包括采集device os的profiling数据等
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=adda, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C084E00] \|\| Event id=0x8C084E00
+- **0x8C0A4E00**
+  - **故障事件名称**: dmp_daemon心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: dmp_daemon/0x605
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，影响对应的设备管理功能，包括DSMI访问故障等
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=dmp_daemon, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C0A4E00] \|\| Event id=0x8C0A4E00
+- **0x8C0C4E00**
+  - **故障事件名称**: sklogd心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: sklogd/0x606
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，日志记录有影响，重启前的文件句柄都会失效
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： step2. 联系华为工程师处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=sklogd, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C0C4E00] \|\| Event id=0x8C0C4E00
+- **0x8C0E4E00**
+  - **故障事件名称**: slogd心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: slogd/0x607
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，日志记录有影响，重启前的文件句柄都会失效
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=slogd, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C0E4E00] \|\| Event id=0x8C0E4E00
+- **0x8C104E00**
+  - **故障事件名称**: log-daemon心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: log-daemon/0x608
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，日志记录有影响，重启前的文件句柄都会失效
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 业务进程往IAM发心跳，IAM判断xx时间内未收到心跳或者进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=log-daemon, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C104E00] \|\| Event id=0x8C104E00
+- **0x8C124E00**
+  - **故障事件名称**: hdcd心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: hdcd/0x609
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，影响对应的功能，比如：固件升级的镜像文件传输、自定义算子的文件传输
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 业务进程往PL发心跳，PL判断xx时间内未收到心跳或进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=hdcd, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C124E00] \|\| Event id=0x8C124E00
+- **0x8C17A005**
+  - **故障事件名称**: tsdaemon释放aicpu_scheduler业务进程普通资源失败
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: aicpu_scheduler/0x60B
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: aicpu_scheduler业务进程状态异常，无法强制退出； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: device部分软件资源被占用，造成部分资源消耗很大的网络无法执行
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: tsdaemon首先通知业务进程退出，超时后会强杀进程，如果强杀失败则上报告警
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: NA
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: NA
+  - **恢复防抖机制**: NA
+  - **故障字符串描述信息**: node type=aicpu_scheduler, sensor type=General Software, event state=normal software resource recycle failed
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C17A005] \|\| Event id=0x8C17A005
+- **0x8C19A005**
+  - **故障事件名称**: tsdaemon释放queue_scheduler业务进程普通资源失败
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: queue_scheduler/0x60C
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: queue_scheduler业务进程状态异常，无法强制退出； 可能是软件或硬件问题， 大多是软件问题。
+  - **故障影响**: device部分软件资源被占用，造成部分资源消耗很大的网络无法执行
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: tsdaemon首先通知业务进程退出，超时后会强杀进程，如果强杀失败则上报告警
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: NA
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: NA
+  - **恢复防抖机制**: NA
+  - **故障字符串描述信息**: node type=queue_scheduler, sensor type=General Software, event state=normal software resource recycle failed
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C19A005] \|\| Event id=0x8C19A005
+- **0x8C1DA005**
+  - **故障事件名称**: tsdaemon释放aicpu_cust_sd业务进程普通资源失败
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: aicpu_cust_sd/0x60E
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: aicpu_cust_sd业务进程状态异常，无法强制退出； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: device部分软件资源被占用，造成部分资源消耗很大的网络无法执行
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 任务运行中，无需处理；任务结束后，如果告警仍存在，则复位NPU。 运维面： 无需处理。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: tsdaemon首先通知业务进程退出，超时后会强杀进程，如果强杀失败则上报告警
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: NA
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: NA
+  - **恢复防抖机制**: NA
+  - **故障字符串描述信息**: node type=aicpu_cust_sd, sensor type=General Software, event state=normal software resource recycle failed
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C1DA005] \|\| Event id=0x8C1DA005
+- **0x8C1FA006**
+  - **故障事件名称**: tsdaemon释放hccp业务进程关键资源失败
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: hccp/0x60F
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: hccp业务进程状态异常，无法强制退出； 可能是软件或硬件问题， 大多是软件问题。
+  - **故障影响**: device关键资源被占用，造成业务进程setdevice失败，无法执行
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: tsdaemon首先通知关键业务进程退出，超时15s后会强杀进程，如果强杀后再等待5s，若失败则上报告警
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: NA
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: NA
+  - **恢复防抖机制**: NA
+  - **故障字符串描述信息**: node type=hccp, sensor type=General Software, event state=critic software resource recycle failed
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C1FA006] \|\| Event id=0x8C1FA006
+- **0x8C204E00**
+  - **故障事件名称**: tsdaemon心跳检测异常
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: 进程
+  - **被检测对象**: tsdaemon/0x610
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 进程拉起失败（权限不足、资源不足等）、异常退出（资源不足等）或无法响应（资源不足等）； 通常是软件问题。
+  - **故障影响**: 进程对应模块功能不可用，影响对应的功能，并会断开与Host侧的HDC会话链接。重启后tsdaemon进程后，会清除上次拉起的所有子进程
+  - **故障自处理模式**: 1.上报故障事件到设备管理（SMP模式下，未配置vdevice id的进程故障会上报给所有的DeviceID） 2.记录错误日志 3.进程会被守护进程重新拉起 4.重新拉起成功则上报故障事件恢复
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； step2. 如果重执行失败，建议复位NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 业务进程往PL发心跳，PL判断xx时间内未收到心跳或进程异常退出，上报故障事件给故障管理
+  - **检测周期**: 进程异常：30ms 心跳异常：3000ms
+  - **检测防抖机制**: 进程异常：连续型达到1次 心跳异常：连续型达到10次
+  - **检测恢复机制**: 重拉进程成功后，上报故障恢复
+  - **恢复时长**: 3000ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=tsdaemon, sensor type=Heartbeat Sensor, event state=Heartbeat Lost.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8C204E00] \|\| Event id=0x8C204E00
+- **0x8C2FA009**
+  - **故障事件名称**: 芯片初始化启动完成
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: OS
+  - **被检测对象**: OS_Linux/0x617
+  - **故障级别**: 提示
+  - **通知类型**: 通知事件
+  - **故障解释/可能原因**: 芯片OS初始化启动完成，包括冷复位和热复位； 通常是设备故障或版本升级导致的冷复位或热复位。
+  - **故障影响**: 无影响
+  - **故障自处理模式**: 1.上报通知事件到设备管理 2.记录事件日志
+  - **故障处理建议**: 业务面： 无需处理，表示NPU复位完成； 运维面： 无需处理，表示NPU复位完成。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 启动自检
+  - **故障检测机制**: OS加载成功后，上报芯片初始化启动事件
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=OS_Linux, sensor type=General Software, event state=OS init
+  - **日志路径**: N/A
+  - **故障关键日志信息**: event_id: [0x8C2FA009] \|\| Event id=0x8C2FA009
+- **0x80818C00**
+  - **故障事件名称**: aicpu检测到精度敏感特征异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SoC
+  - **被检测对象**: SoC/0x40
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 精度敏感特征异常导致训练失败； 可能是算子软件或硬件问题。
+  - **故障影响**: 训练任务失败
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 首先使用ascend-dmi工具对该节点的NPU进行AIC压测，精准识别到故障卡； step3. 如果压测工具没有识别到故障，建议排查软件原因；
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: AICPU检测算子检测到精度敏感特征异常时，上报错误码给TS，TS上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=SOC, sensor type=Check Sensor, event state=check fail
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80818C00] \|\| Event id=0x80818C00
+- **0x81078603**
+  - **故障事件名称**: 网口Link状态变化，Up->Down
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: ETH_PORT
+  - **被检测对象**: ETH_PORT/0x83
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 1.网口芯片检测到自身link状态故障； 2.网口芯片检测到对端link状态故障； 通常是硬件问题。
+  - **故障影响**: 超过ROCE超时时长，网口功能不可用
+  - **故障自处理模式**: 1.上报故障事件到故障管理 2.记录日志
+  - **故障处理建议**: 业务面： step1. 如果linkdown伴随RDMA重传超次（0x8C1F8608），则隔离NPU，重新执行AI任务；否则，无需处理； 运维面： step2. 进行脏污松动检查和清理。清理后检查收发光和snr是否在正常范围； step3. 脏污松动检测后，还存在闪断，建议交叉测试，根据交叉测试结果，更换故障组件。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 若linkdown伴随RDMA重传超次或通信算子重执行失败，设备不可用；否则，设备无影响。
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 当前不处于告警状态，且link状态发生link up->link down的变化，则上报link change告警，记录日志
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 打开网口设备后，启动2s定时器定期检测，若检测时网口处于link up状态，且当前处于link change告警状态，则上报恢复，记录日志；否则等待下一次定时器超时检测；
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: 连续型
+  - **故障字符串描述信息**: node type=PORT, sensor type=Safety Sensor, event state=port link status change(up to down)
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81078603] \|\| Event id=0x81078603
+- **0x81A3880C**
+  - **故障事件名称**: HCCS链路诊断异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HCCS_PORT
+  - **被检测对象**: HCCS_PORT/0xD1
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HCCS端口信噪比或眼图数据低于预期； 通常是硬件问题。
+  - **故障影响**: HCCS互联通信质量出现异常
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，建议隔离NPU，重新执行AI任务； 运维 step2. 通过压测工具检查链路信噪比，根据工具建议进一步处理。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: dmp启动时拉起常驻轮询线程，查询hccs链路serdes端口眼图与信噪比数据，当连续3次（5s/次）检测到低于预期值时，常驻线程上报给故障管理
+  - **检测周期**: 5s
+  - **检测防抖机制**: 5s一次，连续3次
+  - **检测恢复机制**: 查询hccs链路serdes端口眼图与信噪比数据，当连续3次（5s/次）检测到高于预期值时，上报故障恢复
+  - **恢复时长**: 15s
+  - **恢复防抖机制**: 5s一次，连续3次
+  - **故障字符串描述信息**: node type=HCCS_PORT, sensor type=Extend Sensor, event state=Link diagnosis exception
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81A3880C] \|\| Event id=0x81A3880C
+- **0x80818200**
+  - **故障事件名称**: 设备侧TLS证书即将过期
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: SoC
+  - **被检测对象**: N/A
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 证书即将过期/设备侧系统时间不正确； 通常是设备侧TLS证书问题。
+  - **故障影响**: 无
+  - **故障自处理模式**: 无
+  - **故障处理建议**: 业务面： 更新设备侧TLS证书； 运维面： 更新设备侧TLS证书。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 定时检测。
+  - **检测周期**: 12小时
+  - **检测防抖机制**: N/A
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=SoC, sensor type=Expiration Status, event state=About to expire.
+  - **日志路径**: /var/log/npu/slog/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80818200] \|\| Event id=0x80818200
+- **0x80818201**
+  - **故障事件名称**: 设备侧TLS证书已经过期
+  - **所属一级模块**: 平台软件
+  - **所属二级模块**: SoC
+  - **被检测对象**: N/A
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 证书已经过期/设备侧系统时间不正确； 通常是设备侧TLS证书问题。
+  - **故障影响**: 与设备侧进行TLS通信安全性降低。
+  - **故障自处理模式**: 无
+  - **故障处理建议**: 业务面： 更新设备侧TLS证书； 运维面： 更新设备侧TLS证书。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 定时检测。
+  - **检测周期**: 12小时
+  - **检测防抖机制**: N/A
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=SoC, sensor type=Expiration Status, event state=Has expired.
+  - **日志路径**: /var/log/npu/slog/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80818201] \|\| Event id=0x80818201
+- **0x80CB8009**
+  - **故障事件名称**: AIV总线访问错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIV
+  - **被检测对象**: AIV/0x65
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 总线访问错误； 可能是软件或硬件问题。
+  - **故障影响**: 当前推理任务失败，如果该AIV没有恢复正常，则后续推理任务也失败
+  - **故障自处理模式**: 1.TSFW上报故障到TS Driver 2.TSFW记录错误日志和黑匣子 3.TSFW通过业务面返回推理任务失败 4.TS Driver上报故障至故障管理
+  - **故障处理建议**: 业务面： step1. 重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 建议使用ascend-dmi压测工具，根据结果确认是否硬件问题。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIV核成功后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=AIV, sensor type=RAS State, event state=bus error, probably caused by software
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80CB8009] \|\| Event id=0x80CB8009
+- **0x819B800A**
+  - **故障事件名称**: HCCS超时错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HCCS
+  - **被检测对象**: HCCS/0xCD
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 芯片失效，包括软失效与硬失效； 通常是硬件问题。
+  - **故障影响**: FIFO操作错误，导致报文内容出错或丢失。
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发。
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HCCS, sensor type=RAS State, event state=service timeout
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x819B800A] \|\| Event id=0x819B800A
+- **触发HPCS重新训练或者报文无法收发。**
+  - **故障事件名称**: HCCS链路错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HCCS
+  - **被检测对象**: HCCS/0xCD
+  - **故障级别**: 次要
+  - **通知类型**: 通知事件
+  - **故障解释/可能原因**: 1.链路突发误码； 2.断链进行retraining重建链； 通常是硬件问题。
+  - **故障影响**: 触发HPCS重新训练或者报文无法收发。
+  - **故障自处理模式**: 1.上报通知事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理，表示链路存在闪断； 运维面： 无需处理，表示链路存在闪断。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HCCS, sensor type=RAS State, event state=link error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x819B800D] \|\| Event id=0x819B800D
+- **0x819B8605**
+  - **故障事件名称**: HCCS端口部分LANE故障
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HCCS
+  - **被检测对象**: HCCS/0xCD
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HCCS Port lane信号异常； 通常是硬件问题。
+  - **故障影响**: 影响HCCS端口的性能
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，建议隔离NPU，重新执行AI任务； 运维面： step2. 查看模组间是否存在松动，交叉两个存在降lane的故障模组，通过命令行查看是否恢复； step3 如果恢复，请执行p2p带宽测试，并查看眼图和snr是否在正常范围； step4. 如果还存在降lane，通过lane id确认故障跟随哪个模组，然后进行替换。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HCCS, sensor type=Safety State, event state=port lane drop
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x819B8605] \|\| Event id=0x819B8605
+- **0x80CB8008**
+  - **故障事件名称**: AIV多bit ECC错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIV
+  - **被检测对象**: AIV/0x65
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIV内部RAM多bit ECC错误，包括： 1）I-Cache/D-Cache 2）Data buffer 通常是硬件问题。
+  - **故障影响**: 当前推理任务失败，如果该AIV没有恢复正常，则后续推理任务也失败
+  - **故障自处理模式**: 1.TSFW上报故障至TS Driver 2.TSFW记录错误日志和黑匣子 3.TSFW通过业务面返回推理任务失败 4.TS Driver上报故障至故障管理
+  - **故障处理建议**: 业务面： step1. 重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIV核成功后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=AIV, sensor type=RAS State, event state=multiple bit ecc error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80CB8008] \|\| Event id=0x80CB8008
+- **0x80CB8002**
+  - **故障事件名称**: AIV检测到外部输入错误
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIV
+  - **被检测对象**: AIV/0x65
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: APP输入错误； 通常是算子实现问题。
+  - **故障影响**: 当前推理任务失败，如果该AIV没有恢复正常，则后续推理任务也失败
+  - **故障自处理模式**: 修改算子或输入的数据，尝试修复故障
+  - **故障处理建议**: 业务面： step1. 重新执行AI任务； 运维面： step2. 如果重执行仍失败，使用msaicerr工具排查算子问题，无法解决联系华为工程师。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断给小核，IPC到泰山侧TSDRV，TSDRV上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIV核成功后，上报故障恢复
+  - **恢复时长**: 500ms
+  - **恢复防抖机制**: 连续型达到1次
+  - **故障字符串描述信息**: node type=AIV, sensor type=RAS State, event state=input error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80CB8002] \|\| Event id=0x80CB8002
+- **0x80818C05**
+  - **故障事件名称**: 硬件计算检测高风险异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SoC
+  - **被检测对象**: SoC/0x40
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 芯片硬件故障； 通常是硬件问题。
+  - **故障影响**: 训练任务异常
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败
+  - **故障处理建议**: 业务面： step1. 建议隔离NPU，重新执行AI任务； 运维面： step2. 返厂维修。
+  - **业务影响**: 可能业务中断或精度受损
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 硬件计算压测
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=SOC, sensor type=Check Sensor, event state=stress check fail
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80818C05] \|\| Event id=0x80818C05
+- **0x80CB800A**
+  - **故障事件名称**: AIV Timeout
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIV
+  - **被检测对象**: AIV/0x65
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIV任务运行超时； 通常是算子实现问题。
+  - **故障影响**: 当前AI任务失败，如果该AIV没有恢复正常，则后续AI任务也失败
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIV，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； 运维面： step2. 如果重执行仍失败，使用msaicerr工具排查算子问题，无法解决联系华为工程师。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 算子执行超时，TS检测到错误时上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIV核成功后，上报故障恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=AIV,sensor type=RAS State, sensor name=aic, event state=service timeout
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳
+  - **故障关键日志信息**: event_id: [0x80CB800A] \|\| Event id=0x80CB800A
+- **0x80C9800A**
+  - **故障事件名称**: AIC Timeout
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC
+  - **被检测对象**: AIC/0x64
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIC任务运行超时； 通常是算子实现问题。
+  - **故障影响**: 当前AI任务失败，如果该AIC没有恢复正常，则后续AI任务也失败
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败 4.TSFW复位AIC，若复位成功则通过TSDrv上报恢复；若复位失败则进行拔核处理（隔离核后，业务调度不再使用该核）并记录错误日志。
+  - **故障处理建议**: 业务面： step1. 建议重新执行AI任务； 运维面： step2. 如果重执行仍失败，使用msaicerr工具排查软件问题，无法解决联系华为工程师。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 算子执行超时，TS检测到错误时上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 复位AIC核成功后，上报故障恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=AIC,sensor type=RAS State, sensor name=aic, event state=service timeout
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳
+  - **故障关键日志信息**: event_id: [0x80C9800A] \|\| Event id=0x80C9800A
+- **0x81078605**
+  - **故障事件名称**: RoCE端口部分LANE故障
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: ETH_PORT
+  - **被检测对象**: ETH_PORT/0x83
+  - **故障级别**: 次要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: RoCE Port lane信号异常； 通常是硬件问题。
+  - **故障影响**: 影响RoCE端口的性能
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，建议隔离NPU，重新执行AI任务； 运维面： step2. 24小时内第一次故障，进行脏污松动检查和清理。清理后检查收发光和snr是否在正常范围。 step3. 24小时内第二次故障，端面检测仪拍照记录，确认上次是否清理干净，如果脏污请再次清理，如果无脏污，需要联系华为服务器和交换机的工程师定位是否存在故障。
+  - **业务影响**: 通常业务性能受损
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: IMP轮询检测到错误时Driver上报事件给故障管理
+  - **检测周期**: 100ms
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=PORT, sensor type=Safety Sensor, event state=port lane drop
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81078605] \|\| Event id=0x81078605
+- **0x8C1F8608**
+  - **故障事件名称**: RDMA重传超次（Device）
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: ROCE
+  - **被检测对象**: hccp_service/0x60F
+  - **故障级别**: 次要
+  - **通知类型**: 通知事件
+  - **故障解释/可能原因**: 因为网络问题（包括端侧和网络侧）导致RDMA重传失败； 通常是硬件问题。
+  - **故障影响**: 当前业务任务失败
+  - **故障自处理模式**: 1.上报通知事件到故障管理 2.记录日志
+  - **故障处理建议**: 业务面： step1. 如果本节点伴随link down等硬件故障告警，建议隔离该节点，重新执行AI任务；否则，重新执行AI任务； 运维面： step2. 排查本节点link down原因或外部网络故障原因。
+  - **业务影响**: 如果算子重执行成功，业务无影响；否则，业务中断。
+  - **设备影响**: 若伴随linkdown告警，本设备网口或光模块不可用。 否则，本设备无影响。
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: HCCP软件模块收到芯片上报ERROR CQE，且故障码为重传超次，则上报告警，记录日志
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: RDMA重传失败，当次任务执行失败。需要通过重新拉起任务或算子级重试尝试恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: 连续型
+  - **故障字符串描述信息**: node type=PORT, sensor type=Safety Sensor, event state=port retry timeout exception error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x4C1F8608] \|\| Event id=0x4C1F8608
+- **0x4C1F8608**
+  - **故障事件名称**: RDMA重传超次（Host）
+  - **所属一级模块**: 基础软件
+  - **所属二级模块**: ROCE
+  - **被检测对象**: hccp_service/0x60F
+  - **故障级别**: 次要
+  - **通知类型**: 通知事件
+  - **故障解释/可能原因**: 因为网络问题（包括端侧和网络侧）导致RDMA重传失败； 通常是硬件问题。
+  - **故障影响**: 当前业务任务失败
+  - **故障自处理模式**: 1.上报通知事件到故障管理 2.记录日志
+  - **故障处理建议**: 业务面： step1. 如果本节点伴随link down等硬件故障告警，建议隔离该节点，重新执行AI任务；否则，重新执行AI任务； 运维面： step2. 排查本节点link down原因或外部网络故障原因。
+  - **业务影响**: 如果算子重执行成功，业务无影响；否则，业务中断。
+  - **设备影响**: 若伴随linkdown告警，本设备网口或光模块不可用。 否则，本设备无影响。
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: HCCP软件模块收到芯片上报ERROR CQE，且故障码为重传超次，则上报告警，记录日志
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: RDMA重传失败，当次任务执行失败。需要通过重新拉起任务或算子级重试尝试恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: 连续型
+  - **故障字符串描述信息**: node type=PORT, sensor type=Safety Sensor, event state=port retry timeout exception error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x4C1F8608] \|\| Event id=0x4C1F8608
+- **0x80E18404**
+  - **故障事件名称**: HBM UCE故障风暴屏蔽
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBM
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: HBM UCE上报故障达到风暴屏蔽门限，则进行UCE故障屏蔽，待3分钟后主动解屏蔽； 通常是硬件问题。
+  - **故障影响**: 在HBM UCE故障风暴屏蔽期间，接受不到HBM UCE故障事件。
+  - **故障自处理模式**: 1.上报故障事件到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 驱动接收到HBM UCE故障中断上报时，检测HBM UCE屏蔽状态，若为屏蔽状态则上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 屏蔽3分钟后主动解屏蔽，并上报故障清除。
+  - **恢复时长**: 180s
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBM, sensor type=Memory Err Rec, event state=Memory UCE Interrupt mask
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E18404] \|\| Event id=0x80E18404
+- **0x80CB8001**
+  - **故障事件名称**: AIV复位失败
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIV
+  - **被检测对象**: AIV/0x65
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIV复位失败； 可能是软件或硬件问题。
+  - **故障影响**: 可能导致后续任务无法执行
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 。
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 算子执行超时，TS检测到错误时上报故障事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=AIV,sensor type=RAS State, sensor name=aic, event state=module error can not be fixed
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳
+  - **故障关键日志信息**: event_id: [0x80CB8001] \|\| Event id=0x80CB8001
+- **0x80C98001**
+  - **故障事件名称**: AIC复位失败
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: AIC
+  - **被检测对象**: AIC/0x64
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIC复位失败； 可能是软件或硬件问题。
+  - **故障影响**: 可能导致后续任务无法执行
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: TS获取AIC状态寄存器判定复位状态
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=AIC,sensor type=RAS State, sensor name=aic, event state=module error can not be fixed
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳
+  - **故障关键日志信息**: event_id: [0x80C98001] \|\| Event id=0x80C98001
+- **0x80818C06**
+  - **故障事件名称**: 硬件计算检测低风险异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SoC
+  - **被检测对象**: SoC/0x40
+  - **故障级别**: 提示
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 芯片硬件故障； 通常是硬件问题。
+  - **故障影响**: 训练任务异常
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志 3.TSFW通过业务面返回任务失败
+  - **故障处理建议**: 业务面： step1. 可选择继续训练，或主动保存checkpoint文件，建议隔离NPU，重新执行AI任务； 运维面： step2. 返厂维修。
+  - **业务影响**: 通常业务无影响
+  - **设备影响**: 设备不健康
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 硬件计算压测
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=SOC, sensor type=Check Sensor, event state=stress check abnormal
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80818C06] \|\| Event id=0x80818C06
+- **0x80CF8000**
+  - **故障事件名称**: SDMA复位失败
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SDMA
+  - **被检测对象**: SDMA/0x67
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: SDMA channel复位失败； 通常是硬件问题。
+  - **故障影响**: 可能导致后续SDMA任务无法执行
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次故障返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: TS获取SDMA DFX寄存器判定复位状态
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=SDMA,sensor type=RAS State, sensor name=sdma, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳
+  - **故障关键日志信息**: event_id: [0x80CF8000] \|\| Event id=0x80CF8000
+- **0x812F8000**
+  - **故障事件名称**: TSFW 子图调度系统异常
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: TS
+  - **被检测对象**: TSFW/0x97
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: 子图调度系统异常； 可能是软件或硬件问题，大多是软件问题。
+  - **故障影响**: 导致子图调度子系统不可用
+  - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次返厂维修。
+  - **业务影响**: 通常业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: TSFW通知MCU处理子图异常，连续8S监测硬件寄存器状态未匹配，则上报故障事件给故障管理。
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 连续监测8s
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TSFW, sensor type=RAS State, event state=module error
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x812F8000] \|\| Event id=0x812F8000
+- **0x80E18400**
+  - **故障事件名称**: HBM用户内存空间内存颗粒访问多bit ECC错误携带HostPID
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: HBM
+  - **被检测对象**: HBM/0x70
+  - **故障级别**: 次要
+  - **通知类型**: 通知事件
+  - **故障解释/可能原因**: 上游访问用户内存空间HBM触发的多bit ECC错误，可能原因为HBM颗粒部分失效，发送通知事件携带HostPID； 通常是硬件问题。
+  - **故障影响**: 访问HBM返回错误数据，可能导致NPU启动失败或者业务失败
+  - **故障自处理模式**: 1.上报通知事件到设备管理，记录错误地址，尝试在线隔离，重启后进行离线隔离，上报的信息中包含host pid（如无进程占用，则无host pid信息） 2.记录错误日志
+  - **故障处理建议**: 业务面： 无需处理； 运维面： 无需处理。
+  - **业务影响**: 通常业务中断（为伴生故障，后续版本已屏蔽）
+  - **设备影响**: 设备无影响
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片固化机制，当检测到错误时上报中断，Driver上报事件给故障管理
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=HBM, sensor type=Memory Err Rec, event state=New uncorrectable ECC / other uncorrectable memory error.
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x80E18400] \|\| Event id=0x80E18400

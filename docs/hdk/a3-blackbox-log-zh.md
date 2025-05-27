@@ -1,6 +1,6 @@
-# HDK 24.1.0 Atlas A3 Blackbox Log Reference (ZH)
+# HDK 25.0.RC1 Atlas A3 Blackbox Log Reference (ZH)
 
-> Version: `HDK 24.1.0` | Sections: 4 | Source: HDK 24.1.0 Atlas A3 Blackbox Log Reference (ZH) (HDK 24.1.0, official PDF)
+> Version: `HDK 25.0.RC1` | Sections: 4 | Source: HDK 25.0.RC1 Atlas A3 Blackbox Log Reference (ZH) (HDK 25.0.RC1, official PDF)
 
 ## Table of Contents
 
@@ -85,6 +85,11 @@ ExceptionReason [DEVICE_HBL_EXCEPTION],  TimeStamp [20200227191842-300803183].
 | log/uefi_boot.log | 记录UEFI启动日志。 |
 | log/kernel.log | 记录OS内核日志信息。 |
 | log/ts.log | 记录TS日志信息。 |
+| log/slog/debug/device_fw.log | Device侧非Control CPU上的系统类日志。 |
+| log/slog/debug/device_os.log | Device侧Control CPU上系统进程产生的调试日志。 |
+| log/slog/run/device_os.log | Device侧Control CPU上系统进程产生的运行日志。 |
+| log/slog/run/event.log | Device侧Control CPU上系统进程产生的EVENT日志。 |
+| log/slog/security/device_os.log | Device侧Control CPU上系统进程产生的安全日志。 |
 | mntn | 模块独立维测数据目录。 |
 | mntn/ddr_mntn.txt | 记录DDR维测数据。 |
 | mntn/pmu.reg | 记录PMU寄存器信息。 |
@@ -376,7 +381,7 @@ msnpureport工具部署在Host侧，该工具有以下用途：
 
 -  导出Device侧相关日志和文件。
 
-包括slog日志、syslog日志、黑匣子、Stackcore文件、事件调度模块的维测信息和模块日志。导出的日志和文件将存储到运行msnpureport工具的路径下以时间戳命名的子目录中，且slog日志、syslog日志、黑匣子、Stackcore文件、事件调度模块的维测信息和模块日志分别存储到slog、message、hisi_logs、 stackcore、event_sched和module_info文件夹下。
+包括slog日志、syslog日志、黑匣子、Stackcore文件、事件调度模块的维测信息和模块日志。导出的日志和文件将存储到运行msnpureport工具的路径下以时间戳命名的子目录中，且slog日志、syslog日志、黑匣子、Stackcore文件、事件调度模块的维测信息和模块日志分别存储到slog、message、hisi_logs、stackcore 和system_info文件夹下。
 
 -  查询和设置Device侧slog系统类日志的级别。
 
@@ -412,11 +417,11 @@ Driver安装目录/driver/tools/msnpureport [options]
 
 | 参数 | 说明 | 举例 |
 | --- | --- | --- |
-| 不指定任何参数 | 导出所有日志和文件，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志。; • 事件调度模块的维测信息。; • 模块日志。 | Driver安装目录/driver/tools/msnpureport |
-| -a或--all | 导出所有日志、文件以及黑匣子设备事件信息，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志、黑匣子设备事件信息。; • 事件调度模块的维测信息。; • 模块日志。 | Driver安装目录/driver/tools/msnpureport -a |
-| -f或--force | 导出所有日志、文件以及黑匣子相关信息，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 事件调度模块的维测信息。; • 模块日志。 | Driver安装目录/driver/tools/msnpureport -f |
-| -t或--type | 指定导出的日志类型，取值为：; • 0：导出所有类型日志，包括slog日志、syslog日志、 Stackcore文件、黑匣子日志、事件调度模块的维测信息、模块日志。; • 1：slog日志、syslog日志和事件调度模块的维测信息、 模块日志。; • 2：黑匣子日志。; • 3：Stackcore文件。 | Driver安装目录/driver/tools/msnpureport -t 1 |
-| 注： 导出的日志和文件保存路径分别为：; • slog日志：slog目录; • syslog日志：message目录; • Stackcore文件：stackcore目录; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息： hisi_logs目录; • 事件调度模块的维测信息：event_sched目录; • 模块日志：module_info目录 |  |  |
+| 不指定任何参数 | 导出所有日志和文件，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志。; • 事件调度模块的维测信息。; • 模块日志。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport |
+| -a或--all | 导出所有日志、文件以及黑匣子设备事件信息，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志、黑匣子设备事件信息。; • 事件调度模块的维测信息。; • 模块日志。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport -a |
+| -f或--force | 导出所有日志、文件以及黑匣子相关信息，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 事件调度模块的维测信息。; • 模块日志。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport -f |
+| -t或--type | 指定导出的日志类型，取值为：; • 0：导出所有类型日志，包括slog日志、syslog日志、 Stackcore文件、黑匣子日志、事件调度模块的维测信息、模块日志、Host侧驱动日志。; • 1：slog日志、syslog日志、 事件调度模块的维测信息和模块日志、驱动proc信息。; • 2：黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 3：Stackcore文件。; • 4：vmcore文件。; • 5：驱动proc信息。 | Driver安装目录/driver/tools/msnpureport -t 1 |
+| 注： 导出的日志和文件保存路径分别为：; • slog日志、Host侧驱动日志：slog目录; • syslog日志：message目录; • Stackcore文件：stackcore目录; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息、vmcore 文件：hisi_logs目录; • 事件调度模块的维测信息、模块日志、驱动proc信息：system_info目录 |  |  |
 
 ----结束
 
@@ -430,11 +435,12 @@ msnpureport工具运行成功后，Device侧的相关日志和文件被导出到
 | --- | --- |
 | dev-os-id/debug/device-os/device-os_*.log | Device侧系统进程产生的调试日志，包括用户态日志和内核态日志。 |
 | dev-os-id/run/device-os/device-os_*.log | Device侧系统进程产生的运行日志。 |
+| dev-os-id/run/event/event_*.log | Device侧系统进程产生的EVENT日志。 |
 | dev-os-id/security/device-os/device-os_*.log | Device侧系统进程产生的安全日志。 |
 | dev-os-id/debug/device-app-pid/device-app-pid_*.log | Device侧应用类日志。仅当Device侧应用类日志回传到Host侧失败时，才会在Device侧存储该日志。 |
 | dev-os-id/run/device-app-pid/device-app-pid_*.log | Device侧应用类日志。仅当Device侧应用类日志回传到Host侧失败时，才会在Device侧存储该日志。 |
 | dev-os-id/security/device-app-pid/device-app-pid_*.log | Device侧应用类日志。仅当Device侧应用类日志回传到Host侧失败时，才会在Device侧存储该日志。 |
-| dev-os-id/device-id/device-id_*.log | Device侧非Control CPU上的系统类日志。 |
+| dev-os-id/debug/device-id/device-id_*.log | Device侧非Control CPU上的系统类日志。 |
 | dev-os-id/slogd/slogdlog | 维测日志。记录日志工具自身的运行信息，用于日志工具自身问题定位。 |
 | 注：上述日志中id和pid分别代表Device ID和进程ID，请以实际为准；日志文件中的“*”表示该日志文件创建时的时间戳。 |  |
 
@@ -444,13 +450,11 @@ syslog日志表示调用syslog接口记录Device侧其他组件产生的日志�
 
 -  黑匣子：“/var/log/npu/report/*/hisi_logs”
 
-导出的黑匣子日志、黑匣子的设备事件信息和黑匣子存储空间中的历史维测信息均保存在该目录下，“*”为时间戳。
+导出的黑匣子日志、黑匣子的设备事件信息和黑匣子存储空间中的历史维测信息、vmcore文件均保存在该目录下，“*”为时间戳。
 
 -  Stackcore文件：“/var/log/npu/report/*/stackcore”
 
--  事件调度模块的维测信息：“/var/log/npu/report/*/event_sched”，“*”为时间戳。
-
--  模块日志： “/var/log/npu/report/*/module_info”，“*”为时间戳。
+-  事件调度模块的维测信息、模块日志、驱动proc信息：“/var/log/npu/report/*/system_info”，“*”为时间戳。
 
 查询和设置Device 侧slog 系统类日志级别
 
@@ -581,7 +585,7 @@ Driver安装目录/driver/tools/msnpureport_auto_export.sh <timeInterval> <logAb
 
 | 目录 | 说明 |
 | --- | --- |
-| msnpureport_log_new | 导出Device侧日志和文件的存储目录。该目录下包含如下子目录：; • event_sched; • hisi_logs; • message; • module_info; • slog; • stackcore 其中hisi_logs目录下的history.log文件和message目录下的 message.log文件是在Device侧的同名文件中进行老化的， 所以每次导出之后需要将导出内容追加到同一目录下的 history_new.log和message_new.log文件中并进行去重，来获取所有日志文件。 其他目录的日志文件在Device侧是以时间戳命名的，是通过删除较早时间戳的日志文件进行老化的，所以每次导出之后只需将导出内容拷贝覆盖就可以获取所有日志文件。 |
+| msnpureport_log_new | 导出Device侧日志和文件的存储目录。该目录下包含如下子目录：; • hisi_logs; • message; • slog; • stackcore; • system_info 其中hisi_logs目录下的history.log文件和message目录下的 message.log文件是在Device侧的同名文件中进行老化的， 所以每次导出之后需要将导出内容追加到同一目录下的 history_new.log和message_new.log文件中并进行去重，来获取所有日志文件。 其他目录的日志文件在Device侧是以时间戳命名的，是通过删除较早时间戳的日志文件进行老化的，所以每次导出之后只需将导出内容拷贝覆盖就可以获取所有日志文件。 |
 | msnpureport_log_old | 老化的日志和文件的存储目录。 如果msnpureport_log_new目录存储的日志容量超过运行脚本时指定的存储目录容量的一半（如10/2=5G），将自动清空msnpureport_log_old目录下的日志和文件，再将 msnpureport_log_new目录下存储的日志和文件全部移动到 msnpureport_log_old目录下。 |
 
 ----结束
@@ -602,7 +606,7 @@ A.3 异常类型说明
 | ABNORMAL_EXCEPTION | 0x10 | 未感知到的硬件异常，如DDR总线异常。 |
 | TSENSOR_EXCEPTION | 0x1f | SOC温保复位。 |
 | PMU_EXCEPTION | 0x20 | PMU过流、欠压、过温引起的硬件复位。 |
-| DDR_FATAL_EXCEPTION | 0x22 | DDR Fatal异常复位，如DDR颗粒超温复位。 |
+| DDR_CRITICAL_EXCEPTION | 0x22 | DDR Critical异常复位，如DDR颗粒超温复位。 |
 | CHIP_EXCEPTION | 0x23 | 芯片异常复位。 |
 | OS_PANIC | 0x24 | Panic，如访问非法地址。 |
 | OS_OOM | 0x2a | OOM异常。 |

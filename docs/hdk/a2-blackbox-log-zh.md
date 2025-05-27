@@ -1,6 +1,6 @@
-# HDK 24.1.0 Atlas A2 Blackbox Log Reference (ZH)
+# HDK 25.0.RC1 Atlas A2 Blackbox Log Reference (ZH)
 
-> Version: `HDK 24.1.0` | Sections: 4 | Source: HDK 24.1.0 Atlas A2 Blackbox Log Reference (ZH) (HDK 24.1.0, official PDF)
+> Version: `HDK 25.0.RC1` | Sections: 4 | Source: HDK 25.0.RC1 Atlas A2 Blackbox Log Reference (ZH) (HDK 25.0.RC1, official PDF)
 
 ## Table of Contents
 
@@ -51,9 +51,9 @@ ExceptionReason [DEVICE_HBL_EXCEPTION],  TimeStamp [20200227191842-300803183].
 | 字段 | 含义 |
 | --- | --- |
 | [2020-02-27-19:18:46.142527] | 异常文件落盘的时间。 |
-| system exception code [0x68020002] | 模块上报的异常码[0x68020002]。 |
-| ModuleName [DRIVER] | 异常上报的模块名称[驱动]。 |
-| ExceptionReason [DEVICE_HBL_EXCEPTION] | 模块上报的异常原因[设备心跳丢失]。 |
+| system exception code [0x68020002] | 模块上报的异常码 [0x68020002]。 |
+| ModuleName [DRIVER] | 异常上报的模块名称 [驱动]。 |
+| ExceptionReason [DEVICE_HBL_EXCEPTION] | 模块上报的异常原因 [设备心跳丢失]。 |
 | TimeStamp [20200227191842-300803183] | 异常上报的时间戳 [20200227191842-300803183]。 |
 
 说明
@@ -85,6 +85,11 @@ ExceptionReason [DEVICE_HBL_EXCEPTION],  TimeStamp [20200227191842-300803183].
 | log/uefi_boot.log | 记录UEFI启动日志。 |
 | log/kernel.log | 记录OS内核日志信息。 |
 | log/ts.log | 记录TS日志信息。 |
+| log/slog/debug/device_fw.log | Device侧非Control CPU上的系统类日志。 |
+| log/slog/debug/device_os.log | Device侧Control CPU上系统进程产生的调试日志。 |
+| log/slog/run/device_os.log | Device侧Control CPU上系统进程产生的运行日志。 |
+| log/slog/run/event.log | Device侧Control CPU上系统进程产生的EVENT日志。 |
+| log/slog/security/device_os.log | Device侧Control CPU上系统进程产生的安全日志。 |
 | mntn | 模块独立维测数据目录。 |
 | mntn/ddr_mntn.txt | 记录DDR维测数据。 |
 | mntn/pmu.reg | 记录PMU寄存器信息。 |
@@ -266,6 +271,10 @@ error area count                : 0x0
 
 2.1.2.2 数据
 
+昇腾910AI处理器启动区包含的记录信息：BIOS、TEE两个模块。
+
+昇腾910AI处理器运行区包含的记录信息：TEE、OS两个模块。
+
 所有模块信息有相同的头信息结构，头信息之后是模块各自记录的内容。
 
 表2-3 数据字段及含义
@@ -412,7 +421,7 @@ Driver安装目录/driver/tools/msnpureport [options]
 | -a或--all | 导出所有日志、文件以及黑匣子设备事件信息，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志、黑匣子设备事件信息。; • 事件调度模块的维测信息。; • 模块日志。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport -a |
 | -f或--force | 导出所有日志、文件以及黑匣子相关信息，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 事件调度模块的维测信息。; • 模块日志。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport -f |
 | -t或--type | 指定导出的日志类型，取值为：; • 0：导出所有类型日志，包括slog日志、syslog日志、 Stackcore文件、黑匣子日志、事件调度模块的维测信息、模块日志、Host侧驱动日志。; • 1：slog日志、syslog日志、 事件调度模块的维测信息和模块日志、驱动proc信息。; • 2：黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 3：Stackcore文件。; • 4：vmcore文件。; • 5：驱动proc信息。 | Driver安装目录/driver/tools/msnpureport -t 1 |
-| 注： 导出的日志和文件保存路径分别为：; • slog日志：slog目录; • syslog日志：message目录; • Stackcore文件：stackcore目录; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息、vmcore 文件：hisi_logs目录; • 事件调度模块的维测信息、模块日志、驱动proc信息：system_info目录 |  |  |
+| 注： 导出的日志和文件保存路径分别为：; • slog日志、Host侧驱动日志：slog目录; • syslog日志：message目录; • Stackcore文件：stackcore目录; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息、vmcore 文件：hisi_logs目录; • 事件调度模块的维测信息、模块日志、驱动proc信息：system_info目录 |  |  |
 
 ----结束
 
@@ -467,7 +476,7 @@ Driver安装目录/driver/tools/msnpureport [options] -d <device-id>
 
 说明
 
-非昇腾虚拟化实例容器场景下，执行命令行时，需增加--docker参数标识为容器内执行命令。例如：
+非算力切分容器场景下，执行命令行时，需增加--docker参数标识为容器内执行命令。例如：
 
 Driver安装目录/driver/tools/msnpureport --docker -r
 
