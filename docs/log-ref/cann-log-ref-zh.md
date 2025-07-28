@@ -1,6 +1,6 @@
-# CANN 8.1.RC1 Log Reference (ZH)
+# CANN 8.2.RC1 Log Reference (ZH)
 
-> Version: `CANN 8.1.RC1` | Sections: 8 | Source: CANN 8.1.RC1 Log Reference (ZH) (CANN 8.1.RC1, official PDF)
+> Version: `CANN 8.2.RC1` | Sections: 8 | Source: CANN 8.2.RC1 Log Reference (ZH) (CANN 8.2.RC1, official PDF)
 
 ## Table of Contents
 
@@ -29,7 +29,7 @@
 
 – 非Control CPU（例如低功耗）上的系统类日志，主要反映低功耗、Task Scheduler、ISP等组件的运行情况。
 
--  应用类日志：运行应用程序产生的日志。主要包括：
+-  应用类日志：AI应用程序运行产生的日志。主要包括：
 
 – Host侧AscendCL、GE、Runtime、HCCL等组件打印的日志。
 
@@ -111,11 +111,11 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 -  指定日志拥塞处理方式：在日志拥塞或IO访问性能差的情况下，为保证业务性能不劣化，系统可能会丢失日志。为便于问题定位，用户可通过 ASCEND_LOG_SYNC_SAVE配置在日志拥塞或IO访问性能差的情况下，不丢失日志。具体请参考《环境变量参考》。
 
--  设置日志展示方式：日志的默认输出方式为将日志保存在log文件中，如果想将日志打屏展示，可以配置环境变量ASCEND_SLOG_PRINT_TO_STDOUT，具体请参考《环境变量参考》，也可以在启动应用进程时，通过输出重定向方式将日志保存到指定文件中。例如：./main > log.txt
+-  设置日志展示方式：日志的默认输出方式为将日志保存在log文件中，如果想将日志打屏展示，可以配置环境变量ASCEND_SLOG_PRINT_TO_STDOUT，具体请参考《环境变量参考》。开始日志打屏展示后，也可以在启动应用进程时，通过输出重定向方式将日志保存到指定文件中。例如：./main > log.txt
 
 查看系统类日志
 
-系统类日志用于记录系统运行信息，Ascend EP标准形态下，用户没有Device的登录权限，因此需要通过msnpureport工具将Device侧的系统日志传输到Host侧进行查看， 具体请参考《msnpureport工具使用指南》。
+系统类日志用于记录系统运行信息，Ascend EP标准形态下，用户没有Device的登录权限，因此需要通过msnpureport工具将Device侧的系统类日志传输到Host侧进行查看，具体请参考《msnpureport工具使用指南》。
 
 说明
 
@@ -247,7 +247,7 @@ kill -15 进程ID
 
 其中，进程（slogd、sklogd或log-daemon）ID可以通过ps -elf | grep log命令查询。
 
-请使用kill -15停止slogd进程，这样slogd进程接收到结束信号时，会清理共享内存。 如果使用kill -9强制停止，slogd进程接收不到结束信号，不会清理共享内存，会导致 slogd进程下次启动后获取到旧的日志级别信息，导致落盘的日志级别和配置文件中的不一致。如果kill -15反复执行失败，请使用kill -9强制停止日志进程。
+请使用kill -15停止slogd进程，这样slogd进程接收到结束信号时，会清理共享内存。 如果kill -15反复执行失败，请使用kill -9强制停止日志进程。
 
 步骤2 重启日志进程。
 
@@ -265,9 +265,7 @@ kill -15 进程ID
 
 – 启动log-daemon进程。 nohup /var/log-daemon > /dev/null 2>&1 &
 
-3. 执行如下命令确认日志进程（slogd、sklogd或log-daemon）是否被启动。
-
-ps -elf | grep log
+3. 执行如下命令确认日志进程（slogd、sklogd或log-daemon）是否被启动。 ps -elf | grep log
 
 一段时间后，建议使用ps -elf | grep log命令确认是否重启成功，如果重启失败，您可以获取日志后单击Link联系技术支持。
 
@@ -283,7 +281,7 @@ ps -elf | grep log
 
 -  /var目录所在磁盘使用率达100%
 
-进入根目录，运行命令df -h，如果/var目录所在磁盘使用率达到100%导致slogd 启动失败，则进入“/var/log/npu/slog”目录，手动删除一些较大的、时间较早的日志文件。删除完后重新启动日志进程。
+进入根目录，运行命令df -h，如果/var目录所在磁盘使用率达到100%导致slogd 启动失败，则进入“/var/log/npu/slog”目录，手动删除一些较大的、时间较早的日志文件。删除完成后重新启动日志进程。
 
 ---
 
@@ -361,7 +359,7 @@ Ascend EP 标准形态
 
 df -h
 
-若未能解决问题，您可以获取日志后单击Link联系技术支持。
+步骤3 若未能解决问题，您可以获取日志后单击Link联系技术支持。
 
 ----结束
 
@@ -393,9 +391,7 @@ df -h
 
 通过msnpureport工具导出Device侧系统日志的方法请参见《msnpureport工具使用指南》。
 
-步骤4 如果“$HOME/ascend/log/”目录下plog日志正常落盘，而device-id日志没有正常落
-
-盘，可以查看plog日志中的错误日志信息定位问题。
+步骤4 若未能解决问题，您可以获取日志后单击Link联系技术支持。
 
 ----结束
 
@@ -453,15 +449,9 @@ ps -elf | grep log
 
 对于Atlas 200/300/500 推理产品，若进程不存在，可以执行如下步骤尝试手动启动相关日志进程：
 
-1. 执行如下命令切换到普通用户（如HwHiAiUser）。 su HwHiAiUser
+1. 执行如下命令切换到普通用户（如HwHiAiUser）。 su HwHiAiUser 2. 执行如下命令手动启动相关日志进程。
 
-2. 执行如下命令手动启动相关日志进程。
-
-– 启动slogd进程。 nohup /var/slogd > /dev/null 2>&1 &
-
-– 启动sklogd进程。 nohup /var/sklogd > /dev/null 2>&1 &
-
-3. 执行如下命令确认相关日志进程是否被启动。 ps -elf | grep log
+– 启动slogd进程。 nohup /var/slogd > /dev/null 2>&1 & – 启动sklogd进程。 nohup /var/sklogd > /dev/null 2>&1 & 3. 执行如下命令确认相关日志进程是否被启动。 ps -elf | grep log
 
 步骤2 执行如下命令查看日志落盘路径（“/var/log/npu/slog”）所在的磁盘空间是否已
 

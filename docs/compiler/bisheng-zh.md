@@ -1,6 +1,6 @@
-# CANN 8.1.RC1 BiSheng Compiler Guide (ZH)
+# CANN 8.2.RC1 BiSheng Compiler Guide (ZH)
 
-> Version: `CANN 8.1.RC1` | Sections: 5 | Source: CANN 8.1.RC1 BiSheng Compiler Guide (ZH) (CANN 8.1.RC1, official PDF)
+> Version: `CANN 8.2.RC1` | Sections: 5 | Source: CANN 8.2.RC1 BiSheng Compiler Guide (ZH) (CANN 8.2.RC1, official PDF)
 
 ## Table of Contents
 
@@ -41,8 +41,8 @@ ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。若安装的As
 -  方式一：配置CANN环境变量。
 
 CANN软件包提供进程级环境变量设置脚本，供用户在进程中引用，以自动完成环境变量设置。执行命令参考如下，以下示例为root或非root用户默认安装路径， 请以实际安装路径为准。
-\# 以root用户安装toolkit包 . /usr/local/Ascend/ascend-toolkit/set_env.sh
-\# 以非root用户安装toolkit包 . ${HOME}/Ascend/ascend-toolkit/set_env.sh
+\# 以root用户安装toolkit包后配置环境变量 source /usr/local/Ascend/ascend-toolkit/set_env.sh
+\# 以非root用户安装toolkit包后配置环境变量 source ${HOME}/Ascend/ascend-toolkit/set_env.sh
 
 -  方式二：设置PATH环境变量。
 \# 获取CANN包中的毕昇编译器安装目录,举例如下： $ export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin/:$PATH
@@ -284,10 +284,11 @@ i16383      Expect: 3.000000                               Result: 3.000000
 | -O | 否 | 用于指定编译器的优化级别，当前支持-O2，-O0。 |
 | -fPIC | 否 | 告知编译器产生位置无关代码。 |
 | --shared | 否 | 编译生成动态链接库。 |
-| --cce-auto-sync | 否 | 开启自动同步。AI Core内部的执行单元是异步并行的，LocalTensor的读写可能存在数据依赖，可以通过该选项进行自动同步，无需用户通过接口手动插入同步。详细内容请参考; 4.4 支持自动同步。 |
-| --cce-auto-sync-log | 否 | “--cce-auto-sync-log=<file>”编译选项可以输出同步插入信息到<file>文件中。 |
+| --cce-auto-sync | 否 | 开启自动同步。AI Core内部的执行单元是异步并行的，LocalTensor的读写可能存在数据依赖，可以通过该选项进行自动同步，无需用户通过接口手动插入同步。详细内容请参考4.4 支持自动同步。 |
+| --cce-auto-sync-log | 否 | “--cce-auto-sync-log=<file>”编译选项可以输出同步插入信息到<flie>文件中。 |
 | --std=c++17 | 否 | 用于配置使用的C++标准。当编译Ascend C算子时，需要使用C++17标准，该选项为必选项。 |
-| -xcce | 否 | 用于指定用户代码形式。代码中包含设备侧代码，但后缀名不是.cce时需添加该选项。当编译Ascend C算子时，该选项为必选项。 |
+| -xcce | 否 | 将该选项后的输入文件按照cce异构语言模式编译。不支持ccache编译缓存加速，若需使用 ccache，请使用--cce-aicore-lang替代选项。 |
+| --cce-aicore-lang | 否 | 将该选项后的输入文件按照cce异构语言模式编译。支持ccache编译缓存加速（不可与-xcce同时使用）。缓存加速效果请参考ccache官网介绍。 |
 
 产品选项说明如下：
 
@@ -296,7 +297,7 @@ i16383      Expect: 3.000000                               Result: 3.000000
 | --cce-soc-version | 是 | 昇腾AI处理器的型号，配置后生成对应AI处理器型号的二进制。 如果无法确定具体的AI处理器型号，则在安装AI 处理器的服务器执行npu-smi info命令进行查询，在查询到的“Name”前增加Ascend信息， 例如“Name”对应取值为xxxyy，应配置为 --cce-soc-version=Ascendxxxyy。 |
 | --cce-soc-core-type | 是 | 生成对应核的二进制，参数取值为VecCore、 CubeCore、AICore。; • VecCore：编写的代码，仅包含Vector侧代码；; • CubeCore：编写的代码，仅包含Cube侧代码；; • AICore：编写的代码，同时包含Vector和 Cube侧代码。 |
 
-异构编译
+异构编译步骤
 
 毕昇编译器支持异构编译，当需要编写包含异构程序时，可按如下步骤进行：
 
@@ -452,7 +453,7 @@ template模板特性分为函数模板和类模板两种。
 
 -  函数模板
 
-将模板特性作用在函数上，主要分为无类型模板参数、类型模板参数和变长模板参数，针对于无类型和类型模板参数，又有有无默认值的区分。
+将模板特性作用在函数上，主要分为无类型模板参数、类型模板参数和变长模板参数，对于无类型和类型模板参数，又有有无默认值的区分。
 
 – 无类型模板参数
 
@@ -487,7 +488,7 @@ uint32_t inline __aicore__ func(T first, Ts... last) {
     return first + func(last...);
 }
 void inline __aicore__ foo(__gm__ uint32_t * out) {
-    *out = func((int)10, (short)20, (long)30);   // OK，参数列表分布为int，short，long， 值为70
+    *out = func((int)10, (short)20, (long)30);   // OK，参数列表分别为int，short，long， 值为70
 }
 ```
 
@@ -617,7 +618,7 @@ return res;
 }
 ```
 
--  舍入分支语法检查
+-  舍去分支语法检查
 
 被舍去的语句同样会经过完整的代码检查，语法错误的代码并不会因为被舍弃而被忽略。
 

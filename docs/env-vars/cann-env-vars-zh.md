@@ -1,6 +1,6 @@
-# CANN 8.1.RC1 Environment Variable Reference (ZH)
+# CANN 8.2.RC1 Environment Variable Reference (ZH)
 
-> Version: `CANN 8.1.RC1` | Sections: 6 | Source: CANN 8.1.RC1 Environment Variable Reference (ZH) (CANN 8.1.RC1, official PDF)
+> Version: `CANN 8.2.RC1` | Sections: 6 | Source: CANN 8.2.RC1 Environment Variable Reference (ZH) (CANN 8.2.RC1, official PDF)
 
 ## Table of Contents
 
@@ -80,12 +80,12 @@
 | CM_WORKER_IP | 本环境变量用于配置当前Device和Master节点进行信息交换时所用的网卡IP。 |
 | 集合通信 |  |
 | HCCL_IF_IP | 配置HCCL初始化时Host使用的通信IP地址，此IP地址用于与root节点通信，以完成通信域的创建。 |
-| HCCL_IF_BASE_PORT | 单算子模式下，使用Host网卡进行HCCL初始化或集合通信计算时（即通信域的创建方式为“基于root节点信息创建”时），可以通过该环境变量指定Host网卡起始端口号，配置后系统默认占用以该端口起始的16个端口进行集群信息收集。 |
+| HCCL_IF_BASE_PORT | 单算子模式下，使用Host网卡进行HCCL初始化或集合通信计算时（即通信域的创建方式为“基于root节点信息创建”时），可以通过该环境变量指定Host网卡起始端口号，配置后系统默认占用以该端口起始的32个端口进行集群信息收集。 |
 | HCCL_HOST_SOCKET_PORT_RANGE | 当通信域的创建方式为“基于root节点信息创建”时， 开发者可通过此环境变量配置HCCL在Host侧使用的通信端口（关于通信域创建方式的详细介绍可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 通信域管理”章节）。 |
 | HCCL_NPU_SOCKET_PORT_RANGE | 当通信域的创建方式为“基于root节点信息创建”时， 开发者可通过此环境变量配置HCCL在NPU侧使用的通信端口（关于通信域创建方式的详细介绍可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 通信域管理”章节）。 |
 | HCCL_SOCKET_IFNAME | 配置HCCL初始化时Host使用的通信网卡名，HCCL将通过该网卡名获取Host IP，与root节点通信，以完成通信域的创建。 |
 | HCCL_SOCKET_FAMILY | 该环境变量指定通信网卡使用的IP协议。 |
-| HCCL_CONNECT_TIMEOUT | 分布式训练或推理场景下，用于限制不同设备之间 socket建链过程的超时等待时间。 |
+| HCCL_CONNECT_TIMEOUT | 分布式训练或推理场景下，用于限制不同设备之间 socket建链过程的超时等待时间。不同设备进程在集合通信初始化之前由于其他因素会导致执行不同步。该环境变量控制设备间的建链超时等待时间，在该配置时间内各设备进程等待其他设备建链同步。 |
 | HCCL_EXEC_TIMEOUT | 不同设备进程在分布式训练或推理过程中存在卡间执行任务不一致的场景（如仅特定进程会保存checkpoint数据），通过该环境变量可控制设备间执行时同步等待的时间，在该配置时间内各设备进程等待其他设备执行通信同步。 |
 | HCCL_ALGO | 此环境变量用于配置集合通信Server间通信算法以及超节点间通信算法，支持全局配置算法类型与按算子配置算法类型两种配置方式。 |
 | HCCL_BUFFSIZE | 此环境变量用于控制两个NPU之间共享数据的缓存区大小。单位为MB，需要配置为整数，取值大于等于1，默认值为200，单位MB。 |
@@ -107,8 +107,10 @@
 | HCCL_OP_EXPANSION_MODE | 此环境变量用于配置通信算法的编排展开位置。 |
 | HCCL_OP_RETRY_ENABLE | 此环境变量用于配置是否开启HCCL算子的重执行特性。 重执行是指当通信算子执行报SDMA或者RDMA CQE类型的错误时，HCCL会尝试重新执行此通信算子。 |
 | HCCL_OP_RETRY_PARAMS | 当开发者通过环境变量4.6.27 HCCL_OP_RETRY_ENABLE开启了HCCL的算子重执行特性时，可通过本环境变量配置第一次重执行的等待时间、最大重执行的次数以及两次重执行的间隔时间。 |
-| HCCL_DETERMINISTIC | 此环境变量用于配置是否开启归约类通信算子的确定性计算，其中归约类通信算子包括AllReduce、 ReduceScatter、Reduce。开启确定性计算后，算子在相同的硬件和输入下，多次执行将产生相同的输出。 |
+| HCCL_DETERMINISTIC | 开启归约算子的确定性计算或保序功能后，算子在相同的硬件和输入下，多次执行将产生相同的输出。 |
 | HCCL_LOGIC_SUPERPOD_ID | 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品的超节点模式组网，若不使用ranktable文件配置集群资源信息，可通过此环境变量指定当前节点运行进程所属的超节点ID，实现将一个物理超节点划分为多个逻辑超节点的功能。 |
+| HCCL_DEBUG_CONFIG | 启用此环境变量后，运行日志（即“$HOME/ascend/log/run”目录下的日志）将包含HCCL特定子模块的详细运行信息。目前支持ALG或alg（算法编排模块）、TASK或task（任务编排模块）两个模块的配置。 |
+| HCCL_DFS_CONFIG | HCCL提供了多种故障检测功能的开关设置，包括建链故障探测时间配置、集群心跳监测开关以及进程卡死检测开关。这些检测功能默认开启，能够在业务出现异常时快速定位并显示故障根节点信息，有助于问题及时排查处理。在某些特定场景下，用户也可以通过该环境变量选择性地关闭这些检测功能。 |
 | AOE调优 |  |
 | TUNE_BANK_PATH | 可通过此环境变量指定调优后自定义知识库的存储路径。 |
 | REPEAT_TUNE | 是否重新发起调优，此环境变量在开启子图调优或算子调优的场景下生效。 |
@@ -129,7 +131,7 @@
 | ASCEND_GLOBAL_EVENT_ENABLE | 设置应用类日志是否开启Event日志。 |
 | ASCEND_LOG_DEVICE_FLUSH_TIMEOUT | 指定Device侧应用类日志回传到Host侧的延时时间。 |
 | ASCEND_HOST_LOG_FILE_NUM | Ascend EP场景下，设置应用类日志目录（plog和 device-id）下存储每个进程日志文件的数量。 |
-| ASCEND_COREDUMP_SIGNAL | 设置trace处理的coredump信号量。 |
+| ASCEND_COREDUMP_SIGNAL | 设置trace处理的core dump信号量。 |
 | 5.4.10 ASCEND_LOG_SYNC_SAVE | 指定日志拥塞处理方式。 |
 | 故障信息收集 |  |
 | NPU_COLLECT_PATH | 在复现问题场景下，使用该环境变量指定故障信息（包括dump图、AI Core算子异常数据、算子编译信息等） 的保存路径，可配置为绝对路径或相对路径（此处是相对执行程序或命令的路径），执行用户需对该路径具有读、写、可执行权限，若路径不存在，系统会自动创建该路径中的目录。 |
@@ -143,15 +145,15 @@
 
 2 安装配置相关
 
-安装包相关
+安装后自动配置环境变量
 
 落盘文件配置
 
-2.1 安装包相关
+自定义算子安装
+
+2.1 安装后自动配置环境变量
 
 描述CANN软件安装完成后，系统通过“set_env.sh”脚本默认配置的程序编译、执行相关的基础环境变量，以及后续程序编译执行时，需要手工配置的跟安装包相关的环境变量。
-
-安装后自动配置环境变量
 
 CANN软件安装完成后，默认会自动配置程序编译、执行所依赖的基础环境变量，但用户进程结束后相关环境变量自动失效，您也可以通过如下环境变量脚本一键式配置。
 
@@ -159,12 +161,14 @@ CANN软件安装完成后，默认会自动配置程序编译、执行所依赖�
 \# 安装toolkit包时 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 \# 安装nnrt包时 source /usr/local/Ascend/nnrt/set_env.sh
 \# 安装nnae包时 source /usr/local/Ascend/nnae/set_env.sh
-\# 安装nnal包时 source /usr/local/Ascend/nnal/atb/set_env.sh
+\# 安装nnal包ATB加速库 source /usr/local/Ascend/nnal/atb/set_env.sh
+\# 安装nnal包SiP加速库 source /usr/local/Ascend/nnal/asdsip/set_env.sh
 \# 非root用户安装时环境变量配置示例：
 \# 安装toolkit时 source ${HOME}/Ascend/ascend-toolkit/set_env.sh
 \# 安装nnrt包时 source ${HOME}/Ascend/nnrt/set_env.sh
 \# 安装nnae包时 source ${HOME}/Ascend/nnae/set_env.sh
-\# 安装nnal包时 source ${HOME}/Ascend/nnal/atb/set_env.sh
+\# 安装nnal包时ATB加速库 source ${HOME}/Ascend/nnal/atb/set_env.sh
+\# 安装nnal包SiP加速库 source ${HOME}/Ascend/nnal/asdsip/set_env.sh
 
 用户也可以通过修改~/.bashrc文件方式设置永久环境变量，操作如下：
 
@@ -178,16 +182,14 @@ CANN软件安装完成后，默认会自动配置程序编译、执行所依赖�
 
 表2-1 环境变量说明
 
-- **开发套件包 （too lkit）**
+- **开发套件包 （toolkit）**
   - **环境变量名称**: LD_LIBRARY_PATH
   - **环境变量说明**: 动态库的查找路径。
-  - **配置示例**: export LD_LIBRARY_PATH=/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:$LD_LIBRARY_PATH export ASCEND_TOOLKIT_HOME=/home/HwHiAiUser/Ascend/ascend-toolkit/latest export LD_LIBRARY_PATH=${ASCEND_TOOLKIT_HOME}/lib64:${ASCEND_TOOLKIT_HOME}/lib64/plugin/opskernel:${ASCEND_TOOLKIT_HOME}/lib64/plugin/nnengine:$LD_LIBRARY_PATH export PYTHONPATH=${ASCEND_TOOLKIT_HOME}/python/site-packages:${ASCEND_TOOLKIT_HOME}/opp/built-in/op_impl/ai_core/tbe:$PYTHONPATH export PATH=${ASCEND_TOOLKIT_HOME}/bin:${ASCEND_TOOLKIT_HOME}/compiler/ccec_compiler/bin:$PATH export ASCEND_AICPU_PATH=${ASCEND_TOOLKIT_HOME} export ASCEND_OPP_PATH=${ASCEND_TOOLKIT_HOME}/opp export TOOLCHAIN_HOME=${ASCEND_TOOLKIT_HOME}/toolkit export
-  ASCEND_HOME_PATH=${ASCEND_TOOLKIT_HOME}
 - **软件包**
   - **环境变量名称**: ASCEND_TOOLKIT_HOME
   - **环境变量说明**: CANN-toolkit软件包安装后文件存储路径。
 - **软件包**
-  - **环境变量名称**: PYTHONPAT H
+  - **环境变量名称**: PYTHONPATH
   - **环境变量说明**: Python搜索路径。
 - **软件包**
   - **环境变量名称**: PATH
@@ -203,16 +205,15 @@ CANN软件安装完成后，默认会自动配置程序编译、执行所依赖�
   - **环境变量说明**: 工具链安装路径。
 - **软件包**
   - **环境变量名称**: ASCEND_HOME_PATH
-  - **环境变量说明**: 同 ASCEND_TOOL KIT_HOME，代表CANN-toolkit 软件安装后文件存储路径。
-- **离线推理引擎包 （nnr t）**
+  - **环境变量说明**: 同ASCEND_TOOLKIT_HOME，代表CANN-toolkit软件安装后文件存储路径。
+- **离线推理引擎包（nnrt）**
   - **环境变量名称**: ASCEND_NNRT_HOME
   - **环境变量说明**: nnrt软件包安装后文件存储路径。
-  - **配置示例**: export LD_LIBRARY_PATH=/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:$LD_LIBRARY_PATH export ASCEND_NNRT_HOME=/home/HwHiAiUser/Ascend/nnrt/latest export LD_LIBRARY_PATH=${ASCEND_NNRT_HOME}/lib64:$LD_LIBRARY_PATH export PYTHONPATH=${ASCEND_NNRT_HOME}/python/site-packages:$PYTHONPATH export ASCEND_AICPU_PATH=${ASCEND_NNRT_HOME} export ASCEND_OPP_PATH=${ASCEND_NNRT_HOME}/opp
 - **软件包**
   - **环境变量名称**: LD_LIBRARY_PATH
   - **环境变量说明**: 动态库的查找路径。
 - **软件包**
-  - **环境变量名称**: PYTHONPAT H
+  - **环境变量名称**: PYTHONPATH
   - **环境变量说明**: Python搜索路径。
 - **软件包**
   - **环境变量名称**: ASCEND_AICPU_PATH
@@ -220,82 +221,40 @@ CANN软件安装完成后，默认会自动配置程序编译、执行所依赖�
 - **软件包**
   - **环境变量名称**: ASCEND_OPP_PATH
   - **环境变量说明**: 算子库根目录。
-
-| 软件包 | 环境变量名称 | 环境变量说明 | 配置示例 |
-| --- | --- | --- | --- |
-| 深度学习引擎包 （nn ae） | ASCEND_NNAE_HOME | nnae软件包安装后文件存储路径。 | export LD_LIBRARY_PATH=/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:$LD_LIBRARY_PATH export ASCEND_NNAE_HOME=/home/HwHiAiUser/Ascend/nnae/latest export LD_LIBRARY_PATH=${ASCEND_NNAE_HOME}/lib64:${ASCEND_NNAE_HOME}/lib64/plugin/opskernel:${ASCEND_NNAE_HOME}/lib64/plugin/nnengine:$LD_LIBRARY_PATH export PYTHONPATH=${ASCEND_NNAE_HOME}/python/site-packages:${ASCEND_NNAE_HOME}/opp/built-in/op_impl/ai_core/tbe:$PYTHONPATH export PATH=${ASCEND_NNAE_HOME}/bin:${ASCEND_NNAE_HOME}/compiler/ccec_compiler/bin:$PATH export ASCEND_AICPU_PATH=${ASCEND_NNAE_HOME} export ASCEND_OPP_PATH=${ASCEND_NNAE_HOME}/opp export ASCEND_HOME_PATH=${ASCEND_NNAE_HOME} |
-|  | LD_LIBRARY_PATH | 动态库的查找路径。 |  |
-|  | PYTHONPAT H | Python搜索路径。 |  |
-|  | PATH | 可执行文件查找路径。 |  |
-|  | ASCEND_AICPU_PATH | AI CPU组件的安装路径。 |  |
-|  | ASCEND_OPP_PATH | 算子库根目录。 |  |
-|  | ASCEND_HOME_PATH | 同 ASCEND_NNAE_HOME，代表 nnae软件安装后文件存储路径。 |  |
-
-- **加速库 （nn al）**
-  - **环境变量名称**: ATB_HOME_PATH
-  - **环境变量说明**: 软件包安装后文件存储路径。
-  - **配置示例**: export ATB_HOME_PATH="${atb_path}/latest/atb/cxx_abi_${cxx_abi}" export LD_LIBRARY_PATH=$ATB_HOME_PATH/lib:$ATB_HOME_PATH/examples:$ATB_HOME_PATH/tests/atbopstest:$LD_LIBRARY_PATH export PATH=$ATB_HOME_PATH/bin:$PATH #加速库环境变量 export ATB_STREAM_SYNC_EVERY_KERNEL_ENABLE=0 export ATB_STREAM_SYNC_EVERY_RUNNER_ENABLE=0 export ATB_STREAM_SYNC_EVERY_OPERATION_ENABLE= 0 export ATB_OPSRUNNER_SETUP_CACHE_ENABLE=1 export ATB_OPSRUNNER_KERNEL_CACHE_TYPE=3 export ATB_OPSRUNNER_KERNEL_CACHE_LOCAL_COUN T=1 export ATB_OPSRUNNER_KERNEL_CACHE_GLOABL_COU NT=5 export ATB_OPSRUNNER_KERNEL_CACHE_TILING_SIZE=1 0240 export ATB_WORKSPACE_MEM_ALLOC_ALG_TYPE=1 export ATB_WORKSPACE_MEM_ALLOC_GLOBAL=0 export ATB_COMPARE_TILING_EVERY_KERNEL=0 export ATB_HOST_TILING_BUFFER_BLOCK_NUM=128 export
-  ATB_DEVICE_TILING_BUFFER_BLOCK_NUM=32 export ATB_SHARE_MEMORY_NAME_SUFFIX="" export ATB_LAUNCH_KERNEL_WITH_TILING=1 export ATB_MATMUL_SHUFFLE_K_ENABLE=1 export ATB_RUNNER_POOL_SIZE=64 #算子库环境变量 export ASDOPS_HOME_PATH=$ATB_HOME_PATH export ASDOPS_MATMUL_PP_FLAG=1 export ASDOPS_LOG_LEVEL=ERROR export ASDOPS_LOG_TO_STDOUT=0 export ASDOPS_LOG_TO_FILE=1 export ASDOPS_LOG_TO_FILE_FLUSH=0 export ASDOPS_LOG_TO_BOOST_TYPE=atb export ASDOPS_LOG_PATH=~ export ASDOPS_TILING_PARSE_CACHE_DISABLE=0 export LCCL_DETERMINISTIC=0
+- **深度学习引擎包（nnae）**
+  - **环境变量名称**: ASCEND_NNAE_HOME
+  - **环境变量说明**: nnae软件包安装后文件存储路径。
 - **软件包**
   - **环境变量名称**: LD_LIBRARY_PATH
-  - **环境变量说明**: Linux系统中加载动态库时的搜寻路径列表。
+  - **环境变量说明**: 动态库的查找路径。
+- **软件包**
+  - **环境变量名称**: PYTHONPATH
+  - **环境变量说明**: Python搜索路径。
 - **软件包**
   - **环境变量名称**: PATH
-  - **环境变量说明**: 将ATB软件包 bin目录的路径添加到系统 PATH环境变量中，推荐使用默认路径。
+  - **环境变量说明**: 可执行文件查找路径。
 - **软件包**
-  - **环境变量名称**: ATB_STREAM_SYNC_EVERY_KERNEL_ENABLE
-  - **环境变量说明**: 用于问题定位， 确定报错所在的 kernel。当变量配置为1时，每个Kernel的 Execute结束时就做流同步。
+  - **环境变量名称**: ASCEND_AICPU_PATH
+  - **环境变量说明**: AI CPU组件的安装路径。
 - **软件包**
-  - **环境变量名称**: ATB_STREAM_SYNC_EVERY_RUNNER_ENABLE
-  - **环境变量说明**: 用于问题定位， 确定报错所在的 runner。当变量配置为1时，每个Runner的 Execute时就做流同步。
+  - **环境变量名称**: ASCEND_OPP_PATH
+  - **环境变量说明**: 算子库根目录。
 - **软件包**
-  - **环境变量名称**: ATB_STREAM_SYNC_EVERY_OPERATION_ENABLE
-  - **环境变量说明**: 用于问题定位， 确定报错所在的 Operation。当变量配置为1 时，每个 Operation的 Execute时就做同步。
+  - **环境变量名称**: ASCEND_HOME_PATH
+  - **环境变量说明**: 同ASCEND_NNAE_HOME，代表 nnae软件安装后文件存储路径。
 - **软件包**
-  - **环境变量名称**: ATB_OPSRUNNER_SETUP_CACHE_ENABLE ATB_OPSRUNNER_KERNEL_CACHE_TYPE ATB_OPSRUNNER_KERNEL_CACHE_LOCAL_COUNT
-  - **环境变量说明**: 是否开启ATB的 SetupCache功能。该功能在检测到operation 的输入和输出 tensor未发生变化时会跳过 setup的大部分流程，进而提升调度侧性能。 默认开启，以进行性能加速。 是否开启ATB的 kernelCache功能。该功能在检测到operation 的输入与参数未发生变化时，会复用已经计算好的tiling数据及内部结构体，进而提升调度侧性能。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 本地 kernelCache的槽位数。; • 槽位数增加时：增加 cache命中率，但降低检索效率。; • 槽位数减少时：提高检索效率，但降低cache命中率。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。
-
-| 软件包 | 环境变量名称 | 环境变量说明 | 配置示例 |
-| --- | --- | --- | --- |
-|  | ATB_OPSRUNNER_KERNEL_CACHE_GLOBAL_COUNT | 全局 kernelCache的槽位数。; • 槽位数增加：增加 cache命中率，但降低检索效率。; • 槽位数减少：提高检索效率，但降低cache命中率。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-|  | ATB_OPSRUNNER_KERNEL_CACHE_TILING_SIZE | 设置 kernelCache中每一块用于存储 tiling的buffer大小(单位：字节)。 一般不建议用户更改，仅在算子 tiling大小超过 buffer大小时配置。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-
-| 软件包 | 环境变量名称 | 环境变量说明 | 配置示例 |
-| --- | --- | --- | --- |
-|  | ATB_WORKSPACE_MEM_ALLOC_ALG_TYPE | workspace内存分配算法选择。 根据环境变量配置不同，ATB会选择不同的算法去计算 workspace大小与workspace分配，用户可通过选择不同算法自行测试 workspace分配情况。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-|  | ATB_WORKSPACE_MEM_ALLOC_GLOBAL | 是否使用全局中间tensor内存分配算法。开启后会对中间tensor 内存进行大小计算与分配。 |  |
-|  | ATB_COMPARE_TILING_EVERY_KERNEL | 每个Kernel运行后，比较运行前和后的NPU上 tiling内容是否变化，一般用于检查是否发生 tiling内存踩踏。 |  |
-|  | ATB_HOST_TILING_BUFFER_BLOCK_NUM | Context内部 HostTilingBuffe r块数，数量与 OP并行的最大并行数有关，通常使用默认值， 不建议修改。 |  |
-
-| 软件包 | 环境变量名称 | 环境变量说明 | 配置示例 |
-| --- | --- | --- | --- |
-|  | ATB_DEVICE_TILING_BUFFER_BLOCK_NUM | Context内部 DeviceTilingBuf fer块数，数量与OP并行的最大并行数有关， 通常使用默认值，不建议修改。 |  |
-|  | ATB_SHARE_MEMORY_NAME_SUFFIX | 共享内存命名后缀，多用户同时使用通信算子时，需通过设置该值进行共享内存的区分。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-|  | ATB_LAUNCH_KERNEL_WITH_TILING | tiling拷贝随算子下发功能开关。开启后会修改tiling拷贝方式，主要用于 Atlas 推理系列产品上的性能提升。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-|  | ATB_MATMUL_SHUFFLE_K_ENABLE ATB_RUNNER_POOL_SIZE ASDOPS_HOME_PATH ASDOPS_OPS_PATH | Shuffle-K使能，矩阵乘的结果矩阵不同位置计算时的累加序一致/不一致。 会影响matmul 算子内部累加序。 加速库runner池中可存放runner 的个数。 不建议用户更改，在OP输入 tensor与参数配置多变的情况下，增加runner 池容量可提升性能，但会增加 host内存的使用量。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 配置算子库路径，便于使用 ATB功能。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 配置算子库op路径，便于使用 ATB功能。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-
-| 软件包 | 环境变量名称 | 环境变量说明 | 配置示例 |
-| --- | --- | --- | --- |
-|  | ASDOPS_MATMUL_PP_FLAG | 算子库开启使用 PPMATMUL。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-|  | ASDOPS_LOG_LEVEL | 算子库日志级别。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本考虑使用 ASCEND_GLOBAL_LOG_LEVEL 或 ASCEND_MODULE_LOG_LEVEL 代替。 |  |
-|  | ASDOPS_LOG_TO_STDOUT | 算子库日志是否输出到控制台。 |  |
-|  | ASDOPS_LOG_TO_FILE | 算子库日志是否输出到文件。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-|  | ASDOPS_LOG_TO_FILE_FLUSH ASDOPS_LOG_TO_BOOST_TYPE ASDOPS_LOG_PATH ASDOPS_TILING_PARSE_CACHE_DISABLE | 日志写文件是否刷新。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 加速库日志目录名称。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 算子库日志保存路径。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 控制是否开启算子库tilingParse 缓存优化。 开启优化后会提升非首token性能。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-
-| 软件包 | 环境变量名称 | 环境变量说明 | 配置示例 |
-| --- | --- | --- | --- |
-|  | LCCL_DETERMINISTIC | LCCL确定性 AllReduce（保序加）是否开启。需注意，开启功能在 rankSize<=8时生效。 开启后会有如下影响：; • 影响部分通信算子性能。; • 影响lccl通信算子的累加序。 |  |
-|  | ASDOPS_QUANT_MIN_NEG_127 | 控制int8量化输出的最小值。 不建议用户修改。 建议直接使用默认值，修改默认值使用会影响性能和精度。后续版本会删除此环境变量， 请谨慎使用。 |  |
-
-手工配置环境变量
-
-程序编译执行过程中，可能会需要配置跟软件包安装相关的环境变量。下面描述CANN 提供的不同场景下需要手工配置的环境变量。
-
-表2-2 手工配置环境变量列表
-
-| 软件包 | 环境变量名称 | 环境变量说明 | 配置示例 |
-| --- | --- | --- | --- |
-| 自定义算子安装包 | ASCEND_CUSTOM_OPP_PATH | 用户自定义算子包安装路径。 支持配置多个路径，以英文冒号分隔，排在最前面的优先级最高。 | export ASCEND_CUSTOM_OPP_PATH =${install_path}/ascend-toolkit/latest/opp/vendor_name1:${install_path}/ascend-toolkit/latest/opp/vendor_name2 |
+  - **环境变量名称**: BISHENG_INSTALL_PATH
+  - **环境变量说明**: 毕昇编译器的安装路径。
+- **神经网络加速库（nnal）中 ATB加速库**
+  - **环境变量名称**: ATB_HOME_PATH
+  - **环境变量说明**: 软件包安装后文件存储路径。
+- **软件包**
+  - **环境变量名称**: LD_LIBRARY_PATH PATH ATB_STREAM_SYNC_EVERY_KERNEL_ENABLE ATB_STREAM_SYNC_EVERY_RUNNER_ENABLE ATB_STREAM_SYNC_EVERY_OPERATION_ENABLE ATB_OPSRUNNER_SETUP_CACHE_ENABLE ATB_OPSRUNNER_KERNEL_CACHE_LOCAL_COUNT ATB_OPSRUNNER_KERNEL_CACHE_GLOABL_COUNT ATB_WORKSPACE_MEM_ALLOC_ALG_TYPE ATB_WORKSPACE_MEM_ALLOC_GLOBAL ATB_COMPARE_TILING_EVERY_KERNEL ATB_HOST_TILING_BUFFER_BLOCK_NUM ATB_DEVICE_TILING_BUFFER_BLOCK_NUM ATB_SHARE_MEMORY_NAME_SUFFIX ATB_MATMUL_SHUFFLE_K_ENABLE ASDOPS_LOG_LEVEL ASDOPS_LOG_TO_STDOUT ASDOPS_LOG_TO_FILE ASDOPS_LOG_TO_FILE_FLUSH ASDOPS_LOG_TO_BOOST_TYPE ASDOPS_LOG_PATH LCCL_DETERMINISTIC
+  - **环境变量说明**: Linux系统中加载动态库时的搜寻路径列表。 将ATB软件包bin目录的路径添加到系统PATH环境变量中，推荐使用默认路径。 用于问题定位，确定报错所在的 kernel。当变量配置为1时，每个 Kernel的Execute结束时就做流同步。 用于问题定位，确定报错所在的 runner。当变量配置为1时，每个 Runner的Execute时就做流同步。 用于问题定位，确定报错所在的 Operation。当变量配置为1时，每个Operation的Execute时就做同步。 是否开启ATB的SetupCache功能。 该功能在检测到operation的输入和输出tensor未发生变化时会跳过 setup的大部分流程，进而提升调度侧性能。 默认开启，以进行性能加速。 本地kernelCache的槽位数。; • 槽位数增加时：增加cache命中率，但降低检索效率。; • 槽位数减少时：提高检索效率，但降低cache命中率。 全局kernelCache的槽位数。; • 槽位数增加：增加cache命中率，但降低检索效率。; • 槽位数减少：提高检索效率， 但降低cache命中率。 workspace内存分配算法选择。根据环境变量配置不同，ATB会选择不同的算法去计算workspace大小与workspace分配，用户可通过选择不同算法自行测试workspace分配情况。 是否使用全局中间tensor内存分配算法。开启后会对中间tensor内存进行大小计算与分配。 每个Kernel运行后，比较运行前和后的NPU上tiling内容是否变化， 一般用于检查是否发生tiling内存踩踏。 Context内部HostTilingBuffer块数，数量与OP并行的最大并行数有关，通常使用默认值，不建议修改。
+  Context内部DeviceTilingBuffer块数，数量与OP并行的最大并行数有关，通常使用默认值，不建议修改。 共享内存命名后缀，多用户同时使用通信算子时，需通过设置该值进行共享内存的区分。 Shuffle-K使能，矩阵乘的结果矩阵不同位置计算时的累加序一致/不一致。会影响matmul算子内部累加序。 算子库日志级别。 算子库日志是否输出到控制台。 算子库日志是否输出到文件。 日志写文件是否刷新。 加速库日志目录名称。 算子库日志保存路径。 LCCL确定性AllReduce（保序加） 是否开启。需注意，开启功能在 rankSize<=8时生效。 开启后会有如下影响：; • 影响部分通信算子性能。; • 影响lccl通信算子的累加序。
+- **神经网络加速库（nnal）中 SiP加速库**
+  - **环境变量名称**: ASCEND_PROCESS_LOG_PATH ASCEND_SLOG_PRINT_TO_STDOUT ASCEND_GLOBAL_LOG_LEVEL
+  - **环境变量说明**: 设置日志落盘路径。 是否开启日志打屏。 设置应用类日志的日志级别及各模块日志级别，仅支持调试日志。
 
 2.2 落盘文件配置
 
@@ -324,15 +283,15 @@ CANN软件安装完成后，默认会自动配置程序编译、执行所依赖�
 
 ${ASCEND_CACHE_PATH}路径下的文件如下表所示。
 
-表2-3 各组件共享文件落盘路径汇总
+表2-2 共享文件落盘路径汇总
 
 | 落盘文件 | 文件内容 | 优先级说明 |
 | --- | --- | --- |
-| ${ASCEND_CACH E_PATH}/aoe_data | AOE调优知识库文件。 支持多机共享。 | TUNE_BANK_PATH> ASCEND_CACHE_PATH> 默认知识库路径关于默认知识库路径的说明，请参见 TUNE_BANK_PATH中说明。 |
+| ${ASCEND_CACHE_P ATH}/aoe_data | AOE调优知识库文件。 支持多机共享。 | TUNE_BANK_PATH> ASCEND_CACHE_PATH> 默认知识库路径关于默认知识库路径的说明，请参见 TUNE_BANK_PATH中说明。 |
 
-- **${ASCEND_CACH E_PATH}/kernel_cache**
+- **${ASCEND_CACHE_P ATH}/kernel_cache**
   - **文件内容**: 算子编译缓存文件。 支持单机多卡共享。
-  - **优先级说明**: 以下场景提供了设置算子编译缓存文件存储路径的参数或接口，其优先级高于 ASCEND_CACHE_PATH环境变量，详细描述如下：; • 使用ATC工具进行离线模型编译的场景参数“--op_compiler_cache_dir” > ASCEND_CACHE_PATH > 默认路径（$HOME/atc_data）; • 使用AscendCL接口构建或编译模型的场景 – 构图接口“aclgrphBuildInitialize”中参数 “OP_COMPILER_CACHE_DIR”> ASCEND_CACHE_PATH > 默认路径 （$HOME/atc_data） – 构图接口“aclgrphBuildModel”中参数 “OP_COMPILER_CACHE_DIR”> ASCEND_CACHE_PATH > 默认路径 （$HOME/atc_data） – 应用编译接口“aclCompileOpt”中编译选项“ACL_OP_COMPILER_CACHE_DIR” > ASCEND_CACHE_PATH > 默认路径 （$HOME/atc_data）; • TensorFlow网络训练或在线推理场景 TF Adapter配置参数 “op_compiler_cache_dir”> ASCEND_CACHE_PATH > 默认路径（$HOME/atc_data）。 TF Adapter配置参数 “op_compiler_cache_dir”的详细说明可参见： – 《TensorFlow 1.15模型迁移指南》中的TF Adapter 1.x接口参考 > session配置 > session配置参数说明。 – 《TensorFlow 2.6.5模型迁移指南》中的TF Adapter 2.x接口参考 > npu.global_options >
+  - **优先级说明**: 以下场景提供了设置算子编译缓存文件存储路径的参数或接口，其优先级高于 ASCEND_CACHE_PATH环境变量，详细描述如下：; • 使用ATC工具进行离线模型编译的场景参数“--op_compiler_cache_dir” > ASCEND_CACHE_PATH > 默认路径 （$HOME/atc_data）; • 使用AscendCL接口构建或编译模型的场景 – 构图接口“aclgrphBuildInitialize”中参数“OP_COMPILER_CACHE_DIR”> ASCEND_CACHE_PATH > 默认路径 （$HOME/atc_data） – 构图接口“aclgrphBuildModel”中参数 “OP_COMPILER_CACHE_DIR”> ASCEND_CACHE_PATH > 默认路径 （$HOME/atc_data） – 应用编译接口“aclCompileOpt”中编译选项 “ACL_OP_COMPILER_CACHE_DIR” > ASCEND_CACHE_PATH > 默认路径 （$HOME/atc_data）; • TensorFlow网络训练或在线推理场景 TF Adapter配置参数 “op_compiler_cache_dir”> ASCEND_CACHE_PATH > 默认路径 （$HOME/atc_data）。 TF Adapter配置参数 “op_compiler_cache_dir”的详细说明可参见： – 《TensorFlow 1.15模型迁移指南》中的 TF Adapter 1.x接口参考 > session配置 > session配置参数说明。 – 《TensorFlow 2.6.5模型迁移指南》中的 TF Adapter 2.x接口参考 > npu.global_options >
   配置参数说明。
 
 配置示例
@@ -371,26 +330,23 @@ Atlas 200I/500 A2 推理产品
 
 ${ASCEND_WORK_PATH}路径下的文件如下表所示。
 
-表2-4 单机独享文件落盘路径汇总
+表2-3 单机独享文件落盘路径汇总
 
 | 落盘文件 | 文件内容 | 优先级说明 |
 | --- | --- | --- |
-| ${ASCEND_WORK_PATH}/aoe_data/ | 记录AOE调优过程中的相关信息，包括调优任务名称、 调优耗时、调优前后的模型执行时间/算子执行时间、知识库命中信息等。 | ASCEND_WORK_PATH > AOE默认调优工作目录 AOE默认调优工作目录为： ${install_path}/latest/tools/aoe/conf/aoe.ini中“WORK_PATH”参数的取值。 |
+| ${ASCEND_WORK_PATH}/aoe_data/ | 记录AOE调优过程中的相关信息，包括调优任务名称、调优耗时、调优前后的模型执行时间/算子执行时间、知识库命中信息等。 | ASCEND_WORK_PATH > AOE默认调优工作目录 AOE默认调优工作目录为： ${install_path}/latest/tools/aoe/conf/aoe.ini中“WORK_PATH”参数的取值。 |
 | ${ASCEND_WORK_PATH}/log/ | 日志文件。 | ASCEND_PROCESS_LOG_PATH > ASCEND_WORK_PATH > 日志默认存储路径（$HOME/ascend/log） |
 | ${ASCEND_WORK_PATH}/atrace/ | trace日志文件。 | ASCEND_WORK_PATH > trace日志默认存储路径（$HOME/ascend/atrace） |
+| ${ASCEND_WORK_PATH}/profiling_data/ | Profiling工具收集到的性能数据的存放路径。 | 离线推理场景：; • 若通过msprof命令采集性能数据，优先级如下： --output参数 > ASCEND_WORK_PATH > 默认路径（推理执行的模型文件存储路径）; • 若通过“acl.json”配置文件方式采集性能数据，优先级如下： 配置参数“output” > ASCEND_WORK_PATH > 默认路径 （应用工程可执行文件所在目录） TensorFlow训练/在线推理场景： PROFILING_OPTIONS环境变量中的 “output”参数、训练脚本 “profiling_options”配置中的 “output”参数、训练脚本调用Proflier类配置的“output_path”参数，优先级大于 ASCEND_WORK_PATH。 需要注意：训练/在线推理场景下， output/output_path参数与环境变量 ASCEND_WORK_PATH二者需要配置一个，否则profliing性能数据采集功能报错。 PyTorch训练/在线推理场景： on_trace_ready=tensorboard_trace_handl er函数指定的性能数据路径 > ASCEND_WORK_PATH > 默认路径若配置tensorboard_trace_handler函数后未指定具体路径，可以通过环境变量 ASCEND_WORK_PATH设置，此时落盘的性能数据会自动解析；若代码中未使用 on_trace_ready=torch_npu.proflier.tensor board_trace_handler函数，那么通过环境变量ASCEND_WORK_PATH设置并落盘的性能数据为原始数据。 |
 
 | 落盘文件 | 文件内容 | 优先级说明 |
 | --- | --- | --- |
-| ${ASCEND_WORK_PATH}/profiling_data/ | Profiling工具收集到的性能数据的存放路径。 | 离线推理场景：; • 若通过msprof命令采集性能数据，优先级如下： --output参数 > ASCEND_WORK_PATH > 默认路径（推理执行的模型文件存储路径）; • 若通过“acl.json”配置文件方式采集性能数据，优先级如下： 配置参数“output” > ASCEND_WORK_PATH > 默认路径（应用工程可执行文件所在目录） TensorFlow训练/在线推理场景： PROFILING_OPTIONS环境变量中的 “output”参数、训练脚本 “profiling_options”配置中的“output” 参数、训练脚本调用Profiler类配置的 “output_path”参数，优先级大于 ASCEND_WORK_PATH。 需要注意：训练/在线推理场景下，output/output_path参数与环境变量 ASCEND_WORK_PATH二者需要配置一个，否则profliing性能数据采集功能报错。 PyTorch训练/在线推理场景： on_trace_ready=tensorboard_trace_handl er函数指定的性能数据路径 > ASCEND_WORK_PATH > 默认路径若配置tensorboard_trace_handler函数后未指定具体路径，可以通过环境变量 ASCEND_WORK_PATH设置，此时落盘的性能数据会自动解析；若代码中未使用 on_trace_ready=torch_npu.profiler.tensor board_trace_handler函数，那么通过环境变量ASCEND_WORK_PATH设置并落盘的性能数据为原始数据。 |
-
-| 落盘文件 | 文件内容 | 优先级说明 |
-| --- | --- | --- |
-| ${ASCEND_WORK_PATH}/kernel_meta/ | 算子编译生成的调试相关的过程文件，包括但不限于算子.o（算子二进制文件）、.json （算子描述文件）、.cce等文件。 | 以下场景提供了设置算子编译生成的调试过程文件存储路径的参数或接口，其优先级高于ASCEND_WORK_PATH环境变量， 详细描述如下：; • 使用ATC工具进行离线模型编译的场景参数“debug_dir” > ASCEND_WORK_PATH > 默认路径（./当前执行路径）; • 使用AscendCL接口构建或编译模型的场景 – 构图接口"aclgrphBuildInitialize"中参数“DEBUG_DIR” > ASCEND_WORK_PATH > 默认路径 （./当前执行路径） – 构图接口"aclgrphBuildModel"中参数“DEBUG_DIR” > ASCEND_WORK_PATH > 默认路径 （./当前执行路径） – 应用编译接口“aclCompileOpt”中参数ACL_DEBUG_DIR > ASCEND_WORK_PATH > 默认路径 （./当前执行路径）; • TensorFlow网络训练或在线推理场景 TF Adapter配置参数“debug_dir” > ASCEND_WORK_PATH > 默认路径（./当前执行路径）。 TF Adapter配置参数“debug_dir”的详细说明可参见： – 《TensorFlow 1.15模型迁移指南》 中的TF Adapter 1.x接口参考 > session配置 > session配置参数说明。 – 《TensorFlow 2.6.5模型迁移指南》 中的TF Adapter 2.x接口参考 > npu.global_options > 配置参数说明。 |
-| ${ASCEND_WORK_PATH}/${pid}_${device_id}/ | 开启DUMP图描述信息打印的场景下 （即配置环境变量 DUMP_GE_GRAP H的场景），会落盘相应的DUMP图文件。 | 环境变量“DUMP_GRAPH_PATH” > ASCEND_WORK_PATH > 默认路径（./当前执行路径） |
-| ${ASCEND_WORK_PATH}/extra-info/data-dump/ | exception dump 文件、异常算子编译信息。 | 环境变量“NPU_COLLECT_PATH”> ASCEND_WORK_PATH > 默认存储路径 （当前执行路径）。 |
+| ${ASCEND_WORK_PATH}/kernel_meta/ | 算子编译生成的调试相关的过程文件，包括但不限于算子.o（算子二进制文件）、.json（算子描述文件）、.cce等文件。 | 以下场景提供了设置算子编译生成的调试过程文件存储路径的参数或接口，其优先级高于ASCEND_WORK_PATH环境变量， 详细描述如下：; • 使用ATC工具进行离线模型编译的场景参数“--debug_dir” > ASCEND_WORK_PATH > 默认路径（./当前执行路径）; • 使用AscendCL接口构建或编译模型的场景 – 构图接口"aclgrphBuildInitialize"中参数“DEBUG_DIR” > ASCEND_WORK_PATH > 默认路径 （./当前执行路径） – 构图接口"aclgrphBuildModel"中参数“DEBUG_DIR” > ASCEND_WORK_PATH > 默认路径 （./当前执行路径） – 应用编译接口“aclCompileOpt”中参数ACL_DEBUG_DIR > ASCEND_WORK_PATH > 默认路径 （./当前执行路径）; • TensorFlow网络训练或在线推理场景 TF Adapter配置参数“debug_dir” > ASCEND_WORK_PATH > 默认路径（./当前执行路径）。 TF Adapter配置参数“debug_dir”的详细说明可参见： – 《TensorFlow 1.15模型迁移指南》 中的TF Adapter 1.x接口参考 > session配置 > session配置参数说明。 – 《TensorFlow 2.6.5模型迁移指南》中的TF Adapter 2.x接口参考 > npu.global_options > 配置参数说明。 |
+| ${ASCEND_WORK_PATH}/${pid}_${device_id}/ | 开启DUMP图描述信息打印的场景下（即配置环境变量 DUMP_GE_GRA PH的场景），会落盘相应的 DUMP图文件。 | 环境变量“DUMP_GRAPH_PATH” > ASCEND_WORK_PATH > 默认路径（./当前执行路径） |
+| ${ASCEND_WORK_PATH}/extra-info/data-dump/ | exception dump 文件、异常算子编译信息。 | 环境变量“NPU_COLLECT_PATH” > ASCEND_WORK_PATH > 默认存储路径 （当前执行路径）。 |
 | ${ASCEND_WORK_PATH}/tmp_weight_${pid}_${session_id} | 开启权重外置的场景下，此目录下存储Const、 Constant节点的权重文件。 不同场景下开启权重外置的方法不同，具体可参考对应场景的用户指南或开发指南。 | ASCEND_WORK_PATH > 默认路径（./当前执行路径） |
-| $ASCEND_WORK_PATH/FE/${pid}/fusion_result.jso n | 除去 “fusion_switch.c fg”文件中已关闭的融合规则后，仍然在使用的融合规则。 | ASCEND_WORK_PATH > 默认路径（./当前执行路径） |
-| ${ASCEND_WORK_PATH}/check_result.json | 模型预检结果文件。 使用ATC工具进行离线模型编译时， 当atc命令中的--mode=0且模型解析失败时，或者--mode=3仅做模型预检时，通过该环境变量可指定预检结果文件的保存路径。 | 参数 “check_report”> ASCEND_WORK_PATH > 默认路径（./当前执行路径） |
+| $ASCEND_WORK_PATH/FE/${pid}/fusion_result.json | 除去 “fusion_switch.c fg”文件中已关闭的融合规则后，仍然在使用的融合规则。 | ASCEND_WORK_PATH > 默认路径（./当前执行路径） |
+| ${ASCEND_WORK_PATH}/check_result.json | 模型预检结果文件。 使用ATC工具进行离线模型编译时，当atc命令中的--mode=0且模型解析失败时， 或者--mode=3仅做模型预检时， 通过该环境变量可指定预检结果文件的保存路径。 | 参数“--check_report”> ASCEND_WORK_PATH > 默认路径（./当前执行路径） |
 
 配置示例
 
@@ -411,6 +367,49 @@ export ASCEND_WORK_PATH=/repo/task001/172.16.1.12_01_03
 使用约束
 
 多服务器场景下，各机器上的AI处理器型号以及固件驱动与CANN软件版本需要保持一致。
+
+支持的型号
+
+Atlas 200/300/500 推理产品
+
+Atlas 训练系列产品
+
+Atlas 推理系列产品
+
+Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas 200I/500 A2 推理产品
+
+2.3 自定义算子安装
+
+2.3.1 ASCEND_CUSTOM_OPP_PATH
+
+功能描述
+
+用户自定义算子安装路径。配置该路径后，算子入图场景下，GE框架在图编译和执行时根据该环境变量搜索算子二进制并使用。支持配置多个路径，以英文冒号分隔。
+
+支持的自定义算子编译方式及路径配置：
+
+-  自定义算子包：编译成自定义算子包，且算子包安装到指定路径下（默认路径无需配置该环境变量），配置该环境变量为算子包的安装路径。
+
+-  动态库：编译成动态库时，需配置动态库的安装路径。此时也可以通过动态库链接的方式使用动态库，动态库链接优先级高于环境变量配置的方式。
+
+动态库编译和自定义算子包编译功能同时使用时，前者生成的动态库优先级更高。
+
+配置示例
+
+如下示例中，<path1>和<path3>为开发者指定的算子包安装目录，<path2>和 <path4>是动态库编译产物的存放目录，编译产物的优先级为2>4>1>3。
+
+```
+export ASCEND_CUSTOM_OPP_PATH=<path1>/vendors/vendor_name1:<path2>/op_api/lib/:<path3>/
+vendors/vendor_name3:<path4>/op_api/lib/
+```
+
+使用约束
+
+无
 
 支持的型号
 
@@ -580,7 +579,7 @@ export DUMP_GRAPH_PATH=/home/dumpgraph
 
 使用约束
 
-此环境变量需要配合DUMP_GE_GRAPH使用，即开启DUMP_GE_GRAPH的场景下， 可通过DUMP_GRAPH_PATH指定dump图文件的存储路径。
+此环境变量需要配合DUMP_GE_GRAPH使用，即开启DUMP_GE_GRAPH的场景下， 可通过DUMP_GRAPH_PATH指定DUMP图文件的存储路径。
 
 支持的型号
 
@@ -850,7 +849,7 @@ TF Adapter配置参数“op_compiler_cache_dir”的详细说明可参见：
 [op_compiler_cache]
 #限制某个昇腾AI处理器下缓存文件的磁盘空间的大小，整数，单位为MB
 max_op_cache_size=500
-#当磁盘空间不足时，设置需要保留的缓存空间比例，取值范围：[1,100]，单位为百分比；例如80表示磁盘空间
+#当磁盘空间不足时，设置需要保留的缓存文件比例，取值范围：[1,100]，单位为百分比；例如80表示磁盘空间
 不足时，会保留80%的缓存空间中的文件，其余删除
 remain_cache_size_ratio=80
 ```
@@ -922,7 +921,7 @@ TF Adapter配置参数“op_compiler_cache_dir”的详细说明可参见：
 [op_compiler_cache]
 #限制某个昇腾AI处理器下缓存文件的磁盘空间的大小，整数，单位为MB
 max_op_cache_size=500
-#当磁盘空间不足时，设置需要保留的缓存空间比例，取值范围：[1,100]，单位为百分比；例如80表示磁盘空间
+#当磁盘空间不足时，设置需要保留的缓存文件比例，取值范围：[1,100]，单位为百分比；例如80表示磁盘空间
 不足时，会保留80%的缓存空间中的文件，其余删除
 remain_cache_size_ratio=80
 ```
@@ -1081,7 +1080,7 @@ TensorFlow/PyTorch等框架网络在昇腾平台执行训练或在线推理的�
 
 使用约束
 
-针对TensorFlow框架网络在昇腾平台执行训练或在线推理的场景， ASCEND_RT_VISIBLE_DEVICES环境变量的优先级高于ASCEND_DEVICE_ID。若同时使用两个环境变量，则ASCEND_DEVICE_ID环境变量处只能设置 ASCEND_RT_VISIBLE_DEVICES环境变量中的Device索引值，否则会导致训练或推理应用程序运行异常。
+针对TensorFlow框架网络在昇腾平台执行训练或在线推理的场景， ASCEND_RT_VISIBLE_DEVICES环境变量的优先级高于ASCEND_DEVICE_ID。若同时使用两个环境变量，则ASCEND_DEVICE_ID环境变量只能设置为 ASCEND_RT_VISIBLE_DEVICES环境变量中的Device索引值，否则会导致训练或推理应用程序运行异常。
 
 支持的型号
 
@@ -1217,17 +1216,36 @@ Atlas 200I/500 A2 推理产品
 
 该环境变量需要配置为整数，当取值大于等于2时，表示Host侧图执行调度任务开启多线程，多线程数量与此环境变量取值相同。
 
-建议此环境变量取值不超过当前环境的CPU核数，否则会造成性能劣化。
+若使用该环境变量，建议配置为3，以获得较优性能。
 
 配置示例
 
-export MAX_RUNTIME_CORE_NUMBER=5
+export MAX_RUNTIME_CORE_NUMBER=3
 
 使用约束
 
-1. 当前版本此环境变量仅用于图模式场景。
+1. 此环境变量仅用于图模式场景。
 
 2. 配置此环境变量时，Host侧可用于执行的CPU核数需要大于等于2。
+
+3. 图执行时，需要在执行第一次迭代前将Host进程绑定到指定的CPU核上，以获得更优性能。
+
+下面给出PyTorch图模式场景下的绑核示例，假设Host侧共有192个CPU核，8个进程，每个进程绑定24个CPU核，代码片段如下：
+
+```
+import psutil
+# 绑核
+cpu_ids_array = [range(i*24, (i+1)*24) for i in range(0,8)]
+rank_os_par_array = [f"kernel_bond_rank{i}" for i in range(0,8)]
+rank_no = int(torch.distributed.get_rank())
+kernel_bond_os_par = int(os.getenv(rank_os_par_array[rank_no], "0"))
+if kernel_bond_os_par == 0:
+   logging.info(f"rank{rank_no} is about to bound cpu kernels")
+   pid = os.getpid()
+   process = psutil.Process(pid)
+   process.cpu_affinity(cpu_ids_array[rank_no])
+   os.environ[rank_os_par_array[rank_no]] = str(kernel_bond_os_par + 1)
+```
 
 支持的型号
 
@@ -1331,9 +1349,7 @@ export ENABLE_HF32_EXECUTION=1
 
 op_precision_mode(ByNodeName，按节点名称设置精度模式) > ENABLE_HF32_EXECUTION > op_precision_mode(ByOpType，按算子类型设置精度模式)
 
--  启用FP32数据类型自动转换为HF32数据类型的功能时，需要确保算子输入或者输出类型为float32。在线推理场景下，由于TF Adapter精度模式配置参数
-
-“precision_mode”与“precision_mode_v2”的默认值分别为“force_fp16”与 “fp16”，即网络模型中的算子如果既支持float16又支持float32数据类型，会强制使用float16，这种场景下环境变量“ENABLE_HF32_EXECUTION”无法生效， 所以建议修改精度配置参数“precision_mode”与“precision_mode_v2”的值分别为“must_keep_origin_dtype”与“origin”。
+-  启用FP32数据类型自动转换为HF32数据类型的功能时，需要确保算子输入或者输出类型为float32。在线推理场景下，由于TF Adapter精度模式配置参数 “precision_mode”与“precision_mode_v2”的默认值分别为“force_fp16”与 “fp16”，即网络模型中的算子如果既支持float16又支持float32数据类型，会强制使用float16，这种场景下环境变量“ENABLE_HF32_EXECUTION”无法生效， 所以建议修改精度配置参数“precision_mode”与“precision_mode_v2”的值分别为“must_keep_origin_dtype”与“origin”。
 
 支持的型号
 
@@ -1461,7 +1477,7 @@ Atlas 训练系列产品
 
 TensorFlow 1.15训练场景下，若通过“experimental_accelerate_train_mode”参数或者“accelerate_train_mode”参数触发了训练加速功能，可通过此环境变量设置 NPU上当前的执行步数。
 
--  若训练脚本中使用session配置，关于该环境变量使用场景的详细介绍可参见 《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > session配置 > session配置参数说明 ”中的“experimental_accelerate_train_mode”参数的介绍。
+-  若训练脚本中使用session配置，关于该环境变量使用场景的详细介绍可参见 《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > session配置 > session配置参数说明”中的“experimental_accelerate_train_mode”参数的介绍。
 
 -  若训练脚本中使用NPURunConfig配置，关于该环境变量使用场景的详细介绍可参见《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > npu_bridge.estimator.npu.npu_config > ExperimentalConfig构造函数”中的 “accelerate_train_mode”参数的介绍。
 
@@ -1489,7 +1505,7 @@ Atlas 训练系列产品
 
 TensorFlow 1.15训练场景下，若通过“experimental_accelerate_train_mode”参数或者“accelerate_train_mode”参数触发了训练加速功能，可通过此环境变量设置 NPU上总的训练步数。
 
--  若训练脚本中使用session配置，关于该环境变量使用场景的详细介绍可参见 《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > session配置 > session配置参数说明 ”中的“experimental_accelerate_train_mode”参数的介绍。
+-  若训练脚本中使用session配置，关于该环境变量使用场景的详细介绍可参见 《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > session配置 > session配置参数说明”中的“experimental_accelerate_train_mode”参数的介绍。
 
 -  若训练脚本中使用NPURunConfig配置，关于该环境变量使用场景的详细介绍可参见《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > npu_bridge.estimator.npu.npu_config > ExperimentalConfig构造函数”中的 “accelerate_train_mode”参数的介绍。
 
@@ -1517,7 +1533,7 @@ Atlas 训练系列产品
 
 TensorFlow 1.15训练场景下，若通过“experimental_accelerate_train_mode”参数或者“accelerate_train_mode”参数触发了训练加速功能，可通过此环境变量设置 NPU上当前迭代的loss值。
 
--  若训练脚本中使用session配置，关于该环境变量使用场景的详细介绍可参见 《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > session配置 > session配置参数说明 ”中的“experimental_accelerate_train_mode”参数的介绍。
+-  若训练脚本中使用session配置，关于该环境变量使用场景的详细介绍可参见 《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > session配置 > session配置参数说明”中的“experimental_accelerate_train_mode”参数的介绍。
 
 -  若训练脚本中使用NPURunConfig配置，关于该环境变量使用场景的详细介绍可参见《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > npu_bridge.estimator.npu.npu_config > ExperimentalConfig构造函数”中的 “accelerate_train_mode”参数的介绍。
 
@@ -1545,7 +1561,7 @@ Atlas 训练系列产品
 
 TensorFlow 1.15训练场景下，若通过“experimental_accelerate_train_mode”参数或者“accelerate_train_mode”参数触发了训练加速功能，可通过此环境变量设置 NPU上的目标训练loss值。
 
--  若训练脚本中使用session配置，关于该环境变量使用场景的详细介绍可参见 《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > session配置 > session配置参数说明 ”中的“experimental_accelerate_train_mode”参数的介绍。
+-  若训练脚本中使用session配置，关于该环境变量使用场景的详细介绍可参见 《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > session配置 > session配置参数说明”中的“experimental_accelerate_train_mode”参数的介绍。
 
 -  若训练脚本中使用NPURunConfig配置，关于该环境变量使用场景的详细介绍可参见《TensorFlow 1.15模型迁移指南》中“TF Adapter 1.x接口参考 > npu_bridge.estimator.npu.npu_config > ExperimentalConfig构造函数”中的 “accelerate_train_mode”参数的介绍。
 
@@ -1801,7 +1817,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 功能描述
 
-单算子模式下，使用Host网卡进行HCCL初始化或集合通信计算时（即通信域的创建方式为“基于root节点信息创建”时），可以通过该环境变量指定Host网卡起始端口号，配置后系统默认占用以该端口起始的16个端口进行集群信息收集。
+单算子模式下，使用Host网卡进行HCCL初始化或集合通信计算时（即通信域的创建方式为“基于root节点信息创建”时），可以通过该环境变量指定Host网卡起始端口号，配置后系统默认占用以该端口起始的32个端口进行集群信息收集。
 
 关于通信域创建方式的详细介绍可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 通信域管理”章节。
 
@@ -1941,17 +1957,17 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 例如：export HCCL_SOCKET_IFNAME=^=eth0,enp0，表示不使用eth0与enp0网卡。
 
-说明
+须知
 
--  HCCL_SOCKET_IFNAME中可配置多个网卡，取最先匹配到的网卡作为通信网卡。
+- HCCL_SOCKET_IFNAME中可配置多个网卡，取最先匹配到的网卡作为通信网卡。
 
--  环境变量HCCL_IF_IP的优先级高于HCCL_SOCKET_IFNAME。
+- 环境变量HCCL_IF_IP的优先级高于HCCL_SOCKET_IFNAME。
 
--  如果用户未指定HCCL_IF_IP和HCCL_SOCKET_IFNAME，按照如下优先级选择：
+- 如果用户未指定HCCL_IF_IP和HCCL_SOCKET_IFNAME，按照如下优先级选择：
 
-docker/lo以外网卡(网卡名字典序升序) > docker 网卡 > lo网卡
+docker/lo以外网卡(网卡名字典序升序) > docker网卡 > lo网卡
 
-需要注意，如果不配置HCCL_IF_IP或HCCL_SOCKET_IFNAME，系统将按照优先级自动选择网卡。若当前节点选择的网卡与root节点选择的网卡链路不通，将导致HCCL建链失败。
+需要注意，如果不配置HCCL_IF_IP或HCCL_SOCKET_IFNAME，系统将按照优先级自动选择网卡。若当前节点选择的网卡与root节点选择的网卡链路不通，将导致 HCCL建链失败。
 
 配置示例
 
@@ -1988,7 +2004,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 该环境变量有以下两种使用场景：
 
--  配置HCCL初始化时，Host侧root通信网卡使用的IP协议版本。
+-  配置HCCL初始化时，Host侧通信网卡使用的IP协议版本。
 
 此场景下，该环境变量需要与HCCL_SOCKET_IFNAME同时使用，当HCCL通过指定网卡名获取Host IP时，通过该环境变量指定使用网卡的socket通信IP协议。
 
@@ -2023,11 +2039,11 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 功能描述
 
-分布式训练或推理场景下，用于限制不同设备之间socket建链过程的超时等待时间。
+分布式训练或推理场景下，用于限制不同设备之间socket建链过程的超时等待时间。 不同设备进程在集合通信初始化之前由于其他因素会导致执行不同步。该环境变量控制设备间的建链超时等待时间，在该配置时间内各设备进程等待其他设备建链同步。
 
 该环境变量需要配置为整数，取值范围[120,7200]，默认值为120，单位s。
 
-不同设备进程在集合通信初始化之前由于其他因素会导致执行不同步。该环境变量控制设备间的建链超时等待时间，在该配置时间内各设备进程等待其他设备建链同步。
+需要注意的是：实际的建链超时等待时间是该环境变量的值加上20秒。例如，如果该环境变量设置为150秒，则实际的超时等待时间为170秒。额外的20秒用于通知各个节点通信域初始化失败的原因。
 
 须知
 
@@ -2109,32 +2125,54 @@ HCCL提供自适应算法选择功能，默认会根据产品形态、数据量�
 
 -  全局配置算法类型，配置方式如下：
 
-export HCCL_ALGO="level0:NA;level1:<algo>"
+export HCCL_ALGO="level0:NA;level1:<algo>;level2:<algo>"
 
 – level0代表Server内通信算法，当前仅支持配置为NA。
 
 – level1代表Server间通信算法，支持如下取值：
 -  ring：基于环结构的通信算法，通信步数多（线性复杂度），时延相对较高，但通信关系简单，受网络拥塞影响较小。适合通信域内Server个数较少、通信数据量较小、网络存在明显拥塞、且pipeline算法不适用的场景。
--  H-D_R：递归二分和倍增算法（Recursive Halving-Doubling：RHD）， 通信步数少（对数复杂度），时延相对较低，但在非2次幂节点规模下会
-
-引入额外的通信量。适合通信域内Server个数是2的整数次幂且pipeline 算法不适用的场景，或Server个数不是2的整数次幂但通信数据量较小的场景。
+-  H-D_R：递归二分和倍增算法（Recursive Halving-Doubling：RHD）， 通信步数少（对数复杂度），时延相对较低，但在非2次幂节点规模下会引入额外的通信量。适合通信域内Server个数是2的整数次幂且pipeline 算法不适用的场景，或Server个数不是2的整数次幂但通信数据量较小的场景。
 -  NHR：非均衡的层次环算法（Nonuniform Hierarchical Ring），通信步数少（对数复杂度），时延相对较低。适合通信域内Server个数较多且 pipeline算法不适用的场景。
 -  NHR_V1：对应历史版本的NHR算法，通信步数少（根复杂度），时延相对较低，适合通信域内Server数为非2的整数次幂且pipeline算法不适用的场景。NHR_V1算法理论性能低于新版NHR算法，该配置项未来会逐步下线，建议开发者使用NHR算法。
 -  NB：非均匀的数据块通信算法（Nonuniform Bruck），通信步数少 （对数复杂度），时延相对较低。适合通信域内Server个数较多且 pipeline算法不适用的场景。
 -  AHC：层次化集合通信算法（Asymmetric Hierarchical Concatenate），适用于通信域内NPU分布存在多个层次、多个层次间 NPU对称或者非对称分布的场景，当通信域内层次间存在带宽收敛时相对收益会更好。
+
+注意：当level1（Server间通信算法）配置为“AHC”时，level2（超节点间通信算法）将自动采用“AHC”算法，无需另行配置，即使 level2设置了其他算法，这些设置也不会生效。
 -  pipeline：流水线并行算法，可并发使用Server内与Server间的链路，适合通信数据量较大且通信域内每机包含多卡的场景。
+
 -  pairwise：逐对通信算法，仅用于AlltoAll、AlltoAllV与AlltoAllVC算子， 通信步数较多（线性复杂度），时延相对较高，但可以避免网络中出现一打多现象，适合通信数据量较大、需要规避网络一打多的场景。
 
 Server间每种通信算法支持的通信算子、数据类型、归约类型、网络运行模式、产品型号等说明可参见Server间通信算法支持度。
 
+不设置level1时：
+-  针对Atlas 训练系列产品，当通信域内Server的个数为非2的整数次幂时，默认使用ring算法；其他场景默认使用H-D_R算法。
+-  针对Atlas A2 训练系列产品，内部会根据产品形态、节点数以及数据量自动选择算法。
+-  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，内部会根据产品形态、节点数以及数据量自动选择算法。
+
+– level2代表超节点间通信算法，支持如下取值：
+-  ring：基于环结构的通信算法，通信步数多（线性复杂度），时延相对较高，但通信关系简单，受网络拥塞影响较小。适合通信域内超节点个数较少且不是2的整数次幂的场景。
+-  H-D_R：递归二分和倍增算法（Recursive Halving-Doubling：RHD）， 通信步数少（对数复杂度），时延相对较低，但在非2次幂节点规模下会引入额外的通信量。适合通信域内超节点个数是2的整数次幂的场景，或超节点个数不是2的整数次幂但通信数据量较小的场景。
+-  NHR：非均衡的层次环算法（Nonuniform Hierarchical Ring），通信步数少（对数复杂度），时延相对较低。适合通信域内超节点个数较多的场景。
+-  NB：非均匀的数据块通信算法（Nonuniform Bruck），通信步数少 （对数复杂度），时延相对较低。适合通信域内超节点个数较多的场景。
+
+超节点间每种通信算法支持的通信算子、数据类型、归约类型、网络运行模式等说明可参见超节点间通信算法支持度。
+
+不设置level2时，当通信域内超节点个数小于8且不是2的整数次幂时，采用 ring算法；其他场景采用H-D_R算法。
+
+level2配置当前仅适用于如下场景：
+-  仅支持Atlas A3 训练系列产品/Atlas A3 推理系列产品。
+
+-  仅支持通信算法的编排展开位置为AI_CPU的场景，通信算法的编排展开位置可通过环境变量4.6.26 HCCL_OP_EXPANSION_MODE配置。
+
 -  按算子类型配置通信算法，配置方式如下：
 
-export HCCL_ALGO="<op0>=level0:NA;level1:<algo0>/<op1>=level0:NA;level1:<algo1>"
+export HCCL_ALGO="<op0>=level0:NA;level1:<algo0>;level2:<algo1>/<op1>=level0:NA;level1:<algo3>;level2:<algo4>"
 
 其中：
 
-– <op>为通信算子的类型，支持如下配置：
+– <op>为通信算子的类型，支持如下配置为：
 -  allgather：对应通信算子AllGather和AllGatherV。
+
 -  reducescatter：对应通信算子ReduceScatter和ReduceScatterV。
 -  allreduce：对应通信算子AllReduce。
 -  broadcast：对应通信算子Broadcast。
@@ -2142,24 +2180,21 @@ export HCCL_ALGO="<op0>=level0:NA;level1:<algo0>/<op1>=level0:NA;level1:<algo1>"
 -  scatter：对应通信算子Scatter。
 -  alltoall：对应通信算子AlltoAll、AlltoAllV和AlltoAllVC。
 
-– <algo>为指定的通信算子采用的server间通信算法，支持的配置同全局配置方法中的level1取值，请确保指定的通信算法为通信算子支持的算法类型，每种算法支持的通信算子可参见表4-1，未指定通信算法的通信算子会根据产品形态、节点数以及数据量自动选择通信算法。
+– <algo>为指定的通信算子采用的通信算法，支持的配置同全局配置方法中的 level1取值与level2取值，请确保指定的通信算法为通信算子支持的算法类型，每种算法支持的通信算子可参见表4-1与超节点间通信算法支持度，未指定通信算法的通信算子会根据产品形态、节点数以及数据量自动选择通信算法。
 
 – 多个算子之间的配置使用“/”分隔。
-
-当不设置此环境变量时：
-
--  针对Atlas 训练系列产品，当通信域内Server的个数为非2的整数次幂时，默认使用ring算法；其他场景默认使用H-D_R算法。
-
--  针对Atlas A2 训练系列产品，内部会根据产品形态、节点数以及数据量自动选择算法。
-
--  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，内部会根据产品形态、节点数以及数据量自动选择算法。
 
 配置示例
 
 -  全局配置算法类型 export HCCL_ALGO="level0:NA;level1:H-D_R"
 
--  按算子配置算法类型
-\# AllReduce算子使用ring算法，其他算子根据产品形态、节点数以及数据量自动选择通信算法。 export HCCL_ALGO="allreduce=level0:NA;level1:ring/allgather=level0:NA;level1:H-D_R"
+```
+●
+按算子配置算法类型
+# AllReduce算子使用Ring算法，AllGather算子使用RHD算法，其他算子根据产品形态、节点数以及数据量
+自动选择通信算法。
+export HCCL_ALGO="allreduce=level0:NA;level1:ring/allgather=level0:NA;level1:H-D_R"
+```
 
 使用约束
 
@@ -2173,15 +2208,39 @@ Server 间通信算法支持度
 
 | 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
 | --- | --- | --- | --- | --- | --- | --- |
-| ring | ReduceScatt er、 AllGather、 AllReduce、 Reduce、 Scatter | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R |
-|  | ReduceScatterV AllGatherV | int8、 int16、 int32、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子模式 单算子模式 | 是 是 | Atlas A2 训练系列产品 Atlas A2 训练系列产品 | 自动选择为 H-D_R 自动选择为 H-D_R |
-| H-D_R | ReduceScatt er、 AllGather、 AllReduce、 Broadcast、 Reduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 ring算法 |
-| NH R | ReduceScatt er、 AllGather、 AllReduce、 Broadcast、 Scatter ReduceScatterV AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 单算子模式 单算子模式 | 是 是 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 | 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 |
-| NH R_V1 | ReduceScatt er、 AllGather、 AllReduce、 Broadcast | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 | 自动选择为 H-D_R或者 ring算法 |
-| NB | ReduceScatt er、 AllGather、 AllReduce、 Broadcast、 Scatter | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 | 自动选择为 H-D_R或者 ring算法 |
-| AHC | AllReduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 |
-| pipe line | AllReduce AllGather ReduceScatter AlltoAll AlltoAllV | int8、 int16、 int32、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子模式/图模式的动态 shape场景 单算子模式/图模式的动态 shape场景 单算子模式/图模式的动态 shape场景 单算子模式/图模式的动态 shape场景 单算子模式/图模式的动态 shape场景 | 否 - 否 - - | Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 | 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 自动选择为 pairwise算法 自动选择为 pairwise算法 |
-| pair wise | AlltoAll、 AlltoAllV、 AlltoAllVC | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子模式/图模式 | - | Atlas A2 训练系列产品 | 自动选择为 H-D_R或者 ring算法 |
+| ring | Redu ceScatter 、 AllGather 、 AllReduce 、 Redu ce | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R |
+|  | Redu ceScatterV | int8、 int16、 int32、 float16 、 float32 、bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 | 自动选择为H-D_R |
+|  | Scatt er、 AllGatherV | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R |
+
+| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
+| --- | --- | --- | --- | --- | --- | --- |
+| H-D_R | Redu ceScatter 、 AllGather 、 AllReduce 、 Broa dcast 、 Redu ce | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为ring 算法 |
+| NH R | Redu ceScatter 、 AllGather 、 AllReduce 、 Broa dcast | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+|  | Redu ceScatterV | int8、 int16、 int32、 float16 、 float32 、bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 |
+
+| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
+| --- | --- | --- | --- | --- | --- | --- |
+|  | Scatt er、 AllGatherV | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+| NH R_V1 | Redu ceScatter 、 AllGather 、 AllReduce 、 Broa dcast | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 |
+| NB | Redu ceScatter 、 AllGather 、 AllReduce 、 Broa dcast | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+|  | Scatt er | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+| AH C | Redu ceScatter 、 AllGather 、 AllReduce | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+| pip elin e | AllReduce AllGather Redu ceScatter | int8、 int16、 int32、 float16 、 float32 、bfp16 int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 int8、 int16、 int32、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式：针对浮点计算的溢出模式， 不支持饱和模式， 仅支持INF/NaN模式。 • 单算子模式; • 图模式 • 单算子模式; • 图模式 | 否 - 否 | Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 自动选择为H-D_R或者 ring算法 自动选择为H-D_R或者 ring算法 |
+| pip elin e | Allto All Allto AllV Allto AllVC | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式的动态 shape场景 • 单算子模式; • 图模式的动态 shape场景 图模式的动态shape 场景 | - - - | Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 | 自动选择为 pairwise 算法 自动选择为 pairwise 算法 自动选择为 pairwise 算法 |
+| pair wis e | Allto All、 Allto AllV 、 Allto AllVC | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | 单算子模式/图模式 | - | Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 |
+
+超节点间通信算法支持度
+
+表4-2 超节点间通信算法支持度列表
+
+| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ring | ReduceScatt er、 AllGather、 AllReduce、 Reduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R |
+|  | Scatter、 AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R |
+| H-D_R | ReduceScatt er、 AllGather、 AllReduce、 Broadcast、 Reduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 ring算法 |
+| NH R | ReduceScatt er、 AllGather、 AllReduce、 Broadcast | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 |
+|  | Scatter、 AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 |
+| NB | ReduceScatt er、 AllGather、 AllReduce、 Broadcast Scatter | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 单算子模式 | 是 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 |
 
 支持的型号
 
@@ -2201,7 +2260,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 大语言模型中的建议配置值如下：
 
-(MicrobatchSize * SequenceLength * hiddenSize * sizeOf (DataType) )/(1024*1024)，向上取整。
+(MicrobatchSize * SequenceLength * hiddenSize * sizeof (DataType) )/(1024*1024)，向上取整。
 
 此环境变量一般用于以下场景：
 
@@ -2323,9 +2382,9 @@ Atlas A2 训练系列产品：仅支持此处理器型号下的Atlas 200T A2 Box
 
 此环境变量用于配置超节点模式组网中超节点内的通信链路类型，支持如下取值：
 
--  TRUE：代表超节点内的AI节点间使用RDMA通信链路进行通信。
+-  TRUE：代表超节点内的AI节点间使用RoCE进行RDMA通信。
 
--  FALSE：代表超节点内的AI节点间使用HCCS通信链路进行通信。
+-  FALSE：代表超节点内的AI节点间使用HCCS通信链路进行SDMA通信。
 
 默认值为“FALSE”。
 
@@ -2447,11 +2506,11 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 -  1：代表实时打印通信算子的调用行为日志，即调用一次通信算子，打印一条运行日志。
 
--  0：代表不打印通信算子的调用行为运行日志。当程序运行出错或进程结束时，可在trace日志查看通信算子的详细调用信息。
+-  0：代表不打印通信算子的调用行为运行日志。
 
 默认值为“0”。
 
-HCCL的默认运行日志存储路径为：$HOME/ascend/log/run/plog/plog-pid_*.log；默认trace日志存储路径为：$HOME/ascend/atrace。关于日志的详细说明可参见《日志参考》。
+HCCL的默认运行日志存储路径为：$HOME/ascend/log/run/plog/plog-pid_*.log，关于日志的详细说明可参见《日志参考》。
 
 配置示例
 
@@ -2613,7 +2672,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 - 此环境变量设置为TRUE时，会额外消耗Device侧的大页内存（每个通信链路会额外多占用1MB的大页内存）。
 
-- 如果开发者既想通过此环境变量提升通信算子下发性能，又想节省Device侧大页内存占用，可通过HCCL_ALGO环境变量将server间通信算法设置为ring，以控制通信链接数量。 export HCCL_ALGO="level0:NA;level1:ring"
+- 如果开发者既想通过此环境变量提升通信算子下发性能，又想节省Device侧大页内存占用，可通过HCCL_ALGO环境变量将server间通信算法设置为ring，以控制通信链路数量。 export HCCL_ALGO="level0:NA;level1:ring"
 
 配置示例
 
@@ -2754,13 +2813,15 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 -  AI_CPU：代表通信算法的编排展开位置在Device侧的AI CPU计算单元。
 
--  AIV：代表通信算法的编排展开位置在Device侧的AI Vector Core计算单元。
+-  AIV：代表通信算法的编排展开位置在Device侧的Vector Core计算单元。
 
--  HOST：代表通信算法的编排展开位置为Host侧CPU。
+-  HOST：代表通信算法的编排展开位置为Host侧CPU，Device侧根据硬件型号自动选择相应的调度器。
+
+-  HOST_TS：代表通信算法的编排展开位置为Host侧CPU，Host向Device的Task Scheduler下发任务，Device的Task Scheduler负责任务的调度与执行。
 
 下表所示为不同产品支持的配置以及相关场景说明，此表中未列出的产品不支持此环境变量设置，若设置了不支持的环境变量，会使用默认值。
 
-表4-2 HCCL_OP_EXPANSION_MODE 环境变量支持范围表
+表4-3 HCCL_OP_EXPANSION_MODE 环境变量支持范围表
 
 | 产品型号 | 支持的配置 | 约束说明 | 默认值 |
 | --- | --- | --- | --- |
@@ -2768,18 +2829,19 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 |  | HOST | 无 |  |
 
 - **Atlas A2 训练系列产品中的以下产品型号： Atlas 800T A2 训练服务器 Atlas 900 A2 PoD 集群基础单元 Atlas 200T A2 Box16异构子框**
-  - **支持的配置**: AIV HOST
-  - **约束说明**: 该配置项仅支持这些产品的推理特性。 该配置项当前仅支持AllReduce、AlltoAll、 AlltoAllV、AlltoAllVC、AllGather、 ReduceScatter、AllGatherV、 ReduceScatterV算子。; • 针对AllReduce算子，数据类型支持int8、 int16、int32、float16、float32、 bfp16，reduce的操作类型仅支持sum、 max、min。; • 针对AlltoAll、AlltoAllV、AlltoAllVC算子，数据类型支持int8、uint8、int16、 uint16、int32、uint32、float16、 fol at32、bfp16。针对AlltoAllV、 AlltoAllVC算子，仅支持单机场景；针对 AlltoAll算子的图模式运行方式，仅支持单机场景。; • 针对AllGather算子，数据类型支持int8、 uint8、int16、uint16、int32、uint32、 float16、float32、bfp16。针对该算子的图模式运行方式，仅支持单机场景。; • 针对ReduceScatter算子，数据类型支持 int8、int16、int32、float16、float32、 bfp16，reduce的操作类型仅支持sum、 max、min。针对该算子的图模式运行方式，仅支持单机场景。; • 针对AllGatherV算子，数据类型支持 int8、uint8、int16、uint16、int32、 uint32、int64、uint64、float16、 float32、float64、bfp16，仅支持单机场景的单算子模式，仅支持Atlas 800T A2 训练服务器与Atlas 900 A2 PoD 集群基础单元。; •
-  针对ReduceScatterV算子，数据类型支持 int8、int16、int32、float16、float32、 bfp16，仅支持单机场景的单算子模式， 仅支持Atlas 800T A2 训练服务器与Atlas 900 A2 PoD 集群基础单元。 注意：; • 若HCCL_DETERMINISTIC环境变量配置为“true”，则此配置项不再生效，以确定性计算为准。; • 对于Atlas 200T A2 Box16异构子框，不支持跨框通信场景。; • 该配置项不支持多通信域并行的场景（因为不支持多个通信域同时配置为“AIV” 模式），否则可能会导致不可预期行为。 您可以在初始化具有特定配置的通信域时，通过“HcclCommConfig”将某个通信域的算法编排展开位置设置为 “AIV”，关于HcclCommConfgi 的描述可参见《HCCL集合通信库用户指南》。 无
+  - **支持的配置**: AIV HOST HOST_TS
+  - **约束说明**: • 该配置项仅支持这些产品的推理特性。; • 该配置项不支持多通信域并行的场景（因为不支持多个通信域同时配置为“AIV” 模式），否则可能会导致不可预期行为。 您可以在初始化具有特定配置的通信域时，通过“HcclCommConfgi ”将某个通信域的算法编排展开位置设置为 “AIV”，关于HcclCommConfig的描述可参见《HCCL集合通信库用户指南》。; • 该配置项仅支持AllReduce、AlltoAll、 AlltoAllV、AlltoAllVC、AllGather、 ReduceScatter、AllGatherV、 ReduceScatterV算子。 – 针对AllReduce算子，数据类型支持 int8、int16、int32、float16、 float32、bfp16，reduce的操作类型仅支持sum、max、min。 – 针对AlltoAll、AlltoAllV、AlltoAllVC 算子，数据类型支持int8、uint8、 int16、uint16、int32、uint32、 float16、float32、bfp16。针对 AlltoAllV、AlltoAllVC算子，仅支持单机场景；针对AlltoAll算子的图模式运行方式，仅支持单机场景。 – 针对AllGather算子，数据类型支持 int8、uint8、int16、uint16、int32、 uint32、float16、float32、bfp16。 针对该算子的图模式运行方式，仅支持单机场景。 – 针对ReduceScatter算子，数据类型支持int8、int16、int32、float16、 float32、bfp16，reduce的操作类型仅支持sum、max、min。针对该算子的图模式运行方式，仅支持单机场景。 –
+  针对AllGatherV算子，数据类型支持 int8、uint8、int16、uint16、int32、 uint32、int64、uint64、float16、 float32、float64、bfp16，仅支持单机场景的单算子模式，仅支持Atlas 800T A2 训练服务器与Atlas 900 A2 PoD 集群基础单元。 – 针对ReduceScatterV算子，数据类型支持int8、int16、int32、float16、 float32、bfp16，仅支持单机场景的单算子模式，仅支持Atlas 800T A2 训练 服务器与Atlas 900 A2 PoD 集群基础单元。 注意：; • 若HCCL_DETERMINISTIC环境变量配置为“true”时，仅在单机单算子场景下， 且数据量≤8MB时，支持AllReduce和 ReduceScatter算子同时开启确定性计算和AIV，其他场景和其他算子此配置项不再生效，以HCCL_DETERMINISTIC配置为准。; • 若HCCL_DETERMINISTIC配置为 “strict”，此配置项不再生效，以 HCCL_DETERMINISTIC配置为准。; • 对于Atlas 200T A2 Box16异构子框，不支持跨框通信场景。 无 无
   - **默认值**: HOS T
 - **Atlas A3 训练系列产品/Atlas A3 推理系列产品**
   - **支持的配置**: AI_CPU
-  - **约束说明**: 在超节点内与超节点间支持全量通信算子。 针对Reduce、ReduceScatter、AllReduce算子，数据类型仅支持int8、int16、int32、 float16、float32、bfp16，且reduce的操作类型仅支持sum、max、min。其他通信算子支持的数据类型可参见《HCCL集合通信库用户指南》中的“接口参考”。 注意： 采用AI CPU模式时，单卡上的并发通信域数量不能超过6个，否则可能会因AI CPU核被占满而导致通信阻塞。
+  - **约束说明**: 在超节点内与超节点间支持全量通信算子。 针对Reduce、ReduceScatter、AllReduce算子，数据类型仅支持int8、int16、int32、 float16、float32、bfp16，且reduce的操作类型仅支持sum、max、min。 其他通信算子支持的数据类型可参见《HCCL 集合通信库用户指南》中的“接口参考”。 注意： 采用AI CPU模式时，单卡上的并发通信域数量不能超过6个，否则可能会因AI CPU核被占满而导致通信阻塞。
   - **默认值**: AI_CPU
 
-| 产品型号 | 支持的配置 | 约束说明 | 默认值 |
-| --- | --- | --- | --- |
-|  | AIV | • 该配置项仅支持Atlas A3 训练系列产品的推理特性。; • 该配置项不支持多通信域并行的场景（因为不支持多个通信域同时配置为“AIV” 模式），否则可能会导致不可预期行为。 您可以在初始化具有特定配置的通信域时，通过“HcclCommConfgi ”将某个通信域的算法编排展开位置设置为 “AIV”，关于HcclCommConfgi 的描述可参见《HCCL集合通信库用户指南》。; • Atlas A3 训练系列产品不支持 HCCL_DETERMINISTIC，即使将其配置为“true”以尝试开启确定性计算，实际操作中也不会生效，以AIV展开模式为准。; • 该配置项当前仅支持AllReduce、 ReduceScatter、AllGather、AlltoAll、 AlltoAllV、AlltoAllVC算子。 – 针对AllReduce、ReduceScatter算子，数据类型支持int8、int16、 int32、float16、float32、bfp16， reduce的操作类型仅支持sum、max、 min，仅支持单机场景。 – 针对AllGather算子，数据类型支持 int8、uint8、int16、uint16、int32、 uint32、float16、float32、bfp16， 仅支持单机场景。 – 针对AlltoAll、AlltoAllV、AlltoAllVC 算子，数据类型支持int8、uint8、 int16、uint16、int32、uint32、 float16、float32、bfp16，仅支持超节点内的单机/多机通信，不支持跨超节点间通信。 |  |
+- **产品型号**
+  - **支持的配置**: AIV
+  - **约束说明**: • 该配置项仅支持Atlas A3 训练系列产品的推理特性。; • 该配置项不支持多通信域并行的场景（因为不支持多个通信域同时配置为“AIV” 模式），否则可能会导致不可预期行为。 您可以在初始化具有特定配置的通信域时，通过“HcclCommConfgi ”将某个通信域的算法编排展开位置设置为 “AIV”，关于HcclCommConfgi 的描述可参见《HCCL集合通信库用户指南》。; • 该配置项仅支持AllReduce、 ReduceScatter、AllGather、AlltoAll、 AlltoAllV、AlltoAllVC算子。 – 针对AllReduce算子，数据类型支持 int8、int16、int32、float16、 float32、bfp16，reduce的操作类型仅支持sum、max、min，仅支持单机场景。 – 针对ReduceScatter算子，数据类型支持int8、int16、int32、float16、 float32、bfp16，reduce的操作类型仅支持sum、max、min，仅支持超节点内的单机/多机通信，不支持跨超节点间通信。 – 针对AllGather、AlltoAll、AlltoAllV、 AlltoAllVC算子，数据类型支持int8、 uint8、int16、uint16、int32、 uint32、float16、float32、bfp16， 仅支持超节点内的单机/多机通信，不支持跨超节点间通信。 – 针对AllReduce、ReduceScatter、 AllGather、AlltoAll（单机通信场景） 算子，当数据量超过一定值时，为防止性能下降，系统会自动切换为
+  AI_CPU模式（该阈值并非固定，会根据算子运行模式、是否启动确定性计算及网络规模等因素有所调整）；针对AlltoAllV、AlltoAllVC、AlltoAll （多机通信场景）算子，当配置为AIV 模式时，系统不会自动切换为AI_CPU 模式，为避免性能劣化，建议配置为 AIV模式时，任意两个rank之间的最大通信数据量不超过1MB，否则请采用 AI_CPU模式。 注意： 算法编排展开位置设置为“AIV”时，若同时设置了HCCL_DETERMINISTIC环境变量为 “true”或“strict”，以 HCCL_DETERMINISTIC配置为准。
 
 配置示例
 
@@ -2789,9 +2851,11 @@ export HCCL_OP_EXPANSION_MODE="HOST"
 
 针对Atlas 800T A2 训练服务器/Atlas 900 A2 PoD 集群基础单元/Atlas 200T A2 Box16异构子框这些产品的推理特性：
 
--  配置为“AIV”的场景下，若通过“CTRL+C”方式强制结束进程，在 msnpureport工具导出的Device侧日志文件中可能会出现Device访问非法地址的错误，日志关键词为“devmm_page_fault_d2h_query_flag”、
-
 ```
+●
+配置为“AIV”的场景下，若通过“CTRL+C”方式强制结束进程，在
+msnpureport工具导出的Device侧日志文件中可能会出现Device访问非法地址的
+错误，日志关键词为“devmm_page_fault_d2h_query_flag”、
 “devmm_svm_device_fault”或“ipc_fault_msg_para_check”，如下所示，此
 种场景不会影响Device上卡的状态，不会影响后续新起任务的执行。
 [ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:22.646.254 [klogd.c:247][257382.266115] [ascend]
@@ -2830,7 +2894,7 @@ excep_code=0xb4060006, time=1722249204.850014098s, devid=0 tsid=0
 
 配置方法如下：
 
-export HCCL_OP_RETRY_ENABLE="L0:0,L1:1,L2:0"
+export HCCL_OP_RETRY_ENABLE="L0:0, L1:1, L2:0"
 
 -  L0代表通信域的物理范围为Server内通信域，取值为0表示此通信域内的task不开启重执行，取值为1表示此通信域内的task开启重执行，默认值为0。
 
@@ -2866,9 +2930,11 @@ L2配置为“1”时，超节点间通信支持某一Device网卡故障时使�
 
 如果同一个NPU的两个Die分给两个不同的训练或推理任务，一个任务发生故障，会借用另一个任务的网卡，两个任务均会发生一定程度的性能下降。
 
-4. 同一通信域内，仅支持发生一次借轨，且不支持回切。
+4. 同一NPU仅支持发生一次借轨，且不支持回切。
 
-如下图所示，“图示一”中rank0 -> rank1间通信链路故障，启用了备用链路，发生借轨，通信正常进行；若再发生“图示二”所示故障，则不再支持借轨，会报错退出。
+如图4-2所示，“图示一”中rank0 -> rank1间通信链路故障，启用了备用链路，发生借轨，通信正常进行；若再发生“图示二”所示故障，则不再支持借轨，会报错退出。
+
+图4-2 借轨通信示例
 
 另外开发者可以通过环境变量4.6.28 HCCL_OP_RETRY_PARAMS配置最大重执行的次数与重传间隔时间等信息。
 
@@ -2878,9 +2944,11 @@ L2配置为“1”时，超节点间通信支持某一Device网卡故障时使�
 
 -  此环境变量在各个超节点上的配置需要保持一致，否则超节点间建链会超时。
 
+-  针对MC²通算融合算子（计算和通信融合的算子，例如AllGatherMatmul、 MatmulReduceScatter、AlltoAllAllGatherBatchMatMul等），会在Server间与 Server内分别创建通信域。因此，为了使MC²通算融合算子的重执行功能生效， L0与L1需要配置为“1”。
+
 配置示例
 
-export HCCL_OP_RETRY_ENABLE="L0:0,L1:1,L2:0"
+export HCCL_OP_RETRY_ENABLE="L0:0, L1:1, L2:0"
 
 使用约束
 
@@ -2902,13 +2970,15 @@ export HCCL_OP_RETRY_ENABLE="L0:0,L1:1,L2:0"
 
 – 判断Host侧socket网络通信是否正常。重执行时会使用Host侧socket通信进行通信域中各卡状态的协商，如果socket网络故障，则无法进行重执行。
 
-– 确保故障的链路已恢复，例如路由收敛成功，光模块闪断恢复成功或者借用备用网卡通信成功等。如果故障的链路无法恢复，再次执行通信任务仍然会
-
-失败，当重执行次数超过设置的最大重传次数后（可参见环境变量 HCCL_OP_RETRY_PARAMS），重执行失败。
+– 确保故障的链路已恢复，例如路由收敛成功，光模块闪断恢复成功或者借用备用网卡通信成功等。如果故障的链路无法恢复，再次执行通信任务仍然会失败，当重执行次数超过设置的最大重传次数后（可参见环境变量 HCCL_OP_RETRY_PARAMS），重执行失败。
 
 说明
 
-若不满足HCCL重执行场景，日志中会出现ERROR错误打印，关键字为“can not retry”。
+-  若Host侧调试日志中出现关键字为“[OpRetry]...timeout”的ERROR错误信息，说明 HCCL重执行过程中Host侧socket通信异常，此时可以搜集通信域内所有节点的日志， 进一步定位故障发生位置。
+
+-  若Host侧调试日志中出现关键字为“can not retry”的ERROR错误信息，说明当前场景不满足HCCL重执行条件。
+
+Host侧应用程序产生的调试日志默认存储路径为：$HOME/ascend/log/debug/plog/。
 
 支持的型号
 
@@ -2932,7 +3002,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 配置方法如下：
 
-export HCCL_OP_RETRY_PARAMS="MaxCnt:3,HoldTime:5000,IntervalTime:1000"
+export HCCL_OP_RETRY_PARAMS="MaxCnt:3, HoldTime:5000, IntervalTime:1000"
 
 -  MaxCnt：最大重传次数，uint32类型，取值范围为[1,10]，默认值为1，单位次。
 
@@ -2942,7 +3012,7 @@ export HCCL_OP_RETRY_PARAMS="MaxCnt:3,HoldTime:5000,IntervalTime:1000"
 
 配置示例
 
-export HCCL_OP_RETRY_PARAMS="MaxCnt:5,HoldTime:5000,IntervalTime:5000"
+export HCCL_OP_RETRY_PARAMS="MaxCnt:5, HoldTime:5000, IntervalTime:5000"
 
 使用约束
 
@@ -2956,17 +3026,31 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 功能描述
 
-此环境变量用于配置是否开启归约类通信算子的确定性计算，其中归约类通信算子包括AllReduce、ReduceScatter、Reduce。开启确定性计算后，算子在相同的硬件和输入下，多次执行将产生相同的输出。
+此环境变量用于配置是否开启归约类通信算子的确定性计算或保序功能，其中归约类通信算子包括AllReduce、ReduceScatter、Reduce，归约保序是指严格的确定性计算，在确定性的基础上保证归约顺序一致。
+
+开启归约算子的确定性计算或保序功能后，算子在相同的硬件和输入下，多次执行将产生相同的输出。
 
 HCCL_DETERMINISTIC支持的取值如下：
 
+-  false：默认值，关闭确定性计算。
+
 -  true：开启归约类通信算子的确定性计算。
 
--  false：不开启确定性计算。
+– 针对Atlas A2 训练系列产品，支持通信算子AllReduce、ReduceScatter、 Reduce。
 
-默认值为“false”。
+– 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，若算法的编排展开位置为AI CPU，所有归约类算子都为确定性计算，且不受此环境变量影响；若算法的编排展开位置为Vector Core，仅通信算子AllReduce和ReduceScatter涉及非确定性计算，配置为“true”后支持切换为确定性计算。
 
-一般情况下无需开启确定性计算，当模型多次执行结果不同或者精度调优时，可通过此环境变量开启确定性计算进行辅助调试调优，但开启确定性计算后，算子执行时间会变慢，导致性能下降。
+-  strict：开启归约类通信算子的严格确定性计算，即保序功能（在确定性的基础上保证所有bit位的归约顺序均一致），配置为该参数时需满足以下条件：
+
+– 仅支持Atlas A2 训练系列产品，且仅支持单机和多机对称分布场景，不支持多机单卡和非对称分布的场景。
+
+– 仅支持通信算子AllReduce和ReduceScatter。
+
+– 开启保序时，不支持饱和模式，仅支持INF/NaN模式。
+
+– 相较于确定性计算，开启保序功能后会产生一定的性能下降，建议在推理场景下使用该功能。
+
+一般情况下无需开启归约算子的确定性计算或保序功能，当模型多次执行结果不同或者精度调优时，可通过此环境变量开启确定性计算或保序功能进行辅助调试调优，但开启后，算子执行时间会变慢，导致性能下降。
 
 配置示例
 
@@ -2979,6 +3063,8 @@ export HCCL_DETERMINISTIC=true
 支持的型号
 
 Atlas A2 训练系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 4.6.30 HCCL_LOGIC_SUPERPOD_ID
 
@@ -3011,6 +3097,95 @@ export HCCL_LOGIC_SUPERPOD_ID=super_pod_id_1
 支持的型号
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+4.6.31 HCCL_DEBUG_CONFIG
+
+功能描述
+
+启用此环境变量后，运行日志（即“$HOME/ascend/log/run”目录下的日志）将包含 HCCL特定子模块的详细运行信息。目前支持ALG或alg（算法编排模块）、TASK或 task（任务编排模块）两个模块的配置。
+
+该环境变量支持如下两种形式的配置：
+
+```
+●
+正向配置：支持配置1个或多个模块，各模块间使用英文逗号分隔，其中TASK
+（或task）、ALG（或alg）不区分大小写。
+# 运行日志中记录task模块的运行信息。
+export HCCL_DEBUG_CONFIG="TASK"
+# 运行日志中记录alg与task模块运行信息。
+export HCCL_DEBUG_CONFIG="alg,task"
+●
+反向配置：在第一个模块名前面加上“^”，表示除了配置的子模块外，运行日志
+中会记录其他模块的详细运行信息。
+# 运行日志中记录除了task模块之外的其他所有模块的运行信息（当前版本代表仅记录alg模块的运行信
+息）。
+export HCCL_DEBUG_CONFIG="^task"
+# 运行日志中记录除了task与alg模块之外的其他所有模块的运行信息（由于当前版本仅支持task与alg两个
+模块的配置，如下配置等同于不启用此环境变量）
+export HCCL_DEBUG_CONFIG="^task,alg"
+```
+
+注意：环境变量配置时，不允许存在多余空格，否则配置无效，例如：export HCCL_DEBUG_CONFIG="alg, task "，task前后存在多余空格，此环境变量配置无效。
+
+配置示例
+
+export HCCL_DEBUG_CONFIG="ALG,TASK"
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A2 训练系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+4.6.32 HCCL_DFS_CONFIG
+
+功能描述
+
+HCCL提供了多种故障检测功能的开关设置，包括建链故障探测时间配置、集群心跳监测开关以及进程卡死检测开关。这些检测功能默认开启，能够在业务出现异常时快速定位并显示故障根节点信息，有助于问题及时排查处理。在某些特定场景下，用户也可以通过该环境变量选择性地关闭这些检测功能。
+
+该环境变量有以下三个配置项：
+
+-  connection_fault_detction_time：建链故障探测时间。
+
+HCCL会在建链超时时启动建链失败根节点定位能力，并将失败根节点信息传播。 整个过程耗时为：“connection_fault_detction_time”参数取值 + 10s的根节点信息传播时间。
+
+“connection_fault_detction_time”参数支持的取值：0，[20, 7200]。单位s， 默认为20。
+
+该参数配置为“0”时，代表关闭建链故障探测功能，即建链失败时无额外等待时间，建链进程立即退出。
+
+-  cluster_heartbeat：集群心跳监测开关，用于通信操作执行超时的情况下，扩散故障信息，并在运行日志中记录故障根节点信息。
+
+该参数支持两种取值：on（开启心跳监测功能）、off（关闭心跳监测功能），默认值为on。
+
+说明：关闭集群心跳监测开关后，通信操作执行超时的异常情况无法探测，集群故障扩散能力丢失，且根节点故障信息不会记录到运行日志中。
+
+-  stuck_detection：进程卡死检测开关。
+
+该参数支持两种取值：on（开启进程卡死检测能力）、off（关闭进程卡死检测能力），默认值为on。
+
+针对对通信性能非常敏感的场景，可通过此参数关闭进程卡死检测能力，但需要注意，关闭进程卡死检测能力后，不会再主动探测上报业务异常卡死故障。
+
+须知
+
+本检测功能仅用于辅助定位集群故障点位置，在某些复杂场景下可能不是集群业务失败的根因位置。请基于探测事件的生成时间、被检测节点的具体报错进一步确认故障根节点位置。
+
+配置示例
+
+export HCCL_DFS_CONFIG="connection_fault_detction_time:30,cluster_heartbeat:on,stuck_detection:on"
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
 
 ---
 
@@ -3340,7 +3515,7 @@ export PROFILING_MODE=true
 
 -  此环境变量仅适用于TensorFlow训练和在线推理场景。
 
--  通过AscendCL接口或者TF Adapter接口参数“profiling_mode”使能profiling功能的优先级高于该环境变量优先级（PROFILING_MODE=dynamic时除外）。
+-  通过AscendCL接口或者TF Adapter接口参数“profiling_mode”使能Profiling功能的优先级高于该环境变量优先级（PROFILING_MODE=dynamic时除外）。
 
 支持的型号
 
@@ -3398,7 +3573,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 -  fp_point：指定训练网络迭代轨迹正向算子的开始位置，用于记录前向计算开始时间戳。配置值为指定的正向第一个算子名字。用户可以在训练脚本中，通过 tf.io.write_graph将graph保存成.pbtxt文件，并获取文件中的name名称填入；也可直接配置为空，由系统自动识别正向算子的开始位置，例如"fp_point":""。
 
--  bp_point：指定训练网络迭代轨迹反向算子的结束位置，记录后向计算结束时间戳，BP_POINT和FP_POINT可以计算出正反向时间。配置值为指定的反向最后一个算子名字。用户可以在训练脚本中，通过tf.io.write_graph将graph保存成.pbtxt 文件，并获取文件中的name名称填入；也可直接配置为空，由系统自动识别反向算子的结束位置，例如"bp_point":""。
+-  bp_point：指定训练网络迭代轨迹反向算子的结束位置，记录后向计算结束时间戳，bp_point和fp_point可以计算出正反向时间。配置值为指定的反向最后一个算子名字。用户可以在训练脚本中，通过tf.io.write_graph将graph保存成.pbtxt文件，并获取文件中的name名称填入；也可直接配置为空，由系统自动识别反向算子的结束位置，例如"bp_point":""。
 
 -  aic_metrics：AI Core和AI Vector Core的硬件信息，取值如下：
 
@@ -3839,7 +4014,7 @@ Atlas 200I/500 A2 推理产品
 
 功能描述
 
-设置trace处理的coredump信号量。
+设置trace处理的core dump信号量。
 
 取值如下：
 
@@ -3870,9 +4045,9 @@ trace默认开启堆栈功能，进程触发以下异常场景（信号）时，
 若业务部署时，使用到了与表5-1中的信号注册有冲突的功能（比如jvm信号捕获，如
 图5-1所示）时，需要通过该环境变量关闭信号注册。
 
-图5-1 jvm 与trace 信号捕获冲突时产生的coredump 堆栈
+图5-1 jvm 与trace 信号捕获冲突时产生的core dump 堆栈
 
-关闭信号注册后，如果业务发生coredump异常，trace不会生成栈信息文件，需要借助其他手段定位异常。
+关闭信号注册后，如果业务发生core dump异常，trace不会生成栈信息文件，需要借助其他手段定位异常。
 
 配置示例
 
