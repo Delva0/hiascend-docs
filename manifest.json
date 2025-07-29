@@ -163,18 +163,18 @@
       "version": "CANN 8.2.RC1"
     },
     {
-      "doc_version": "02",
+      "doc_version": "03",
       "file_count": 1,
       "files": [
         {
-          "bytes": 31462,
+          "bytes": 31422,
           "pages": [
             7,
             27
           ],
           "path": "docs/hdk/a2-blackbox-log-zh.md",
           "sections": 4,
-          "title": "HDK 25.0.RC1 Atlas A2 Blackbox Log Reference (ZH)"
+          "title": "HDK 25.2.x Atlas A2 Blackbox Log Reference (ZH)"
         }
       ],
       "first_body_page": 7,
@@ -182,118 +182,118 @@
       "kind": "local_pdf",
       "out_path": "docs/hdk/a2-blackbox-log-zh.md",
       "pdf_pages": 27,
-      "pdf_sha256": "d4bcf144c7d5ccb43ef8741ab346eca065cf924d4d0a66016696087801d9c892",
-      "published_at": "2025-05-27",
-      "source_url": "HDK 25.0.RC1 Atlas A2 Blackbox Log Reference (ZH) (HDK 25.0.RC1, official PDF)",
-      "title": "HDK 25.0.RC1 Atlas A2 Blackbox Log Reference (ZH)",
-      "total_bytes": 31462,
-      "version": "HDK 25.0.RC1"
+      "pdf_sha256": "2a089a584c073a537ed70aad60d401d3a3d543bb237d9f00e8f96c817f5b69fb",
+      "published_at": "2025-07-29",
+      "source_url": "HDK 25.2.x Atlas A2 Blackbox Log Reference (ZH) (HDK 25.2.x, official PDF)",
+      "title": "HDK 25.2.x Atlas A2 Blackbox Log Reference (ZH)",
+      "total_bytes": 31422,
+      "version": "HDK 25.2.x"
     },
     {
       "file_count": 1,
       "files": [
         {
-          "bytes": 41731,
+          "bytes": 41729,
           "path": "docs/fault-codes/hdk-a2-blackbox-error-codes-zh.md",
-          "title": "HDK 25.0.RC1 Atlas A2 Blackbox Error Code Dictionary (ZH)"
+          "title": "HDK 25.2.x Atlas A2 Blackbox Error Code Dictionary (ZH)"
         }
       ],
       "id": "hist-hdk-a2-blackbox-err",
       "kind": "local_xlsx",
       "out_path": "docs/fault-codes/hdk-a2-blackbox-error-codes-zh.md",
-      "published_at": "2025-05-27",
-      "source_attribution": ".cache/local-imports/hdk-25.0.rc1-a2-blackbox-err-zh.xlsx",
-      "title": "HDK 25.0.RC1 Atlas A2 Blackbox Error Code Dictionary (ZH)",
-      "total_bytes": 41731,
-      "version": "HDK 25.0.RC1",
-      "xlsx_sha256": "e3acd5a5e10d0ac2e810d11cdabd68f2d06f62445d859ef161e44aae5e1cb7e3"
+      "published_at": "2025-07-29",
+      "source_attribution": ".cache/local-imports/hdk-25.2.0-a2-blackbox-err-zh.xlsx",
+      "title": "HDK 25.2.x Atlas A2 Blackbox Error Code Dictionary (ZH)",
+      "total_bytes": 41729,
+      "version": "HDK 25.2.x",
+      "xlsx_sha256": "758b55f33b0fbf886fe50336cc2a68aec5dd80f628ff4d82e534b50e8bc1a789"
     },
     {
-      "doc_version": "05",
+      "doc_version": "03",
       "file_count": 1,
       "files": [
         {
-          "bytes": 308288,
+          "bytes": 312777,
           "pages": [
             10,
-            242
+            245
           ],
           "path": "docs/hdk/a2-hccn-tool-zh.md",
-          "sections": 139,
-          "title": "HDK 25.0.RC1 Atlas A2 HCCN Tool Interface Reference (ZH)"
+          "sections": 141,
+          "title": "HDK 25.2.x Atlas A2 HCCN Tool Interface Reference (ZH)"
         }
       ],
       "first_body_page": 10,
       "id": "hist-hdk-a2-hccn",
       "kind": "local_pdf",
       "out_path": "docs/hdk/a2-hccn-tool-zh.md",
-      "pdf_pages": 242,
-      "pdf_sha256": "5f641af7290c8eef203a3d2686aea9ce4baf177ded91c5cda063d53b1d290a73",
-      "published_at": "2025-05-27",
-      "source_url": "HDK 25.0.RC1 Atlas A2 HCCN Tool Interface Reference (ZH) (HDK 25.0.RC1, official PDF)",
-      "title": "HDK 25.0.RC1 Atlas A2 HCCN Tool Interface Reference (ZH)",
-      "total_bytes": 308288,
-      "version": "HDK 25.0.RC1"
+      "pdf_pages": 245,
+      "pdf_sha256": "7682096af6d850d354abf58bec8b1674b84880309adeb79d6dc2055734ab91ca",
+      "published_at": "2025-07-29",
+      "source_url": "HDK 25.2.x Atlas A2 HCCN Tool Interface Reference (ZH) (HDK 25.2.x, official PDF)",
+      "title": "HDK 25.2.x Atlas A2 HCCN Tool Interface Reference (ZH)",
+      "total_bytes": 312777,
+      "version": "HDK 25.2.x"
     },
     {
       "file_count": 1,
       "files": [
         {
-          "bytes": 196470,
+          "bytes": 200529,
           "path": "docs/fault-codes/hdk-a2-health-management-zh.md",
-          "title": "HDK 25.0.RC1 Atlas A2 Health Management Fault Definitions (ZH)"
+          "title": "HDK 25.2.x Atlas A2 Health Management Fault Definitions (ZH)"
         }
       ],
       "id": "hist-hdk-a2-health",
       "kind": "local_xlsx",
       "out_path": "docs/fault-codes/hdk-a2-health-management-zh.md",
-      "published_at": "2025-05-27",
-      "source_attribution": ".cache/local-imports/hdk-25.0.rc1-a2-health-zh.xlsx",
-      "title": "HDK 25.0.RC1 Atlas A2 Health Management Fault Definitions (ZH)",
-      "total_bytes": 196470,
-      "version": "HDK 25.0.RC1",
-      "xlsx_sha256": "41abbe59177ebd04fe5a857735723d759d18223e961f7b8867284b33f779eaa6"
+      "published_at": "2025-07-29",
+      "source_attribution": ".cache/local-imports/hdk-25.2.0-a2-health-zh.xlsx",
+      "title": "HDK 25.2.x Atlas A2 Health Management Fault Definitions (ZH)",
+      "total_bytes": 200529,
+      "version": "HDK 25.2.x",
+      "xlsx_sha256": "12ff4d11aabcd00524e6613ee5cc65a90fe4a43480891cb0939e3c47595c9274"
     },
     {
       "doc_version": "05",
       "file_count": 1,
       "files": [
         {
-          "bytes": 230442,
+          "bytes": 252870,
           "pages": [
-            11,
-            226
+            10,
+            241
           ],
           "path": "docs/hdk/a2-npu-smi-zh.md",
-          "sections": 129,
-          "title": "HDK 24.1.0 Atlas A2 npu-smi Command Reference (ZH)"
+          "sections": 136,
+          "title": "HDK 25.2.x Atlas A2 npu-smi Command Reference (ZH)"
         }
       ],
-      "first_body_page": 11,
+      "first_body_page": 10,
       "id": "hist-hdk-a2-npu",
       "kind": "local_pdf",
       "out_path": "docs/hdk/a2-npu-smi-zh.md",
-      "pdf_pages": 226,
-      "pdf_sha256": "a692eab605ebcb39f5eabb042b85bbbb826898ea23cda4e48ca837d406921478",
-      "published_at": "2025-01-23",
-      "source_url": "HDK 24.1.0 Atlas A2 npu-smi Command Reference (ZH) (HDK 24.1.0, official PDF)",
-      "title": "HDK 24.1.0 Atlas A2 npu-smi Command Reference (ZH)",
-      "total_bytes": 230442,
-      "version": "HDK 24.1.0"
+      "pdf_pages": 241,
+      "pdf_sha256": "9e6d0c726e27f753d2155238c85d8bcc58fc6fa394cf393233c34729f595acdd",
+      "published_at": "2025-07-29",
+      "source_url": "HDK 25.2.x Atlas A2 npu-smi Command Reference (ZH) (HDK 25.2.x, official PDF)",
+      "title": "HDK 25.2.x Atlas A2 npu-smi Command Reference (ZH)",
+      "total_bytes": 252870,
+      "version": "HDK 25.2.x"
     },
     {
       "doc_version": "02",
       "file_count": 1,
       "files": [
         {
-          "bytes": 31462,
+          "bytes": 31422,
           "pages": [
             7,
             27
           ],
           "path": "docs/hdk/a3-blackbox-log-zh.md",
           "sections": 4,
-          "title": "HDK 25.0.RC1 Atlas A3 Blackbox Log Reference (ZH)"
+          "title": "HDK 25.2.x Atlas A3 Blackbox Log Reference (ZH)"
         }
       ],
       "first_body_page": 7,
@@ -301,104 +301,123 @@
       "kind": "local_pdf",
       "out_path": "docs/hdk/a3-blackbox-log-zh.md",
       "pdf_pages": 27,
-      "pdf_sha256": "384ab09cf2f58f10c96bf948c8746f198b361f9059fdbb05c18b076c307b16f5",
-      "published_at": "2025-05-27",
-      "source_url": "HDK 25.0.RC1 Atlas A3 Blackbox Log Reference (ZH) (HDK 25.0.RC1, official PDF)",
-      "title": "HDK 25.0.RC1 Atlas A3 Blackbox Log Reference (ZH)",
-      "total_bytes": 31462,
-      "version": "HDK 25.0.RC1"
+      "pdf_sha256": "4656d11d06a6ee1ac047ac2a9bfe0a7d61f2cdc5b32b7fe51ca82e22e69f7f39",
+      "published_at": "2025-07-29",
+      "source_url": "HDK 25.2.x Atlas A3 Blackbox Log Reference (ZH) (HDK 25.2.x, official PDF)",
+      "title": "HDK 25.2.x Atlas A3 Blackbox Log Reference (ZH)",
+      "total_bytes": 31422,
+      "version": "HDK 25.2.x"
     },
     {
       "file_count": 1,
       "files": [
         {
-          "bytes": 41731,
+          "bytes": 41729,
           "path": "docs/fault-codes/hdk-a3-blackbox-error-codes-zh.md",
-          "title": "HDK 25.0.RC1 Atlas A3 Blackbox Error Code Dictionary (ZH)"
+          "title": "HDK 25.2.x Atlas A3 Blackbox Error Code Dictionary (ZH)"
         }
       ],
       "id": "hist-hdk-a3-blackbox-err",
       "kind": "local_xlsx",
       "out_path": "docs/fault-codes/hdk-a3-blackbox-error-codes-zh.md",
-      "published_at": "2025-05-27",
-      "source_attribution": ".cache/local-imports/hdk-25.0.rc1-a3-blackbox-err-zh.xlsx",
-      "title": "HDK 25.0.RC1 Atlas A3 Blackbox Error Code Dictionary (ZH)",
-      "total_bytes": 41731,
-      "version": "HDK 25.0.RC1",
-      "xlsx_sha256": "c073942a766f15f56cabbad0a0f93bfbb53978554d4b0338bed27e9cc4a7536f"
+      "published_at": "2025-07-29",
+      "source_attribution": ".cache/local-imports/hdk-25.2.0-a3-blackbox-err-zh.xlsx",
+      "title": "HDK 25.2.x Atlas A3 Blackbox Error Code Dictionary (ZH)",
+      "total_bytes": 41729,
+      "version": "HDK 25.2.x",
+      "xlsx_sha256": "0c48bbb1a3aaf35481ef252c233f10832fae7c4b1f332387337c61d03a0d3256"
     },
     {
-      "doc_version": "07",
+      "doc_version": "05",
       "file_count": 1,
       "files": [
         {
-          "bytes": 361051,
+          "bytes": 366990,
           "pages": [
             11,
-            332
+            336
           ],
           "path": "docs/hdk/a3-hccn-tool-zh.md",
-          "sections": 142,
-          "title": "HDK 25.0.RC1 Atlas A3 HCCN Tool Interface Reference (ZH)"
+          "sections": 144,
+          "title": "HDK 25.2.x Atlas A3 HCCN Tool Interface Reference (ZH)"
         }
       ],
       "first_body_page": 11,
       "id": "hist-hdk-a3-hccn",
       "kind": "local_pdf",
       "out_path": "docs/hdk/a3-hccn-tool-zh.md",
-      "pdf_pages": 332,
-      "pdf_sha256": "86567d6142c5d22b66353c07bcb1f6808615f119819bcda75602c31e5733851b",
-      "published_at": "2025-05-27",
-      "source_url": "HDK 25.0.RC1 Atlas A3 HCCN Tool Interface Reference (ZH) (HDK 25.0.RC1, official PDF)",
-      "title": "HDK 25.0.RC1 Atlas A3 HCCN Tool Interface Reference (ZH)",
-      "total_bytes": 361051,
-      "version": "HDK 25.0.RC1"
+      "pdf_pages": 336,
+      "pdf_sha256": "06cfe1077b405b01402d40049ec10d22b11c870a01361713993b1183a188c204",
+      "published_at": "2025-07-29",
+      "source_url": "HDK 25.2.x Atlas A3 HCCN Tool Interface Reference (ZH) (HDK 25.2.x, official PDF)",
+      "title": "HDK 25.2.x Atlas A3 HCCN Tool Interface Reference (ZH)",
+      "total_bytes": 366990,
+      "version": "HDK 25.2.x"
     },
     {
       "file_count": 1,
       "files": [
         {
-          "bytes": 209422,
+          "bytes": 213520,
           "path": "docs/fault-codes/hdk-a3-health-management-zh.md",
-          "title": "HDK 25.0.RC1 Atlas A3 Health Management Fault Definitions (ZH)"
+          "title": "HDK 25.2.x Atlas A3 Health Management Fault Definitions (ZH)"
         }
       ],
       "id": "hist-hdk-a3-health",
       "kind": "local_xlsx",
       "out_path": "docs/fault-codes/hdk-a3-health-management-zh.md",
-      "published_at": "2025-05-27",
-      "source_attribution": ".cache/local-imports/hdk-25.0.rc1-a3-health-zh.xlsx",
-      "title": "HDK 25.0.RC1 Atlas A3 Health Management Fault Definitions (ZH)",
-      "total_bytes": 209422,
-      "version": "HDK 25.0.RC1",
-      "xlsx_sha256": "64d96744a0f27f44af1c2f510e3cc3b790ca01450f890b4534a197b4e830dd42"
+      "published_at": "2025-07-29",
+      "source_attribution": ".cache/local-imports/hdk-25.2.0-a3-health-zh.xlsx",
+      "title": "HDK 25.2.x Atlas A3 Health Management Fault Definitions (ZH)",
+      "total_bytes": 213520,
+      "version": "HDK 25.2.x",
+      "xlsx_sha256": "e5e39aba1126976d41a08e843f01e7a4fac5c7deafecb04082733fcde18cd4df"
     },
     {
-      "doc_version": "07",
       "file_count": 1,
       "files": [
         {
-          "bytes": 210387,
+          "bytes": 11931,
+          "path": "docs/fault-codes/hdk-a3-lingqu-health-management-zh.md",
+          "title": "HDK 25.2.x Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)"
+        }
+      ],
+      "id": "hist-hdk-a3-lingqu-health",
+      "kind": "local_xlsx",
+      "out_path": "docs/fault-codes/hdk-a3-lingqu-health-management-zh.md",
+      "published_at": "2025-07-29",
+      "source_attribution": ".cache/local-imports/hdk-25.2.0-a3-lingqu-health-zh.xlsx",
+      "title": "HDK 25.2.x Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)",
+      "total_bytes": 11931,
+      "version": "HDK 25.2.x",
+      "xlsx_sha256": "9c0d99128a29c68cdfb7f1f447b720df2694d21db77bab1ea01650510e4ebba4"
+    },
+    {
+      "doc_version": "03",
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 254928,
           "pages": [
             10,
-            206
+            253
           ],
           "path": "docs/hdk/a3-npu-smi-zh.md",
-          "sections": 136,
-          "title": "HDK 24.1.0 Atlas A3 npu-smi Command Reference (ZH)"
+          "sections": 142,
+          "title": "HDK 25.2.x Atlas A3 npu-smi Command Reference (ZH)"
         }
       ],
       "first_body_page": 10,
       "id": "hist-hdk-a3-npu",
       "kind": "local_pdf",
       "out_path": "docs/hdk/a3-npu-smi-zh.md",
-      "pdf_pages": 206,
-      "pdf_sha256": "87611a31c03ccba0827782514373e7a1a300c13224aea82e0d955a9ffc252469",
-      "published_at": "2025-01-23",
-      "source_url": "HDK 24.1.0 Atlas A3 npu-smi Command Reference (ZH) (HDK 24.1.0, official PDF)",
-      "title": "HDK 24.1.0 Atlas A3 npu-smi Command Reference (ZH)",
-      "total_bytes": 210387,
-      "version": "HDK 24.1.0"
+      "pdf_pages": 253,
+      "pdf_sha256": "2787955622c1b505b01a9c650e17006db09828957d11432186de7ebab6ba3f18",
+      "published_at": "2025-07-29",
+      "source_url": "HDK 25.2.x Atlas A3 npu-smi Command Reference (ZH) (HDK 25.2.x, official PDF)",
+      "title": "HDK 25.2.x Atlas A3 npu-smi Command Reference (ZH)",
+      "total_bytes": 254928,
+      "version": "HDK 25.2.x"
     },
     {
       "doc_version": "01",

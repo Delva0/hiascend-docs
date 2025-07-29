@@ -1,6 +1,6 @@
-# HDK 25.0.RC1 Atlas A2 Blackbox Log Reference (ZH)
+# HDK 25.2.x Atlas A2 Blackbox Log Reference (ZH)
 
-> Version: `HDK 25.0.RC1` | Sections: 4 | Source: HDK 25.0.RC1 Atlas A2 Blackbox Log Reference (ZH) (HDK 25.0.RC1, official PDF)
+> Version: `HDK 25.2.x` | Sections: 4 | Source: HDK 25.2.x Atlas A2 Blackbox Log Reference (ZH) (HDK 25.2.x, official PDF)
 
 ## Table of Contents
 
@@ -95,10 +95,10 @@ ExceptionReason [DEVICE_HBL_EXCEPTION],  TimeStamp [20200227191842-300803183].
 | mntn/pmu.reg | 记录PMU寄存器信息。 |
 | mntn/chip_dfx_min.txt | 记录最小集的chip dfx寄存器。 |
 | mntn/chip_dfx_full.txt | 记录全量集的chip dfx寄存器。 |
-| mntn/hbm.txt | 记录hbm启动日志。 |
+| mntn/hbm.txt | 记录片上内存启动日志。 |
 | mntn/snapshot.txt | 记录DDR初始化成功之前的启动快照区日志。 |
 | mntn/bios_hiss-r52.txt | 记录BIOS启动完成前的打点数据。 |
-| mntn/hboot.txt | 记录HBM初始化之前的hboot日志。 |
+| mntn/hboot.txt | 记录片上内存初始化之前的hboot日志。 |
 | snapshot | 快照信息目录。 |
 | snapshot/hdr.log | 记录快照信息。 |
 | snapshot/hdr_status.txt | 记录快照打点信息。 |
@@ -271,10 +271,6 @@ error area count                : 0x0
 
 2.1.2.2 数据
 
-昇腾910AI处理器启动区包含的记录信息：BIOS、TEE两个模块。
-
-昇腾910AI处理器运行区包含的记录信息：TEE、OS两个模块。
-
 所有模块信息有相同的头信息结构，头信息之后是模块各自记录的内容。
 
 表2-3 数据字段及含义
@@ -291,7 +287,7 @@ error area count                : 0x0
 
 说明
 
-area N的control info中记录的reset number与area N的数据区中模块记录的hot reset index值必定相等。不相等代表模块写数据的区域有误。
+控制信息区中[area N control info]中记录的reset number与area N的数据区中模块记录的hot reset index值必定相等。不相等代表模块写数据的区域有误。
 
 2.2 快照导出
 
@@ -381,9 +377,13 @@ msnpureport工具部署在Host侧，该工具有以下用途：
 
 -  导出Device侧相关日志和文件。
 
-包括slog日志、syslog日志、黑匣子、Stackcore文件、事件调度模块的维测信息和模块日志。导出的日志和文件将存储到运行msnpureport工具的路径下以时间戳命名的子目录中，且slog日志、syslog日志、黑匣子、Stackcore文件、事件调度模块的维测信息和模块日志分别存储到slog、message、hisi_logs、stackcore 和system_info文件夹下。
+包括slog日志、syslog日志（Device侧驱动内核日志）、黑匣子、stackcore文件和事件调度模块的维测信息。导出的日志和文件将存储到运行msnpureport工具的路径下以时间戳命名的子目录中，且slog日志、syslog日志、黑匣子、 stackcore文件和事件调度模块的维测信息分别存储到slog、message、 hisi_logs、stackcore和system_info文件夹下。
 
--  查询和设置Device侧slog系统类日志的级别。
+-  导出Host侧驱动日志。
+
+-  查询Device侧系统类日志级别。
+
+-  设置Device侧系统类日志级别。
 
 说明
 
@@ -417,11 +417,11 @@ Driver安装目录/driver/tools/msnpureport [options]
 
 | 参数 | 说明 | 举例 |
 | --- | --- | --- |
-| 不指定任何参数 | 导出所有日志和文件，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志。; • 事件调度模块的维测信息。; • 模块日志。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport |
-| -a或--all | 导出所有日志、文件以及黑匣子设备事件信息，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志、黑匣子设备事件信息。; • 事件调度模块的维测信息。; • 模块日志。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport -a |
-| -f或--force | 导出所有日志、文件以及黑匣子相关信息，包括：; • slog日志。; • syslog日志。; • Stackcore文件。; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 事件调度模块的维测信息。; • 模块日志。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport -f |
-| -t或--type | 指定导出的日志类型，取值为：; • 0：导出所有类型日志，包括slog日志、syslog日志、 Stackcore文件、黑匣子日志、事件调度模块的维测信息、模块日志、Host侧驱动日志。; • 1：slog日志、syslog日志、 事件调度模块的维测信息和模块日志、驱动proc信息。; • 2：黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 3：Stackcore文件。; • 4：vmcore文件。; • 5：驱动proc信息。 | Driver安装目录/driver/tools/msnpureport -t 1 |
-| 注： 导出的日志和文件保存路径分别为：; • slog日志、Host侧驱动日志：slog目录; • syslog日志：message目录; • Stackcore文件：stackcore目录; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息、vmcore 文件：hisi_logs目录; • 事件调度模块的维测信息、模块日志、驱动proc信息：system_info目录 |  |  |
+| 不指定任何参数 | 导出所有日志和文件，包括：; • slog日志。; • syslog日志。; • stackcore文件，记录Device 进程coredump信息。; • 黑匣子日志。; • 事件调度模块的维测信息。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport |
+| -a或--all | 导出所有日志、文件以及黑匣子设备事件信息，包括：; • slog日志。; • syslog日志。; • stackcore文件，记录Device 进程coredump信息。; • 黑匣子日志、黑匣子设备事件信息。; • 事件调度模块的维测信息。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport -a |
+| -f或--force | 导出所有日志、文件以及黑匣子相关信息，包括：; • slog日志。; • syslog日志。; • stackcore文件，记录Device 进程coredump信息。; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 事件调度模块的维测信息。; • Host侧驱动日志。 | Driver安装目录/driver/tools/msnpureport -f |
+| -t或--type | 指定导出的日志类型，取值为：; • 0：导出所有类型日志，包括slog日志、syslog日志、 stackcore文件、黑匣子日志、事件调度模块的维测信息、Host侧驱动日志。; • 1：slog日志、syslog日志和事件调度模块的维测信息、 驱动proc信息。; • 2：黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息。; • 3：stackcore文件，用于记录Device进程coredump信息。; • 4：vmcore文件。; • 5：驱动proc信息。 | Driver安装目录/driver/tools/msnpureport -t 1 |
+| 注： 导出的日志和文件保存路径分别为：; • slog日志、Host侧驱动日志：slog目录; • syslog日志：message目录; • stackcore文件：stackcore目录; • 黑匣子日志、黑匣子设备事件信息、黑匣子存储空间中的历史维测信息、vmcore 文件：hisi_logs目录; • 事件调度模块的维测信息、驱动proc信息：system_info目录 |  |  |
 
 ----结束
 
@@ -452,9 +452,9 @@ syslog日志表示调用syslog接口记录Device侧其他组件产生的日志�
 
 导出的黑匣子日志、黑匣子的设备事件信息和黑匣子存储空间中的历史维测信息、vmcore文件均保存在该目录下，“*”为时间戳。
 
--  Stackcore文件：“/var/log/npu/report/*/stackcore”
+-  stackcore文件：“/var/log/npu/report/*/stackcore”
 
--  事件调度模块的维测信息、模块日志、驱动proc信息：“/var/log/npu/report/*/system_info”，“*”为时间戳。
+-  事件调度模块的维测信息：“/var/log/npu/report/*/system_info”，“*”为时间戳。
 
 查询和设置Device 侧slog 系统类日志级别
 
@@ -476,7 +476,7 @@ Driver安装目录/driver/tools/msnpureport [options] -d <device-id>
 
 说明
 
-非算力切分容器场景下，执行命令行时，需增加--docker参数标识为容器内执行命令。例如：
+非昇腾虚拟化实例（AVI）容器场景下，执行命令行时，需增加--docker参数标识为容器内执行命令。例如：
 
 Driver安装目录/driver/tools/msnpureport --docker -r
 

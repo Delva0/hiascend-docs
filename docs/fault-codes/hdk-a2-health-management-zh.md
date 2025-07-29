@@ -1,4 +1,4 @@
-# HDK 25.0.RC1 Atlas A2 Health Management Fault Definitions (ZH)
+# HDK 25.2.x Atlas A2 Health Management Fault Definitions (ZH)
 
 ## 如何获取EventID
 
@@ -2493,7 +2493,7 @@
   - **故障字符串描述信息**: node type=HCCS, sensor type=RAS State, event state=service timeout
   - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录异常错误码及异常时间戳。
   - **故障关键日志信息**: event_id: [0x819B800A] \|\| Event id=0x819B800A
-- **触发HPCS重新训练或者报文无法收发。**
+- **0x819B800D**
   - **故障事件名称**: HCCS链路错误
   - **所属一级模块**: 芯片硬件
   - **所属二级模块**: HCCS
@@ -2848,11 +2848,11 @@
   - **故障解释/可能原因**: 子图调度系统异常； 可能是软件或硬件问题，大多是软件问题。
   - **故障影响**: 导致子图调度子系统不可用
   - **故障自处理模式**: 1.TSFW通过TSDrv上报故障至故障管理 2.TSFW记录错误日志
-  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 24小时内第一次故障不处理，第二次返厂维修。
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
   - **业务影响**: 通常业务中断
   - **设备影响**: 设备不可用
   - **检测使能条件**: 正常运行
-  - **故障检测机制**: TSFW通知MCU处理子图异常，连续8S监测硬件寄存器状态未匹配，则上报故障事件给故障管理。
+  - **故障检测机制**: TSFW通知MCU处理子图异常，连续8s监测硬件寄存器状态未匹配，则上报故障事件给故障管理。
   - **检测周期**: 事件触发
   - **检测防抖机制**: 连续监测8s
   - **检测恢复机制**: N/A
@@ -2884,3 +2884,72 @@
   - **故障字符串描述信息**: node type=HBM, sensor type=Memory Err Rec, event state=New uncorrectable ECC / other uncorrectable memory error.
   - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log记录实际异常原因及异常时间戳。
   - **故障关键日志信息**: event_id: [0x80E18400] \|\| Event id=0x80E18400
+- **0x8139800A**
+  - **故障事件名称**: TS SMMU 总线超时
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SMMU
+  - **被检测对象**: TSSUB_SMMU/0x9C
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: TS SMMU 总线超时； 算子软件问题。
+  - **故障影响**: 算子执行失败
+  - **故障自处理模式**: 1.上报故障到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1.建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=TS subsys smmu, sensor type=RAS State, event state=service timeout
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log和 /var/log/npu/slog/run/event/event_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x8139800a] \|\| Event id=0x8139800a
+- **0x813F800A**
+  - **故障事件名称**: AIC SMMU 总线超时
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SMMU
+  - **被检测对象**: AICSUB_SMMU/0x9F
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: AIC SMMU 总线超时； 算子软件问题。
+  - **故障影响**: 算子执行失败
+  - **故障自处理模式**: 1.上报故障到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=aic subsys smmu, sensor type=RAS State, event state=service timeout
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log和 /var/log/npu/slog/run/event/event_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x813f800a] \|\| Event id=0x813f800a
+- **0x81C5800A**
+  - **故障事件名称**: DSA SMMU 总线超时
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: SMMU
+  - **被检测对象**: DSASUB_SMMU/0xE2
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: DSA SMMU 总线超时； 算子软件问题。
+  - **故障影响**: 算子执行失败
+  - **故障自处理模式**: 1.上报故障到设备管理 2.记录错误日志
+  - **故障处理建议**: 业务面： step1. 建议复位NPU，重新执行AI任务； step2. 如果重执行仍失败，建议隔离NPU，重新执行AI任务； 运维面： step3. 联系华为工程师处理。
+  - **业务影响**: 业务中断
+  - **设备影响**: 设备不可用
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 芯片故障中断触发
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=DSA subsys smmu, sensor type=RAS State, event state=service timeout
+  - **日志路径**: /var/log/npu/slog/[run\|debug]/device-os/device-os_xxx.log和 /var/log/npu/slog/run/event/event_xxx.log记录实际异常原因及异常时间戳。
+  - **故障关键日志信息**: event_id: [0x81c5800a] \|\| Event id=0x81c5800a
