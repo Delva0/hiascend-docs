@@ -1,6 +1,6 @@
-# CANN 8.2.RC1 BiSheng Compiler Guide (ZH)
+# CANN 8.3.RC1 BiSheng Compiler Guide (ZH)
 
-> Version: `CANN 8.2.RC1` | Sections: 5 | Source: CANN 8.2.RC1 BiSheng Compiler Guide (ZH) (CANN 8.2.RC1, official PDF)
+> Version: `CANN 8.3.RC1` | Sections: 5 | Source: CANN 8.3.RC1 BiSheng Compiler Guide (ZH) (CANN 8.3.RC1, official PDF)
 
 ## Table of Contents
 
@@ -21,6 +21,10 @@
 毕昇编译器的可执行程序命名为bisheng，支持x86、aarch64等主机系统，并且原生支持设备侧AI Core架构指令集编译。
 
 通过使用毕昇编译器，用户可以更加高效地进行针对昇腾AI处理器的编程和开发工作。
+
+说明
+
+您可以通过本文档了解毕昇编译器的基础知识，如果需要进行Ascend C算子编译，详细内容请参考《Ascend C算子开发指南》。
 
 ---
 
@@ -51,7 +55,7 @@ CANN软件包提供进程级环境变量设置脚本，供用户在进程中引�
 
 ```
 本示例简单演示一个异构程序，启动4个block（核）的kernel函数，每个block写一份
-自己的数据，host侧使用ACL Runtime接口进行运行时管理。
+自己的数据，host侧使用Runtime接口进行运行时管理。
 // 文件名QuickStartDemo.cce
 #include "acl/acl.h"
 #include <stdio.h>
@@ -74,8 +78,8 @@ int main(int argc, char *argv[]) {
     aclrtCreateStream(&stream);
 uint8_t ExpectedValue[] = {0, 1, 2, 3};
     uint8_t *OutputValue = nullptr;
-    aclrtMalloc((void **)&OutputValue, BLOCKS, ACL_MEM_MALLOC_HUGE_FIRST);
-uint8_t InitValue[BLOCKS] = {0};
+    aclrtMalloc((void **)&OutputValue, BLOCKS * CACHELINE_SZ, ACL_MEM_MALLOC_HUGE_FIRST);
+uint8_t InitValue[BLOCKS * CACHELINE_SZ] = {0};
     aclrtMemcpyAsync((void *)OutputValue, sizeof(InitValue), InitValue,
                      sizeof(InitValue), ACL_MEMCPY_HOST_TO_DEVICE, stream);
     aclrtSynchronizeStream(stream);
@@ -99,16 +103,16 @@ aclrtDestroyStream(stream);
 }
 ```
 
-编译命令如下，编译选项的具体介绍请参考3 异构编译。
+编译命令如下，编译选项的详细配置说明请参考3.1 编译选项。
 
 ```
 # CANN软件包中的runtime路径
 export RT_INC=${INSTALL_DIR}/runtime/include
 export RT_LIB=${INSTALL_DIR}/runtime/lib64
 # 功能：Host & Device代码混合编译，生成可执行文件,需链接libascendcl.so 和 libruntime.so
-# 编译选项--cce-soc-version和--cce-soc-core-type指的是编译AscendXXXYY上的Vector核程序
-$bisheng -O2 --cce-soc-version=AscendXXXYY --cce-soc-core-type=VecCore  -I$RT_INC -L$RT_LIB -lascendcl -
-lruntime QuickStartDemo.cce  -o QuickStartDemo
+# 编译选项--npu-arch用于指定昇腾AI处理器架构版本号
+$bisheng -O2 --npu-arch=dav-2201  -I$RT_INC -L$RT_LIB -lascendcl -lruntime QuickStartDemo.cce  -o
+QuickStartDemo
 ```
 
 运行结果如下：
@@ -183,7 +187,7 @@ int main(int argc, char *argv[]) {
   size_t inputByteSize = TOTAL_LENGTH * sizeof(float);
   size_t outputByteSize = TOTAL_LENGTH * sizeof(float);
   uint32_t blockDim = 8;
-// AscendCL初始化
+// 初始化
   aclInit(nullptr);
 // 运行管理资源申请
   aclrtContext context;
@@ -226,7 +230,7 @@ aclrtSynchronizeStream(stream);
   aclrtFreeHost(xHost);
   aclrtFreeHost(yHost);
   aclrtFreeHost(zHost);
-  // AscendCL去初始化
+  // 去初始化
   aclrtDestroyStream(stream);
   aclrtDestroyContext(context);
   aclrtResetDevice(deviceId);
@@ -235,16 +239,16 @@ return 0;
 }
 ```
 
-编译命令如下，编译选项的具体介绍请参考3 异构编译。
+编译命令如下，编译选项的详细配置说明请参考3 异构编译。
 
 ```
 export RT_INC=${INSTALL_DIR}/runtime/include
 export RT_LIB=${INSTALL_DIR}/runtime/lib64
-# 功能：Host & Device代码混合编译，生成可执行文件,仅需链接libruntime.so
-# 编译选项--cce-soc-version和--cce-soc-core-type指的是编译AscendXXXYY上的Vector核程序
-$bisheng -O2 --cce-soc-version=AscendXXXYY --cce-soc-core-type=VecCore  -I$RT_INC -L$RT_LIB -lascendcl -
-lruntime QuickStartDemoVecAdd.cce  -o QuickStartDemoVecAdd -I${INSTALL_DIR}/compiler/tikcpp/tikcfw/ -
-I${INSTALL_DIR}/compiler/tikcpp/tikcfw/impl -I${INSTALL_DIR}/compiler/tikcpp/tikcfw/interface --std=c++17
+# 功能：Host & Device代码混合编译，生成可执行文件，仅需链接libruntime.so
+# 编译选项--npu-arch用于指定昇腾AI处理器架构版本号
+$bisheng -O2 --npu-arch=dav-2201  -I$RT_INC -L$RT_LIB -lascendcl -lruntime QuickStartDemoVecAdd.cce  -
+o QuickStartDemoVecAdd -I${INSTALL_DIR}/compiler/tikcpp/tikcfw/ -I${INSTALL_DIR}/compiler/tikcpp/
+tikcfw/impl -I${INSTALL_DIR}/compiler/tikcpp/tikcfw/interface --std=c++17
 ```
 
 运行结果如下：
@@ -275,33 +279,59 @@ i16383      Expect: 3.000000                               Result: 3.000000
 
 编译选项
 
+异构编译步骤
+
+3.1 编译选项
+
 常用的编译选项说明如下：
+
+表3-1 常用编译选项列表
 
 | 选项 | 是否必需 | 说明 |
 | --- | --- | --- |
 | -help | 否 | 查看帮助。 |
-| -o <file> | 否 | 指定输出文件的名称和位置。 |
-| -O | 否 | 用于指定编译器的优化级别，当前支持-O2，-O0。 |
-| -fPIC | 否 | 告知编译器产生位置无关代码。 |
-| --shared | 否 | 编译生成动态链接库。 |
-| --cce-auto-sync | 否 | 开启自动同步。AI Core内部的执行单元是异步并行的，LocalTensor的读写可能存在数据依赖，可以通过该选项进行自动同步，无需用户通过接口手动插入同步。详细内容请参考4.4 支持自动同步。 |
-| --cce-auto-sync-log | 否 | “--cce-auto-sync-log=<file>”编译选项可以输出同步插入信息到<flie>文件中。 |
-| --std=c++17 | 否 | 用于配置使用的C++标准。当编译Ascend C算子时，需要使用C++17标准，该选项为必选项。 |
-| -xcce | 否 | 将该选项后的输入文件按照cce异构语言模式编译。不支持ccache编译缓存加速，若需使用 ccache，请使用--cce-aicore-lang替代选项。 |
-| --cce-aicore-lang | 否 | 将该选项后的输入文件按照cce异构语言模式编译。支持ccache编译缓存加速（不可与-xcce同时使用）。缓存加速效果请参考ccache官网介绍。 |
-
-产品选项说明如下：
+| --npu-arch | 是 | 编译时指定的昇腾AI处理器架构，取值为dav-<arch-version>，其中<arch-version>为NPU架构版本号，各产品型号对应的架构版本号请通过表3-3进行查询。 当前只支持--npu-arch=dav-2201。 |
 
 | 选项 | 是否必需 | 说明 |
 | --- | --- | --- |
-| --cce-soc-version | 是 | 昇腾AI处理器的型号，配置后生成对应AI处理器型号的二进制。 如果无法确定具体的AI处理器型号，则在安装AI 处理器的服务器执行npu-smi info命令进行查询，在查询到的“Name”前增加Ascend信息， 例如“Name”对应取值为xxxyy，应配置为 --cce-soc-version=Ascendxxxyy。 |
-| --cce-soc-core-type | 是 | 生成对应核的二进制，参数取值为VecCore、 CubeCore、AICore。; • VecCore：编写的代码，仅包含Vector侧代码；; • CubeCore：编写的代码，仅包含Cube侧代码；; • AICore：编写的代码，同时包含Vector和 Cube侧代码。 |
+| --npu-soc | 否 | 编译时指定的昇腾AI处理器型号，npu-soc和 npu-arch同时配置时，优先使能npu-arch。 昇腾AI处理器的型号请通过如下方式获取：; • 针对如下产品型号：在安装昇腾AI处理器的服务器执行npu-smi info命令进行查询，获取Name信息。实际配置值为AscendName， 例如Name取值为xxxyy，实际配置值为 Ascendxxxyy。 Atlas A2 训练系列产品/Atlas A2 推理系列产品 Atlas 200I/500 A2 推理产品 Atlas 推理系列产品 Atlas 训练系列产品; • 针对如下产品型号，在安装昇腾AI处理器的服务器执行npu-smi info -t board -i id -c chip_id命令进行查询，获取Chip Name和 NPU Name信息，实际配置值为Chip Name_NPU Name。例如Chip Name取值为 Ascendxxx，NPU Name取值为1234，实际配置值为Ascendxxx_1234。其中： – id：设备id，通过npu-smi info -l命令查出的NPU ID即为设备id。 – chip_id：芯片id，通过npu-smi info -m 命令查出的Chip ID即为芯片id。 Atlas A3 训练系列产品/Atlas A3 推理系列产品 |
+| -o <file> | 否 | 指定输出文件的名称和位置。 |
+| -O | 否 | 用于指定编译器的优化级别，当前支持-O3，-O2，-O0。 |
+| -fPIC | 否 | 告知编译器产生位置无关代码。 |
+| -shared，--shared | 否 | 编译生成动态链接库。详见4.5 编译、链接、库使用方法。 |
+| -lib，--cce-build-static-lib | 否 | 用于编译生成静态链接库。编译器会将Device侧的代码进行编译链接，生成Device侧二进制文件，随后将该文件作为Host侧编译的输入进行编译，最后链接生成静态链接库。详见4.5 编译、 链接、库使用方法。 |
+| --cce-auto-sync | 否 | 开启自动同步。AI Core内部的执行单元是异步并行的，LocalTensor的读写可能存在数据依赖，可以通过该选项进行自动同步，无需用户通过接口手动插入同步。详细内容请参考4.4 支持自动同步。 |
+| --cce-auto-sync-log | 否 | “--cce-auto-sync-log=<file>”编译选项可以输出同步插入信息到<flie>文件中。 |
+| --std=c++17 | 否 | 用于配置使用的C++标准。当编译Ascend C算子时，需要使用C++17标准，该选项为必选项，使用asc作为文件后缀时，std默认为c++17。 |
+| -x | 否 | 将该选项后的输入文件按照特定语法接口进行解析编译，支持cce、asc后缀。不支持ccache编译缓存加速，若需使用ccache，请使用--cce-aicore-lang替代选项。 |
+| --cce-aicore-lang | 否 | 将该选项后的输入文件按照cce异构语言模式编译。支持ccache编译缓存加速（不可与-xcce同时使用）。缓存加速效果请参考ccache官网介绍。 |
+| -g | 否 | 编译时增加调试信息。 |
+| --sanitizer，--cce-enable-sanitizer | 否 | 编译时增加代码正确性校验信息。使用sanitizer 选项时，需要同步添加-g选项。 |
 
-异构编译步骤
+表3-2 待废弃编译选项列表
+
+| 选项 | 是否必需 | 说明 |
+| --- | --- | --- |
+| --cce-soc-version | 否 | 该选项将在后续的版本中废弃，请不要使用该编译选项，使用--npu-arch或者--npu-soc替换。 昇腾AI处理器的型号，配置后生成对应AI处理器型号的二进制。 如果无法确定具体的AI处理器型号，则在安装AI 处理器的服务器执行npu-smi info命令进行查询，在查询到的“Name”前增加Ascend信息， 例如“Name”对应取值为xxxyy，应配置为 --cce-soc-version=Ascendxxxyy。 |
+| --cce-soc-core-type | 否 | 该选项将在后续的版本中废弃，请不要使用该编译选项，使用--npu-arch或者--npu-soc替换。 生成对应核的二进制，参数取值为VecCore、 CubeCore、AICore。; • VecCore：编写的代码，仅包含Vector侧代码；; • CubeCore：编写的代码，仅包含Cube侧代码；; • AICore：编写的代码，同时包含Vector和 Cube侧代码。 |
+
+表3-3 产品型号和__NPU_ARCH__的对应关系
+
+| 产品型号 | __NPU_ARCH__ |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 2201 |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | 2201 |
+| Atlas 200I/500 A2 推理产品 | 3002 |
+| Atlas 推理系列产品 | 2002 |
+| Atlas 训练系列产品 | 1001 |
+
+3.2 异构编译步骤
 
 毕昇编译器支持异构编译，当需要编写包含异构程序时，可按如下步骤进行：
 
-步骤1 从CANN发布包中获取毕昇编译器程序(bisheng)的路径，并设置环境变量。
+步骤1 从CANN发布包中获取毕昇编译器程序(bisheng)的路径，并设置环境变量。$
+
+{INSTALL_DIR}请替换为CANN软件安装后文件存储路径。若安装的Ascend-cann-toolkit软件包，以root安装举例，则安装后文件存储路径为：/usr/local/Ascend/ascend-toolkit/latest。
 
 ```
 # 设置编译器环境变量，如：
@@ -310,7 +340,7 @@ $export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin:$PATH
 
 步骤2 代码开发。编写异构程序的基本流程如下：
 
-1. include必需的AscendCL Runtime（运行时管理）头文件。
+1. include必需的Runtime（运行时管理）头文件。
 
 2. 通过Runtime API创建device和stream。
 
@@ -360,8 +390,7 @@ return 0;
 ```
 # 功能：Host & Device代码混合编译，生成可执行文件 axpy
 # 编译命令：
-$bisheng --cce-soc-version=AscendXXXYY --cce-soc-core-type=VecCore -O2 axpy.cce -o axpy -I$RT_INC -L
-$RT_LIB
+$bisheng --npu-arch=dav-2201 -O2 axpy.cce -o axpy -I$RT_INC -L$RT_LIB
 ```
 
 步骤5 运行可执行文件。
@@ -387,6 +416,8 @@ $RT_LIB
 支持C++高级特性
 
 支持自动同步
+
+编译、链接、库使用方法
 
 4.1 预定义宏和内建变量
 
@@ -421,7 +452,7 @@ __global__执行空间限定符声明一个kernel函数。kernel函数有如下�
 
 – 主机侧调用__global__函数必须使用<<<>>>异构调用语法。
 
-–__global__的调用是异步的，意味着函数返回，并不表示kernel函数在device 侧已经执行完成，如果需要同步，需要使用AscendCL Runtime同步接口显式同步，如aclrtSynchronizeStream接口。
+–__global__的调用是异步的，意味着函数返回，并不表示kernel函数在device 侧已经执行完成，如果需要同步，需要使用Runtime同步接口显式同步，如 aclrtSynchronizeStream接口。
 
 -  [aicore]
 
@@ -561,9 +592,9 @@ constexpr 表达式
 constexpr表达式是指值不会改变并且在编译过程就能得到计算结果的表达式。声明为 constexpr的变量一定是一个const变量，而且必须用常量表达式初始化。
 
 ```
-constexprint mf = 20;  //20是常量表达式
-constexprint limit = mf + 1; // mf + 1是常量表达式
-constexprint sz = size(); //之后当size是一个constexpr函数时才是一条正确的声明语句
+constexpr int mf = 20;  //20是常量表达式
+constexpr int limit = mf + 1; // mf + 1是常量表达式
+constexpr int sz = size(); //之后当size是一个constexpr函数时才是一条正确的声明语句
 ```
 
 在if条件语句中，条件的值必须是按语境可以转换到bool类型的常量表达式，有如下表达和约束：
@@ -845,6 +876,104 @@ Position: absolute-path/sync_log_test.h:6 : line before insert sync : WaitFlag<H
 ```
 
 其中，line before表示紧接着当前行前面插入的同步指令。
+
+4.5 编译、链接、库使用方法
+
+代码示例
+
+实际可运行用例，本章节编译指导均以此组用例代码为示例。使用前需要先配置环境，详见3.2 异构编译步骤。
+
+```
+// 一个Device侧文件，包含Kernel函数代码
+// test.cce
+__global__ [aicore] void foo(__gm__ uint8_t *Out, int Stride) {
+  Out[block_idx * Stride] = block_idx;
+}
+// 一个Host侧文件，通过<<<>>>异构调用Kernel代码
+// test_main.cce
+#include "acl/acl.h"
+#include <stdio.h>
+#include <stdlib.h>
+#define BLOCKS 4
+#define CACHELINE_SZ 64
+extern void __global__ [aicore] foo(__gm__ uint8_t *Out, int Stride);
+int main(int argc, char *argv[]) {
+  aclInit(nullptr);
+  aclrtSetDevice(0);
+  aclrtStream stream;
+  aclrtCreateStream(&stream);
+uint8_t ExpectedValue[] = {0, 1, 2, 3};
+  uint8_t *OutputValue = nullptr;
+  aclrtMalloc((void **)&OutputValue, BLOCKS, ACL_MEM_MALLOC_NORMAL_ONLY);
+uint8_t InitValue[BLOCKS] = {0};
+  aclrtMemcpyAsync((void *)OutputValue, sizeof(InitValue), InitValue,
+                   sizeof(InitValue), ACL_MEMCPY_HOST_TO_DEVICE, stream);
+  aclrtSynchronizeStream(stream);
+// Invoke a kernel
+  foo<<<BLOCKS, nullptr, stream>>>(OutputValue, CACHELINE_SZ);
+uint8_t *OutHost = nullptr;
+  aclrtMallocHost((void **)&OutHost, BLOCKS * CACHELINE_SZ);
+  aclrtMemcpyAsync(OutHost, BLOCKS * CACHELINE_SZ, OutputValue,
+                   BLOCKS * CACHELINE_SZ, ACL_MEMCPY_DEVICE_TO_HOST, stream);
+  aclrtSynchronizeStream(stream);
+for (int I = 0; I < sizeof(ExpectedValue) / sizeof(uint8_t); I++) {
+    printf("i%d\t Expect: 0x%04x\t\t\t\tResult: 0x%04x\n", I, ExpectedValue[I],
+           OutHost[I * CACHELINE_SZ]);
+  }
+aclrtFreeHost(OutHost);
+  aclrtFree(OutputValue);
+aclrtDestroyStream(stream);
+  aclrtResetDevice(0);
+  aclFinalize();
+  return 0;
+}
+```
+
+说明
+
+本示例一共2个文件，其中，test.cce是纯Device侧代码，test_main.cce是Host异构代码。这是一组比较典型，且能覆盖大部分场景的例子。为了不影响篇幅，本示例未使用单独头文件，使用头文件的场景跟其他类C语言相同。
+
+此用例的开发环境和运行环境相同，即本地构建和运行。
+
+生成动态链接库并使用
+
+```
+一步直接将Device文件编译链接成动态链接库后，使用bisheng链接该动态库并把Host
+文件编译成可执行文件。
+# 编译命令：
+# 将device文件编译链接成动态链接库，libabcd.so亦为host侧动态库，内嵌device代码
+$bisheng -O2 -fPIC --npu-arch=dav-2201 test.cce --shared -o libabcd.so
+# 将host文件编译成可执行文件，编译中链接动态链接库
+$bisheng test_main.cce -I$RT_INC -L$RT_LIB -lascendcl -L ./ -labcd -lruntime -o test
+```
+
+生成静态链接库并使用
+
+```
+将Device文件编译成静态链接库后，使用bisheng链接该静态库并把Host文件编译成可
+执行文件。
+# 编译命令：
+# 将device文件编译链接成libstaticabcd.a静态链接库
+$bisheng -O2 -fPIC --npu-arch=dav-2201 -I$RT_INC test.cce --cce-build-static-lib  -o libstaticabcd.a
+# 将host文件编译成可执行文件，编译中链接静态链接库
+$bisheng test_main.cce -I$RT_INC -L$RT_LIB -L ./ -lstaticabcd  -lruntime -lascendcl -lstdc++ -o test
+```
+
+说明
+
+使用--cce-build-static-lib可以直接将多文件编译并打包成Host侧静态库，内嵌已链接的Device 代码。请特别注意，因为这个编译模式下的Device代码已经经过链接，不适合再与其他内嵌可重定位device obj的目标文件链接。
+
+用例运行
+
+以上场景运行结果都为：
+
+```
+$./test
+i0     Expect: 0x0000                Result: 0x0000
+i1     Expect: 0x0001                Result: 0x0001
+i2     Expect: 0x0002                Result: 0x0002
+i3     Expect: 0x0003                Result: 0x0003
+```
 
 ---
 

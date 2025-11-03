@@ -1,15 +1,24 @@
-# CANN 8.2.RC1 Environment Variable Reference (ZH)
+# CANN 8.3.RC1 Environment Variable Reference (ZH)
 
-> Version: `CANN 8.2.RC1` | Sections: 6 | Source: CANN 8.2.RC1 Environment Variable Reference (ZH) (CANN 8.2.RC1, official PDF)
+> Version: `CANN 8.3.RC1` | Sections: 15 | Source: CANN 8.3.RC1 Environment Variable Reference (ZH) (CANN 8.3.RC1, official PDF)
 
 ## Table of Contents
 
 1. 1 环境变量列表
 2. 2 安装配置相关
-3. 3 编译相关
-4. 4 执行相关
-5. 5 辅助功能
-6. 6 后续版本废弃环境变量
+3. 3 图编译
+4. 4 算子编译
+5. 5 资源配置
+6. 6 算子执行
+7. 7 图执行
+8. 8 TF Adapter
+9. 9 集合通信
+10. 10 AOE调优
+11. 11 AMCT模型压缩
+12. 12 性能数据采集
+13. 13 日志
+14. 14 故障信息收集
+15. 15 后续版本废弃环境变量
 
 ---
 
@@ -25,17 +34,19 @@
 
 - 本手册不包含Ascend Extension for PyTorch的环境变量，关于Ascend Extension for PyTorch环境变量的详细介绍请参见《Ascend Extension for PyTorch 环境变量参考》。
 
-环境变量总览如下表所示：
-
-表1-1 环境变量列表
+安装配置相关
 
 | 环境变量 | 简介 |
 | --- | --- |
 | 安装包相关 | 描述CANN软件安装完成后，系统通过“set_env.sh”脚本默认配置的程序编译、执行相关的基础环境变量，以及后续程序编译执行时，需要手工配置的跟安装包相关的环境变量。 |
-| 落盘文件配置 |  |
 | ASCEND_CACHE_PATH | 若开发者期望编译运行过程中产生的文件落盘到归一路径，可通过此环境变量设置共享文件的存储路径，各组件编译运行过程中产生的可共享文件会存储到此环境变量定义的路径中。 |
 | ASCEND_WORK_PATH | 若开发者期望编译运行过程中产生的文件落盘到归一路径，可通过此环境变量设置单机独享文件的存储路径， 各组件编译运行过程中产生的单机独享文件会存储到此环境变量定义的路径中。 |
-| 图编译 |  |
+| ASCEND_CUSTOM_OPP_PATH | 用户自定义算子包安装路径。开发者编译生成的自定义算子包需要安装到指定路径下时，需要配置该路径。 |
+
+图编译
+
+| 环境变量 | 简介 |
+| --- | --- |
 | DUMP_GE_GRAPH | 把整个流程中各个阶段的图描述信息打印到文件中，此环境变量控制dump图的内容多少。 |
 | DUMP_GRAPH_LEVEL | 把整个图编译流程中各个阶段的图描述信息打印到文件中。 |
 | DUMP_GRAPH_PATH | 指定DUMP图文件的保存路径，可配置为绝对路径或脚本执行目录的相对路径。 |
@@ -44,21 +55,42 @@
 | MAX_COMPILE_CORE_NUMBER | 此环境变量用于指定图编译时可用的CPU核数。 |
 | MULTI_THREAD_COMPILE | 此环境变量用于控制模型转换时是否使用单线程编译。 |
 | ENABLE_NETWORK_ANALYSIS_DEBUG | TensorFlow训练场景下，计算图编译失败时默认会终止训练流程，不会继续向Device下发剩余的图。若开发者希望图编译失败时，不终止训练流程，让TF Adapter可持续向Device下发计算图，可通过设置该环境变量实现。 |
-| 算子编译 |  |
+
+算子编译
+
+| 环境变量 | 简介 |
+| --- | --- |
 | TE_PARALLEL_COMPILER | 网络模型较大时，可通过配置此环境变量开启算子的并行编译功能。 |
 | ASCEND_MAX_OP_CACHE_SIZE | 启用算子编译缓存功能时，可通过此环境变量限制某个昇腾AI处理器下缓存文件夹的磁盘空间的大小。 |
 | ASCEND_REMAIN_CACHE_SIZE_RATIO | 启用算子编译缓存功能时，当编译缓存空间大小达到 ASCEND_MAX_OP_CACHE_SIZE而需要删除旧的kernel 文件时，需要保留缓存的空间大小比例，默认为50，单位为百分比。 |
 | IGNORE_INFER_ERROR | 算子入图时，跳过算子原型交付件校验的开关。交付件包括shape推导等算子入图适配函数的实现。 |
-| 资源配置 |  |
+
+资源配置
+
+| 环境变量 | 简介 |
+| --- | --- |
 | ASCEND_DEVICE_ID | 指定当前进程所用的昇腾AI处理器的逻辑ID。 |
 | ASCEND_RT_VISIBLE_DEVICES | 指定哪些Device对当前进程可见，支持一次指定一个或多个Device ID。通过该环境变量，可实现不修改应用程序即可调整所用Device的功能。 |
 | AUTO_USE_UC_MEMORY | 控制系统是否允许算子搬移数据不经过L2 Cache的功能。 |
-| 算子执行 |  |
+| RESOURCE_CONFIG_PATH | 用于设置配置异构资源描述信息文件的存储路径。 |
+
+算子执行
+
+| 环境变量 | 简介 |
+| --- | --- |
 | ACLNN_CACHE_LIMIT | 此环境变量用于配置单算子执行API在Host侧缓存的算子信息条目个数。缓存的算子信息包含workspace大小、算子计算的执行器、tiling信息等。 |
-| 图执行 |  |
+
+图执行
+
+| 环境变量 | 简介 |
+| --- | --- |
 | ENABLE_DYNAMIC_SHAPE_MULTI_STREAM | 计算图执行时，开启多流并发执行功能在一定场景下可提升网络性能。当前多流并发执行功能默认关闭，动态 shape图模式场景下，若开发者想开启多流并发执行功能，可通过此环境变量开启。 |
 | MAX_RUNTIME_CORE_NUMBER | 训练与在线推理场景下，针对动态shape图模式执行的网络，可通过设置此环境变量开启图执行器（Host侧） 的多线程任务调度。 |
-| TF Adapter |  |
+
+TFAdapter
+
+| 环境变量 | 简介 |
+| --- | --- |
 | JOB_ID | TensorFlow训练与在线推理场景下，通过此环境变量指定任务ID，用户自定义。 |
 | ENABLE_FORCE_V2_CONTROL | TensorFlow 1.15训练场景下，如果输入是动态shape， 由于tf.case/tf.cond/tf.while_loop这些API对应 TensorFlow V1版本的控制流算子（例如Switch、 Merge、Enter、LoopCond、NextIteration、Exit、 ControlTrigger等）不支持动态shape，仅TensorFlow V2版本的控制流算子（例如If、Case、While、For、 PartitionedCall等）支持动态shape，因此，如果用户的训练脚本中使用了这些API，需要将V1版本的控制流算子转换为V2版本，用于支持动态shape功能。另外，如果网络中的分支结构较多，采用V1版本的控制流算子可能导致流数超限，此时也需要将V1版本的控制流算子转换成V2版本算子解决。 |
 | ENABLE_HF32_EXECUTION | 针对TensorFlow 1.15网络，是否启用HF32自动代替 FP32数据类型的功能，当前版本此环境变量仅针对Conv 类算子与Matmul类算子生效。 |
@@ -70,72 +102,106 @@
 | TOTAL_STEP | TensorFlow 1.15训练场景下，若通过 “experimental_accelerate_train_mode”参数或者 “accelerate_train_mode”参数触发了训练加速功能， 可通过此环境变量设置NPU上总的训练步数。 |
 | LOSS_NOW | TensorFlow 1.15训练场景下，若通过 “experimental_accelerate_train_mode”参数或者 “accelerate_train_mode”参数触发了训练加速功能， 可通过此环境变量设置NPU上当前迭代的loss值。 |
 | TARGET_LOSS | TensorFlow 1.15训练场景下，若通过 “experimental_accelerate_train_mode”参数或者 “accelerate_train_mode”参数触发了训练加速功能， 可通过此环境变量设置NPU上的目标训练loss值。 |
-| RANK_TABLE_FILE | TensorFlow分布式训练或推理场景下，通过此环境变量指定参与集合通信的昇腾AI处理器的ranktable资源配置文件，包含ranktable文件路径和文件名。 |
+| RANK_TABLE_FILE | TensorFlow分布式训练或推理场景下，通过此环境变量指定参与集合通信的昇腾AI处理器的rank table资源配置文件，包含rank table文件路径和文件名。 |
 | RANK_ID | TensorFlow分布式训练或推理场景下，通过此环境变量指定当前进程在集合通信进程组中对应的rank标识。 |
 | RANK_SIZE | TensorFlow分布式训练或推理场景下，通过此环境变量指定当前训练进程对应的Device在本集群大小，即集群 Device的数量。 |
-| CM_CHIEF_IP | TensorFlow分布式训练场景下，用户可以选择不使用 ranktable文件，通过组合使用环境变量的方式自动生成资源信息，完成集合通信初始化。 本环境变量用于配置Master节点的监听Host IP。 |
+| CM_CHIEF_IP | TensorFlow分布式训练场景下，用户可以选择不使用 rank table文件，通过组合使用环境变量的方式自动生成资源信息，完成集合通信初始化。 本环境变量用于配置Master节点的监听Host IP。 |
 | CM_CHIEF_PORT | 本环境变量用于配置Master节点的监听端口。 |
 | CM_CHIEF_DEVICE | 本环境变量用于指定Master节点中统计Server端集群信息的Device逻辑ID。 |
 | CM_WORKER_SIZE | 本环境变量用于配置本次业务通信域Device的数量。 |
 | CM_WORKER_IP | 本环境变量用于配置当前Device和Master节点进行信息交换时所用的网卡IP。 |
-| 集合通信 |  |
+
+集合通信
+
+| 环境变量 | 简介 |
+| --- | --- |
+| 功能相关 |  |
+| HCCL_CONNECT_TIMEOUT | 分布式训练或推理场景下，用于限制不同设备之间 socket建链过程的超时等待时间。不同设备进程在集合通信初始化之前由于其他因素会导致执行不同步。该环境变量控制设备间的建链超时等待时间，在该配置时间内各设备进程等待其他设备建链同步。 |
+| HCCL_EXEC_TIMEOUT | 不同设备进程在分布式训练或推理过程中存在卡间执行任务不一致的场景（如仅特定进程会保存checkpoint数据），通过该环境变量可控制设备间执行时同步等待的时间，在该配置时间内各设备进程等待其他设备执行通信同步。 |
+| HCCL_ALGO | 此环境变量用于配置集合通信Server间通信算法以及超节点间通信算法，支持全局配置算法类型与按算子配置算法类型两种配置方式。 |
+| HCCL_BUFFSIZE | 此环境变量用于控制两个NPU之间共享数据的缓存区大小。单位为MB，需要配置为整数，取值大于等于1，默认值为200，单位MB。 |
+| HCCL_INTRA_PCIE_ENABLE | 用于配置Server内是否使用PCIe链路进行通信。 |
+| HCCL_INTRA_ROCE_ENABLE | 用于配置Server内或超节点内是否使用RoCE链路进行通信。 |
+| HCCL_INTER_HCCS_DISABLE | 此环境变量用于配置超节点模式组网中超节点内的通信链路类型。 |
+| HCCL_OP_EXPANSION_MODE | 此环境变量用于配置通信算法的编排展开位置。 |
+| HCCL_DETERMINISTIC | 开启归约算子的确定性计算或保序功能后，算子在相同的硬件和输入下，多次执行将产生相同的输出。 |
+| HCCL_LOGIC_SUPERPOD_ID | 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品的超节点模式组网，若不使用rank table文件配置集群资源信息，可通过此环境变量指定当前节点运行进程所属的超节点ID，实现将一个物理超节点划分为多个逻辑超节点的功能。 |
+| 性能相关 |  |
+| HCCL_RDMA_PCIE_DIRECT_POST_NOSTRICT | 多机通信且Host操作系统小页内存页表大小非4KB的场景，当通信算子下发性能Host Bound时，开发者可通过此环境变量设置通过PCIe Direct的方式提交RDMA任务，提升通信算子下发性能。 |
+| HCCL_RDMA_QPS_PER_CONNECTION | 两个rank之间RDMA通信时会默认创建1个QP（Queue Pair）进行数据传输，若开发者想让两个rank之间的 RDMA通信使用多个QP，可通过此环境变量实现。 |
+| HCCL_RDMA_QP_PORT_CONFIG_PATH | 两个rank之间RDMA通信时会默认创建1个QP（Queue Pair）进行数据传输，若开发者想让两个rank之间的 RDMA通信使用多个QP，并指定多QP通信时使用的源端口号，可通过此环境变量实现。 |
+| HCCL_MULTI_QP_THRESHOLD | rank间RDMA通信使用多QP通信的场景下，开发者可通过本环境变量设置每个QP分担数据量的最小阈值。 |
+| 网络相关 |  |
 | HCCL_IF_IP | 配置HCCL初始化时Host使用的通信IP地址，此IP地址用于与root节点通信，以完成通信域的创建。 |
 | HCCL_IF_BASE_PORT | 单算子模式下，使用Host网卡进行HCCL初始化或集合通信计算时（即通信域的创建方式为“基于root节点信息创建”时），可以通过该环境变量指定Host网卡起始端口号，配置后系统默认占用以该端口起始的32个端口进行集群信息收集。 |
 | HCCL_HOST_SOCKET_PORT_RANGE | 当通信域的创建方式为“基于root节点信息创建”时， 开发者可通过此环境变量配置HCCL在Host侧使用的通信端口（关于通信域创建方式的详细介绍可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 通信域管理”章节）。 |
 | HCCL_NPU_SOCKET_PORT_RANGE | 当通信域的创建方式为“基于root节点信息创建”时， 开发者可通过此环境变量配置HCCL在NPU侧使用的通信端口（关于通信域创建方式的详细介绍可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 通信域管理”章节）。 |
 | HCCL_SOCKET_IFNAME | 配置HCCL初始化时Host使用的通信网卡名，HCCL将通过该网卡名获取Host IP，与root节点通信，以完成通信域的创建。 |
 | HCCL_SOCKET_FAMILY | 该环境变量指定通信网卡使用的IP协议。 |
-| HCCL_CONNECT_TIMEOUT | 分布式训练或推理场景下，用于限制不同设备之间 socket建链过程的超时等待时间。不同设备进程在集合通信初始化之前由于其他因素会导致执行不同步。该环境变量控制设备间的建链超时等待时间，在该配置时间内各设备进程等待其他设备建链同步。 |
-| HCCL_EXEC_TIMEOUT | 不同设备进程在分布式训练或推理过程中存在卡间执行任务不一致的场景（如仅特定进程会保存checkpoint数据），通过该环境变量可控制设备间执行时同步等待的时间，在该配置时间内各设备进程等待其他设备执行通信同步。 |
-| HCCL_ALGO | 此环境变量用于配置集合通信Server间通信算法以及超节点间通信算法，支持全局配置算法类型与按算子配置算法类型两种配置方式。 |
-| HCCL_BUFFSIZE | 此环境变量用于控制两个NPU之间共享数据的缓存区大小。单位为MB，需要配置为整数，取值大于等于1，默认值为200，单位MB。 |
-| HCCL_INTRA_PCIE_ENABLE | 用于配置Server内是否使用PCIe环路进行多卡间的通信。 |
-| HCCL_INTRA_ROCE_ENABLE | 用于配置Server内是否使用RoCE环路进行多卡间的通信。 |
-| HCCL_INTER_HCCS_DISABLE | 此环境变量用于配置超节点模式组网中超节点内的通信链路类型。 |
-| HCCL_WHITELIST_DISABLE | 配置在使用HCCL时是否开启通信白名单。 |
-| HCCL_WHITELIST_FILE | 当通过HCCL_WHITELIST_DISABLE开启了通信白名单校验功能时，需要通过此环境变量配置指向HCCL通信白名单配置文件的路径，只有在通信白名单中的IP地址才允许进行集合通信。 |
-| HCCL_DIAGNOSE_ENABLE | 此环境变量用于配置集合通信是否缓存部分任务的详细信息，以便任务执行失败时，打印详细日志，用于问题定位。 |
-| HCCL_ENTRY_LOG_ENABLE | 此环境变量用于控制是否实时打印通信算子的调用行为日志。 |
 | HCCL_RDMA_TC | 用于配置RDMA网卡的traffic class。 |
 | HCCL_RDMA_SL | 用于配置RDMA网卡的service level，该值需要和网卡配置的PFC优先级保持一致，若配置不一致可能导致性能劣化。 |
 | HCCL_RDMA_TIMEOUT | RDMA网卡重传超时时间最小值的计算公式为：4.096μs * 2^timeout，其中timeout为该环境变量配置值，且实际重传超时时间与用户网络状况有关。 |
 | HCCL_RDMA_RETRY_CNT | 用于配置RDMA网卡的重传次数，需要配置为整数，取值范围为[1,7]，默认值为7。 |
-| HCCL_RDMA_PCIE_DIRECT_POST_NOSTRICT | 多机通信且Host操作系统小页内存页表大小非4KB的场景，当通信算子下发性能Host Bound时，开发者可通过此环境变量设置通过PCIe Direct的方式提交RDMA任务，提升通信算子下发性能。 |
-| HCCL_RDMA_QPS_PER_CONNECTION | 两个rank之间RDMA通信时会默认创建1个QP（Queue Pair）进行数据传输，若开发者想让两个rank之间的 RDMA通信使用多个QP，可通过此环境变量实现。 |
-| HCCL_RDMA_QP_PORT_CONFIG_PATH | 两个rank之间RDMA通信时会默认创建1个QP（Queue Pair）进行数据传输，若开发者想让两个rank之间的 RDMA通信使用多个QP，并指定多QP通信时使用的源端口号，可通过此环境变量实现。 |
-| HCCL_MULTI_QP_THRESHOLD | rank间RDMA通信使用多QP通信的场景下，开发者可通过本环境变量设置每个QP分担数据量的最小阈值。 |
-| HCCL_OP_EXPANSION_MODE | 此环境变量用于配置通信算法的编排展开位置。 |
-| HCCL_OP_RETRY_ENABLE | 此环境变量用于配置是否开启HCCL算子的重执行特性。 重执行是指当通信算子执行报SDMA或者RDMA CQE类型的错误时，HCCL会尝试重新执行此通信算子。 |
-| HCCL_OP_RETRY_PARAMS | 当开发者通过环境变量4.6.27 HCCL_OP_RETRY_ENABLE开启了HCCL的算子重执行特性时，可通过本环境变量配置第一次重执行的等待时间、最大重执行的次数以及两次重执行的间隔时间。 |
-| HCCL_DETERMINISTIC | 开启归约算子的确定性计算或保序功能后，算子在相同的硬件和输入下，多次执行将产生相同的输出。 |
-| HCCL_LOGIC_SUPERPOD_ID | 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品的超节点模式组网，若不使用ranktable文件配置集群资源信息，可通过此环境变量指定当前节点运行进程所属的超节点ID，实现将一个物理超节点划分为多个逻辑超节点的功能。 |
-| HCCL_DEBUG_CONFIG | 启用此环境变量后，运行日志（即“$HOME/ascend/log/run”目录下的日志）将包含HCCL特定子模块的详细运行信息。目前支持ALG或alg（算法编排模块）、TASK或task（任务编排模块）两个模块的配置。 |
+| 调试相关 |  |
+| HCCL_DIAGNOSE_ENABLE | 此环境变量用于配置集合通信是否缓存部分任务的详细信息，以便任务执行失败时，打印详细日志，用于问题定位。 |
+| HCCL_ENTRY_LOG_ENABLE | 此环境变量用于控制是否实时打印通信算子的调用行为日志。 |
+| HCCL_DEBUG_CONFIG | 启用此环境变量后，运行日志（即“$HOME/ascend/log/run”目录下的日志）将包含HCCL特定子模块的详细运行信息。目前支持ALG或alg（算法编排模块）、TASK或task（任务编排模块）、RESOURCE或 resource（资源管理模块，包括资源的申请和释放操作）、AIV_OPS_EXC或aiv_ops_exc（AIV算子日志打印模块，包括算子执行过程中的通信内存操作和资源同步操作）四个配置项。 |
 | HCCL_DFS_CONFIG | HCCL提供了多种故障检测功能的开关设置，包括建链故障探测时间配置、集群心跳监测开关以及进程卡死检测开关。这些检测功能默认开启，能够在业务出现异常时快速定位并显示故障根节点信息，有助于问题及时排查处理。在某些特定场景下，用户也可以通过该环境变量选择性地关闭这些检测功能。 |
-| AOE调优 |  |
+| 可靠性相关 |  |
+| HCCL_OP_RETRY_ENABLE | 此环境变量用于配置是否开启HCCL算子的重执行特性。 重执行是指当通信算子执行报SDMA或者RDMA CQE类型的错误时，HCCL会尝试重新执行此通信算子。 |
+| HCCL_OP_RETRY_PARAMS | 当开发者通过环境变量9.5.1 HCCL_OP_RETRY_ENABLE开启了HCCL的算子重执行特性时，可通过本环境变量配置第一次重执行的等待时间、最大重执行的次数以及两次重执行的间隔时间。 |
+| 安全相关 |  |
+| HCCL_WHITELIST_DISABLE | 配置在使用HCCL时是否开启通信白名单。 |
+| HCCL_WHITELIST_FILE | 当通过HCCL_WHITELIST_DISABLE开启了通信白名单校验功能时，需要通过此环境变量配置指向HCCL通信白名单配置文件的路径，只有在通信白名单中的IP地址才允许进行集合通信。 |
+
+AOE 调优
+
+| 环境变量 | 简介 |
+| --- | --- |
 | TUNE_BANK_PATH | 可通过此环境变量指定调优后自定义知识库的存储路径。 |
 | REPEAT_TUNE | 是否重新发起调优，此环境变量在开启子图调优或算子调优的场景下生效。 |
 | AOE_MODE | 在线推理与训练场景下，可通过此环境变量指定AOE调优模式。 |
-| AMCT模型压缩 |  |
+
+AMCT 模型压缩
+
+| 环境变量 | 简介 |
+| --- | --- |
 | AMCT_LOG_FILE_LEVEL | 控制日志文件（PyTorch框架：amct_pytorch.log； Caffe框架：amct_caffe.log，ONNX：amct_onnx.log） 的信息级别以及生成精度仿真模型时，对应量化层生成的日志文件信息级别。 |
 | AMCT_LOG_LEVEL | 控制屏幕输出的信息级别。该环境变量仅适用于PyTorch 框架、Caffe框架、ONNX网络模型的量化。 |
 | DUMP_AMCT_RECORD | 控制是否生成权重和数据的量化因子。该环境变量仅适用于MindSpore框架的模型压缩。 |
-| AMCT_LOG_DUMP | 控制训练后量化过程中日志落盘等信息的环境变量。该环境变量仅适用于调用AscendCL接口 （aclgrphCalibration）进行的量化。 |
-| 性能数据采集 |  |
+| AMCT_LOG_DUMP | 控制训练后量化过程中日志落盘等信息的环境变量。该环境变量仅适用于调aclgrphCalibration接口进行的量化。 |
+
+性能数据采集
+
+| 环境变量 | 简介 |
+| --- | --- |
 | PROFILING_MODE | 该环境变量用于控制是否开启Profiling功能。 |
 | PROFILING_OPTIONS | 训练或在线推理场景下，开发者可通过 PROFILING_OPTIONS环境变量配置Profliing配置选项。 |
-| 日志 |  |
+
+日志
+
+| 环境变量 | 简介 |
+| --- | --- |
 | ASCEND_PROCESS_LOG_PATH | 设置日志落盘路径。 |
-| ASCEND_SLOG_PRINT_TO_STDOUT | 是否开启日志打屏。开启后，日志将不会保存在log文件中，而是将产生的日志直接打屏显示。 |
+| ASCEND_SLOG_PRINT_TO_STDOUT | 是否开启日志打印。开启后，日志将不会保存在log文件中，而是将产生的日志直接打印显示。 |
 | ASCEND_GLOBAL_LOG_LEVEL | 设置应用类日志的日志级别及各模块日志级别，仅支持调试日志。 |
 | ASCEND_MODULE_LOG_LEVEL | 设置应用类日志的各模块日志级别，仅支持调试日志。 |
 | ASCEND_GLOBAL_EVENT_ENABLE | 设置应用类日志是否开启Event日志。 |
 | ASCEND_LOG_DEVICE_FLUSH_TIMEOUT | 指定Device侧应用类日志回传到Host侧的延时时间。 |
 | ASCEND_HOST_LOG_FILE_NUM | Ascend EP场景下，设置应用类日志目录（plog和 device-id）下存储每个进程日志文件的数量。 |
 | ASCEND_COREDUMP_SIGNAL | 设置trace处理的core dump信号量。 |
-| 5.4.10 ASCEND_LOG_SYNC_SAVE | 指定日志拥塞处理方式。 |
-| 故障信息收集 |  |
+| 13.10 ASCEND_LOG_SYNC_SAVE | 指定日志拥塞处理方式。 |
+
+故障信息收集
+
+| 环境变量 | 简介 |
+| --- | --- |
 | NPU_COLLECT_PATH | 在复现问题场景下，使用该环境变量指定故障信息（包括dump图、AI Core算子异常数据、算子编译信息等） 的保存路径，可配置为绝对路径或相对路径（此处是相对执行程序或命令的路径），执行用户需对该路径具有读、写、可执行权限，若路径不存在，系统会自动创建该路径中的目录。 |
-| 后续版本废弃环境变量 |  |
+
+后续版本废弃环境变量
+
+| 环境变量 | 简介 |
+| --- | --- |
 | GE_USE_STATIC_MEMORY | 此环境变量用于配置网络运行时使用的内存分配方式。 |
 | ENABLE_ACLNN | 图编译时，通过设置该环境变量，决定是否在图执行时调用算子注册的host执行函数实现host执行逻辑以及 kernel下发。 |
 
@@ -147,9 +213,11 @@
 
 安装后自动配置环境变量
 
-落盘文件配置
+ASCEND_CACHE_PATH
 
-自定义算子安装
+ASCEND_WORK_PATH
+
+ASCEND_CUSTOM_OPP_PATH
 
 2.1 安装后自动配置环境变量
 
@@ -254,28 +322,13 @@ CANN软件安装完成后，默认会自动配置程序编译、执行所依赖�
   Context内部DeviceTilingBuffer块数，数量与OP并行的最大并行数有关，通常使用默认值，不建议修改。 共享内存命名后缀，多用户同时使用通信算子时，需通过设置该值进行共享内存的区分。 Shuffle-K使能，矩阵乘的结果矩阵不同位置计算时的累加序一致/不一致。会影响matmul算子内部累加序。 算子库日志级别。 算子库日志是否输出到控制台。 算子库日志是否输出到文件。 日志写文件是否刷新。 加速库日志目录名称。 算子库日志保存路径。 LCCL确定性AllReduce（保序加） 是否开启。需注意，开启功能在 rankSize<=8时生效。 开启后会有如下影响：; • 影响部分通信算子性能。; • 影响lccl通信算子的累加序。
 - **神经网络加速库（nnal）中 SiP加速库**
   - **环境变量名称**: ASCEND_PROCESS_LOG_PATH ASCEND_SLOG_PRINT_TO_STDOUT ASCEND_GLOBAL_LOG_LEVEL
-  - **环境变量说明**: 设置日志落盘路径。 是否开启日志打屏。 设置应用类日志的日志级别及各模块日志级别，仅支持调试日志。
+  - **环境变量说明**: 设置日志落盘路径。 是否开启日志打印。 设置应用类日志的日志级别及各模块日志级别，仅支持调试日志。
 
-2.2 落盘文件配置
-
-2.2.1 场景说明
-
-若开发者期望程序编译运行过程中产生的文件落盘到归一目录，可使用本章提供的
-2.2.2 ASCEND_CACHE_PATH与2.2.3 ASCEND_WORK_PATH环境变量，分别设置共享文件的存储路径与单机独享文件的存储路径。
-
-一般有以下使用场景：
-
--  多服务器或单服务器场景，可通过本章的两个环境变量实现落盘文件的路径归一。
-
--  多服务器共享同一网络磁盘的场景，可通过共享知识库，加速网络编译。
-
--  单机多卡场景，可多卡共享算子编译缓存文件，加速网络编译。
-
-2.2.2 ASCEND_CACHE_PATH
+2.2 ASCEND_CACHE_PATH
 
 功能描述
 
-若开发者期望编译运行过程中产生的文件落盘到归一路径，可通过此环境变量设置共享文件的存储路径，各组件编译运行过程中产生的可共享文件会存储到此环境变量定义的路径中。
+若开发者期望编译运行过程中产生的文件落盘到统一路径，可通过此环境变量设置共享文件的存储路径，各组件编译运行过程中产生的可共享文件会存储到此环境变量定义的路径中。
 
 -  路径支持大小写字母（a-z，A-Z）、数字（0-9）、下划线（_）、中划线（-）、 句点（.）、中文字符。
 
@@ -306,19 +359,17 @@ export ASCEND_CACHE_PATH=/repo/task001/cache
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-2.2.3 ASCEND_WORK_PATH
+2.3 ASCEND_WORK_PATH
 
 功能描述
 
@@ -370,21 +421,17 @@ export ASCEND_WORK_PATH=/repo/task001/172.16.1.12_01_03
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-2.3 自定义算子安装
-
-2.3.1 ASCEND_CUSTOM_OPP_PATH
+2.4 ASCEND_CUSTOM_OPP_PATH
 
 功能描述
 
@@ -413,13 +460,11 @@ vendors/vendor_name3:<path4>/op_api/lib/
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
@@ -427,35 +472,27 @@ Atlas 200I/500 A2 推理产品
 
 ---
 
-## 3 编译相关
+## 3 图编译
 
-3 编译相关
+3 图编译
 
-场景说明
+DUMP_GE_GRAPH
 
-图编译
+DUMP_GRAPH_LEVEL
 
-算子编译
+DUMP_GRAPH_PATH
 
-3.1 场景说明
+OP_NO_REUSE_MEM
 
-本章节描述图编译与算子编译过程中可用的环境变量。
+ASCEND_ENGINE_PATH
 
-涉及图编译与算子编译的场景如下：
+MAX_COMPILE_CORE_NUMBER
 
--  使用ATC工具将原始AI框架模型转换为适配昇腾AI处理器的离线模型，ATC工具的使用可参见《ATC离线模型编译工具用户指南》。
+MULTI_THREAD_COMPILE
 
--  将TensorFlow/PyTorch等框架网络脚本迁移到昇腾平台执行训练。
+ENABLE_NETWORK_ANALYSIS_DEBUG
 
--  将TensorFlow/PyTorch等框架网络脚本迁移到昇腾平台进行在线推理。
-
--  通过CANN提供的构图接口进行Ascend Graph开发，编译Graph为离线模型或者直接在线编译Graph的过程。
-
--  使用AOE工具进行网络调优的过程，AOE工具的使用可参见《AOE调优工具用户指南》。
-
-3.2 图编译
-
-3.2.1 DUMP_GE_GRAPH
+3.1 DUMP_GE_GRAPH
 
 功能描述
 
@@ -487,19 +524,17 @@ export DUMP_GE_GRAPH=1
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.2.2 DUMP_GRAPH_LEVEL
+3.2 DUMP_GRAPH_LEVEL
 
 功能描述
 
@@ -509,9 +544,9 @@ Atlas 200I/500 A2 推理产品
 
 -  配置数值，取值如下：
 
-– 1：dump所有图。
+– 1：dump所有阶段的图。
 
-– 2：dump除子图外的所有图。
+– 2：dump白名单阶段的图。具体白名单图请参见表3-1中的“是否白名单” 列。
 
 – 3：dump最后的生成图，即经过GE（Graph Engine，图引擎）优化、编译后的图。
 
@@ -527,29 +562,154 @@ DUMP_GRAPH_LEVEL环境变量只有在DUMP_GE_GRAPH开启时才生效，默认值
 
 -  配置为数值： export DUMP_GRAPH_LEVEL=1
 
--  配置为按照|分隔的字符串： export DUMP_GRAPH_LEVEL="PreRunBegin|after_infershape"
+-  配置为按照|分隔的字符串： export DUMP_GRAPH_LEVEL="PreRunBegin|AfterInfershape"
 
 使用约束
 
 -  如果此环境变量设置了其他非法值，可能会导致未定义的行为发生。
 
--  此环境变量需要配合DUMP_GE_GRAPH使用，即开启DUMP_GE_GRAPH的场景下，可通过DUMP_GRAPH_LEVEL控制生成的dump图信息。
+-  如果开启了采集算子dump数据功能，可以参考《图模式开发指南》>“接口参考 > 构图接口 > 数据类型 > options参数说明 > ge.exec.enableDump”参数，即使不配置DUMP_GRAPH_LEVEL环境变量，或者配置export DUMP_GRAPH_LEVEL="PreRunBegin|AfterInfershape"但不包括“Build”字符串，最终都会dump子图ge_proto_xxxx_Build.txt。
+
+-  此环境变量需要配合DUMP_GE_GRAPH使用，即开启DUMP_GE_GRAPH的场景下，可通过DUMP_GRAPH_LEVEL控制生成的dump图信息。全量dump图信息请参见表3-1。
+
+表3-1 dump 图详细信息说明
+
+| 子图名称 | 所处阶段描述 | 是否白名单 |
+| --- | --- | --- |
+| ge_proto_xxxx_GraphPreRunB egin.txt | Graph编译前的图 | - |
+| ge_proto_xxxx_AfterFlowGrap hPartition.txt | Flow切分后的图（flow切分是应用于 DataFlow中的切分方式） | - |
+| ge_proto_xxxx_AfterParallelP artitioner.txt | pipeline并行切分后的图（这里的 pipeline指后端推理场景的PP） | - |
+| ge_proto_xxxx_PreRunBegin.t xt | 原始图结构 | 白名单 |
+| ge_proto_xxxx_RunCustomPa ssBeforeInfershape.txt | 在InferShape之前用户自定义Pass的出口图 | 白名单 |
+| ge_proto_xxxx_PreRunAfterIni tPreparation.txt | 经历了图准备阶段所有初始化处理之后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterH andleSummaryOp.txt | 对Summary节点做处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterC heckAndUpdateInput.txt | 校验并更新图输入数据处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterGraphEquivalentTransformatio n.txt | 将For循环图结构同等替换成While循环图结构处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterPr ocessOutput.txt | 对图数据进行相关处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterOptimizeAfterGraphNormalizat ion.txt | 图标准化后图优化操作出口图 | - |
+| ge_proto_xxxx_PrepareAfterIn sertAipp.txt | 在配置了AIPP参数下，对图进行AIPP相关处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterPr ocessAippNodesDataFormat.t xt | AIPP节点格式刷新出口图 | - |
+| ge_proto_xxxx_PreRunAfterN ormalizeGraph.txt | 图标准化出口图 | 白名单 |
+| ge_proto_xxxx_PreRunAfterO ptimizeGraphInit.txt | 图优化初始化出口图 | - |
+| ge_proto_xxxx_OptimizeGrap h_TagNoConstFoldingAfter.txt | 量化场景使用，FE会给算子打上不做常量折叠标签，GE在执行常量折叠时会判断此标签，如果存在，则不执行常量折叠 | - |
+| ge_proto_xxxx_HcclAfterOpti mizeGraphPrepare.txt | HCCL图准备阶段优化后的图 | - |
+| ge_proto_xxxx_PreRunAfterO ptimizeGraphPrepare.txt | 经过各算子信息库原图准备处理 （OptimizeGraphPrepare接口调用） 之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterPr ocessBeforeInfershape.txt | 对条件算子进行死边消除处理之后的图结构 | - |
+| ge_proto_xxxx_AfterFirstInferf ormat.txt | 经过全图inferformat处理之后的图结构 | - |
+| ge_proto_xxxx_AfterInfershap e.txt | 经过全图infershape处理之后的图结构，会伴随常量折叠 | 白名单 |
+| ge_proto_xxxx_PrepareAfterIn ferFormatAndShape.txt | 经历完所有InferFormat与InferShape处理之后的图结构，与上图间经历了第二次全图InferFormat | - |
+| ge_proto_xxxx_RunCustomPa ss_AfterInferShape.txt | 在InferShape之后用户自定义Pass的出口图 | 白名单 |
+| ge_proto_xxxx_AfterSecondIn ferformat.txt | 第二次格式推导之后的图 | - |
+| ge_proto_xxxx_PrepareAfterC trlFlowPreProcess.txt | 对条件算子做预处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterG etDynamicOutputShape.txt | 动态档位下，对图输出做处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterPr ocessAippStage2.txt | 在AIPP模式下，对图输入节点做相关处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterPr epareOptimize.txt | 在图准备阶段，做相关优化处理之后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterPr epare.txt | 目前和上张图相同，经历过所有图准备处理之后的图结构 | 白名单 |
+| ge_proto_xxxx_OptimizeQuan tGraph_FeGraphFusionAfter.t xt | 图优化阶段的量化流程结束后的图结构 | - |
+| ge_proto_xxxx_OptimizeOriginalGraph_FeGraphFusionAfte r.txt | 图融合流程结束后的图结构 | - |
+| ge_proto_xxxx_OptimizeOriginalGraph_FeTopoSortingAfter .txt | 图融合后进行拓扑排序，排查融合后是否成环的图结构 | - |
+| ge_proto_xxxx_OptimizeOriginalGraph_DSAFeOpJudgeAfte r.txt | 经过动态shape分析后的格式DataType 和Format选择的图 | - |
+| ge_proto_xxxx_HcclBeforeOpt imizeOriginalGraph.txt | HCCL原图优化之前的图 | - |
+| ge_proto_xxxx_HcclAfaterOpt imizeOriginalGraph.txt | HCCL原图优化之后的图 | - |
+| ge_proto_xxxx_RunCustomPa ssAfterBuiltinFusionPass.txt | 内部Pass之后用户自定义Pass的出口图 | 白名单 |
+| ge_proto_xxxx_PreRunAfterO ptimizeOriginalGraph.txt | 经过各算子信息库原图优化处理 （OptimizeOriginalGraph接口调用） 之后的图结构 | 白名单 |
+| ge_proto_xxxx_PrepareAfterUpdateInputOutputByUserOpti ons.txt | 根据用户参数，对图输入输出做相关处理之后的图结构 | - |
+| ge_proto_xxxx_PrepareAfterU pdateVariableFormats.txt | 对变量的Format进行相关处理之后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterPr epareRunningFormatRefiner.t xt | 与上图相同 | - |
+| ge_proto_xxxx_BeforeOptimiz eOriginalGraphJudgeInsert.tx t | op_judge流程的入口图 | - |
+| ge_proto_xxxx_OptimizeOriginalGraph_FeOpDtypeJudgeAf ter.txt | 精度模式选择后的图 | - |
+| ge_proto_xxxx_PreRunAfterRef ineRunningPrecision.txt | 精度选择之后的图 | - |
+| ge_proto_xxxx_OptimizeOriginalGraph_FeOpFormatJudge After.txt | 格式选择后完整op_judge的图 | - |
+| ge_proto_xxxx_OptimizeOriginalGraph_FeDistHeavyForma tAfter.txt | 重型算子扩散后的图结构 | - |
+| ge_proto_xxxx_OptimizeOriginalGraph_FeInsertTransNode After.txt | 插入转换算子后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterRef ineRunningFormat.txt | 经过各算子信息库优化处理 （OptimizeOriginalGraphJudgeInsert 接口调用）之后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterSu bexpressionMigration.txt | 动态分档场景下公共子表达式提取之后的图结构 | - |
+| ge_proto_xxxx_before_SameT ransdataBreadthFusionPass.tx t | SameTransdataBreadthFusionPass入口图 | - |
+| ge_proto_xxxx_after_SameTra nsdataBreadthFusionPass.txt | SameTransdataBreadthFusionPass出口图 | - |
+| ge_proto_xxxx_OptimizeStag e1_1.txt | 图优化1_1阶段处理之后的图结构 | - |
+| ge_proto_xxxx_OptimizeStag e1_2.txt | 图优化1_2阶段处理之后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterO ptimize1.txt | 所有图优化1阶段处理之后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterO ptimizeAfterStage1.txt | 经过各算子信息库优化处理 （OptimizeAfterStage1接口调用）之后的图结构 | 白名单 |
+| ge_proto_xxxx_PreRunAfterIn ferShape2.txt | 第二次InferShape处理之后的图结构 | - |
+| ge_proto_xxxx_BeforeStagePa rtition.txt | Stage切分前的图 | - |
+| ge_proto_xxxx_AfterStagePart ition.txt | Stage切分后的图 | - |
+| ge_proto_xxxx_AfterEnginePl acer.txt | 引擎选择完成后的图 | - |
+| ge_proto_xxxx_Before_DSP.txt | 动静模型拆分前的图 | - |
+| ge_proto_xxxx_After_DSP.txt | 动静模型拆分后的图 | - |
+| ge_proto_xxxx_AfterDynamic ShapePartition.txt | 动态shape图拆分之后的图结构 | - |
+| ge_proto_xxxx_MergedComputeGraphAfterCompositeEngi nePartition.txt | 经历对立子图拆分与子图优化处理之后的合并图结构 | - |
+| ge_proto_xxxx_partition0_rank0_inputNodeGraph_AtomicE nginePartitioning.txt | 原子引擎规则图拆分后，输入节点子图的图结构 | - |
+| ge_proto_xxxx_partition0_rank1_new_sub_graph1_AtomicE nginePartitioning.txt | 原子引擎规则图拆分后，子图1的图结构 | - |
+| ge_proto_xxxx_partition0_rank2_new_sub_graph110_Atomi cEnginePartitioning.txt | 原子引擎规则图拆分后，子图110的图结构 | - |
+| ge_proto_xxxx_OptimizeSubg raphPreProc.txt | 子图优化预处理出口图 | - |
+| ge_proto_xxxx_DNN_VM_RTS_OptimizeSubGraphBefore.txt | - | - |
+| ge_proto_xxxx_DNN_VM_RTS_OptimizeSubGraphAfter.txt | - | - |
+| ge_proto_xxxx_AIcoreEngine_OptimizeSubGraphBefore.txt | AI Core子图优化入口图 | - |
+| ge_proto_xxxx_OptimizeSubG raphBefore.txt | 子图优化操作前的子图结构，每张子图都有一份，同名不同序号，总个数根据子图个数确定 | - |
+| ge_proto_xxxx_OptimizeSubG raphAfter.txt | 子图优化操作后的子图结构，每张子图都有一份，同名不同序号，总个数根据子图个数确定 | - |
+| ge_proto_xxxx_partition0_rank1_new_sub_graph1_lxfusion_input.txt | ATC场景和AOE baseline场景的sgat输入图 | - |
+| ge_proto_xxxx_partition0_rank1_new_sub_graph1_after_re build.txt | AOE sgat内部流程UB融合图 | - |
+| ge_proto_xxxx_AIcoreEngine_OptimizeSubGraphAfter.txt | AI Core子图优化出口图 | - |
+| ge_proto_xxxx_OptimizeSubg raphPostProc.txt | 子图优化后处理出口图 | - |
+| ge_proto_xxxx_mergedComp uteGraph.txt | 图合并之后的图结构，与上图相同 | - |
+| ge_proto_xxxx_MergedComputeGraphAfterAtomicEngineP artition.txt | 经历对立原子引擎拆分与子图优化处理之后的合并图结构 | - |
+| ge_proto_xxxx_PreRunAfterO ptimizeSubgraph.txt | 子图优化处理之后的图结构 | 白名单 |
+| ge_proto_xxxx_OptimizeWhol eGraphaicpu_tf_optimizer.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_OptimizeWholeGraphaicpu_ascend_optimiz er.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_OptimizeWholeGraphdvpp_graph_optimizer.txt | 整图优化DVPP优化后出口图 | - |
+| ge_proto_xxxx_OptimizeWholeGraphhccl_alltoallvc_fusion_optimizer.txt | HCCL原图优化阶段融合优化后的图 | - |
+| ge_proto_xxxx_OptimizeWhol eGraphAIcoreEngine.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_OptimizeWhol eGraphDSAEngine.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_OptimizeWhol eGraphhccl_graph_optimizer.t xt | HCCL原图优化阶段优化的图 | - |
+| ge_proto_xxxx_OptimizeWholeGraphDNN_VM_RTS_GRAPH_OPTIMIZER_STORE.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_OptimizeWholeGraphDNN_VM_RTS_FFTS_PLUS_GRAPH_OPTIMIZER_STO RE.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_OptimizeWholeGraphDNN_VM_HOST_CPU_OPTIMIZER.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_OptimizeWholeGraphge_local_graph_optimi zer.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_OptimizeWhol eGraphffts_plus.txt | 调用各引擎的原图优化接口后的图信息，OptimizeWholeGraph后为引擎名称 | - |
+| ge_proto_xxxx_PreRunAfterO ptimizeWholeGraph.txt | 经过各算子信息库优化处理 （OptimizeWholeGraph接口调用）之后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterO ptimize2.txt | 所有图优化2阶段处理之后的图结构 | - |
+| ge_proto_xxxx_PreRunAfterO ptimizeGraphBeforeBuild.txt | 模型编译入口图 | 白名单 |
+| ge_proto_xxxx_BeforeHandle MemConflict.txt | 处理内存冲突之前的图 | - |
+| ge_proto_xxxx_AfterHandleM emConfilct.txt | 处理内存冲突之后的图 | - |
+| ge_proto_xxxx_BeforeHandle MemoryLayoutConflict.txt | 解决内存排布冲突入口图 | - |
+| ge_proto_xxxx_PreRunAfterM emConfilctProc.txt | 解决内存读写冲突出口图 | - |
+| ge_proto_xxxx_partition0_rank0_inputNodeGraph_SecondP artitioning.txt | 二拆操作后，输入节点子图的图结构 | - |
+| ge_proto_xxxx_partition0_rank1_new_sub_graph1_SecondP artitioning.txt | 二拆操作后，子图1的图结构 | - |
+| ge_proto_xxxx_partition0_rank2_new_sub_graph110_Secon dPartitioning.txt | 二拆操作后，子图110的图结构 | - |
+| ge_proto_xxxx_BeforeUnfoldS ubgraphs.txt | 动态shape图展开之前的图 | - |
+| ge_proto_xxxx_AfterUnfoldSu bgraphs.txt | 动态shape图展开之后的图 | - |
+| ge_proto_xxxx_RunCustomPa ss_BeforeAssignLogicStream*. txt | 用户自定义流分配Pass处理之前的图，* 代表具体Pass名称 | 白名单 |
+| ge_proto_xxxx_RunCustomPa ss_AfterAssignLogicStream*.t xt | 用户自定义流分配Pass处理之后的图，* 代表具体Pass名称 | 白名单 |
+| ge_proto_xxxx_AfterAssignRe source.txt | 流分配、内存分配、GenTask之后的图 | - |
+| ge_proto_xxxx_Build.txt | 模型编译出口图 | 白名单 |
+| ge_proto_xxxx_PreRunAfterBu ild.txt | 与上图相同 | - |
+| ge_proto_xxxx_BeforeAttrsCo mpress.txt | 离线模型压缩前的图 | - |
+| ge_proto_xxxx_AfterAttrsCom press.txt | 离线模型压缩后的图 | - |
+| ge_proto_xxxx_BeforeAttrsDe compress.txt | 离线模型解压前的图 | - |
+| ge_proto_xxxx_AfterAttrsDec ompress.txt | 离线模型解压后的图 | - |
+| ge_proto_xxxx_ComputeGrap hBeforeLowering.txt | lowering前的计算图 | 白名单 |
+| ge_proto_xxxx_Before_MultiStream_LoweringFirstLastEven tSync.txt | 多流插入Event之前的执行图 | - |
+| ge_proto_xxxx_ExeGraphBefo reOptimize.txt | 执行图优化前的执行图 | 白名单 |
+| ge_proto_xxxx_AfterZeroCopy .txt | 零拷贝优化之后的执行图 | - |
+| ge_proto_xxxx_AfterCEM.txt | CEM优化之后的执行图 | - |
+| ge_proto_xxxx_AfterCopyFlow Launch.txt | 随路拷贝优化后的执行图 | - |
+| ge_proto_xxxx_TrustOutTenso rAfter.txt | TrustOutTensor优化之后的执行图 | - |
+| ge_proto_xxxx_AicpuFuseHostInputsAfter.txt | AicpuFuseHostInputs优化之后的图 | - |
+| ge_proto_xxxx_ExecuteGraph AfterSplit.txt | 动态shape最终的执行图 | 白名单 |
 
 支持的型号
-
-Atlas 200/300/500 推理产品
 
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.2.3 DUMP_GRAPH_PATH
+3.3 DUMP_GRAPH_PATH
 
 功能描述
 
@@ -563,19 +723,19 @@ Atlas 200I/500 A2 推理产品
 
 说明
 
-1. 设置“DUMP_GRAPH_PATH”环境变量的场景下，程序会在指定路径下创建“${pid}_${deviceid}”子文件夹，存储DUMP图文件。其中pid为进程ID，deviceid为设备ID。
+1. 设置“DUMP_GRAPH_PATH”环境变量的场景下，程序会在指定路径下创建“pid_${pid}_deviceid_${deviceid}”子文件夹，存储DUMP图文件。其中${pid}为进程ID，${deviceid}为设备ID。
 
-2. 若不设置“DUMP_GRAPH_PATH”环境变量，DUMP图文件直接存储在当前脚本执行路径，不会创建“${pid}_${deviceid}”子文件夹。
+2. 若不设置“DUMP_GRAPH_PATH”环境变量，DUMP图文件直接存储在当前脚本执行路径，不会创建“pid_${pid}_deviceid_${deviceid}”子文件夹。
 
 DUMP图文件存储路径优先级为：
 
-环境变量“DUMP_GRAPH_PATH” > 环境变量“ASCEND_WORK_PATH” > 默认存储路径（当前脚本执行路径）。
+环境变量“14.1 NPU_COLLECT_PATH” > 环境变量“DUMP_GRAPH_PATH” > 环境变量“ASCEND_WORK_PATH” > 默认存储路径（当前脚本执行路径）。
 
 配置示例
 
 export DUMP_GRAPH_PATH=/home/dumpgraph
 
-则Dump图文件存储在/home/dumpgraph/${pid}_${deviceid}路径下，例如/home/dumpgraph/53343_0。
+则DUMP图文件存储在/home/dumpgraph/pid_${pid}_deviceid_${deviceid}路径下， 例如/home/dumpgraph/pid_53343_deviceid_0。
 
 使用约束
 
@@ -583,31 +743,29 @@ export DUMP_GRAPH_PATH=/home/dumpgraph
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.2.4 OP_NO_REUSE_MEM
+3.4 OP_NO_REUSE_MEM
 
 功能描述
 
 计算图在昇腾平台编译的过程中默认采用内存复用形式，在问题定位场景中，如果开发者怀疑是内存复用错误导致计算结果异常，可通过此环境变量指定为某算子单独分配内存。
 
-该环境变量可配置为网络节点的名称或者算子的类型（可混合配置），支持一个或多个的配置，配置多个节点时，中间通过逗号(“,”)隔开。
+该环境变量可配置为网络节点的名称或者算子的类型（可混合配置），支持一个或多个的配置，配置多个节点时，中间通过英文逗号隔开。
 
 配置示例
 
 -  基于节点名称配置
 
-节点名称需要配置为转换为CANN平台网络后的节点名称，节点名称可以通过设置DUMP_GE_GRAPH环境变量，在导出的ge_onnx_xxx_Build.pbtxt最终图中查看 “name”字段获取。 export OP_NO_REUSE_MEM=gradients/logits/semantic/kernel/Regularizer/l2_regularizer_grad/Mul_1,resnet_v1_50/conv1_1/BatchNorm/AssignMovingAvg2
+节点名称需要配置为转换为CANN平台网络后的节点名称，节点名称可以通过设置DUMP_GE_GRAPH环境变量，然后在导出的ge_onnx_xxx_Build.pbtxt最终图中查看“name”字段获取。 export OP_NO_REUSE_MEM=gradients/logits/semantic/kernel/Regularizer/l2_regularizer_grad/Mul_1,resnet_v1_50/conv1_1/BatchNorm/AssignMovingAvg2
 
 -  基于算子类型配置 export OP_NO_REUSE_MEM=FusedMulAddN,BatchNorm
 
@@ -619,19 +777,17 @@ Atlas 200I/500 A2 推理产品
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.2.5 ASCEND_ENGINE_PATH
+3.5 ASCEND_ENGINE_PATH
 
 功能描述
 
@@ -654,19 +810,17 @@ plugin/opskernel/libge_local_engine.so:${INSTALL_DIR}/lib64/plugin/opskernel/lib
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.2.6 MAX_COMPILE_CORE_NUMBER
+3.6 MAX_COMPILE_CORE_NUMBER
 
 功能描述
 
@@ -674,7 +828,7 @@ Atlas 200I/500 A2 推理产品
 
 该环境变量需要配置为整数，表示图编译时开启多线程，多线程数量与配置的CPU核数相同。
 
-取值范围：1~CPU核数，默认为1，不开启多线程；配置其他异常取值时，按照默认值 1处理。
+取值范围：1~CPU核数，默认为1，不开启多线程；取值<=0时，按照默认值1处理。
 
 建议此环境变量取值不超过当前环境的CPU核数，否则会造成性能劣化。
 
@@ -684,19 +838,17 @@ export MAX_COMPILE_CORE_NUMBER=5
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.2.7 MULTI_THREAD_COMPILE
+3.7 MULTI_THREAD_COMPILE
 
 功能描述
 
@@ -718,19 +870,17 @@ export MULTI_THREAD_COMPILE=1
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.2.8 ENABLE_NETWORK_ANALYSIS_DEBUG
+3.8 ENABLE_NETWORK_ANALYSIS_DEBUG
 
 功能描述
 
@@ -756,9 +906,21 @@ Atlas A2 训练系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-3.3 算子编译
+---
 
-3.3.1 TE_PARALLEL_COMPILER
+## 4 算子编译
+
+4 算子编译
+
+TE_PARALLEL_COMPILER
+
+ASCEND_MAX_OP_CACHE_SIZE
+
+ASCEND_REMAIN_CACHE_SIZE_RATIO
+
+IGNORE_INFER_ERROR
+
+4.1 TE_PARALLEL_COMPILER
 
 功能描述
 
@@ -776,19 +938,17 @@ export TE_PARALLEL_COMPILER=8
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.3.2 ASCEND_MAX_OP_CACHE_SIZE
+4.2 ASCEND_MAX_OP_CACHE_SIZE
 
 功能描述
 
@@ -856,19 +1016,17 @@ remain_cache_size_ratio=80
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.3.3 ASCEND_REMAIN_CACHE_SIZE_RATIO
+4.3 ASCEND_REMAIN_CACHE_SIZE_RATIO
 
 功能描述
 
@@ -928,19 +1086,17 @@ remain_cache_size_ratio=80
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-3.3.4 IGNORE_INFER_ERROR
+4.4 IGNORE_INFER_ERROR
 
 功能描述
 
@@ -966,13 +1122,11 @@ export IGNORE_INFER_ERROR=1
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
@@ -980,29 +1134,19 @@ Atlas 200I/500 A2 推理产品
 
 ---
 
-## 4 执行相关
+## 5 资源配置
 
-4 执行相关
+5 资源配置
 
-场景说明
+ASCEND_DEVICE_ID
 
-资源配置
+ASCEND_RT_VISIBLE_DEVICES
 
-算子执行
+AUTO_USE_UC_MEMORY
 
-图执行
+RESOURCE_CONFIG_PATH
 
-TF Adapter
-
-集合通信
-
-4.1 场景说明
-
-本章节描述程序执行过程中可用的环境变量，例如离线推理、在线推理与训练执行等场景。
-
-4.2 资源配置
-
-4.2.1 ASCEND_DEVICE_ID
+5.1 ASCEND_DEVICE_ID
 
 功能描述
 
@@ -1030,7 +1174,7 @@ export ASCEND_DEVICE_ID=0
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
@@ -1038,9 +1182,7 @@ Atlas 推理系列产品
 
 Atlas 训练系列产品
 
-Atlas 200/300/500 推理产品
-
-4.2.2 ASCEND_RT_VISIBLE_DEVICES
+5.2 ASCEND_RT_VISIBLE_DEVICES
 
 功能描述
 
@@ -1080,13 +1222,13 @@ TensorFlow/PyTorch等框架网络在昇腾平台执行训练或在线推理的�
 
 使用约束
 
-针对TensorFlow框架网络在昇腾平台执行训练或在线推理的场景， ASCEND_RT_VISIBLE_DEVICES环境变量的优先级高于ASCEND_DEVICE_ID。若同时使用两个环境变量，则ASCEND_DEVICE_ID环境变量只能设置为 ASCEND_RT_VISIBLE_DEVICES环境变量中的Device索引值，否则会导致训练或推理应用程序运行异常。
+针对TensorFlow框架网络在昇腾平台执行训练或在线推理的场景， ASCEND_RT_VISIBLE_DEVICES环境变量的优先级高于ASCEND_DEVICE_ID。若同时使用两个环境变量，ASCEND_DEVICE_ID环境变量只能设置为 ASCEND_RT_VISIBLE_DEVICES环境变量中的Device索引值，否则会导致训练或推理应用程序运行异常。
 
 支持的型号
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
@@ -1094,9 +1236,7 @@ Atlas 推理系列产品
 
 Atlas 训练系列产品
 
-Atlas 200/300/500 推理产品
-
-4.2.3 AUTO_USE_UC_MEMORY
+5.3 AUTO_USE_UC_MEMORY
 
 功能描述
 
@@ -1126,13 +1266,39 @@ export AUTO_USE_UC_MEMORY=0
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.3 算子执行
+5.4 RESOURCE_CONFIG_PATH
 
-4.3.1 ACLNN_CACHE_LIMIT
+功能描述
+
+用于设置配置异构资源描述信息文件的存储路径。
+
+异构资源描述信息文件是json文件，包含单节点以及集群的描述信息，配置示例以及字段含义可参见《DataFlow开发指南 (C++)》手册中的“附录 > numa_config.json配置”章节。
+
+配置示例
+
+export RESOURCE_CONFIG_PATH=/home/test/numa_config.json
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+---
+
+## 6 算子执行
+
+6 算子执行
+
+ACLNN_CACHE_LIMIT
+
+6.1 ACLNN_CACHE_LIMIT
 
 功能描述
 
@@ -1168,9 +1334,17 @@ Atlas A2 训练系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.4 图执行
+---
 
-4.4.1 ENABLE_DYNAMIC_SHAPE_MULTI_STREAM
+## 7 图执行
+
+7 图执行
+
+ENABLE_DYNAMIC_SHAPE_MULTI_STREAM
+
+MAX_RUNTIME_CORE_NUMBER
+
+7.1 ENABLE_DYNAMIC_SHAPE_MULTI_STREAM
 
 功能描述
 
@@ -1196,19 +1370,17 @@ config.ge_config.enable_single_stream = True
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-4.4.2 MAX_RUNTIME_CORE_NUMBER
+7.2 MAX_RUNTIME_CORE_NUMBER
 
 功能描述
 
@@ -1249,23 +1421,65 @@ if kernel_bond_os_par == 0:
 
 支持的型号
 
-Atlas 训练系列产品
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas 训练系列产品
 
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
+---
 
-4.5 TF Adapter
+## 8 TF Adapter
 
-4.5.1 JOB_ID
+8 TF Adapter
+
+JOB_ID
+
+ENABLE_FORCE_V2_CONTROL
+
+ENABLE_HF32_EXECUTION
+
+NPU_DEBUG
+
+NPU_DUMP_GRAPH
+
+NPU_ENABLE_PERF
+
+NPU_LOOP_SIZE
+
+STEP_NOW
+
+TOTAL_STEP
+
+LOSS_NOW
+
+TARGET_LOSS
+
+RANK_TABLE_FILE
+
+RANK_ID
+
+RANK_SIZE
+
+CM_CHIEF_IP
+
+CM_CHIEF_PORT
+
+CM_CHIEF_DEVICE
+
+CM_WORKER_SIZE
+
+CM_WORKER_IP
+
+8.1 JOB_ID
 
 功能描述
 
 TensorFlow训练与在线推理场景下，通过此环境变量指定任务ID，用户自定义。
 
-建议配置的字符串中仅包含大小写字母、数字、中划线或下划线，不建议使用以0开始的纯数字作为JOB_ID。
+建议配置的字符串中仅包含大小写字母、数字、中划线或下划线，不建议使用以0开头的纯数字作为JOB_ID。
 
 配置示例
 
@@ -1283,7 +1497,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.2 ENABLE_FORCE_V2_CONTROL
+8.2 ENABLE_FORCE_V2_CONTROL
 
 功能描述
 
@@ -1321,7 +1535,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.3 ENABLE_HF32_EXECUTION
+8.3 ENABLE_HF32_EXECUTION
 
 功能描述
 
@@ -1335,7 +1549,7 @@ Atlas 训练系列产品
 
 HF32是昇腾推出的专门用于算子内部计算的单精度浮点类型，与其他常用数据类型的比较如下图所示。可见，HF32与FP32支持相同的数值范围，但尾数位精度（11位）却接近FP16（10位）。通过降低精度让HF32单精度数据类型代替原有的FP32单精度数据类型，可大大降低数据所占空间大小，实现性能的提升。
 
-图4-1 HF32 与其他数据类型比较
+图8-1 HF32 与其他数据类型比较
 
 配置示例
 
@@ -1357,7 +1571,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas A2 训练系列产品
 
-4.5.4 NPU_DEBUG
+8.4 NPU_DEBUG
 
 功能描述
 
@@ -1385,7 +1599,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.5 NPU_DUMP_GRAPH
+8.5 NPU_DUMP_GRAPH
 
 功能描述
 
@@ -1413,7 +1627,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.6 NPU_ENABLE_PERF
+8.6 NPU_ENABLE_PERF
 
 功能描述
 
@@ -1447,7 +1661,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.7 NPU_LOOP_SIZE
+8.7 NPU_LOOP_SIZE
 
 功能描述
 
@@ -1471,7 +1685,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.8 STEP_NOW
+8.8 STEP_NOW
 
 功能描述
 
@@ -1499,7 +1713,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.9 TOTAL_STEP
+8.9 TOTAL_STEP
 
 功能描述
 
@@ -1527,7 +1741,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.10 LOSS_NOW
+8.10 LOSS_NOW
 
 功能描述
 
@@ -1555,7 +1769,7 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.11 TARGET_LOSS
+8.11 TARGET_LOSS
 
 功能描述
 
@@ -1583,13 +1797,13 @@ Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
-4.5.12 RANK_TABLE_FILE
+8.12 RANK_TABLE_FILE
 
 功能描述
 
-TensorFlow分布式训练或推理场景下，通过此环境变量指定参与集合通信的昇腾AI处理器的ranktable资源配置文件，包含ranktable文件路径和文件名。
+TensorFlow分布式训练或推理场景下，通过此环境变量指定参与集合通信的昇腾AI处理器的rank table资源配置文件，包含rank table文件路径和文件名。
 
-关于ranktable配置文件的说明可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 集群信息配置 > ranktable文件配置资源信息”章节。
+关于rank table配置文件的说明可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 集群信息配置 > rank table文件配置资源信息”章节。
 
 配置示例
 
@@ -1609,7 +1823,7 @@ Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-4.5.13 RANK_ID
+8.13 RANK_ID
 
 功能描述
 
@@ -1621,7 +1835,7 @@ export RANK_ID=0
 
 使用约束
 
-该环境变量的取值需要与ranktable文件中的rank_id字段保持一致，关于ranktable配置文件的说明可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 集群信息配置 > ranktable文件配置资源信息”章节。
+该环境变量的取值需要与rank table文件中的rank_id字段保持一致，关于rank table配置文件的说明可参见《HCCL集合通信库用户指南》中的“通信功能开发 > 集群信息配置 > rank table文件配置资源信息”章节。
 
 支持的型号
 
@@ -1633,7 +1847,7 @@ Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-4.5.14 RANK_SIZE
+8.14 RANK_SIZE
 
 功能描述
 
@@ -1657,11 +1871,11 @@ Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-4.5.15 CM_CHIEF_IP
+8.15 CM_CHIEF_IP
 
 功能描述
 
-TensorFlow分布式训练或推理场景下，用户可以选择不使用ranktable文件，通过组合使用环境变量4.5.15 CM_CHIEF_IP、4.5.16 CM_CHIEF_PORT、4.5.17 CM_CHIEF_DEVICE、4.5.18 CM_WORKER_SIZE、4.5.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
+TensorFlow分布式训练或推理场景下，用户可以选择不使用rank table文件，通过组合使用环境变量8.15 CM_CHIEF_IP、8.16 CM_CHIEF_PORT、8.17 CM_CHIEF_DEVICE、8.18 CM_WORKER_SIZE、8.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
 
 本环境变量“CM_CHIEF_IP”用于配置Master节点的监听Host IP。
 
@@ -1673,7 +1887,7 @@ export CM_CHIEF_IP=192.168.1.1
 
 使用约束
 
-此环境变量不能与4.5.12 RANK_TABLE_FILE、4.5.13 RANK_ID、4.5.14 RANK_SIZE 混合使用。
+此环境变量不能与8.12 RANK_TABLE_FILE、8.13 RANK_ID、8.14 RANK_SIZE混合使用。
 
 支持的型号
 
@@ -1681,11 +1895,11 @@ Atlas 训练系列产品
 
 Atlas A2 训练系列产品
 
-4.5.16 CM_CHIEF_PORT
+8.16 CM_CHIEF_PORT
 
 功能描述
 
-TensorFlow分布式训练或推理场景下，用户可以选择不使用ranktable文件，通过组合使用环境变量4.5.15 CM_CHIEF_IP、4.5.16 CM_CHIEF_PORT、4.5.17 CM_CHIEF_DEVICE、4.5.18 CM_WORKER_SIZE、4.5.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
+TensorFlow分布式训练或推理场景下，用户可以选择不使用rank table文件，通过组合使用环境变量8.15 CM_CHIEF_IP、8.16 CM_CHIEF_PORT、8.17 CM_CHIEF_DEVICE、8.18 CM_WORKER_SIZE、8.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
 
 本环境变量“CM_CHIEF_PORT”用于配置Master节点的监听端口。
 
@@ -1697,7 +1911,7 @@ export CM_CHIEF_PORT=6000
 
 使用约束
 
-此环境变量不能与4.5.12 RANK_TABLE_FILE、4.5.13 RANK_ID、4.5.14 RANK_SIZE 混合使用。
+此环境变量不能与8.12 RANK_TABLE_FILE、8.13 RANK_ID、8.14 RANK_SIZE混合使用。
 
 支持的型号
 
@@ -1705,11 +1919,13 @@ Atlas 训练系列产品
 
 Atlas A2 训练系列产品
 
-4.5.17 CM_CHIEF_DEVICE
+8.17 CM_CHIEF_DEVICE
 
 功能描述
 
-TensorFlow分布式训练或推理场景下，用户可以选择不使用ranktable文件，通过组合使用环境变量4.5.15 CM_CHIEF_IP、4.5.16 CM_CHIEF_PORT、4.5.17 CM_CHIEF_DEVICE、4.5.18 CM_WORKER_SIZE、4.5.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
+TensorFlow分布式训练或推理场景下，用户可以选择不使用rank table文件，通过组合使用环境变量8.15 CM_CHIEF_IP、8.16 CM_CHIEF_PORT、8.17
+
+CM_CHIEF_DEVICE、8.18 CM_WORKER_SIZE、8.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
 
 本环境变量“CM_CHIEF_DEVICE”用于指定Master节点中统计Server端集群信息的 Device逻辑ID。
 
@@ -1721,7 +1937,7 @@ export CM_CHIEF_DEVICE=0
 
 使用约束
 
-此环境变量不能与4.5.12 RANK_TABLE_FILE、4.5.13 RANK_ID、4.5.14 RANK_SIZE 混合使用。
+此环境变量不能与8.12 RANK_TABLE_FILE、8.13 RANK_ID、8.14 RANK_SIZE混合使用。
 
 支持的型号
 
@@ -1729,11 +1945,11 @@ Atlas 训练系列产品
 
 Atlas A2 训练系列产品
 
-4.5.18 CM_WORKER_SIZE
+8.18 CM_WORKER_SIZE
 
 功能描述
 
-TensorFlow分布式训练或推理场景下，用户可以选择不使用ranktable文件，通过组合使用环境变量4.5.15 CM_CHIEF_IP、4.5.16 CM_CHIEF_PORT、4.5.17 CM_CHIEF_DEVICE、4.5.18 CM_WORKER_SIZE、4.5.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
+TensorFlow分布式训练或推理场景下，用户可以选择不使用rank table文件，通过组合使用环境变量8.15 CM_CHIEF_IP、8.16 CM_CHIEF_PORT、8.17 CM_CHIEF_DEVICE、8.18 CM_WORKER_SIZE、8.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
 
 本环境变量“CM_WORKER_SIZE”用于配置本次业务通信域内Device的总数量。
 
@@ -1745,7 +1961,7 @@ export CM_WORKER_SIZE=8
 
 使用约束
 
-此环境变量不能与4.5.12 RANK_TABLE_FILE、4.5.13 RANK_ID、4.5.14 RANK_SIZE 混合使用。
+此环境变量不能与8.12 RANK_TABLE_FILE、8.13 RANK_ID、8.14 RANK_SIZE混合使用。
 
 支持的型号
 
@@ -1753,11 +1969,11 @@ Atlas 训练系列产品
 
 Atlas A2 训练系列产品
 
-4.5.19 CM_WORKER_IP
+8.19 CM_WORKER_IP
 
 功能描述
 
-TensorFlow分布式训练或推理场景下，用户可以选择不使用ranktable文件，通过组合使用环境变量4.5.15 CM_CHIEF_IP、4.5.16 CM_CHIEF_PORT、4.5.17 CM_CHIEF_DEVICE、4.5.18 CM_WORKER_SIZE、4.5.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
+TensorFlow分布式训练或推理场景下，用户可以选择不使用rank table文件，通过组合使用环境变量8.15 CM_CHIEF_IP、8.16 CM_CHIEF_PORT、8.17 CM_CHIEF_DEVICE、8.18 CM_WORKER_SIZE、8.19 CM_WORKER_IP的方式自动生成资源信息，完成集合通信组件初始化。
 
 本环境变量“CM_WORKER_IP”，用于配置当前Device和Master节点进行信息交换时所用的网卡IP。
 
@@ -1769,7 +1985,7 @@ export CM_WORKER_IP=192.168.0.1
 
 使用约束
 
-此环境变量不能与4.5.12 RANK_TABLE_FILE、4.5.13 RANK_ID、4.5.14 RANK_SIZE 混合使用。
+此环境变量不能与8.12 RANK_TABLE_FILE、8.13 RANK_ID、8.14 RANK_SIZE混合使用。
 
 支持的型号
 
@@ -1777,9 +1993,700 @@ Atlas 训练系列产品
 
 Atlas A2 训练系列产品
 
-4.6 集合通信
+---
 
-4.6.1 HCCL_IF_IP
+## 9 集合通信
+
+9 集合通信
+
+功能相关
+
+性能相关
+
+网络相关
+
+调试相关
+
+可靠性相关
+
+安全相关
+
+9.1 功能相关
+
+9.1.1 HCCL_CONNECT_TIMEOUT
+
+功能描述
+
+分布式训练或推理场景下，用于限制不同设备之间socket建链过程的超时等待时间。 不同设备进程在集合通信初始化之前由于其他因素会导致执行不同步。该环境变量控制设备间的建链超时等待时间，在该配置时间内各设备进程等待其他设备建链同步。
+
+该环境变量需要配置为整数，取值范围[120,7200]，默认值为120，单位s。
+
+需要注意的是：实际的建链超时等待时间是该环境变量的值加上20秒。例如，如果该环境变量设置为150秒，则实际的超时等待时间为170秒。额外的20秒用于通知各个节点通信域初始化失败的原因。
+
+须知
+
+此环境变量的值会影响链路故障场景的异常上报时间。
+
+配置示例
+
+export HCCL_CONNECT_TIMEOUT=200
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
+
+Atlas 训练系列产品
+
+Atlas 300I Duo 推理卡
+
+9.1.2 HCCL_EXEC_TIMEOUT
+
+功能描述
+
+不同设备进程在分布式训练或推理过程中存在卡间执行任务不一致的场景（如仅特定进程会保存checkpoint数据），通过该环境变量可控制设备间执行时同步等待的时间，在该配置时间内各设备进程等待其他设备执行通信同步。
+
+-  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，单位为s，取值范围为：[0, 2147483647]，默认值为1836，当配置为0时代表永不超时。
+
+若算法的编排展开位置设置为了“AIV”（详情请参见9.1.8 HCCL_OP_EXPANSION_MODE），此环境变量的取值范围为[0, 1091]，默认值为1091。
+
+-  针对Atlas A2 训练系列产品，单位为s，取值范围为：[0, 2147483647]，默认值为1836，当配置为0时代表永不超时。
+
+若算法的编排展开位置设置为了“AIV”（详情请参见9.1.8 HCCL_OP_EXPANSION_MODE），此环境变量的取值范围为[0, 1091]，默认值为1091。
+
+-  针对Atlas 训练系列产品，单位为s，取值范围为：(0, 17340]，默认值为1836。
+
+需要注意：针对Atlas 训练系列产品，系统实际设置的超时时间 = 环境变量的取值先整除“68”，然后再乘以“68”，单位s。如果环境变量的取值小于68，则默认按照68s进行处理。
+
+例如，假设HCCL_EXEC_TIMEOUT=600，则系统实际设置的超时时间为：600整除68乘以68 = 8*68 = 544s。
+
+-  针对Atlas 300I Duo 推理卡，单位为s，取值范围为：(0, 17340]，默认值为 1836。
+
+需要注意：针对Atlas 300I Duo 推理卡，系统实际设置的超时时间 = 环境变量的取值先整除“68”，然后再乘以“68”，单位s。如果环境变量的取值小于68， 则默认按照68s进行处理。
+
+例如，假设HCCL_EXEC_TIMEOUT=600，则系统实际设置的超时时间为：600整除68乘以68 = 8*68 = 544s。
+
+说明
+
+一般情况下，用户保持默认值即可。当默认值无法满足设备间执行通信同步的需求时，可通过此环境变量适当增大设备间的同步等待时间。
+
+配置示例
+
+export HCCL_EXEC_TIMEOUT=1800
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
+
+Atlas 训练系列产品
+
+Atlas 300I Duo 推理卡
+
+9.1.3 HCCL_ALGO
+
+功能描述
+
+此环境变量用于配置集合通信Server间通信算法以及超节点间通信算法，支持全局配置算法类型与按算子配置算法类型两种配置方式。
+
+须知
+
+HCCL提供自适应算法选择功能，默认会根据产品形态、数据量和Server个数选择合适的算法，一般情况下用户无需手工指定。若通过此环境变量指定了Server间通信算法，则自适应算法选择功能不再生效。
+
+-  全局配置算法类型，配置方式如下：
+
+export HCCL_ALGO="level0:NA;level1:<algo>;level2:<algo>"
+
+– level0代表Server内通信算法，当前仅支持配置为NA。
+
+– level1代表Server间通信算法，支持如下取值：
+-  ring：基于环结构的通信算法，通信步数多（线性复杂度），时延相对较高，但通信关系简单，受网络拥塞影响较小。适合通信域内Server个数较少、通信数据量较小、网络存在明显拥塞、且pipeline算法不适用的场景。
+-  H-D_R：递归二分和倍增算法（Recursive Halving-Doubling：RHD）， 通信步数少（对数复杂度），时延相对较低，但在非2次幂节点规模下会引入额外的通信量。适合通信域内Server个数是2的整数次幂且pipeline 算法不适用的场景，或Server个数不是2的整数次幂但通信数据量较小的场景。
+-  NHR：非均衡的层次环算法（Nonuniform Hierarchical Ring），通信步数少（对数复杂度），时延相对较低。适合通信域内Server个数较多且 pipeline算法不适用的场景。
+-  NHR_V1：对应历史版本的NHR算法，通信步数少（根复杂度），时延相对较低，适合通信域内Server数为非2的整数次幂且pipeline算法不适
+
+用的场景。NHR_V1算法理论性能低于新版NHR算法，该配置项未来会逐步下线，建议开发者使用NHR算法。
+-  NB：非均匀的数据块通信算法（Nonuniform Bruck），通信步数少 （对数复杂度），时延相对较低。适合通信域内Server个数较多且 pipeline算法不适用的场景。
+-  AHC：层次化集合通信算法（Asymmetric Hierarchical Concatenate），适用于通信域内NPU分布存在多个层次、多个层次间 NPU对称或者非对称分布（即卡数非对称）的场景，当通信域内层次间存在带宽收敛时相对收益会更好。
+
+注意：当level1（Server间通信算法）配置为“AHC”时，level2（超节点间通信算法）将自动采用“AHC”算法，无需另行配置，即使 level2设置了其他算法，这些设置也不会生效。
+-  pipeline：流水线并行算法，可并发使用Server内与Server间的链路，适合通信数据量较大且通信域内每机包含多卡的场景。
+-  pairwise：逐对通信算法，仅用于AlltoAll、AlltoAllV与AlltoAllVC算子， 通信步数较多（线性复杂度），时延相对较高，且需要额外申请内存， 内存大小与数据量成正比，但可以避免网络中出现一打多现象，适合通信数据量较大、需要规避网络一打多的场景。
+
+Server间每种通信算法支持的通信算子、数据类型、网络运行模式、产品型号等说明可参见Server间通信算法支持度。
+
+不设置level1时：
+-  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，内部会根据产品形态、节点数以及数据量自动选择算法。
+-  针对Atlas A2 训练系列产品，内部会根据产品形态、节点数以及数据量自动选择算法。
+-  针对Atlas 训练系列产品，当通信域内Server的个数为非2的整数次幂时，默认使用ring算法；其他场景默认使用H-D_R算法。
+
+– level2代表超节点间通信算法，支持如下取值：
+-  ring：基于环结构的通信算法，通信步数多（线性复杂度），时延相对较高，但通信关系简单，受网络拥塞影响较小。适合通信域内超节点个数较少且不是2的整数次幂的场景。
+-  H-D_R：递归二分和倍增算法（Recursive Halving-Doubling：RHD）， 通信步数少（对数复杂度），时延相对较低，但在非2次幂节点规模下会引入额外的通信量。适合通信域内超节点个数是2的整数次幂的场景，或超节点个数不是2的整数次幂但通信数据量较小的场景。
+-  NHR：非均衡的层次环算法（Nonuniform Hierarchical Ring），通信步数少（对数复杂度），时延相对较低。适合通信域内超节点个数较多的场景。
+-  NB：非均匀的数据块通信算法（Nonuniform Bruck），通信步数少 （对数复杂度），时延相对较低。适合通信域内超节点个数较多的场景。
+
+超节点间每种通信算法支持的通信算子、数据类型、网络运行模式等说明可参见超节点间通信算法支持度。
+
+不设置level2时，当通信域内超节点个数小于8且不是2的整数次幂时，采用 ring算法；其他场景采用H-D_R算法。
+
+level2配置当前仅适用于如下场景：
+-  仅支持Atlas A3 训练系列产品/Atlas A3 推理系列产品。
+-  仅支持通信算法的编排展开位置为AI_CPU的场景，通信算法的编排展开位置可通过环境变量9.1.8 HCCL_OP_EXPANSION_MODE配置。
+
+-  按算子类型配置通信算法，配置方式如下：
+
+export HCCL_ALGO="<op0>=level0:NA;level1:<algo0>;level2:<algo1>/<op1>=level0:NA;level1:<algo3>;level2:<algo4>"
+
+其中：
+
+– <op>为通信算子的类型，支持如下配置：
+-  allgather：对应通信算子AllGather和AllGatherV。
+-  reducescatter：对应通信算子ReduceScatter和ReduceScatterV。
+-  allreduce：对应通信算子AllReduce。
+-  broadcast：对应通信算子Broadcast。
+-  reduce：对应通信算子Reduce。
+-  scatter：对应通信算子Scatter。
+-  alltoall：对应通信算子AlltoAll、AlltoAllV和AlltoAllVC。
+
+– <algo>为指定的通信算子采用的通信算法，支持的配置同全局配置方法中的 level1取值与level2取值，请确保指定的通信算法为通信算子支持的算法类型，每种算法支持的通信算子可参见表9-1与超节点间通信算法支持度，未指定通信算法的通信算子会根据产品形态、节点数以及数据量自动选择通信算法。
+
+– 多个算子之间的配置使用“/”分隔。
+
+配置示例
+
+-  全局配置算法类型 export HCCL_ALGO="level0:NA;level1:H-D_R"
+
+```
+●
+按算子配置算法类型
+# AllReduce算子使用Ring算法，AllGather算子使用RHD算法，其他算子根据产品形态、节点数以及数据量
+自动选择通信算法。
+export HCCL_ALGO="allreduce=level0:NA;level1:ring/allgather=level0:NA;level1:H-D_R"
+```
+
+使用约束
+
+-  当前版本Server内通信算法仅支持配置为“NA”。
+
+-  针对Atlas A2 训练系列产品，在严格确定性计算的保序场景下，不建议配置 HCCL_ALGO环境变量。
+
+Server 间通信算法支持度
+
+表9-1 Server 间通信算法支持度列表
+
+| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ring | ReduceSca tter、 AllGather 、 AllReduce 、Reduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R |
+|  | ReduceScatterV | int8、 int16、 int32、 float16、 fol at32、 bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R |
+|  | Scatter、 AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R |
+| H-D_R | ReduceSca tter、 AllGather 、 AllReduce 、 Broadcast 、Reduce | int8、 int16、 int32、 int64、 fol at16、 fol at32、 bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为ring 算法 |
+
+| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
+| --- | --- | --- | --- | --- | --- | --- |
+| NH R | ReduceSca tter、 AllGather 、 AllReduce 、 Broadcast | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+|  | ReduceScatterV | int8、 int16、 int32、 fol at16、 float32、 bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+|  | Scatter、 AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+| NH R_V1 | ReduceSca tter、 AllGather 、 AllReduce 、 Broadcast | int8、 int16、 int32、 int64、 fol at16、 fol at32、 bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 |
+| NB | ReduceSca tter、 AllGather 、 AllReduce 、 Broadcast Scatter | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式; • 图模式 • 单算子模式 | 是 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 自动选择为H-D_R或者 ring算法 |
+| AH C | ReduceSca tter、 AllGather 、 AllReduce | int8、 int16、 int32、 int64、 fol at16、 float32、 bfp16 | • 单算子模式; • 图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
+| pip elin e | AllReduce AllGather ReduceScatter AlltoAll AlltoAllV AlltoAllVC | int8、 int16、 int32、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 fol at32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式; • 图模式：针对浮点计算的溢出模式，不支持饱和模式，仅支持 INF/Na N模式。 • 单算子模式; • 图模式 • 单算子模式; • 图模式 • 单算子模式; • 图模式的动态 shape 场景 • 单算子模式; • 图模式的动态 shape 场景 图模式的动态shape 场景 | 否 - 否 - - - | Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 自动选择为H-D_R或者 ring算法 自动选择为H-D_R或者 ring算法 自动选择为 pairwise 算法 自动选择为 pairwise 算法 自动选择为 pairwise 算法 |
+| pair wis e | AlltoAll、 AlltoAllV、 AlltoAllVC | int8、 int16、 int32、 int64、 fol at16、 fol at32、 bfp16 | • 单算子模式; • 图模式 | - | Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 |
+
+超节点间通信算法支持度
+
+表9-2 超节点间通信算法支持度列表
+
+| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ring | ReduceScatt er、 AllGather、 AllReduce、 Reduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式; • 图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R |
+|  | ReduceScatterV | int8、 int16、 int32、 float16、 float32、 bfp16 | • 单算子模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R |
+|  | Scatter、 AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R |
+| H-D_R | ReduceScatt er、 AllGather、 AllReduce、 Broadcast、 Reduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式; • 图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 ring算法 |
+| NH R | ReduceScatt er、 AllGather、 AllReduce、 Broadcast ReduceScatterV Scatter、 AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式; • 图模式 • 单算子模式 • 单算子模式 | 是 是 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 |
+| NB | ReduceScatt er、 AllGather、 AllReduce、 Broadcast Scatter | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | • 单算子模式; • 图模式 • 单算子模式 | 是 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 |
+
+支持的型号
+
+Atlas 训练系列产品
+
+Atlas A2 训练系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+9.1.4 HCCL_BUFFSIZE
+
+功能描述
+
+此环境变量用于控制两个NPU之间共享数据的缓存区大小。单位为MB，需要配置为整数，取值大于等于1，默认值为200，单位MB。
+
+集合通信网络中，每一个HCCL通信域都会占用HCCL_BUFFSIZE大小的缓存区。若集群网络中存在较多的HCCL通信域，此缓存区占用量就会增多，可能存在影响模型数据正
+
+常存放的风险，此种场景下，可通过此环境变量减少通信域占用的缓存区大小；若业务的模型数据量较小，但通信数据量较大，则可通过此环境变量增大HCCL通信域占用的缓存区大小，提升数据通信效率。
+
+大语言模型中的建议配置值如下：
+
+(MicrobatchSize * SequenceLength * hiddenSize * sizeof (DataType) )/(1024*1024)，向上取整。
+
+此环境变量一般用于以下场景：
+
+-  动态shape网络场景。
+
+-  开发人员调用集合通信库HCCL的C语言接口进行框架对接的场景，HCCL库的C语言接口可参见《HCCL集合通信库用户指南》。
+
+需要注意：
+
+-  该环境变量申请的内存为HCCL独占，不可与其他业务内存复用。
+
+-  每个通信域占用“2*HCCL_BUFFSIZE”大小的内存，分别用于收发内存。
+
+-  该资源按通信域粒度管理，每个通信域独占一组“2*HCCL_BUFFSIZE”大小的内存，保证多通信域并发算子互不影响。
+
+-  针对集合通信算子，当数据量超过HCCL_BUFFSIZE的取值时，可能会出现性能下降的情况，建议HCCL_BUFFSIZE的取值大于数据量。
+
+配置示例
+
+export HCCL_BUFFSIZE=200
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
+
+Atlas 训练系列产品
+
+Atlas 300I Duo 推理卡
+
+9.1.5 HCCL_INTRA_PCIE_ENABLE
+
+功能描述
+
+用于配置Server内是否使用PCIe链路进行通信。
+
+该环境变量默认值为1，可以单独配置，也可以与环境变量 HCCL_INTRA_ROCE_ENABLE同时使用，配置说明如下：
+
+-  HCCL_INTRA_PCIE_ENABLE为1，HCCL_INTRA_ROCE_ENABLE不配置，Server内采用PCIe链路进行通信。
+
+-  HCCL_INTRA_PCIE_ENABLE不配置，HCCL_INTRA_ROCE_ENABLE为1，Server内采用RoCE链路进行通信。
+
+-  HCCL_INTRA_PCIE_ENABLE为1，HCCL_INTRA_ROCE_ENABLE为0，Server内采用PCIe链路进行通信。
+
+-  HCCL_INTRA_PCIE_ENABLE为0，HCCL_INTRA_ROCE_ENABLE为1，Server内采用RoCE链路进行通信。
+
+-  HCCL_INTRA_PCIE_ENABLE为0，HCCL_INTRA_ROCE_ENABLE为0，Server内采用PCIe链路进行通信。
+
+说明
+
+-  若HCCL_INTRA_PCIE_ENABLE和HCCL_INTRA_ROCE_ENABLE均未配置，默认Server 内采用PCIe链路通信。
+
+-  不支持HCCL_INTRA_PCIE_ENABLE和HCCL_INTRA_ROCE_ENABLE同时配置为1。
+
+配置示例
+
+export HCCL_INTRA_PCIE_ENABLE=1
+
+使用约束
+
+Atlas 200T A2 Box16 异构子框存在左右两个模组，分别为0~7卡和8~15卡，针对此产品：
+
+单机场景下，当Server内采用PCIe链路通信时，若需要同时使用两个模组的卡，两个模组需使用相同的卡数且在同一平面，即0卡和8卡、1卡和9卡（以此类推）需要同时使用；当Server内采用RoCE链路通信时，无此限制。
+
+支持的型号
+
+Atlas 训练系列产品：仅支持此处理器型号下的Atlas 300T Pro 训练卡。
+
+Atlas A2 训练系列产品：仅支持此处理器型号下的Atlas 200T A2 Box16 异构子框。
+
+9.1.6 HCCL_INTRA_ROCE_ENABLE
+
+功能描述
+
+用于配置Server内或超节点内是否使用RoCE链路进行通信。
+
+-  针对Atlas 训练系列产品与Atlas A2 训练系列产品，该环境变量用于配置Sever内是否使用RoCE链路进行通信，默认值0，可以单独配置，也可以与环境变量 HCCL_INTRA_PCIE_ENABLE同时使用，配置说明如下：
+
+– HCCL_INTRA_PCIE_ENABLE为1，HCCL_INTRA_ROCE_ENABLE不配置， Server内采用PCIe链路进行通信。
+
+– HCCL_INTRA_PCIE_ENABLE不配置，HCCL_INTRA_ROCE_ENABLE为1， Server内采用RoCE链路进行通信。
+
+– HCCL_INTRA_PCIE_ENABLE为1，HCCL_INTRA_ROCE_ENABLE为0，Server 内采用PCIe链路进行通信。
+
+– HCCL_INTRA_PCIE_ENABLE为0，HCCL_INTRA_ROCE_ENABLE为1，Server 内采用RoCE链路进行通信。
+
+– HCCL_INTRA_PCIE_ENABLE为0，HCCL_INTRA_ROCE_ENABLE为0，Server 内采用PCIe链路进行通信。
+
+说明
+
+-  若HCCL_INTRA_PCIE_ENABLE和HCCL_INTRA_ROCE_ENABLE均未配置，默认 Server内采用PCIe链路通信。
+
+-  不支持HCCL_INTRA_PCIE_ENABLE和HCCL_INTRA_ROCE_ENABLE同时配置为 1。
+
+-  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，该环境变量仅在使用LLM-DataDist作为集群管理组件的场景下生效，用于配置超节点内是否使用RoCE链路进行通信，默认值0，配置说明如下：
+
+– 0：超节点内采用默认的HCCS链路或PCIe链路进行通信（包括LLM-DataDist 通信与HCCL通信）。
+
+– 1：针对Atlas 800T A3 超节点、Atlas 800I A3 超节点与Atlas 900 A3 SuperPoD 超节点，超节点内LLM-DataDist通信采用RoCE链路，HCCL通信不受影响；针对A200T A3 Box8 超节点，LLM-DataDist与HCCL通信都采用 RoCE链路。
+
+配置示例
+
+export HCCL_INTRA_ROCE_ENABLE=1
+
+使用约束
+
+Atlas 200T A2 Box16 异构子框存在左右两个模组，分别为0~7卡和8~15卡，针对此产品：
+
+单机场景下，当Server内采用PCIe链路通信时，若需要同时使用两个模组的卡，两个模组需使用相同的卡数且在同一平面，即0卡和8卡、1卡和9卡（以此类推）需要同时使用；当Server内采用RoCE链路通信时，无此限制。
+
+支持的型号
+
+Atlas 训练系列产品：仅支持此处理器型号下的Atlas 300T Pro 训练卡。
+
+Atlas A2 训练系列产品：仅支持此处理器型号下的Atlas 200T A2 Box16 异构子框。
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品：仅在使用LLM-DataDist作为集群管理组件的场景下生效。
+
+9.1.7 HCCL_INTER_HCCS_DISABLE
+
+功能描述
+
+此环境变量用于配置超节点模式组网中超节点内的通信链路类型，支持如下取值：
+
+-  TRUE：代表超节点内的AI节点间使用RoCE进行RDMA通信。
+
+-  FALSE：代表超节点内的AI节点间使用HCCS通信链路进行SDMA通信。
+
+默认值为“FALSE”。
+
+配置示例
+
+export HCCL_INTER_HCCS_DISABLE=FALSE
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+9.1.8 HCCL_OP_EXPANSION_MODE
+
+功能描述
+
+该环境变量用于配置通信算法的编排展开位置，支持如下取值：
+
+-  AI_CPU：代表通信算法的编排展开位置在Device侧的AI CPU，Device侧根据硬件型号自动选择相应的调度器。
+
+-  AIV：代表通信算法的编排展开位置在Device侧的Vector Core，执行也在Vector Core。
+
+-  HOST：代表通信算法的编排展开位置为Host侧CPU，Device侧根据硬件型号自动选择相应的调度器。
+
+-  HOST_TS：代表通信算法的编排展开位置为Host侧CPU，Host向Device的Task Scheduler下发任务，Device的Task Scheduler进行任务调度执行。
+
+下表所示为不同产品支持的配置以及相关场景说明，此表中未列出的产品不支持此环境变量设置，若设置了不支持的环境变量，会使用默认值。
+
+表9-3 HCCL_OP_EXPANSION_MODE 环境变量支持范围表
+
+| 产品型号 | 支持的配置 | 约束说明 | 默认值 |
+| --- | --- | --- | --- |
+| Atlas 300I Duo 推理卡 | AI_CPU | • 仅支持单机单通信域场景。; • 仅支持AllReduce算子，AllReduce算子支持的数据类型可参见《HCCL集合通信库用户指南》中的“接口参考”。; • 配置为“AI_CPU”后，通信算子不再支持profiling 性能数据采集与分析功能。; • 对于静态shape图，不支持此配置项，即不支持指定通信算法编排展开位置为AI CPU。 | HOS T |
+|  | HOS T | 无 |  |
+
+- **Atlas A2 训练系列产品**
+  - **支持的配置**: AIV HOS T HOS T_TS
+  - **约束说明**: • 该配置项仅支持这些产品的推理特性。; • 该配置项不支持多通信域并行的场景（因为不支持多个通信域同时配置为“AIV”模式），否则可能会导致不可预期行为。您可以在初始化具有特定配置的通信域时，通过“HcclCommConfgi ”将某个通信域的算法编排展开位置设置为“AIV”，关于 HcclCommConfig的描述可参见《HCCL集合通信库用户指南》。; • 该配置项仅支持Broadcast、AllReduce、AlltoAll、 AlltoAllV、AlltoAllVC、AllGather、 ReduceScatter、AllGatherV、ReduceScatterV算子。 – 针对Broadcast算子，数据类型支持int8、uint8、 int16、uint16、int32、uint32、float16、 float32、bfp16，仅支持单机场景8卡以内的单算子模式。 – 针对AllReduce算子，数据类型支持int8、int16、 int32、float16、float32、bfp16，reduce的操作类型仅支持sum、max、min。 – 针对AlltoAll、AlltoAllV、AlltoAllVC算子，数据类型支持int8、uint8、int16、uint16、int32、 uint32、float16、float32、bfp16。针对 AlltoAllV、AlltoAllVC算子，仅支持单机场景；针对AlltoAll算子的图模式运行方式，仅支持单机场景。 – 针对AllGather算子，数据类型支持int8、uint8、 int16、uint16、int32、uint32、float16、 float32、bfp16。针对该算子的图模式运行方式，仅支持单机场景。 –
+  针对ReduceScatter算子，数据类型支持int8、 int16、int32、float16、float32、bfp16， reduce的操作类型仅支持sum、max、min。针对该算子的图模式运行方式，仅支持单机场景。 – 针对AllGatherV算子，数据类型支持int8、 uint8、int16、uint16、int32、uint32、 float16、float32、bfp16，仅支持单算子模式。 – 针对ReduceScatterV算子，数据类型支持int8、 int16、int32、float16、float32、bfp16， reduce的操作类型仅支持sum、max、min。; • 该配置项下，集合通信支持控核能力，建议业务根据实际使用场景中计算算子与通信算子的并发情况进行Vector Core核数的配置。 – 针对AllReduce、ReduceScatter、 ReduceScatterV算子，建议最少分配24个Vector Core。 – 针对Broadcast、AlltoAll、AlltoAllV、 AlltoAllVC、AllGather、AllGatherV算子，建议最少分配16个Vector Core。 若业务编译分配的Vector Core核数无法满足算法编排的要求，HCCL会报错并提示所需要的最低Vector Core核数。 注意：; • 若HCCL_DETERMINISTIC环境变量配置为“true” 时，仅在单机单算子场景下，且数据量≤8MB时，支持AllReduce和ReduceScatter算子同时开启确定性计算和AIV，其他场景和其他算子此配置项不再生效， 以HCCL_DETERMINISTIC配置为准。; •
+  若HCCL_DETERMINISTIC配置为“strict”，此配置项不再生效，以HCCL_DETERMINISTIC配置为准。; • 对于Atlas 200T A2 Box16异构子框，不支持跨框通信场景。 无 无
+  - **默认值**: HOS T
+- **Atlas A3 训练系列产品/Atlas A3 推理系列产品**
+  - **支持的配置**: AI_CPU
+  - **约束说明**: 在超节点内与超节点间支持全量通信算子。 针对Reduce、ReduceScatter、ReduceScatterV、 AllReduce算子，数据类型仅支持int8、int16、int32、 float16、float32、bfp16，且reduce的操作类型仅支持 sum、max、min。 其他通信算子支持的数据类型可参见《HCCL集合通信库用户指南》中的“接口参考”。 注意： 采用AI CPU模式时，单卡上的并发通信域数量不能超过 6个，否则可能会因AI CPU核被占满而导致通信阻塞。
+  - **默认值**: AI_CPU
+
+- **产品型号**
+  - **支持的配置**: AIV
+  - **约束说明**: • 该配置项仅支持Atlas A3 训练系列产品/Atlas A3 推理系列产品的推理特性。; • 该配置项不支持多通信域并行的场景（因为不支持多个通信域同时配置为“AIV”模式），否则可能会导致不可预期行为。您可以在初始化具有特定配置的通信域时，通过“HcclCommConfig”将某个通信域的算法编排展开位置设置为“AIV”，关于 HcclCommConfig的描述可参见《HCCL集合通信库用户指南》。; • 该配置项仅支持Broadcast、AllReduce、 ReduceScatter、AllGather、AlltoAll、AlltoAllV、 AlltoAllVC算子。 – 针对Broadcast算子，数据类型支持int8、uint8、 int16、uint16、int32、uint32、float16、 float32、bfp16，仅支持单机场景8卡以内的单算子模式。 – 针对AllReduce算子，数据类型支持int8、int16、 int32、float16、float32、bfp16，reduce的操作类型仅支持sum、max、min，仅支持超节点内的单机/多机通信，不支持跨超节点间通信。 – 针对ReduceScatter算子，数据类型支持int8、 int16、int32、float16、float32、bfp16， reduce的操作类型仅支持sum、max、min，仅支持超节点内的单机/多机通信，不支持跨超节点间通信。 – 针对AllGather、AlltoAll、AlltoAllV、AlltoAllVC 算子，数据类型支持int8、uint8、int16、 uint16、int32、uint32、float16、float32、 bfp16，仅支持超节点内的单机/多机通信，不支持跨超节点间通信。 –
+  针对AllReduce、ReduceScatter、AllGather、 AlltoAll（单机通信场景）算子，当数据量超过一定值时，为防止性能下降，系统会自动切换为 AI_CPU模式（该阈值并非固定，会根据算子运行模式、是否启动确定性计算及网络规模等因素有所调整）；针对AlltoAllV、AlltoAllVC、AlltoAll （多机通信场景）算子，当配置为AIV模式时，系统不会自动切换为AI_CPU模式，为避免性能劣化，建议配置为AIV模式时，任意两个rank之间的最大通信数据量不超过1MB，否则请采用AI_CPU 模式。; • 该配置项下，集合通信支持控核能力，建议业务根据实际使用场景中计算算子与通信算子的并发情况进行Vector Core核数的配置。 – 若ranksize < 24，建议至少分配ranksize个Vector Core。 – 若ranksize >= 24，建议至少分配max(2, ranksize/20 + 1)个Vector Core。 若业务编译分配的Vector Core核数无法满足算法编排的要求，HCCL会报错并提示所需要的最低Vector Core核数。 注意： 算法编排展开位置设置为“AIV”时，若同时设置了 HCCL_DETERMINISTIC环境变量为“true”或 “strict”，当数据量＜8MB时，仅AllReduce和 ReduceScatter算子的确定性计算生效，其他场景和算子则以HCCL_DETERMINISTIC配置为准。
+
+配置示例
+
+export HCCL_OP_EXPANSION_MODE="HOST"
+
+使用约束
+
+针对Atlas A2 训练系列产品的推理特性：
+
+```
+配置为“AIV”的场景下，若通过“CTRL+C”方式强制结束进程，在msnpureport工
+具导出的Device侧日志文件中可能会出现Device访问非法地址的错误，日志关键词为
+“devmm_page_fault_d2h_query_flag”、“devmm_svm_device_fault”或
+“ipc_fault_msg_para_check”，如下所示，此种场景不会影响Device上卡的状态，不
+会影响后续新起任务的执行。
+[ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:22.646.254 [klogd.c:247][257382.266115] [ascend]
+[ERROR] [devmm] [devmm_page_fault_d2h_query_flag 810] <kworker/u16:2:14887,14887> Host page
+fault send message fail.(hostpid=2131021; devid=0; vfid=0; ret=-22; va=0x12c700300000; hostpid=2131021;
+devid=0; vfid=0)
+[ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:22.646.284 [klogd.c:247][257382.266124] [ascend]
+[ERROR] [devmm] [devmm_svm_device_fault 468] <kworker/u16:2:14887,14887> Vm fault failed.
+(hostpid=2131021; devid=0; vfid=0; ret=64; fault_addr=0x12c700300000; start=0x12c700300000)
+[ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:22.659.429 [klogd.c:247][257382.282181] [ascend]
+[ERROR] [tsdrv] [ipc_fault_msg_para_check 309] <swapper/3:0> Invalid node id. (devid=0; node_type=100;
+node_id=40; node_num=25)
+................
+[ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:24.874.211 [klogd.c:247][257384.473533] [ascend]
+[ERROR] [tsdrv] [tsdrv_hb_cq_callback 332] <kworker/0:0:20353> receive ts exception msg, call
+excep_code=0xb4060006, time=1722249204.850014098s, devid=0 tsid=0
+```
+
+9.1.9 HCCL_DETERMINISTIC
+
+功能描述
+
+此环境变量用于配置是否开启归约类通信算子的确定性计算或保序功能，其中归约类通信算子包括AllReduce、ReduceScatter、ReduceScatterV、Reduce，归约保序是指严格的确定性计算，在确定性的基础上保证归约顺序一致。
+
+开启归约算子的确定性计算或保序功能后，算子在相同的硬件和输入下，多次执行将产生相同的输出。
+
+HCCL_DETERMINISTIC支持的取值如下：
+
+-  false：默认值，关闭确定性计算。
+
+-  true：开启归约类通信算子的确定性计算。
+
+– 针对Atlas A2 训练系列产品，支持通信算子AllReduce、ReduceScatter、 ReduceScatterV、Reduce。
+
+– 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，若算法的编排展开位置为AI CPU，所有归约类算子都为确定性计算，且不受此环境变量影响；若算法的编排展开位置为Vector Core，仅通信算子AllReduce和ReduceScatter涉及非确定性计算，配置为“true”后支持切换为确定性计算。
+
+-  strict：开启归约类通信算子的严格确定性计算，即保序功能（在确定性的基础上保证所有bit位的归约顺序均一致），配置为该参数时需满足以下条件：
+
+– 仅支持Atlas A2 训练系列产品，且仅支持多机对称分布场景，不支持非对称分布（即卡数非对称）的场景。
+
+– 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，配置为“strict”时与配置为“true”的功能保持一致。
+
+– 支持通信算子AllReduce和ReduceScatter、ReduceScatterV。
+
+– 开启保序时，不支持饱和模式，仅支持INF/NaN模式。
+
+– 相较于确定性计算，开启保序功能后会产生一定的性能下降，建议在推理场景下使用该功能。
+
+一般情况下无需开启归约算子的确定性计算或保序功能，当模型多次执行结果不同或者精度调优时，可通过此环境变量开启确定性计算或保序功能进行辅助调试调优，但开启后，算子执行时间会变慢，导致性能下降。
+
+配置示例
+
+export HCCL_DETERMINISTIC=true
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A2 训练系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+9.1.10 HCCL_LOGIC_SUPERPOD_ID
+
+功能描述
+
+针对Atlas A3 训练系列产品/Atlas A3 推理系列产品的超节点模式组网，若不使用rank table文件配置集群资源信息，可通过此环境变量指定当前节点运行进程所属的超节点 ID，实现将一个物理超节点划分为多个逻辑超节点的功能。
+
+该环境变量取值为string类型，长度需要小于128个字符，默认值为空字符串。
+
+若不配置此环境变量，会获取环境中“Super Pod ID”的值作为超节点ID，“Super Pod ID”的取值可通过“npu-smi info -t spod-info -i id -c chip_id”命令查看。
+
+配置示例
+
+export HCCL_LOGIC_SUPERPOD_ID=super_pod_id_1
+
+使用约束
+
+-  此环境变量仅适用于超节点模式组网下未使用rank table文件配置集群信息的场景，若使用了rank table文件，则优先使用rank table文件中的配置。
+
+-  此环境变量的作用为将一个物理超节点划分为多个逻辑超节点，不支持将归属于不同物理超节点的rank配置到一个逻辑超节点内。
+
+-  归属于同一超节点的rank id需要按照Device物理连接顺序连续排布，不支持交叉配置。
+
+例如一个超节点中有4个rank，按物理连接顺序分别为rank0、rank1、rank2、 rank3，假设将这四个rank划分为两个超节点，分别标识为“super_pod_0”与 “super_pod_1”：
+
+– 正确配置示例：将rank0、rank1归属为“super_pod_0”，将rank2、rank3 归属为“super_pod_1”。
+
+– 错误配置示例：将rank0、rank2归属为“super_pod_0”，将rank1、rank3 归属为“super_pod_1”。
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+9.2 性能相关
+
+9.2.1 HCCL_RDMA_PCIE_DIRECT_POST_NOSTRICT
+
+功能描述
+
+多机通信且Host操作系统小页内存页表大小非4KB的场景，当通信算子下发性能Host Bound时，开发者可通过此环境变量设置通过PCIe Direct的方式提交RDMA任务，提升通信算子下发性能。
+
+此环境变量支持如下取值：
+
+-  TRUE：代表通过PCIe Direct（Host与Device之间的高速通信接口）的方式提交 RDMA任务。
+
+-  FALSE（默认值）：代表通过HDC（Host Device Communication，主机设备通信）的方式提交RDMA任务。
+
+此环境变量仅对Host侧小页内存页表大小非4KB的场景生效，若Host侧小页内存页表大小是4KB，无论此环境变量取值如何，都采用PCIe Direct的方式提交RDMA任务。
+
+须知
+
+- 此环境变量设置为TRUE时，会额外消耗Device侧的大页内存（每个通信链路会额外多占用1MB的大页内存）。
+
+- 如果开发者既想通过此环境变量提升通信算子下发性能，又想节省Device侧大页内存占用，可通过HCCL_ALGO环境变量将server间通信算法设置为ring，以控制通信链路数量。 export HCCL_ALGO="level0:NA;level1:ring"
+
+配置示例
+
+export HCCL_RDMA_PCIE_DIRECT_POST_NOSTRICT=TRUE
+
+使用约束
+
+使用此环境变量时，需要满足功能描述中所述场景，即：
+
+-  多机通信场景。
+
+-  Host操作系统小页内存页表大小非4KB。
+
+支持的型号
+
+Atlas A2 训练系列产品
+
+9.2.2 HCCL_RDMA_QPS_PER_CONNECTION
+
+功能描述
+
+两个rank之间RDMA通信时会默认创建1个QP（Queue Pair）进行数据传输，若开发者想让两个rank之间的RDMA通信使用多个QP，可通过此环境变量实现。
+
+此环境变量代表两个rank间需要使用的QP个数，需要配置为整数，取值范围： [1,32]，建议配置范围：[1,8]，QP个数超过8时无法确保性能收益，还可能会造成由于内存占用过多导致业务运行失败的情况。默认值：1。
+
+假设HCCL_RDMA_QPS_PER_CONNECTION环境变量配置为N1，则会在每两个rank之间创建N1个QP，两个rank之间通过RDMA传递的业务数据会平均分配到N1个QP上并行收发。
+
+开启多QP传输的功能后，开发者可通过环境变量9.2.4 HCCL_MULTI_QP_THRESHOLD设置每个QP分担数据量的最小阈值；若开发者想指定每个QP使用的源端口号，可通过环境变量9.2.3 HCCL_RDMA_QP_PORT_CONFIG_PATH实现。
+
+配置示例
+
+export HCCL_RDMA_QPS_PER_CONNECTION=4
+
+使用约束
+
+该环境变量仅支持单算子调用方式，不支持静态图模式。
+
+支持的型号
+
+Atlas A2 训练系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+9.2.3 HCCL_RDMA_QP_PORT_CONFIG_PATH
+
+功能描述
+
+两个rank之间RDMA通信时会默认创建1个QP（Queue Pair）进行数据传输，若开发者想让两个rank之间的RDMA通信使用多个QP，并指定多QP通信时使用的源端口号， 可通过此环境变量实现。
+
+开发者可通过此环境变量指定<srcIP,dstIP>与端口映射关系配置文件的存储路径，当 <srcIP,dstIP>配置多个端口号时，即开启多QP通信，所配置的端口号即为每个QP使用的源端口。
+
+该环境变量配置示例如下：
+
+export HCCL_RDMA_QP_PORT_CONFIG_PATH=/home/tmp
+
+其中“/home/tmp”为<srcIP,dstIP>与端口映射关系配置文件“MultiQpSrcPort.cfg” 的存储路径，支持配置为绝对路径或相对路径，该路径最大长度需要小于等于4096个字符。
+
+“MultiQpSrcPort.cfg”文件需要用户自定义（注意文件命名需要保持为 “MultiQpSrcPort.cfg”），配置格式如下：
+
+```
+srcIP1,dstIP1=srcPort0,srcPort1,...,srcPortN
+srcIPN,dstIPN=srcPort0,srcPort1,...,srcPortN
+```
+
+-  该文件支持的最大配置行数为128*1024=131072。
+
+-  每个<srcIP,dstIP>地址对最多支持配置32个端口，但建议不超过8个端口，因为QP 个数超过8时无法确保性能收益，还可能会造成由于内存占用过多导致业务运行失败的情况。
+
+-  每个<srcIP,dstIP>地址对在该文件中仅允许出现一次。
+
+-  srcIP、dstIP需要为常规IPv4格式，不支持IPv6格式。
+
+-  srcIP、dstIP支持配置为“0.0.0.0”，代表所有IP地址。
+
+“MultiQpSrcPort.cfg”文件配置示例如下：
+
+```
+192.168.100.2,192.168.100.3=61100,61101,61102
+192.168.100.4,192.168.100.5=61100,61101,61102,61104
+0.0.0.0,192.168.100.122=65515,65516,65513
+```
+
+配置示例
+
+export HCCL_RDMA_QP_PORT_CONFIG_PATH=/home/tmp
+
+使用约束
+
+-  该环境变量仅支持单算子调用方式，不支持静态图模式。
+
+-  该环境变量的优先级高于环境变量9.2.2 HCCL_RDMA_QPS_PER_CONNECTION，此环境变量配置后，两个rank间通信时使用的QP个数以“MultiQpSrcPort.cfg”文件中配置的源端口号个数为准。
+
+支持的型号
+
+Atlas A2 训练系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+9.2.4 HCCL_MULTI_QP_THRESHOLD
+
+功能描述
+
+rank间RDMA通信使用多QP通信的场景下，开发者可通过本环境变量设置每个QP分担数据量的最小阈值。
+
+该环境变量需要配置为整数，取值范围：[1,8192]，默认值：512，单位：KB。
+
+-  如果“(rank间单次通信数据量 / HCCL_RDMA_QPS_PER_CONNECTION取值) < HCCL_MULTI_QP_THRESHOLD取值”，则HCCL执行时会自动减少QP个数，使得每个QP上分担的数据量大于等于HCCL_MULTI_QP_THRESHOLD的取值，例如：
+
+rank间单次通信数据量为1MB，HCCL_RDMA_QPS_PER_CONNECTION配置为 4，HCCL_MULTI_QP_THRESHOLD配置为512，此时每个QP最少要求分担512KB 的数据量，则HCCL执行时，会减少QP个数为2，仅使用2个QP进行rank间的数据传输。
+
+-  当rank间数据量小于HCCL_MULTI_QP_THRESHOLD时使用单QP传输。
+
+-  当每个QP分担的数据量大于512KB时，使用HCCL Test工具进行RDMA流量测试时 （仅测试跨机流量，不使用HCCS链路），多QP场景的下发调度开销相对于单QP 场景性能劣化小于3%。
+
+说明
+
+可通过环境变量9.2.2 HCCL_RDMA_QPS_PER_CONNECTION或9.2.3 HCCL_RDMA_QP_PORT_CONFIG_PATH开启多QP通信。
+
+配置示例
+
+export HCCL_MULTI_QP_THRESHOLD=512
+
+使用约束
+
+该环境变量仅支持单算子调用方式，不支持静态图模式。
+
+支持的型号
+
+Atlas A2 训练系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+9.3 网络相关
+
+9.3.1 HCCL_IF_IP
 
 功能描述
 
@@ -1789,7 +2696,7 @@ Atlas A2 训练系列产品
 
 HCCL按照如下优先级顺序选择Host通信网卡：
 
-环境变量HCCL_IF_IP > 环境变量HCCL_SOCKET_IFNAME > docker/lo以外网卡(网卡名字典序升序) > docker网卡 > lo网卡。
+环境变量HCCL_IF_IP > 环境变量HCCL_SOCKET_IFNAME > docker/lo以外网卡（网卡名字典序升序） > docker网卡 > lo网卡。
 
 须知
 
@@ -1805,15 +2712,15 @@ export HCCL_IF_IP=10.10.10.1
 
 支持的型号
 
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
+
 Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.2 HCCL_IF_BASE_PORT
+9.3.2 HCCL_IF_BASE_PORT
 
 功能描述
 
@@ -1831,21 +2738,21 @@ export HCCL_IF_BASE_PORT=50000
 
 分布式场景下，HCCL会使用Host服务器的部分端口进行集群信息收集，需要操作系统预留该部分端口。
 
--  若不通过HCCL_IF_BASE_PORT环境变量指定端口，默认HCCL使用60000-60015 端口，需要执行如下命令预留此范围的操作系统端口： sysctl -w net.ipv4.ip_local_reserved_ports=60000-60015
+-  若不通过HCCL_IF_BASE_PORT环境变量指定端口，默认HCCL使用60000-60031 端口，需要执行如下命令预留此范围的操作系统端口： sysctl -w net.ipv4.ip_local_reserved_ports=60000-60031
 
--  若通过HCCL_IF_BASE_PORT环境变量指定端口，例如指定端口为50000，则 HCCL使用50000-50015端口，需要执行如下命令预留此范围的操作系统端口： sysctl -w net.ipv4.ip_local_reserved_ports=50000-50015
+-  若通过HCCL_IF_BASE_PORT环境变量指定端口，例如指定端口为50000，则 HCCL使用50000-50031端口，需要执行如下命令预留此范围的操作系统端口： sysctl -w net.ipv4.ip_local_reserved_ports=50000-50031
 
 支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.3 HCCL_HOST_SOCKET_PORT_RANGE
+9.3.3 HCCL_HOST_SOCKET_PORT_RANGE
 
 功能描述
 
@@ -1876,7 +2783,7 @@ export HCCL_HOST_SOCKET_PORT_RANGE="auto"
 
 -  若业务为单卡多进程场景（即多个业务进程同时共用一个NPU），建议配置此环境变量，否则业务可能会因为端口冲突运行失败。但需要注意，多进程会对资源开销、通信性能产生一定的影响。
 
--  此环境变量优先级高于4.6.2 HCCL_IF_BASE_PORT，若配置了此环境变量， HCCL在Host侧使用的通信端口以此环境变量为准。
+-  此环境变量优先级高于9.3.2 HCCL_IF_BASE_PORT，若配置了此环境变量， HCCL在Host侧使用的通信端口以此环境变量为准。
 
 -  针对Atlas A2 训练系列产品，若网络中存在MC²通算融合算子（计算和通信融合的算子，例如AllGatherMatmul、MatmulReduceScatter、 AlltoAllAllGatherBatchMatMul等），不支持配置此环境变量。
 
@@ -1886,7 +2793,7 @@ Atlas A2 训练系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.6.4 HCCL_NPU_SOCKET_PORT_RANGE
+9.3.4 HCCL_NPU_SOCKET_PORT_RANGE
 
 功能描述
 
@@ -1925,7 +2832,7 @@ Atlas A2 训练系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.6.5 HCCL_SOCKET_IFNAME
+9.3.5 HCCL_SOCKET_IFNAME
 
 功能描述
 
@@ -1965,7 +2872,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 - 如果用户未指定HCCL_IF_IP和HCCL_SOCKET_IFNAME，按照如下优先级选择：
 
-docker/lo以外网卡(网卡名字典序升序) > docker网卡 > lo网卡
+docker/lo以外网卡（网卡名字典序升序） > docker网卡 > lo网卡
 
 需要注意，如果不配置HCCL_IF_IP或HCCL_SOCKET_IFNAME，系统将按照优先级自动选择网卡。若当前节点选择的网卡与root节点选择的网卡链路不通，将导致 HCCL建链失败。
 
@@ -1982,15 +2889,15 @@ export HCCL_SOCKET_IFNAME==eth0,endvnic
 
 支持的型号
 
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
+
 Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.6 HCCL_SOCKET_FAMILY
+9.3.6 HCCL_SOCKET_FAMILY
 
 功能描述
 
@@ -2027,432 +2934,96 @@ export HCCL_SOCKET_FAMILY=AF_INET6      #IPv6
 
 支持的型号
 
-Atlas 训练系列产品
-
-Atlas 300I Duo 推理卡
-
-Atlas A2 训练系列产品
-
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.6.7 HCCL_CONNECT_TIMEOUT
-
-功能描述
-
-分布式训练或推理场景下，用于限制不同设备之间socket建链过程的超时等待时间。 不同设备进程在集合通信初始化之前由于其他因素会导致执行不同步。该环境变量控制设备间的建链超时等待时间，在该配置时间内各设备进程等待其他设备建链同步。
-
-该环境变量需要配置为整数，取值范围[120,7200]，默认值为120，单位s。
-
-需要注意的是：实际的建链超时等待时间是该环境变量的值加上20秒。例如，如果该环境变量设置为150秒，则实际的超时等待时间为170秒。额外的20秒用于通知各个节点通信域初始化失败的原因。
-
-须知
-
-此环境变量的值会影响链路故障场景的异常上报时间。
-
-配置示例
-
-export HCCL_CONNECT_TIMEOUT=200
-
-使用约束
-
-无
-
-支持的型号
+Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.8 HCCL_EXEC_TIMEOUT
+9.3.7 HCCL_RDMA_TC
 
 功能描述
 
-不同设备进程在分布式训练或推理过程中存在卡间执行任务不一致的场景（如仅特定进程会保存checkpoint数据），通过该环境变量可控制设备间执行时同步等待的时间，在该配置时间内各设备进程等待其他设备执行通信同步。
+用于配置RDMA网卡的traffic class。
 
--  针对Atlas 训练系列产品，单位为s，取值范围为：(0, 17340]，默认值为1836。
+该环境变量的取值范围为[0,255]，且需要配置为4的整数倍，默认值为132。
 
-需要注意：针对Atlas 训练系列产品，系统实际设置的超时时间 = 环境变量的取值先整除“68”，然后再乘以“68”，单位s。如果环境变量的取值小于68，则默认按照68s进行处理。
-
-例如，假设HCCL_EXEC_TIMEOUT=600，则系统实际设置的超时时间为：600整除68乘以68 = 8*68 = 544s。
-
--  针对Atlas 300I Duo 推理卡，单位为s，取值范围为：(0, 17340]，默认值为 1836。
-
-需要注意：针对Atlas 300I Duo 推理卡，系统实际设置的超时时间 = 环境变量的取值先整除“68”，然后再乘以“68”，单位s。如果环境变量的取值小于68， 则默认按照68s进行处理。
-
-例如，假设HCCL_EXEC_TIMEOUT=600，则系统实际设置的超时时间为：600整除68乘以68 = 8*68 = 544s。
-
--  针对Atlas A2 训练系列产品，单位为s，取值范围为：[0, 2147483647]，默认值为1836，当配置为0时代表永不超时。
-
--  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，单位为s，取值范围为：[0, 2147483647]，默认值为1836，当配置为0时代表永不超时。
-
-说明
-
--  一般情况下，用户保持默认值即可。当默认值无法满足设备间执行通信同步的需求时，可通过此环境变量适当增大设备间的同步等待时间。
-
--  若算法的编排展开位置设置为了“AIV”（详情请参见4.6.26 HCCL_OP_EXPANSION_MODE），设备间执行同步等待时间将不受此环境变量影响，固定为1091s。
+在RoCE V2协议中，该值对应IP报文头中ToS（Type of Service）域。共8个bit，其中，bit[0,1]固定为0，bit[2,7]为DSCP，因此，该值除以4即为DSCP的值。
 
 配置示例
-
-export HCCL_EXEC_TIMEOUT=1800
-
-使用约束
-
-无
-
-支持的型号
-
-Atlas 训练系列产品
-
-Atlas 300I Duo 推理卡
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.9 HCCL_ALGO
-
-功能描述
-
-此环境变量用于配置集合通信Server间通信算法以及超节点间通信算法，支持全局配置算法类型与按算子配置算法类型两种配置方式。
-
-须知
-
-HCCL提供自适应算法选择功能，默认会根据产品形态、数据量和Server个数选择合适的算法，一般情况下用户无需手工指定。若通过此环境变量指定了Server间通信算法，则自适应算法选择功能不再生效。
-
--  全局配置算法类型，配置方式如下：
-
-export HCCL_ALGO="level0:NA;level1:<algo>;level2:<algo>"
-
-– level0代表Server内通信算法，当前仅支持配置为NA。
-
-– level1代表Server间通信算法，支持如下取值：
--  ring：基于环结构的通信算法，通信步数多（线性复杂度），时延相对较高，但通信关系简单，受网络拥塞影响较小。适合通信域内Server个数较少、通信数据量较小、网络存在明显拥塞、且pipeline算法不适用的场景。
--  H-D_R：递归二分和倍增算法（Recursive Halving-Doubling：RHD）， 通信步数少（对数复杂度），时延相对较低，但在非2次幂节点规模下会引入额外的通信量。适合通信域内Server个数是2的整数次幂且pipeline 算法不适用的场景，或Server个数不是2的整数次幂但通信数据量较小的场景。
--  NHR：非均衡的层次环算法（Nonuniform Hierarchical Ring），通信步数少（对数复杂度），时延相对较低。适合通信域内Server个数较多且 pipeline算法不适用的场景。
--  NHR_V1：对应历史版本的NHR算法，通信步数少（根复杂度），时延相对较低，适合通信域内Server数为非2的整数次幂且pipeline算法不适用的场景。NHR_V1算法理论性能低于新版NHR算法，该配置项未来会逐步下线，建议开发者使用NHR算法。
--  NB：非均匀的数据块通信算法（Nonuniform Bruck），通信步数少 （对数复杂度），时延相对较低。适合通信域内Server个数较多且 pipeline算法不适用的场景。
--  AHC：层次化集合通信算法（Asymmetric Hierarchical Concatenate），适用于通信域内NPU分布存在多个层次、多个层次间 NPU对称或者非对称分布的场景，当通信域内层次间存在带宽收敛时相对收益会更好。
-
-注意：当level1（Server间通信算法）配置为“AHC”时，level2（超节点间通信算法）将自动采用“AHC”算法，无需另行配置，即使 level2设置了其他算法，这些设置也不会生效。
--  pipeline：流水线并行算法，可并发使用Server内与Server间的链路，适合通信数据量较大且通信域内每机包含多卡的场景。
-
--  pairwise：逐对通信算法，仅用于AlltoAll、AlltoAllV与AlltoAllVC算子， 通信步数较多（线性复杂度），时延相对较高，但可以避免网络中出现一打多现象，适合通信数据量较大、需要规避网络一打多的场景。
-
-Server间每种通信算法支持的通信算子、数据类型、归约类型、网络运行模式、产品型号等说明可参见Server间通信算法支持度。
-
-不设置level1时：
--  针对Atlas 训练系列产品，当通信域内Server的个数为非2的整数次幂时，默认使用ring算法；其他场景默认使用H-D_R算法。
--  针对Atlas A2 训练系列产品，内部会根据产品形态、节点数以及数据量自动选择算法。
--  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，内部会根据产品形态、节点数以及数据量自动选择算法。
-
-– level2代表超节点间通信算法，支持如下取值：
--  ring：基于环结构的通信算法，通信步数多（线性复杂度），时延相对较高，但通信关系简单，受网络拥塞影响较小。适合通信域内超节点个数较少且不是2的整数次幂的场景。
--  H-D_R：递归二分和倍增算法（Recursive Halving-Doubling：RHD）， 通信步数少（对数复杂度），时延相对较低，但在非2次幂节点规模下会引入额外的通信量。适合通信域内超节点个数是2的整数次幂的场景，或超节点个数不是2的整数次幂但通信数据量较小的场景。
--  NHR：非均衡的层次环算法（Nonuniform Hierarchical Ring），通信步数少（对数复杂度），时延相对较低。适合通信域内超节点个数较多的场景。
--  NB：非均匀的数据块通信算法（Nonuniform Bruck），通信步数少 （对数复杂度），时延相对较低。适合通信域内超节点个数较多的场景。
-
-超节点间每种通信算法支持的通信算子、数据类型、归约类型、网络运行模式等说明可参见超节点间通信算法支持度。
-
-不设置level2时，当通信域内超节点个数小于8且不是2的整数次幂时，采用 ring算法；其他场景采用H-D_R算法。
-
-level2配置当前仅适用于如下场景：
--  仅支持Atlas A3 训练系列产品/Atlas A3 推理系列产品。
-
--  仅支持通信算法的编排展开位置为AI_CPU的场景，通信算法的编排展开位置可通过环境变量4.6.26 HCCL_OP_EXPANSION_MODE配置。
-
--  按算子类型配置通信算法，配置方式如下：
-
-export HCCL_ALGO="<op0>=level0:NA;level1:<algo0>;level2:<algo1>/<op1>=level0:NA;level1:<algo3>;level2:<algo4>"
-
-其中：
-
-– <op>为通信算子的类型，支持如下配置为：
--  allgather：对应通信算子AllGather和AllGatherV。
-
--  reducescatter：对应通信算子ReduceScatter和ReduceScatterV。
--  allreduce：对应通信算子AllReduce。
--  broadcast：对应通信算子Broadcast。
--  reduce：对应通信算子Reduce。
--  scatter：对应通信算子Scatter。
--  alltoall：对应通信算子AlltoAll、AlltoAllV和AlltoAllVC。
-
-– <algo>为指定的通信算子采用的通信算法，支持的配置同全局配置方法中的 level1取值与level2取值，请确保指定的通信算法为通信算子支持的算法类型，每种算法支持的通信算子可参见表4-1与超节点间通信算法支持度，未指定通信算法的通信算子会根据产品形态、节点数以及数据量自动选择通信算法。
-
-– 多个算子之间的配置使用“/”分隔。
-
-配置示例
-
--  全局配置算法类型 export HCCL_ALGO="level0:NA;level1:H-D_R"
 
 ```
-●
-按算子配置算法类型
-# AllReduce算子使用Ring算法，AllGather算子使用RHD算法，其他算子根据产品形态、节点数以及数据量
-自动选择通信算法。
-export HCCL_ALGO="allreduce=level0:NA;level1:ring/allgather=level0:NA;level1:H-D_R"
+# 该环境变量配置为25*4 = 100，则DSCP为25
+export HCCL_RDMA_TC=100
 ```
 
 使用约束
 
--  当前版本Server内通信算法仅支持配置为“NA”。
-
--  针对Atlas A2 训练系列产品，在严格确定性计算的保序场景下，不建议配置 HCCL_ALGO环境变量。
-
-Server 间通信算法支持度
-
-表4-1 Server 间通信算法支持度列表
-
-| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
-| --- | --- | --- | --- | --- | --- | --- |
-| ring | Redu ceScatter 、 AllGather 、 AllReduce 、 Redu ce | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R |
-|  | Redu ceScatterV | int8、 int16、 int32、 float16 、 float32 、bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 | 自动选择为H-D_R |
-|  | Scatt er、 AllGatherV | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R |
-
-| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
-| --- | --- | --- | --- | --- | --- | --- |
-| H-D_R | Redu ceScatter 、 AllGather 、 AllReduce 、 Broa dcast 、 Redu ce | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为ring 算法 |
-| NH R | Redu ceScatter 、 AllGather 、 AllReduce 、 Broa dcast | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
-|  | Redu ceScatterV | int8、 int16、 int32、 float16 、 float32 、bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 |
-
-| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
-| --- | --- | --- | --- | --- | --- | --- |
-|  | Scatt er、 AllGatherV | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式 | 是 | Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
-| NH R_V1 | Redu ceScatter 、 AllGather 、 AllReduce 、 Broa dcast | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 |
-| NB | Redu ceScatter 、 AllGather 、 AllReduce 、 Broa dcast | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
-|  | Scatt er | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式 | 是 | Atlas 训练系列产品 Atlas A2 训练系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
-| AH C | Redu ceScatter 、 AllGather 、 AllReduce | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为H-D_R或者 ring算法 |
-| pip elin e | AllReduce AllGather Redu ceScatter | int8、 int16、 int32、 float16 、 float32 、bfp16 int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 int8、 int16、 int32、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式：针对浮点计算的溢出模式， 不支持饱和模式， 仅支持INF/NaN模式。 • 单算子模式; • 图模式 • 单算子模式; • 图模式 | 否 - 否 | Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 自动选择为H-D_R或者 ring算法 自动选择为H-D_R或者 ring算法 |
-| pip elin e | Allto All Allto AllV Allto AllVC | int8、 int16、 int32、 int64、 fol at16 、 fol at32 、bfp16 int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | • 单算子模式; • 图模式的动态 shape场景 • 单算子模式; • 图模式的动态 shape场景 图模式的动态shape 场景 | - - - | Atlas A2 训练系列产品 Atlas A2 训练系列产品 Atlas A2 训练系列产品 | 自动选择为 pairwise 算法 自动选择为 pairwise 算法 自动选择为 pairwise 算法 |
-| pair wis e | Allto All、 Allto AllV 、 Allto AllVC | int8、 int16、 int32、 int64、 float16 、 float32 、bfp16 | 单算子模式/图模式 | - | Atlas A2 训练系列产品 | 自动选择为H-D_R或者 ring算法 |
-
-超节点间通信算法支持度
-
-表4-2 超节点间通信算法支持度列表
-
-| 算法类型 | 集合通信算子 | 数据类型 | 网络运行模式 | 是否支持确定性计算 | 支持的产品型号 | 不支持算子处理方法 |
-| --- | --- | --- | --- | --- | --- | --- |
-| ring | ReduceScatt er、 AllGather、 AllReduce、 Reduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R |
-|  | Scatter、 AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R |
-| H-D_R | ReduceScatt er、 AllGather、 AllReduce、 Broadcast、 Reduce | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 ring算法 |
-| NH R | ReduceScatt er、 AllGather、 AllReduce、 Broadcast | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 |
-|  | Scatter、 AllGatherV | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子模式 | 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 |
-| NB | ReduceScatt er、 AllGather、 AllReduce、 Broadcast Scatter | int8、 int16、 int32、 int64、 float16、 float32、 bfp16 int8、 int16、 int32、 int64、 float16、 float32、 bfp16 | 单算子/图模式 单算子模式 | 是 是 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 自动选择为 H-D_R或者 ring算法 自动选择为 H-D_R或者 ring算法 |
-
-支持的型号
-
-Atlas 训练系列产品
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.10 HCCL_BUFFSIZE
-
-功能描述
-
-此环境变量用于控制两个NPU之间共享数据的缓存区大小。单位为MB，需要配置为整数，取值大于等于1，默认值为200，单位MB。
-
-集合通信网络中，每一个HCCL通信域都会占用HCCL_BUFFSIZE大小的缓存区。若集群网络中存在较多的HCCL通信域，此缓存区占用量就会增多，可能存在影响模型数据正常存放的风险，此种场景下，可通过此环境变量减少通信域占用的缓存区大小；若业务的模型数据量较小，但通信数据量较大，则可通过此环境变量增大HCCL通信域占用的缓存区大小，提升数据通信效率。
-
-大语言模型中的建议配置值如下：
-
-(MicrobatchSize * SequenceLength * hiddenSize * sizeof (DataType) )/(1024*1024)，向上取整。
-
-此环境变量一般用于以下场景：
-
--  动态shape网络场景。
-
--  开发人员调用集合通信库HCCL的C语言接口进行框架对接的场景，HCCL库的C语言接口可参见《HCCL集合通信库用户指南》。
-
-需要注意：
-
--  该环境变量申请的内存为HCCL独占，不可与其他业务内存复用。
-
--  每个通信域占用“2*HCCL_BUFFSIZE”大小的内存，分别用于收发内存。
-
--  该资源按通信域粒度管理，每个通信域独占一组“2*HCCL_BUFFSIZE”大小的内存，保证多通信域并发算子互不影响。
-
--  针对集合通信算子，当数据量超过HCCL_BUFFSIZE的取值时，可能会出现性能下降的情况，建议HCCL_BUFFSIZE的取值大于数据量。
-
-配置示例
-
-export HCCL_BUFFSIZE=200
-
-使用约束
-
 无
 
 支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
+9.3.8 HCCL_RDMA_SL
+
+功能描述
+
+用于配置RDMA网卡的service level，该值需要和网卡配置的PFC优先级保持一致，若配置不一致可能导致性能劣化。
+
+该环境变量需要配置为整数，取值范围：[0,7]，默认值：4。
+
+配置示例
+
+```
+# 优先级配置为3
+export HCCL_RDMA_SL=3
+```
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
 Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.11 HCCL_INTRA_PCIE_ENABLE
-
-功能描述
-
-用于配置Server内是否使用PCIe环路进行多卡间的通信。
-
-该环境变量默认值为1，可以单独配置，也可以与环境变量 HCCL_INTRA_ROCE_ENABLE同时使用，配置说明如下：
-
--  HCCL_INTRA_PCIE_ENABLE为1，HCCL_INTRA_ROCE_ENABLE不配置，Server内采用PCIe环路进行多卡间的通信。
-
--  HCCL_INTRA_PCIE_ENABLE不配置，HCCL_INTRA_ROCE_ENABLE为1，Server内采用RoCE环路进行多卡间的通信。
-
--  HCCL_INTRA_PCIE_ENABLE为1，HCCL_INTRA_ROCE_ENABLE为0，Server内采用PCIe环路进行多卡间的通信。
-
--  HCCL_INTRA_PCIE_ENABLE为0，HCCL_INTRA_ROCE_ENABLE为1，Server内采用RoCE环路进行多卡间的通信。
-
--  HCCL_INTRA_PCIE_ENABLE为0，HCCL_INTRA_ROCE_ENABLE为0，Server内采用PCIe环路进行多卡间的通信。
-
-说明
-
--  若HCCL_INTRA_PCIE_ENABLE和HCCL_INTRA_ROCE_ENABLE均未配置，默认Server 内采用PCIe环路进行多卡间的通信。
-
--  不支持HCCL_INTRA_PCIE_ENABLE和HCCL_INTRA_ROCE_ENABLE同时配置为1。
-
-配置示例
-
-export HCCL_INTRA_PCIE_ENABLE=1
-
-使用约束
-
-Atlas 200T A2 Box16 异构子框存在左右两个模组，分别为0~7卡和8~15卡，针对此产品：
-
-单机场景下，当Server内采用PCIe环路时，若需要同时使用两个模组的卡，两个模组需使用相同的卡数且在同一平面，即0卡和8卡、1卡和9卡（以此类推）需要同时使用；当Server内采用RoCE环路时，无此限制。
-
-支持的型号
-
-Atlas 训练系列产品：仅支持此处理器型号下的Atlas 300T Pro 训练卡。
-
-Atlas A2 训练系列产品：仅支持此处理器型号下的Atlas 200T A2 Box16 异构子框。
-
-4.6.12 HCCL_INTRA_ROCE_ENABLE
-
-功能描述
-
-用于配置Server内是否使用RoCE环路进行多卡间的通信。
-
-该环境变量默认值为0，可以单独配置，也可以与环境变量 HCCL_INTRA_PCIE_ENABLE同时使用，配置说明如下：
-
--  HCCL_INTRA_PCIE_ENABLE为1，HCCL_INTRA_ROCE_ENABLE不配置，Server内采用PCIe环路进行多卡间的通信。
-
--  HCCL_INTRA_PCIE_ENABLE不配置，HCCL_INTRA_ROCE_ENABLE为1，Server内采用RoCE环路进行多卡间的通信。
-
--  HCCL_INTRA_PCIE_ENABLE为1，HCCL_INTRA_ROCE_ENABLE为0，Server内采用PCIe环路进行多卡间的通信。
-
--  HCCL_INTRA_PCIE_ENABLE为0，HCCL_INTRA_ROCE_ENABLE为1，Server内采用RoCE环路进行多卡间的通信。
-
--  HCCL_INTRA_PCIE_ENABLE为0，HCCL_INTRA_ROCE_ENABLE为0，Server内采用PCIe环路进行多卡间的通信。
-
-说明
-
--  若HCCL_INTRA_PCIE_ENABLE和HCCL_INTRA_ROCE_ENABLE均未配置，默认Server 内采用PCIe环路进行多卡间的通信。
-
--  不支持HCCL_INTRA_PCIE_ENABLE和HCCL_INTRA_ROCE_ENABLE同时配置为1。
-
-配置示例
-
-export HCCL_INTRA_ROCE_ENABLE=1
-
-使用约束
-
-Atlas 200T A2 Box16 异构子框存在左右两个模组，分别为0~7卡和8~15卡，针对此产品：
-
-单机场景下，当Server内采用PCIe环路时，若需要同时使用两个模组的卡，两个模组需使用相同的卡数且在同一平面，即0卡和8卡、1卡和9卡（以此类推）需要同时使用；当Server内采用RoCE环路时，无此限制。
-
-支持的型号
-
-Atlas 训练系列产品：仅支持此处理器型号下的Atlas 300T Pro 训练卡。
-
-Atlas A2 训练系列产品：仅支持此处理器型号下的Atlas 200T A2 Box16 异构子框。
-
-4.6.13 HCCL_INTER_HCCS_DISABLE
-
-功能描述
-
-此环境变量用于配置超节点模式组网中超节点内的通信链路类型，支持如下取值：
-
--  TRUE：代表超节点内的AI节点间使用RoCE进行RDMA通信。
-
--  FALSE：代表超节点内的AI节点间使用HCCS通信链路进行SDMA通信。
-
-默认值为“FALSE”。
-
-配置示例
-
-export HCCL_INTER_HCCS_DISABLE=FALSE
-
-使用约束
-
-无
-
-支持的型号
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.14 HCCL_WHITELIST_DISABLE
-
-功能描述
-
-配置在使用HCCL时是否开启通信白名单。
-
--  0：开启白名单，校验HCCL通信白名单，只有在通信白名单中的IP地址才允许进行集合通信。
-
--  1：关闭白名单，无需校验HCCL通信白名单。
-
-缺省值为1，默认关闭白名单。如果开启了白名单校验，需要通过 HCCL_WHITELIST_FILE指定白名单配置文件路径。
-
-配置示例
-
-export HCCL_WHITELIST_DISABLE=1
-
-使用约束
-
-无
-
-支持的型号
 
 Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.15 HCCL_WHITELIST_FILE
+9.3.9 HCCL_RDMA_TIMEOUT
 
 功能描述
 
-当通过HCCL_WHITELIST_DISABLE开启了通信白名单校验功能时，需要通过此环境变量配置指向HCCL通信白名单配置文件的路径，只有在通信白名单中的IP地址才允许进行集合通信。
+用于配置RDMA网卡重传超时时间的系数timeout。
 
-HCCL通信白名单配置文件格式为：
+RDMA网卡重传超时时间最小值的计算公式为：4.096μs * 2^timeout，其中timeout为该环境变量配置值，且实际重传超时时间与用户网络状况有关。
 
-{ "host_ip": ["ip1", "ip2"], "device_ip": ["ip1", "ip2"] }
+-  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，该环境变量配置为整数，取值范围为[5,20]，默认值为20。
 
-其中：
+-  针对Atlas A2 训练系列产品，该环境变量配置为整数，取值范围为[5,20]，默认值为20。
 
--  device_ip为预留字段，当前版本暂不支持。
+-  针对Atlas 训练系列产品，该环境变量配置为整数，取值范围为[5,24]，默认值为 20。
 
--  ip格式为点分十进制。
-
-注意
-
-白名单IP需要指定为集群通信使用的有效IP。
+-  针对Atlas 300I Duo 推理卡，该环境变量配置为整数，取值范围是[5,24]，默认值为20。
 
 配置示例
 
-export HCCL_WHITELIST_FILE=/home/test/whitelist
+```
+# RDMA网卡重传超时时间的系数配置为6，则网卡启用RDMA功能时，重传超时时间最小值为：4.096μs * 2^6
+export HCCL_RDMA_TIMEOUT=6
+```
 
 使用约束
 
@@ -2460,15 +3031,44 @@ export HCCL_WHITELIST_FILE=/home/test/whitelist
 
 支持的型号
 
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
+
 Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-Atlas A2 训练系列产品
+9.3.10 HCCL_RDMA_RETRY_CNT
+
+功能描述
+
+用于配置RDMA网卡的重传次数，需要配置为整数，取值范围为[1,7]，默认值为7。
+
+配置示例
+
+```
+#重传次数配置为5
+export HCCL_RDMA_RETRY_CNT=5
+```
+
+使用约束
+
+无
+
+支持的型号
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.6.16 HCCL_DIAGNOSE_ENABLE
+Atlas A2 训练系列产品
+
+Atlas 训练系列产品
+
+Atlas 300I Duo 推理卡
+
+9.4 调试相关
+
+9.4.1 HCCL_DIAGNOSE_ENABLE
 
 功能描述
 
@@ -2494,11 +3094,11 @@ export HCCL_DIAGNOSE_ENABLE=1
 
 支持的型号
 
-Atlas A2 训练系列产品
-
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.6.17 HCCL_ENTRY_LOG_ENABLE
+Atlas A2 训练系列产品
+
+9.4.2 HCCL_ENTRY_LOG_ENABLE
 
 功能描述
 
@@ -2522,367 +3122,103 @@ export HCCL_ENTRY_LOG_ENABLE=1
 
 支持的型号
 
-Atlas 训练系列产品
-
-Atlas 300I Duo 推理卡
-
-Atlas A2 训练系列产品
-
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.6.18 HCCL_RDMA_TC
-
-功能描述
-
-用于配置RDMA网卡的traffic class。
-
-该环境变量的取值范围为[0,255]，且需要配置为4的整数倍，默认值为132。
-
-在RoCE V2协议中，该值对应IP报文头中ToS（Type of Service）域。共8个bit，其中，bit[0,1]固定为0，bit[2,7]为DSCP，因此，该值除以4即为DSCP的值。
-
-配置示例
-
-```
-# 该环境变量配置为25*4 = 100，则DSCP为25
-export HCCL_RDMA_TC=100
-```
-
-使用约束
-
-无
-
-支持的型号
+Atlas A2 训练系列产品
 
 Atlas 训练系列产品
 
 Atlas 300I Duo 推理卡
 
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.19 HCCL_RDMA_SL
+9.4.3 HCCL_DEBUG_CONFIG
 
 功能描述
 
-用于配置RDMA网卡的service level，该值需要和网卡配置的PFC优先级保持一致，若配置不一致可能导致性能劣化。
+启用此环境变量后，运行日志（即“$HOME/ascend/log/run”目录下的日志）将包含 HCCL特定子模块的详细运行信息。目前支持ALG或alg（算法编排模块）、TASK或 task（任务编排模块）、RESOURCE或resource（资源管理模块，包括资源的申请和释放操作）、AIV_OPS_EXC或aiv_ops_exc（AIV算子日志打印模块，包括算子执行过程中的通信内存操作和资源同步操作）四个配置项。
 
-该环境变量需要配置为整数，取值范围：[0,7]，默认值：4。
+该环境变量支持如下两种形式的配置：
 
-配置示例
-
-```
-# 优先级配置为3
-export HCCL_RDMA_SL=3
-```
-
-使用约束
-
-无
-
-支持的型号
-
-Atlas 训练系列产品
-
-Atlas 300I Duo 推理卡
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.20 HCCL_RDMA_TIMEOUT
-
-功能描述
-
-用于配置RDMA网卡重传超时时间的系数timeout。
-
-RDMA网卡重传超时时间最小值的计算公式为：4.096μs * 2^timeout，其中timeout为该环境变量配置值，且实际重传超时时间与用户网络状况有关。
-
--  针对Atlas 训练系列产品，该环境变量配置为整数，取值范围为[5,24]，默认值为 20。
-
--  针对Atlas 300I Duo 推理卡，该环境变量配置为整数，取值范围是[5,24]，默认值为20。
-
--  针对Atlas A2 训练系列产品，该环境变量配置为整数，取值范围为[5,20]，默认值为20。
-
--  针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，该环境变量配置为整数，取值范围为[5,20]，默认值为20。
-
-配置示例
-
-```
-# RDMA网卡重传超时时间的系数配置为6，则网卡启用RDMA功能时，重传超时时间最小值为：4.096μs * 2^6
-export HCCL_RDMA_TIMEOUT=6
-```
-
-使用约束
-
-无
-
-支持的型号
-
-Atlas 训练系列产品
-
-Atlas 300I Duo 推理卡
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.21 HCCL_RDMA_RETRY_CNT
-
-功能描述
-
-用于配置RDMA网卡的重传次数，需要配置为整数，取值范围为[1,7]，默认值为7。
-
-配置示例
-
-```
-#重传次数配置为5
-export HCCL_RDMA_RETRY_CNT=5
-```
-
-使用约束
-
-无
-
-支持的型号
-
-Atlas 训练系列产品
-
-Atlas 300I Duo 推理卡
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.22 HCCL_RDMA_PCIE_DIRECT_POST_NOSTRICT
-
-功能描述
-
-多机通信且Host操作系统小页内存页表大小非4KB的场景，当通信算子下发性能Host Bound时，开发者可通过此环境变量设置通过PCIe Direct的方式提交RDMA任务，提升通信算子下发性能。
-
-此环境变量支持如下取值：
-
--  TRUE：代表通过PCIe Direct（Host与Device之间的高速通信接口）的方式提交 RDMA任务。
-
--  FALSE（默认值）：代表通过HDC（Host Device Communication，主机设备通信）的方式提交RDMA任务。
-
-此环境变量仅对Host侧小页内存页表大小非4KB的场景生效，若Host侧小页内存页表大小是4KB，无论此环境变量取值如何，都采用PCIe Direct的方式提交RDMA任务。
-
-须知
-
-- 此环境变量设置为TRUE时，会额外消耗Device侧的大页内存（每个通信链路会额外多占用1MB的大页内存）。
-
-- 如果开发者既想通过此环境变量提升通信算子下发性能，又想节省Device侧大页内存占用，可通过HCCL_ALGO环境变量将server间通信算法设置为ring，以控制通信链路数量。 export HCCL_ALGO="level0:NA;level1:ring"
-
-配置示例
-
-export HCCL_RDMA_PCIE_DIRECT_POST_NOSTRICT=TRUE
-
-使用约束
-
-使用此环境变量时，需要满足功能描述中所述场景，即：
-
--  多机通信场景。
-
--  Host操作系统小页内存页表大小非4KB。
-
-支持的型号
-
-Atlas A2 训练系列产品
-
-4.6.23 HCCL_RDMA_QPS_PER_CONNECTION
-
-功能描述
-
-两个rank之间RDMA通信时会默认创建1个QP（Queue Pair）进行数据传输，若开发者想让两个rank之间的RDMA通信使用多个QP，可通过此环境变量实现。
-
-此环境变量代表两个rank间需要使用的QP个数，需要配置为整数，取值范围： [1,32]，建议配置范围：[1,8]，QP个数超过8时无法确保性能收益，还可能会造成由于内存占用过多导致业务运行失败的情况。默认值：1。
-
-假设HCCL_RDMA_QPS_PER_CONNECTION环境变量配置为N1，则会在每两个rank之间创建N1个QP，两个rank之间通过RDMA传递的业务数据会平均分配到N1个QP上并行收发。
-
-开启多QP传输的功能后，开发者可通过环境变量4.6.25 HCCL_MULTI_QP_THRESHOLD设置每个QP分担数据量的最小阈值；若开发者想指定每个QP使用的源端口号，可通过环境变量4.6.24 HCCL_RDMA_QP_PORT_CONFIG_PATH实现。
-
-配置示例
-
-export HCCL_RDMA_QPS_PER_CONNECTION=4
-
-使用约束
-
-该环境变量仅支持单算子调用方式，不支持静态图模式。
-
-支持的型号
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.24 HCCL_RDMA_QP_PORT_CONFIG_PATH
-
-功能描述
-
-两个rank之间RDMA通信时会默认创建1个QP（Queue Pair）进行数据传输，若开发者想让两个rank之间的RDMA通信使用多个QP，并指定多QP通信时使用的源端口号， 可通过此环境变量实现。
-
-开发者可通过此环境变量指定<srcIP,dstIP>与端口映射关系配置文件的存储路径，当 <srcIP,dstIP>配置多个端口号时，即开启多QP通信，所配置的端口号即为每个QP使用的源端口。
-
-该环境变量配置示例如下：
-
-export HCCL_RDMA_QP_PORT_CONFIG_PATH=/home/tmp
-
-其中“/home/tmp”为<srcIP,dstIP>与端口映射关系配置文件“MultiQpSrcPort.cfg” 的存储路径，支持配置为绝对路径或相对路径，该路径最大长度需要小于等于4096个字符。
-
-“MultiQpSrcPort.cfg”文件需要用户自定义（注意文件命名需要保持为 “MultiQpSrcPort.cfg”），配置格式如下：
-
-```
-srcIP1,dstIP1=srcPort0,srcPort1,...,srcPortN
-srcIPN,dstIPN=srcPort0,srcPort1,...,srcPortN
-```
-
--  该文件支持的最大配置行数为128*1024=131072。
-
--  每个<srcIP,dstIP>地址对最多支持配置32个端口，但建议不超过8个端口，因为QP 个数超过8时无法确保性能收益，还可能会造成由于内存占用过多导致业务运行失败的情况。
-
--  每个<srcIP,dstIP>地址对在该文件中仅允许出现一次。
-
--  srcIP、dstIP需要为常规IPv4格式，不支持IPv6格式。
-
--  srcIP、dstIP支持配置为“0.0.0.0”，代表所有IP地址。
-
-“MultiQpSrcPort.cfg”文件配置示例如下：
-
-```
-192.2.100.2,192.2.100.3=61100,61101,61102
-192.2.100.4,192.2.100.5=61100,61101,61102,61104
-0.0.0.0,192.2.100.122=65515,65516,65513
-```
-
-配置示例
-
-export HCCL_RDMA_QP_PORT_CONFIG_PATH=/home/tmp
-
-使用约束
-
--  该环境变量仅支持单算子调用方式，不支持静态图模式。
-
--  该环境变量的优先级高于环境变量4.6.23 HCCL_RDMA_QPS_PER_CONNECTION，此环境变量配置后，两个rank间通信时使用的QP个数以“MultiQpSrcPort.cfg”文件中配置的源端口号个数为准。
-
-支持的型号
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.25 HCCL_MULTI_QP_THRESHOLD
-
-功能描述
-
-rank间RDMA通信使用多QP通信的场景下，开发者可通过本环境变量设置每个QP分担数据量的最小阈值。
-
-该环境变量需要配置为整数，取值范围：[1,8192]，默认值：512，单位：KB。
-
--  如果“(rank间单次通信数据量 / HCCL_RDMA_QPS_PER_CONNECTION取值) < HCCL_MULTI_QP_THRESHOLD取值”，则HCCL执行时会自动减少QP个数，使得每个QP上分担的数据量大于等于HCCL_MULTI_QP_THRESHOLD的取值，例如：
-
-rank间单次通信数据量为1MB，HCCL_RDMA_QPS_PER_CONNECTION配置为 4，HCCL_MULTI_QP_THRESHOLD配置为512，此时每个QP最少要求分担512KB 的数据量，则HCCL执行时，会减少QP个数为2，仅使用2个QP进行rank间的数据传输。
-
--  当rank间数据量小于HCCL_MULTI_QP_THRESHOLD时使用单QP传输。
-
--  当每个QP分担的数据量大于512KB时，使用HCCL Test工具进行RDMA流量测试时 （仅测试跨机流量，不使用HCCS链路），多QP场景的下发调度开销相对于单QP 场景性能劣化小于3%。
-
-说明
-
-可通过环境变量4.6.23 HCCL_RDMA_QPS_PER_CONNECTION或4.6.24 HCCL_RDMA_QP_PORT_CONFIG_PATH开启多QP通信。
-
-配置示例
-
-export HCCL_MULTI_QP_THRESHOLD=512
-
-使用约束
-
-该环境变量仅支持单算子调用方式，不支持静态图模式。
-
-支持的型号
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.26 HCCL_OP_EXPANSION_MODE
-
-功能描述
-
-该环境变量用于配置通信算法的编排展开位置，支持如下取值：
-
--  AI_CPU：代表通信算法的编排展开位置在Device侧的AI CPU计算单元。
-
--  AIV：代表通信算法的编排展开位置在Device侧的Vector Core计算单元。
-
--  HOST：代表通信算法的编排展开位置为Host侧CPU，Device侧根据硬件型号自动选择相应的调度器。
-
--  HOST_TS：代表通信算法的编排展开位置为Host侧CPU，Host向Device的Task Scheduler下发任务，Device的Task Scheduler负责任务的调度与执行。
-
-下表所示为不同产品支持的配置以及相关场景说明，此表中未列出的产品不支持此环境变量设置，若设置了不支持的环境变量，会使用默认值。
-
-表4-3 HCCL_OP_EXPANSION_MODE 环境变量支持范围表
-
-| 产品型号 | 支持的配置 | 约束说明 | 默认值 |
-| --- | --- | --- | --- |
-| Atlas 300I Duo 推理卡 | AI_CPU | • 仅支持单机单通信域场景。; • 仅支持AllReduce算子，AllReduce算子支持的数据类型可参见《HCCL集合通信库用户指南》中的“接口参考”。; • 配置为“AI_CPU”后，通信算子不再支持profiling性能数据采集与分析功能。; • 对于静态shape图，不支持此配置项，即不支持指定通信算法编排展开位置为AI CPU。 | HOS T |
-|  | HOST | 无 |  |
-
-- **Atlas A2 训练系列产品中的以下产品型号： Atlas 800T A2 训练服务器 Atlas 900 A2 PoD 集群基础单元 Atlas 200T A2 Box16异构子框**
-  - **支持的配置**: AIV HOST HOST_TS
-  - **约束说明**: • 该配置项仅支持这些产品的推理特性。; • 该配置项不支持多通信域并行的场景（因为不支持多个通信域同时配置为“AIV” 模式），否则可能会导致不可预期行为。 您可以在初始化具有特定配置的通信域时，通过“HcclCommConfgi ”将某个通信域的算法编排展开位置设置为 “AIV”，关于HcclCommConfig的描述可参见《HCCL集合通信库用户指南》。; • 该配置项仅支持AllReduce、AlltoAll、 AlltoAllV、AlltoAllVC、AllGather、 ReduceScatter、AllGatherV、 ReduceScatterV算子。 – 针对AllReduce算子，数据类型支持 int8、int16、int32、float16、 float32、bfp16，reduce的操作类型仅支持sum、max、min。 – 针对AlltoAll、AlltoAllV、AlltoAllVC 算子，数据类型支持int8、uint8、 int16、uint16、int32、uint32、 float16、float32、bfp16。针对 AlltoAllV、AlltoAllVC算子，仅支持单机场景；针对AlltoAll算子的图模式运行方式，仅支持单机场景。 – 针对AllGather算子，数据类型支持 int8、uint8、int16、uint16、int32、 uint32、float16、float32、bfp16。 针对该算子的图模式运行方式，仅支持单机场景。 – 针对ReduceScatter算子，数据类型支持int8、int16、int32、float16、 float32、bfp16，reduce的操作类型仅支持sum、max、min。针对该算子的图模式运行方式，仅支持单机场景。 –
-  针对AllGatherV算子，数据类型支持 int8、uint8、int16、uint16、int32、 uint32、int64、uint64、float16、 float32、float64、bfp16，仅支持单机场景的单算子模式，仅支持Atlas 800T A2 训练服务器与Atlas 900 A2 PoD 集群基础单元。 – 针对ReduceScatterV算子，数据类型支持int8、int16、int32、float16、 float32、bfp16，仅支持单机场景的单算子模式，仅支持Atlas 800T A2 训练 服务器与Atlas 900 A2 PoD 集群基础单元。 注意：; • 若HCCL_DETERMINISTIC环境变量配置为“true”时，仅在单机单算子场景下， 且数据量≤8MB时，支持AllReduce和 ReduceScatter算子同时开启确定性计算和AIV，其他场景和其他算子此配置项不再生效，以HCCL_DETERMINISTIC配置为准。; • 若HCCL_DETERMINISTIC配置为 “strict”，此配置项不再生效，以 HCCL_DETERMINISTIC配置为准。; • 对于Atlas 200T A2 Box16异构子框，不支持跨框通信场景。 无 无
-  - **默认值**: HOS T
-- **Atlas A3 训练系列产品/Atlas A3 推理系列产品**
-  - **支持的配置**: AI_CPU
-  - **约束说明**: 在超节点内与超节点间支持全量通信算子。 针对Reduce、ReduceScatter、AllReduce算子，数据类型仅支持int8、int16、int32、 float16、float32、bfp16，且reduce的操作类型仅支持sum、max、min。 其他通信算子支持的数据类型可参见《HCCL 集合通信库用户指南》中的“接口参考”。 注意： 采用AI CPU模式时，单卡上的并发通信域数量不能超过6个，否则可能会因AI CPU核被占满而导致通信阻塞。
-  - **默认值**: AI_CPU
-
-- **产品型号**
-  - **支持的配置**: AIV
-  - **约束说明**: • 该配置项仅支持Atlas A3 训练系列产品的推理特性。; • 该配置项不支持多通信域并行的场景（因为不支持多个通信域同时配置为“AIV” 模式），否则可能会导致不可预期行为。 您可以在初始化具有特定配置的通信域时，通过“HcclCommConfgi ”将某个通信域的算法编排展开位置设置为 “AIV”，关于HcclCommConfgi 的描述可参见《HCCL集合通信库用户指南》。; • 该配置项仅支持AllReduce、 ReduceScatter、AllGather、AlltoAll、 AlltoAllV、AlltoAllVC算子。 – 针对AllReduce算子，数据类型支持 int8、int16、int32、float16、 float32、bfp16，reduce的操作类型仅支持sum、max、min，仅支持单机场景。 – 针对ReduceScatter算子，数据类型支持int8、int16、int32、float16、 float32、bfp16，reduce的操作类型仅支持sum、max、min，仅支持超节点内的单机/多机通信，不支持跨超节点间通信。 – 针对AllGather、AlltoAll、AlltoAllV、 AlltoAllVC算子，数据类型支持int8、 uint8、int16、uint16、int32、 uint32、float16、float32、bfp16， 仅支持超节点内的单机/多机通信，不支持跨超节点间通信。 – 针对AllReduce、ReduceScatter、 AllGather、AlltoAll（单机通信场景） 算子，当数据量超过一定值时，为防止性能下降，系统会自动切换为
-  AI_CPU模式（该阈值并非固定，会根据算子运行模式、是否启动确定性计算及网络规模等因素有所调整）；针对AlltoAllV、AlltoAllVC、AlltoAll （多机通信场景）算子，当配置为AIV 模式时，系统不会自动切换为AI_CPU 模式，为避免性能劣化，建议配置为 AIV模式时，任意两个rank之间的最大通信数据量不超过1MB，否则请采用 AI_CPU模式。 注意： 算法编排展开位置设置为“AIV”时，若同时设置了HCCL_DETERMINISTIC环境变量为 “true”或“strict”，以 HCCL_DETERMINISTIC配置为准。
-
-配置示例
-
-export HCCL_OP_EXPANSION_MODE="HOST"
-
-使用约束
-
-针对Atlas 800T A2 训练服务器/Atlas 900 A2 PoD 集群基础单元/Atlas 200T A2 Box16异构子框这些产品的推理特性：
+-  正向配置：支持配置1个或多个模块，各模块间使用英文逗号分隔，其中TASK （或task）、ALG（或alg）、RESOURCE（或resource）、AIV_OPS_EXC（或 aiv_ops_exc）不区分大小写。
+\# 运行日志中记录task模块的运行信息。 export HCCL_DEBUG_CONFIG="TASK"
+\# 运行日志中记录alg、task、resource模块的运行信息。 export HCCL_DEBUG_CONFIG="alg,task,resource,aiv_ops_exc"
 
 ```
 ●
-配置为“AIV”的场景下，若通过“CTRL+C”方式强制结束进程，在
-msnpureport工具导出的Device侧日志文件中可能会出现Device访问非法地址的
-错误，日志关键词为“devmm_page_fault_d2h_query_flag”、
-“devmm_svm_device_fault”或“ipc_fault_msg_para_check”，如下所示，此
-种场景不会影响Device上卡的状态，不会影响后续新起任务的执行。
-[ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:22.646.254 [klogd.c:247][257382.266115] [ascend]
-[ERROR] [devmm] [devmm_page_fault_d2h_query_flag 810] <kworker/u16:2:14887,14887> Host
-page fault send message fail.(hostpid=2131021; devid=0; vfid=0; ret=-22; va=0x12c700300000;
-hostpid=2131021; devid=0; vfid=0)
-[ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:22.646.284 [klogd.c:247][257382.266124] [ascend]
-[ERROR] [devmm] [devmm_svm_device_fault 468] <kworker/u16:2:14887,14887> Vm fault failed.
-(hostpid=2131021; devid=0; vfid=0; ret=64; fault_addr=0x12c700300000; start=0x12c700300000)
-[ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:22.659.429 [klogd.c:247][257382.282181] [ascend]
-[ERROR] [tsdrv] [ipc_fault_msg_para_check 309] <swapper/3:0> Invalid node id. (devid=0;
-node_type=100; node_id=40; node_num=25)
-................
-[ERROR] KERNEL(5044,sklogd):2024-07-29-10:33:24.874.211 [klogd.c:247][257384.473533] [ascend]
-[ERROR] [tsdrv] [tsdrv_hb_cq_callback 332] <kworker/0:0:20353> receive ts exception msg, call
-excep_code=0xb4060006, time=1722249204.850014098s, devid=0 tsid=0
+反向配置：在第一个模块名前面加上“^”，表示除了配置的子模块外，运行日志
+中会记录其他模块的详细运行信息。
+# 运行日志中记录除了task模块之外的其他所有模块的运行信息（当前版本代表仅记录alg、resource、
+aiv_ops_exc模块的运行信息）。
+export HCCL_DEBUG_CONFIG="^task"
+# 运行日志中记录除了task与alg模块之外的其他所有模块的运行信息（当前版本代表记录resource、
+aiv_ops_exc模块的运行信息）。
+export HCCL_DEBUG_CONFIG="^task,alg"
 ```
 
--  配置为“AIV”的场景下，若网络的运行模式为图模式，图执行时不支持开启单流模式（默认为多流执行），即：
+注意：环境变量配置时，不允许存在多余空格，否则配置无效，例如：export HCCL_DEBUG_CONFIG="alg, task "，task前后存在多余空格，此环境变量配置无效。
 
-– PyTorch图模式执行场景下，不支持将“enable_single_stream”参数配置为 “TRUE”。
+配置示例
 
-– Ascend Graph图执行场景下，不支持将“ENABLE_SINGLE_STREAM”参数配置为“true”。
+export HCCL_DEBUG_CONFIG="ALG,TASK,RESOURCE,AIV_OPS_EXC"
 
-– 通过ATC命令行工具解析模型的场景下，不支持将“--enable_single_stream”参数配置为“true”。
+使用约束
 
-4.6.27 HCCL_OP_RETRY_ENABLE
+无
+
+支持的型号
+
+Atlas A2 训练系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+9.4.4 HCCL_DFS_CONFIG
+
+功能描述
+
+HCCL提供了多种故障检测功能的开关设置，包括建链故障探测时间配置、集群心跳监测开关以及进程卡死检测开关。这些检测功能默认开启，能够在业务出现异常时快速定位并显示故障根节点信息，有助于问题及时排查处理。在某些特定场景下，用户也可以通过该环境变量选择性地关闭这些检测功能。
+
+该环境变量有以下三个配置项：
+
+-  connection_fault_detection_time：建链故障探测时间。
+
+HCCL会在建链超时时启动建链失败根节点定位能力，并将失败根节点信息传播。 整个过程耗时为：“connection_fault_detection_time”参数取值 + 10s的根节点信息传播时间。
+
+“connection_fault_detection_time”参数支持的取值：0，[20, 7200]。单位s， 默认为20。
+
+该参数配置为“0”时，代表关闭建链故障探测功能，即建链失败时无额外等待时间，建链进程立即退出。
+
+-  cluster_heartbeat：集群心跳监测开关，用于通信操作执行超时的情况下，扩散故障信息，并在运行日志中记录故障根节点信息。
+
+该参数支持两种取值：on（开启心跳监测功能）、off（关闭心跳监测功能），默认值为on。
+
+说明：关闭集群心跳监测开关后，通信操作执行超时的异常情况无法探测，集群故障扩散能力丢失，且根节点故障信息不会记录到运行日志中。
+
+-  stuck_detection：进程卡死检测开关。
+
+该参数支持两种取值：on（开启进程卡死检测能力）、off（关闭进程卡死检测能力），默认值为on。
+
+对于通信性能非常敏感的场景，可通过此参数关闭进程卡死检测能力，但需要注意，关闭进程卡死检测能力后，不会再主动探测上报业务异常卡死故障。
+
+须知
+
+本检测功能仅用于辅助定位集群故障点位置，在某些复杂场景下可能不是集群业务失败的根因位置。请基于探测事件的生成时间、被检测节点的具体报错进一步确认故障根节点位置。
+
+配置示例
+
+export HCCL_DFS_CONFIG="connection_fault_detection_time:30,cluster_heartbeat:on,stuck_detection:on"
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
+
+9.5 可靠性相关
+
+9.5.1 HCCL_OP_RETRY_ENABLE
 
 功能描述
 
@@ -2890,25 +3226,19 @@ excep_code=0xb4060006, time=1722249204.850014098s, devid=0 tsid=0
 
 在集群环境中，可能会存在硬件闪断的情况，此时通信算子会执行报错，通过此环境变量开启HCCL的重执行特性，可以更好地避免由于硬件闪断造成的通信中断，提升通信稳定性。
 
-通过此环境变量，开发者可以在Server内、Server间、超节点间三个物理层级的通信域中配置是否开启重执行特性，每个层级支持配置两种状态：开启或关闭。
+通过此环境变量，开发者可以在Server间、超节点间两个物理层级的通信域中配置是否开启重执行特性，每个层级支持配置两种状态：开启或关闭。
 
 配置方法如下：
 
-export HCCL_OP_RETRY_ENABLE="L0:0, L1:1, L2:0"
+export HCCL_OP_RETRY_ENABLE="L1:0,L2:0"
 
--  L0代表通信域的物理范围为Server内通信域，取值为0表示此通信域内的task不开启重执行，取值为1表示此通信域内的task开启重执行，默认值为0。
+-  L1代表通信域的物理范围为Server间通信域，取值为0表示通信域内Server间通信 task不开启重执行，取值为1表示通信域内Server间通信task开启重执行，默认值为0。
 
--  L1代表通信域的物理范围为Server间通信域，取值为0表示此通信域内的task不开启重执行，取值为1表示此通信域内的task开启重执行，默认值为0。
-
-注意：task范围包括此通信域中的Server间通信以及Server内通信。
-
--  L2代表通信域的物理范围为超节点间通信域，取值为0表示此通信域内的task不开启重执行，取值为1表示此通信域内的task开启重执行，默认值为0。
-
-注意：task的范围包括此通信域中的Server内通信、Server间通信以及超节点间通信。
+-  L2代表通信域的物理范围为超节点间通信域，取值为0表示通信域内超节点间通信 task不开启重执行，取值为1表示通信域内超节点间通信task开启重执行，默认值为0。
 
 L2配置为“1”时，超节点间通信支持某一Device网卡故障时使用备用Device网卡进行通信，备用网卡为属于同一NPU中的另一个Die网卡。
 
-– 如果通信域的创建方式为“基于ranktable创建通信域”，需要开发者在 ranktable文件中通过“backup_device_ip”参数配置备用网卡。
+– 如果通信域的创建方式为“基于rank table创建通信域”，需要开发者在rank table文件中通过“backup_device_ip”参数配置备用网卡。
 
 – 如果通信域的创建方式为“基于root节点信息创建通信域”，会自动将同一 NPU下的两个Die互为备用网卡，无需开发者手工配置。
 
@@ -2926,45 +3256,57 @@ L2配置为“1”时，超节点间通信支持某一Device网卡故障时使�
 
 2. 如果通信过程中发生了借轨（假设某个NPU的Die0网卡故障，启用了备用的 Die1网卡），原Die0的网卡流量也会通过Die1网卡收发，导致Die1的流量增大，总体性能会由于物理带宽减半、端口冲突导致下降。
 
-3. 开启借轨通信功能时，建议一个NPU的两个Die分配给同一个训练或推理任务。
+3. 开启借轨场景下，若NPU0的Die0网卡故障，会切换到其备用网卡Die1，由于两个NPU之间的通信要求本端与对端同时切换为备用网卡，因此NPU1也会从 Die0切换为Die1，即“图示二”所示。但如果Die0与Die1之间本身就存在通信任务，此时借轨功能无法执行。
+
+图9-1 借轨场景示例
+
+4. 开启借轨通信功能时，建议一个NPU的两个Die分配给同一个训练或推理任务。
 
 如果同一个NPU的两个Die分给两个不同的训练或推理任务，一个任务发生故障，会借用另一个任务的网卡，两个任务均会发生一定程度的性能下降。
 
-4. 同一NPU仅支持发生一次借轨，且不支持回切。
+5. 同一NPU仅支持发生一次借轨，且不支持回切。
 
-如图4-2所示，“图示一”中rank0 -> rank1间通信链路故障，启用了备用链路，发生借轨，通信正常进行；若再发生“图示二”所示故障，则不再支持借轨，会报错退出。
+如图9-2所示，“图示一”中NPU0 -> NPU1间通信链路故障，启用了备用链路，发生借轨，通信正常进行；若再发生“图示二”所示故障，则不再支持借轨，会报错退出。
 
-图4-2 借轨通信示例
+图9-2 借轨通信示例
 
-另外开发者可以通过环境变量4.6.28 HCCL_OP_RETRY_PARAMS配置最大重执行的次数与重传间隔时间等信息。
+另外开发者可以通过环境变量9.5.2 HCCL_OP_RETRY_PARAMS配置最大重执行的次数与重传间隔时间等信息。
 
 配置建议：
 
--  开启重执行特性后会有一定的性能损失，针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，Server内默认为电互联，稳定性较高，所以建议Server内不开启 HCCL重执行；Server间与超节点间，会经过光互联域，稳定性较低，建议开启 HCCL重执行。
+-  开启重执行特性后会有一定的性能损失，针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，Server间与超节点间，会经过光互联域，稳定性较低，建议开启 HCCL重执行。
 
 -  此环境变量在各个超节点上的配置需要保持一致，否则超节点间建链会超时。
 
--  针对MC²通算融合算子（计算和通信融合的算子，例如AllGatherMatmul、 MatmulReduceScatter、AlltoAllAllGatherBatchMatMul等），会在Server间与 Server内分别创建通信域。因此，为了使MC²通算融合算子的重执行功能生效， L0与L1需要配置为“1”。
-
 配置示例
 
-export HCCL_OP_RETRY_ENABLE="L0:0, L1:1, L2:0"
+export HCCL_OP_RETRY_ENABLE="L1:0,L2:0"
 
 使用约束
 
 开启HCCL重执行特性时，需要满足以下约束条件，约束条件不满足时重执行会失败， 走常规无重执行的HCCL流程。
 
-1. 通信算法的编排展开位置在Device的AI CPU计算单元，重执行特性仅在AI CPU调度模式下使能，需要通过环境变量HCCL_OP_EXPANSION_MODE设置。 export HCCL_OP_EXPANSION_MODE="AI_CPU" 2. 通信算子的输入内存在执行过程中不能存在被污染的风险。
+1. 通信算法的编排展开位置在Device的AI CPU计算单元，重执行特性仅在AI CPU调度模式下使能，需要通过环境变量HCCL_OP_EXPANSION_MODE设置，非AI CPU调度模式下会走无重执行流程。 export HCCL_OP_EXPANSION_MODE="AI_CPU"
 
-一个集合通信算子是一系列任务的组合，HCCL重执行以通信算子为粒度，从算子的输入内存开始将一个通信算子的系列任务重新执行一遍。若通信算子的输入内存在执行过程中存在被污染的风险，则可能会造成重执行失败。
+2. 基于rank table创建通信域的场景下，rank table中“host_ip”字段必须配置，否则重执行不生效，走无重执行流程。
+
+3. 通信算子的输入内存在执行过程中不能存在被污染的风险。
+
+一个集合通信算子是一系列任务的组合，HCCL重执行以通信算子为粒度，从算子的输入内存开始将一个通信算子的系列任务重新执行一遍。若通信算子的输入内存在执行过程中存在被污染的风险，可能会造成重执行失败、系统报错退出。
 
 输入内存存在被污染风险的场景示例如下：
 
-– 示例1：PyTorch的AllReduce算子，其入参tensor即作为算子的输入，又作为算子的输出。在算子的通信过程中，部分结果写入后，tensor内容就会发生变化，如果在污染的input上重新执行一遍，会得到错误的计算结果。
+– 开启零拷贝功能的场景：零拷贝功能开启后，ReduceScatter和AllReduce算子会修改用户的输入内存，因此这两类算子无法支持重执行。
 
-– 示例2：PyTorch的ReduceScatter/AllGather算子，输入与输出进行了内存复用（如使用了inplace操作），此种场景也不支持重执行。
+– 包含In-Place操作的场景：此场景下，算子的输入和输出共享同一块内存，例如PyTorch的ReduceScatter/AllGather算子，所以包含In-Place操作的场景也不支持重执行。
 
-3. HCCL重执行会自动进行一系列的条件判断，确认当前出错算子是否能够重执行， 所以重执行会有一定的概率失败。HCCL重执行时会进行如下几种条件判断：
+– 图模式场景：在图模式下，通信可以直接在算子的输入输出上进行，例如 PyTorch的AllReduce算子，其入参tensor即作为算子的输入，又作为算子的输出，在算子的通信过程中，部分结果写入后，tensor内容就会发生变化，
+
+如果在污染的input上重新执行一遍，会得到错误的计算结果。所以此场景也不支持重执行。
+
+4. HCCL重执行会自动进行一系列的条件判断，确认当前出错算子是否能够重执行， 所以重执行会有一定的概率失败，失败时系统会报错退出。
+
+HCCL重执行时会进行如下几种条件判断：
 
 – 判断故障发生时是否所有rank都停在同一个通信算子。若不同的rank停在不同的通信算子上，则不能重执行。如下图所示，故障点A不能重执行，故障点 B可以重执行。
 
@@ -2994,15 +3336,15 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 \# 例如指定HCCL使用以17777端口开始的连续16个端口 export HCCL_IF_BASE_PORT=17777
 \# 预留以17777-17792共16个端口 sysctl -w net.ipv4.ip_local_reserved_ports=17777-17792
 
-4.6.28 HCCL_OP_RETRY_PARAMS
+9.5.2 HCCL_OP_RETRY_PARAMS
 
 功能描述
 
-当开发者通过环境变量4.6.27 HCCL_OP_RETRY_ENABLE开启了HCCL的算子重执行特性时，可通过本环境变量配置第一次重执行的等待时间、最大重执行的次数以及两次重执行的间隔时间。
+当开发者通过环境变量9.5.1 HCCL_OP_RETRY_ENABLE开启了HCCL的算子重执行特性时，可通过本环境变量配置第一次重执行的等待时间、最大重执行的次数以及两次重执行的间隔时间。
 
 配置方法如下：
 
-export HCCL_OP_RETRY_PARAMS="MaxCnt:3, HoldTime:5000, IntervalTime:1000"
+export HCCL_OP_RETRY_PARAMS="MaxCnt:3,HoldTime:5000,IntervalTime:1000"
 
 -  MaxCnt：最大重传次数，uint32类型，取值范围为[1,10]，默认值为1，单位次。
 
@@ -3012,170 +3354,33 @@ export HCCL_OP_RETRY_PARAMS="MaxCnt:3, HoldTime:5000, IntervalTime:1000"
 
 配置示例
 
-export HCCL_OP_RETRY_PARAMS="MaxCnt:5, HoldTime:5000, IntervalTime:5000"
+export HCCL_OP_RETRY_PARAMS="MaxCnt:5,HoldTime:5000,IntervalTime:5000"
 
 使用约束
 
-仅通过环境变量4.6.27 HCCL_OP_RETRY_ENABLE开启了HCCL的重执行特性时（开启任一层级的重执行特性即可），此环境变量才生效。
+仅通过环境变量9.5.1 HCCL_OP_RETRY_ENABLE开启了HCCL的重执行特性时（开启任一层级的重执行特性即可），此环境变量才生效。
 
 支持的型号
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-4.6.29 HCCL_DETERMINISTIC
+9.6 安全相关
+
+9.6.1 HCCL_WHITELIST_DISABLE
 
 功能描述
 
-此环境变量用于配置是否开启归约类通信算子的确定性计算或保序功能，其中归约类通信算子包括AllReduce、ReduceScatter、Reduce，归约保序是指严格的确定性计算，在确定性的基础上保证归约顺序一致。
+配置在使用HCCL时是否开启通信白名单。
 
-开启归约算子的确定性计算或保序功能后，算子在相同的硬件和输入下，多次执行将产生相同的输出。
+-  0：开启白名单，校验HCCL通信白名单，只有在通信白名单中的IP地址才允许进行集合通信。
 
-HCCL_DETERMINISTIC支持的取值如下：
+-  1：关闭白名单，无需校验HCCL通信白名单。
 
--  false：默认值，关闭确定性计算。
-
--  true：开启归约类通信算子的确定性计算。
-
-– 针对Atlas A2 训练系列产品，支持通信算子AllReduce、ReduceScatter、 Reduce。
-
-– 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，若算法的编排展开位置为AI CPU，所有归约类算子都为确定性计算，且不受此环境变量影响；若算法的编排展开位置为Vector Core，仅通信算子AllReduce和ReduceScatter涉及非确定性计算，配置为“true”后支持切换为确定性计算。
-
--  strict：开启归约类通信算子的严格确定性计算，即保序功能（在确定性的基础上保证所有bit位的归约顺序均一致），配置为该参数时需满足以下条件：
-
-– 仅支持Atlas A2 训练系列产品，且仅支持单机和多机对称分布场景，不支持多机单卡和非对称分布的场景。
-
-– 仅支持通信算子AllReduce和ReduceScatter。
-
-– 开启保序时，不支持饱和模式，仅支持INF/NaN模式。
-
-– 相较于确定性计算，开启保序功能后会产生一定的性能下降，建议在推理场景下使用该功能。
-
-一般情况下无需开启归约算子的确定性计算或保序功能，当模型多次执行结果不同或者精度调优时，可通过此环境变量开启确定性计算或保序功能进行辅助调试调优，但开启后，算子执行时间会变慢，导致性能下降。
+缺省值为1，默认关闭白名单。如果开启了白名单校验，需要通过 HCCL_WHITELIST_FILE指定白名单配置文件路径。
 
 配置示例
 
-export HCCL_DETERMINISTIC=true
-
-使用约束
-
-无
-
-支持的型号
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.30 HCCL_LOGIC_SUPERPOD_ID
-
-功能描述
-
-针对Atlas A3 训练系列产品/Atlas A3 推理系列产品的超节点模式组网，若不使用 ranktable文件配置集群资源信息，可通过此环境变量指定当前节点运行进程所属的超节点ID，实现将一个物理超节点划分为多个逻辑超节点的功能。
-
-该环境变量取值为string类型，长度需要小于128个字符，默认值为空字符串。
-
-若不配置此环境变量，会获取环境中“Super Pod ID”的值作为超节点ID，“Super Pod ID”的取值可通过“npu-smi info -t spod-info -i id -c chip_id”命令查看。
-
-配置示例
-
-export HCCL_LOGIC_SUPERPOD_ID=super_pod_id_1
-
-使用约束
-
--  此环境变量仅适用于超节点模式组网下未使用ranktable文件配置集群信息的场景，若使用了ranktable文件，则优先使用ranktable文件中的配置。
-
--  此环境变量的作用为将一个物理超节点划分为多个逻辑超节点，不支持将归属于不同物理超节点的rank配置到一个逻辑超节点内。
-
--  归属于同一超节点的rank id需要按照Device物理连接顺序连续排布，不支持交叉配置。
-
-例如一个AI Server中有4个rank，按物理连接顺序分别为rank0、rank1、rank2、 rank3，假设将这四个rank划分为两个超节点，分别标识为“super_pod_0”与 “super_pod_1”：
-
-– 正确配置示例：将rank0、rank1归属为“super_pod_0”，将rank2、rank3 归属为“super_pod_1”。
-
-– 错误配置示例：将rank0、rank2归属为“super_pod_0”，将rank1、rank3 归属为“super_pod_1”。
-
-支持的型号
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.31 HCCL_DEBUG_CONFIG
-
-功能描述
-
-启用此环境变量后，运行日志（即“$HOME/ascend/log/run”目录下的日志）将包含 HCCL特定子模块的详细运行信息。目前支持ALG或alg（算法编排模块）、TASK或 task（任务编排模块）两个模块的配置。
-
-该环境变量支持如下两种形式的配置：
-
-```
-●
-正向配置：支持配置1个或多个模块，各模块间使用英文逗号分隔，其中TASK
-（或task）、ALG（或alg）不区分大小写。
-# 运行日志中记录task模块的运行信息。
-export HCCL_DEBUG_CONFIG="TASK"
-# 运行日志中记录alg与task模块运行信息。
-export HCCL_DEBUG_CONFIG="alg,task"
-●
-反向配置：在第一个模块名前面加上“^”，表示除了配置的子模块外，运行日志
-中会记录其他模块的详细运行信息。
-# 运行日志中记录除了task模块之外的其他所有模块的运行信息（当前版本代表仅记录alg模块的运行信
-息）。
-export HCCL_DEBUG_CONFIG="^task"
-# 运行日志中记录除了task与alg模块之外的其他所有模块的运行信息（由于当前版本仅支持task与alg两个
-模块的配置，如下配置等同于不启用此环境变量）
-export HCCL_DEBUG_CONFIG="^task,alg"
-```
-
-注意：环境变量配置时，不允许存在多余空格，否则配置无效，例如：export HCCL_DEBUG_CONFIG="alg, task "，task前后存在多余空格，此环境变量配置无效。
-
-配置示例
-
-export HCCL_DEBUG_CONFIG="ALG,TASK"
-
-使用约束
-
-无
-
-支持的型号
-
-Atlas A2 训练系列产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-4.6.32 HCCL_DFS_CONFIG
-
-功能描述
-
-HCCL提供了多种故障检测功能的开关设置，包括建链故障探测时间配置、集群心跳监测开关以及进程卡死检测开关。这些检测功能默认开启，能够在业务出现异常时快速定位并显示故障根节点信息，有助于问题及时排查处理。在某些特定场景下，用户也可以通过该环境变量选择性地关闭这些检测功能。
-
-该环境变量有以下三个配置项：
-
--  connection_fault_detction_time：建链故障探测时间。
-
-HCCL会在建链超时时启动建链失败根节点定位能力，并将失败根节点信息传播。 整个过程耗时为：“connection_fault_detction_time”参数取值 + 10s的根节点信息传播时间。
-
-“connection_fault_detction_time”参数支持的取值：0，[20, 7200]。单位s， 默认为20。
-
-该参数配置为“0”时，代表关闭建链故障探测功能，即建链失败时无额外等待时间，建链进程立即退出。
-
--  cluster_heartbeat：集群心跳监测开关，用于通信操作执行超时的情况下，扩散故障信息，并在运行日志中记录故障根节点信息。
-
-该参数支持两种取值：on（开启心跳监测功能）、off（关闭心跳监测功能），默认值为on。
-
-说明：关闭集群心跳监测开关后，通信操作执行超时的异常情况无法探测，集群故障扩散能力丢失，且根节点故障信息不会记录到运行日志中。
-
--  stuck_detection：进程卡死检测开关。
-
-该参数支持两种取值：on（开启进程卡死检测能力）、off（关闭进程卡死检测能力），默认值为on。
-
-针对对通信性能非常敏感的场景，可通过此参数关闭进程卡死检测能力，但需要注意，关闭进程卡死检测能力后，不会再主动探测上报业务异常卡死故障。
-
-须知
-
-本检测功能仅用于辅助定位集群故障点位置，在某些复杂场景下可能不是集群业务失败的根因位置。请基于探测事件的生成时间、被检测节点的具体报错进一步确认故障根节点位置。
-
-配置示例
-
-export HCCL_DFS_CONFIG="connection_fault_detction_time:30,cluster_heartbeat:on,stuck_detection:on"
+export HCCL_WHITELIST_DISABLE=1
 
 使用约束
 
@@ -3186,30 +3391,68 @@ export HCCL_DFS_CONFIG="connection_fault_detction_time:30,cluster_heartbeat:on,s
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas A2 训练系列产品
+
+Atlas 训练系列产品
+
+Atlas 300I Duo 推理卡
+
+9.6.2 HCCL_WHITELIST_FILE
+
+功能描述
+
+当通过HCCL_WHITELIST_DISABLE开启了通信白名单校验功能时，需要通过此环境变量配置指向HCCL通信白名单配置文件的路径，只有在通信白名单中的IP地址才允许进行集合通信。
+
+HCCL通信白名单配置文件格式为：
+
+{ "host_ip": ["ip1", "ip2"], "device_ip": ["ip1", "ip2"] }
+
+其中：
+
+-  device_ip为预留字段，当前版本暂不支持。
+
+-  IP地址格式为点分十进制。
+
+注意
+
+白名单IP需要指定为集群通信使用的有效IP。
+
+配置示例
+
+export HCCL_WHITELIST_FILE=/home/test/whitelist
+
+使用约束
+
+无
+
+支持的型号
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas A2 训练系列产品
+
+Atlas 训练系列产品
+
+Atlas 300I Duo 推理卡
 
 ---
 
-## 5 辅助功能
+## 10 AOE调优
 
-5 辅助功能
+10 AOE 调优
 
-AOE调优
+场景说明
 
-AMCT模型压缩
+TUNE_BANK_PATH
 
-性能数据采集
+REPEAT_TUNE
 
-日志
+AOE_MODE
 
-故障信息收集
-
-5.1 AOE 调优
-
-5.1.1 场景说明
+10.1 场景说明
 
 本节描述推理与训练场景下，使用AOE工具进行性能调优时，AOE调优工具提供的可用环境变量，当然，调优过程中，您也可以使用编译或执行相关的环境变量。
 
-5.1.2 TUNE_BANK_PATH
+10.2 TUNE_BANK_PATH
 
 功能描述
 
@@ -3225,9 +3468,7 @@ AMCT模型压缩
 
 -  算子自定义知识库
 
-– 若不配置此环境变量，请使用env命令查询ASCEND_CACHE_PATH是否存在，若存在，自定义知识库存储在：${ASCEND_CACHE_PATH}/aoe_data/$
-
-{soc_version}；若不存在，自定义知识库默认存储在：${HOME}/Ascend/latest/data/aoe/custom/op/${soc_version}。
+– 若不配置此环境变量，请使用env命令查询ASCEND_CACHE_PATH是否存在，若存在，自定义知识库存储在：${ASCEND_CACHE_PATH}/aoe_data/${soc_version}；若不存在，自定义知识库默认存储在：${HOME}/Ascend/latest/data/aoe/custom/op/${soc_version}。
 
 – 若配置此环境变量，则调优后的最优策略存储在配置路径的${soc_version}。
 
@@ -3263,19 +3504,17 @@ export TUNE_BANK_PATH=/home/HwHiAiUser/custom_tune_bank
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-5.1.3 REPEAT_TUNE
+10.3 REPEAT_TUNE
 
 功能描述
 
@@ -3301,19 +3540,17 @@ export REPEAT_TUNE=False
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-5.1.4 AOE_MODE
+10.4 AOE_MODE
 
 功能描述
 
@@ -3339,17 +3576,31 @@ Atlas 训练系列产品
 
 Atlas 推理系列产品（AOE_MODE取值仅支持1和2）
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 （AOE_MODE取值仅支持2和4）
+Atlas A2 训练系列产品/Atlas A2 推理系列产品（AOE_MODE取值仅支持2和4）
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品（AOE_MODE取值仅支持2）
 
-5.2 AMCT 模型压缩
+---
 
-5.2.1 场景说明
+## 11 AMCT模型压缩
+
+11 AMCT 模型压缩
+
+场景说明
+
+AMCT_LOG_FILE_LEVEL
+
+AMCT_LOG_LEVEL
+
+DUMP_AMCT_RECORD
+
+AMCT_LOG_DUMP
+
+11.1 场景说明
 
 本节描述使用AMCT工具进行模型压缩时，AMCT工具提供的可用环境变量。
 
-5.2.2 AMCT_LOG_FILE_LEVEL
+11.2 AMCT_LOG_FILE_LEVEL
 
 功能描述
 
@@ -3375,19 +3626,17 @@ export AMCT_LOG_FILE_LEVEL=INFO
 
 支持的型号
 
-Atlas 200/300/500 推理产品
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas 200I/500 A2 推理产品
 
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
-
-Atlas 200I/500 A2 推理产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-5.2.3 AMCT_LOG_LEVEL
+11.3 AMCT_LOG_LEVEL
 
 功能描述
 
@@ -3413,19 +3662,17 @@ export AMCT_LOG_LEVEL=INFO
 
 支持的型号
 
-Atlas 200/300/500 推理产品
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas 200I/500 A2 推理产品
 
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
-
-Atlas 200I/500 A2 推理产品
-
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
-
-5.2.4 DUMP_AMCT_RECORD
+11.4 DUMP_AMCT_RECORD
 
 功能描述
 
@@ -3451,11 +3698,11 @@ export DUMP_AMCT_RECORD=1
 
 Atlas 训练系列产品
 
-5.2.5 AMCT_LOG_DUMP
+11.5 AMCT_LOG_DUMP
 
 功能描述
 
-控制训练后量化过程中日志落盘等信息的环境变量。该环境变量仅适用于调用 AscendCL接口（aclgrphCalibration）进行的量化。
+控制训练后量化过程中日志落盘等信息的环境变量。该环境变量仅适用于调 aclgrphCalibration接口进行的量化。
 
 取值为：
 
@@ -3475,27 +3722,35 @@ export AMCT_LOG_DUMP=1
 
 支持的型号
 
-Atlas 200/300/500 推理产品
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+Atlas 200I/500 A2 推理产品
 
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+---
 
-Atlas 200I/500 A2 推理产品
+## 12 性能数据采集
 
-Atlas A3 训练系列产品/Atlas A3 推理系列产品
+12 性能数据采集
 
-5.3 性能数据采集
+场景说明
 
-5.3.1 场景说明
+PROFILING_MODE
+
+PROFILING_OPTIONS
+
+12.1 场景说明
 
 Profiling性能分析工具可在推理或训练任务执行过程中进行性能数据的采集，辅助定位系统的软、硬件性能瓶颈，提高性能分析的效率。
 
 本节描述Profiling性能分析工具提供的相关环境变量。
 
-5.3.2 PROFILING_MODE
+12.2 PROFILING_MODE
 
 功能描述
 
@@ -3527,7 +3782,7 @@ Atlas A2 训练系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-5.3.3 PROFILING_OPTIONS
+12.3 PROFILING_OPTIONS
 
 功能描述
 
@@ -3613,15 +3868,31 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品：支持AI Core和AI Vec
 
 -  msproftx：控制msproftx用户和上层框架程序输出性能数据的开关，可选on或 off，默认值为off。
 
--  runtime_api：控制runtime api性能数据采集开关，可选on或off，默认为off。可采集runtime-api性能数据，包括Host与Device之间、Device间的同步异步内存复制时延等。
+需要先在应用程序脚本中添加如下接口：
+
+– mstx API（MindStudio Tools Extension API）接口，详细操作请参见《性能调优工具用户指南》中的“附录 > mstx API使用示例”。
+
+– msproftx扩展接口，详细操作请参见《应用开发指南 (C&C++)》中的“更多特性 > Profiling性能数据采集”。
+
+以上两种接口二选一即可，推荐使用mstx API。
+
+-  runtime_api：控制runtime API性能数据采集开关，可选on或off，默认为off。可采集runtime API性能数据，包括Host与Device之间、Device间的同步异步内存复制时延等。
 
 -  sys_hardware_mem_freq：片上内存、QoS的带宽及内存信息采集频率、LLC的读写带宽数据采集频率、Acc PMU数据和SOC传输带宽信息采集频率、组件内存采集频率，范围[1,100]，单位Hz。
 
-不同产品支持情况不同，请以实际实现为准。
+已知在安装有glibc<2.34的环境上采集memory数据，可能触发glibc的一个已知 Bug 19329，通过升级环境的glibc版本可解决此问题。
 
 说明
 
-已知在安装有glibc<2.34的环境上采集memory数据，可能触发glibc的一个已知Bug 19329，通过升级环境的glibc版本可解决此问题。
+对于以下产品，采集任务结束后，不建议用户增大采集频率，否则可能导致SoC传输带宽数据丢失。
+
+Atlas 200I/500 A2 推理产品
+
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+不同产品支持情况不同，请以实际实现为准。
 
 -  llc_profiling：LLC Profiling采集事件，可以设置为：
 
@@ -3633,25 +3904,27 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品：支持AI Core和AI Vec
 
 -  sys_io_sampling_freq：NIC、ROCE采集频率。范围[1,100]，单位Hz。
 
-– Atlas 训练系列产品：支持采集NIC和ROCE。
-
-– Atlas A2 训练系列产品：支持采集NIC和ROCE。
-
-– Atlas A3 训练系列产品/Atlas A3 推理系列产品：支持采集NIC和ROCE。
-
--  sys_interconnection_freq：集合通信带宽数据（HCCS）、PCIe数据采集频率以及片间传输带宽信息采集频率。范围[1,50]，单位Hz。
+-  sys_interconnection_freq：集合通信带宽数据（HCCS）、SIO数据、PCIe数据采集频率以及片间传输带宽信息采集频率。范围[1,50]，单位Hz。
 
 – Atlas 训练系列产品：支持采集HCCS、PCIe数据。
 
 – Atlas A2 训练系列产品：支持采集HCCS、PCIe数据、片间传输带宽信息。
 
-– Atlas A3 训练系列产品/Atlas A3 推理系列产品：支持采集HCCS、PCIe数据、片间传输带宽信息。
+– Atlas A3 训练系列产品/Atlas A3 推理系列产品：支持采集HCCS、PCIe数据、片间传输带宽信息、SIO数据。
 
 -  dvpp_freq：DVPP采集频率。范围[1,100]，单位Hz。
 
--  instr_profiling_freq：AI Core和AI Vector的带宽和延时采集频率。范围 [300,30000]，单位Hz。
+-  instr_profiling：AI Core和AI Vector的带宽和延时采集开关。
 
-– Atlas 训练系列产品：不支持。
+– Atlas 训练系列产品：不支持该功能。
+
+– Atlas A2 训练系列产品：不支持该开关，通过instr_profiling_freq控制该功能。
+
+– Atlas A3 训练系列产品/Atlas A3 推理系列产品：不支持该开关，通过 instr_profiling_freq控制该功能。
+
+-  instr_profiling_freq：AI Core和AI Vector的带宽和延时采集开关，配置了采集频率即开启相关采集能力。范围[300,30000]，单位Hz。
+
+– Atlas 训练系列产品：不支持该功能。
 
 – Atlas A2 训练系列产品：支持，但instr_profiling_freq与training_trace、 task_trace、hccl、aicpu、fp_point、bp_point、aic_metrics、l2、 task_time、runtime_api互斥，无法同时执行。
 
@@ -3684,7 +3957,7 @@ profiling","training_trace":"on","task_trace":"on","fp_point":"","bp_point":"","
 
 -  此环境变量仅适用于TensorFlow训练或在线推理场景。
 
--  使用此环境变量前，请通过5.3.2 PROFILING_MODE开启Profiling采集功能。
+-  使用此环境变量前，请通过12.2 PROFILING_MODE开启Profiling采集功能。
 
 支持的型号
 
@@ -3696,13 +3969,37 @@ Atlas A2 训练系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-5.4 日志
+---
 
-5.4.1 场景说明
+## 13 日志
+
+13 日志
+
+场景说明
+
+ASCEND_PROCESS_LOG_PATH
+
+ASCEND_SLOG_PRINT_TO_STDOUT
+
+ASCEND_GLOBAL_LOG_LEVEL
+
+ASCEND_MODULE_LOG_LEVEL
+
+ASCEND_GLOBAL_EVENT_ENABLE
+
+ASCEND_LOG_DEVICE_FLUSH_TIMEOUT
+
+ASCEND_HOST_LOG_FILE_NUM
+
+ASCEND_COREDUMP_SIGNAL
+
+ASCEND_LOG_SYNC_SAVE
+
+13.1 场景说明
 
 日志主要用于记录系统的运行过程及异常信息，帮助用户快速定位系统运行过程中出现的问题以及开发过程中的程序调试问题。开发者可通过本节描述的环境变量，控制日志的落盘路径以及日志级别等信息。
 
-5.4.2 ASCEND_PROCESS_LOG_PATH
+13.2 ASCEND_PROCESS_LOG_PATH
 
 功能描述
 
@@ -3728,29 +4025,27 @@ export ASCEND_PROCESS_LOG_PATH=$HOME/log/
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-5.4.3 ASCEND_SLOG_PRINT_TO_STDOUT
+13.3 ASCEND_SLOG_PRINT_TO_STDOUT
 
 功能描述
 
-是否开启日志打屏。开启后，日志将不会保存在log文件中，而是将产生的日志直接打屏显示。
+是否开启日志打印。开启后，日志将不会保存在log文件中，而是将产生的日志直接打印显示。
 
 取值为：
 
--  0：关闭日志打屏，即日志采用默认输出方式，将日志保存在log文件中。
+-  0：关闭日志打印，即日志采用默认输出方式，将日志保存在log文件中。
 
--  1：开启日志打屏。
+-  1：开启日志打印。
 
 -  其他值为非法值。
 
@@ -3770,19 +4065,17 @@ export ASCEND_SLOG_PRINT_TO_STDOUT=1
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-5.4.4 ASCEND_GLOBAL_LOG_LEVEL
+13.4 ASCEND_GLOBAL_LOG_LEVEL
 
 功能描述
 
@@ -3820,19 +4113,17 @@ export ASCEND_GLOBAL_LOG_LEVEL=1
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-5.4.5 ASCEND_MODULE_LOG_LEVEL
+13.5 ASCEND_MODULE_LOG_LEVEL
 
 功能描述
 
@@ -3878,19 +4169,17 @@ export ASCEND_MODULE_LOG_LEVEL=TBE=0:RUNTIME=0
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-5.4.6 ASCEND_GLOBAL_EVENT_ENABLE
+13.6 ASCEND_GLOBAL_EVENT_ENABLE
 
 功能描述
 
@@ -3920,19 +4209,17 @@ export ASCEND_GLOBAL_EVENT_ENABLE=0
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-5.4.7 ASCEND_LOG_DEVICE_FLUSH_TIMEOUT
+13.7 ASCEND_LOG_DEVICE_FLUSH_TIMEOUT
 
 功能描述
 
@@ -3960,19 +4247,17 @@ export ASCEND_LOG_DEVICE_FLUSH_TIMEOUT=5000
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-5.4.8 ASCEND_HOST_LOG_FILE_NUM
+13.8 ASCEND_HOST_LOG_FILE_NUM
 
 功能描述
 
@@ -3998,19 +4283,17 @@ export ASCEND_HOST_LOG_FILE_NUM=20
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-5.4.9 ASCEND_COREDUMP_SIGNAL
+13.9 ASCEND_COREDUMP_SIGNAL
 
 功能描述
 
@@ -4018,13 +4301,13 @@ Atlas 200I/500 A2 推理产品
 
 取值如下：
 
--  none：关闭表5-1中的信号集。
+-  none：关闭表13-1中的信号集。
 
--  非none的其他值：打开表5-1中的信号集。
+-  非none的其他值：打开表13-1中的信号集。
 
 trace默认开启堆栈功能，进程触发以下异常场景（信号）时，将栈信息记录在 stackcore_tracer_*.txt文件中。
 
-表5-1 信号集
+表13-1 信号集
 
 | 信号 | 信号值 |
 | --- | --- |
@@ -4042,10 +4325,9 @@ trace默认开启堆栈功能，进程触发以下异常场景（信号）时，
 | SIGSYS | 31 |
 | SIGRTMIN+1 | 35 |
 
-若业务部署时，使用到了与表5-1中的信号注册有冲突的功能（比如jvm信号捕获，如
-图5-1所示）时，需要通过该环境变量关闭信号注册。
+若业务部署时，使用到了与表13-1中的信号注册有冲突的功能（比如JVM信号捕获， 如图13-1所示）时，需要通过该环境变量关闭信号注册。
 
-图5-1 jvm 与trace 信号捕获冲突时产生的core dump 堆栈
+图13-1 jvm 与trace 信号捕获冲突时产生的core dump 堆栈
 
 关闭信号注册后，如果业务发生core dump异常，trace不会生成栈信息文件，需要借助其他手段定位异常。
 
@@ -4059,19 +4341,17 @@ export ASCEND_COREDUMP_SIGNAL=none
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
-5.4.10 ASCEND_LOG_SYNC_SAVE
+13.10 ASCEND_LOG_SYNC_SAVE
 
 功能描述
 
@@ -4095,21 +4375,25 @@ export ASCEND_LOG_SYNC_SAVE=1
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 200I/500 A2 推理产品
 
 Atlas 推理系列产品
 
 Atlas 训练系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-5.5 故障信息收集
+---
 
-5.5.1 NPU_COLLECT_PATH
+## 14 故障信息收集
+
+14 故障信息收集
+
+NPU_COLLECT_PATH
+
+14.1 NPU_COLLECT_PATH
 
 功能描述
 
@@ -4117,7 +4401,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 注意，使用该环境变量需关注以下事项：
 
--  设置该环境变量，默认自动开启异常算子dump数据采集功能。
+-  设置该环境变量，默认自动开启异常算子dump数据采集功能。如果算子输入或输出包含用户的敏感信息，则存在信息泄露风险。
 
 -  设置该环境变量之后转换模型，在编译om模型时会增加调试信息，导致om模型文件增大，若关注内存规划或内存资源有限时，则在调试完成后及时删除该环境变量。
 
@@ -4125,7 +4409,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
 L1 exception dump信息存放目录的优先级从高到低依次为： NPU_COLLECT_PATH -> ASCEND_WORK_PATH -> 默认路径（指执行程序的当前路径的extra-info目录）
 
-L1 exception dump是普通exception dump，L0 exception dump是Lite exception dump（即轻量化的exception dump），两者都会导出算子输入&输出、workspace数据等信息，但相比L0 exception dump，L1 exception dump的信息更多，开启L1 exception dump时，会在Host应用类日志文件（即plog日志）中打印出来各tensor的dtype等信息，还会把算子相关的算子名、kernel都打印出来。
+L1 exception dump是普通exception dump，L0 exception dump是Lite exception dump（即轻量化的exception dump），两者都会导出算子输入&输出、workspace数据等信息，但相比L0 exception dump，L1 exception dump的信息更多，开启L1 exception dump时，会在Host应用类日志文件（即plog日志）中打印出各tensor的dtype等信息，还会把算子相关的算子名、kernel都打印出来。
 
 -  设置该环境变量，模型编译时会在线编译算子，不再使用已编译好的算子二进制文件。
 
@@ -4159,15 +4443,15 @@ BatchMatMulReduceScatterAlltoAll
 
 – 使用op_compiler算子编译工具时，在--op_debug_config参数指定的配置文件中配置oom，详细配置请参见《算子编译工具用户指南》。
 
-– 使用Ascend Graph方式构图时，将op_debug_config配置为oom或将 OP_DEBUG_CONFIG配置为oom，详细配置请参见《Ascend Graph开发指南》。
+– 使用Ascend Graph方式构图时，在op_debug_config或OP_DEBUG_CONFIG 参数指定的配置文件中配置oom，详细配置请参见《图模式开发指南》。
 
-– 基于TensorFlow的Python API开发的训练脚本迁移到昇腾AI处理器上执行训练时，将op_debug_config参数配置为oom，详细配置请参见《TensorFlow 1.15模型迁移指南》、《TensorFlow 2.6.5模型迁移指南》。
+– 基于TensorFlow的Python API开发的训练脚本迁移到昇腾AI处理器上执行训练时，将op_debug_config参数指定的配置文件中配置oom，详细配置请参见《TensorFlow 1.15模型迁移指南》、《TensorFlow 2.6.5模型迁移指南》。
 
 支持的型号
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas 200I/500 A2 推理产品
 
@@ -4175,19 +4459,17 @@ Atlas 推理系列产品
 
 Atlas 训练系列产品
 
-Atlas 200/300/500 推理产品
-
 ---
 
-## 6 后续版本废弃环境变量
+## 15 后续版本废弃环境变量
 
-6 后续版本废弃环境变量
+15 后续版本废弃环境变量
 
 GE_USE_STATIC_MEMORY
 
 ENABLE_ACLNN
 
-6.1 GE_USE_STATIC_MEMORY
+15.1 GE_USE_STATIC_MEMORY
 
 功能描述
 
@@ -4227,8 +4509,6 @@ export GE_USE_STATIC_MEMORY=2
 
 支持的型号
 
-Atlas 200/300/500 推理产品
-
 Atlas 训练系列产品
 
 Atlas 推理系列产品
@@ -4237,7 +4517,7 @@ Atlas A2 训练系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品
 
-6.2 ENABLE_ACLNN
+15.2 ENABLE_ACLNN
 
 功能描述
 
@@ -4271,6 +4551,6 @@ Atlas 训练系列产品
 
 Atlas 推理系列产品
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
+Atlas A2 训练系列产品/Atlas A2 推理系列产品
 
 Atlas A3 训练系列产品/Atlas A3 推理系列产品

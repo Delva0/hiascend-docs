@@ -1,6 +1,6 @@
-# CANN 8.2.RC1 Troubleshooting & Error Codes (ZH)
+# CANN 8.3.RC1 Troubleshooting & Error Codes (ZH)
 
-> Version: `CANN 8.2.RC1` | Sections: 44 | Source: CANN 8.2.RC1 Troubleshooting & Error Codes (ZH) (CANN 8.2.RC1, official PDF)
+> Version: `CANN 8.3.RC1` | Sections: 45 | Source: CANN 8.3.RC1 Troubleshooting & Error Codes (ZH) (CANN 8.3.RC1, official PDF)
 
 ## Table of Contents
 
@@ -35,7 +35,7 @@
 29. 6.9 Auto Tune Errors
 30. 6.10 RLTune Errors
 31. 6.11 RTS Errors
-32. 6.12 LxFusion & AutoDeploy Errors
+32. 6.12 LxFusion Errors
 33. 6.13 AOE Errors
 34. 6.14 ACL Errors
 35. 6.15 HCCL Errors
@@ -45,9 +45,10 @@
 39. 6.19 Queue Schedule Errors
 40. 6.20 DVPP Errors
 41. 6.21 AMCT Errors
-42. 6.22 Public Operator Errors
-43. 6.23 AclNN Errors
-44. 6.24 E*9*** Inner Error
+42. 6.22 DUMP Errors
+43. 6.23 Public Operator Errors
+44. 6.24 AclNN Errors
+45. 6.25 E*9*** Inner Error
 
 ---
 
@@ -79,6 +80,8 @@ Device侧系统类日志和其他维测信息需要使用msnpureport工具导出
 
 分析故障原因是指从众多可能原因中找出故障原因的过程。通过一定的方法或手段分析、比较各种可能的故障成因，不断排除可能因素，最终确定故障发生的具体原因。
 
+其中，日志信息，一般采用自上而下的日志分析方法，根据业务流程逐步缩小到底层故障现象。
+
 -  故障排除
 
 故障排除是指根据不同的故障原因清除故障的过程。
@@ -101,9 +104,9 @@ Device侧系统类日志和其他维测信息需要使用msnpureport工具导出
 
 2.1.1 AI Core Error 问题现象描述
 
-用户在执行任务过程中出现aicore/aivector执行失败后报错退出，打屏日志错误码为 EZ9999，且日志中包含“there is an aivec error exception”或“there is an aicore error exception”；或者plog日志中存在报错日志“Aicore kernel execute failed”。
+用户应用程序报错退出，终端屏幕日志错误码为EZ9999，且日志中包含“there is an aivec error exception”或“there is an aicore error exception”；或者plog日志中存在报错日志“Aicore kernel execute failed”。
 
-打屏报错示例如下所示：
+报错示例如下所示：
 
 ```
 -----------------------------------------
@@ -155,17 +158,19 @@ hash=16296079633597215637.[FUNC:GetError][FILE:stream.cc][LINE:1467]
 
 RAS硬件故障是指与硬件的可靠性（Reliability）、可用性（Availability）和可服务性 （Serviceability）有关的故障。
 
-从收集的日志中，在slog/dev-os-id/run/event/event_*.log中找到发生AI Core Error问题附近时间、对应Device的系统日志，检查日志中是否存在“event_id”关键字，若不存在，则跳转到步骤2继续排查；若存在，则获取“event_id”的值（即RAS硬件故障码），则单击《健康管理故障定义》获取对应版本的手册并查阅其中的解决方法，典型问题案例请参见2.1.5.1 HBM比特ECC故障、2.1.5.2 icache数据校验故障、2.1.5.3 AI Core超时故障。
+从收集的日志中，在slog/dev-os-id/run/event/event_*.log中找到发生AI Core Error问题附近时间、对应Device的系统日志，检查日志中是否存在“event_id”关键字，若不
+
+存在，则跳转到步骤2继续排查；若存在，则获取“event_id”的值（即RAS硬件故障码），单击《健康管理故障定义》获取对应版本的手册并查阅其中的解决方法，典型问题案例请参见2.1.5.1 HBM比特ECC故障、2.1.5.2 icache数据校验故障、2.1.5.3 AI Core超时故障。
 
 步骤2 排查NPU硬件故障。
 
-从收集的Host应用类日志中，找到发生AI Core Error问题附近时间的日志log/[run| debug]/plog/plog-pid_*.log，检查日志中的报错信息是否存在ECC相关报错（报错中有“ECC”或“ECC error”关键字）或者存在多次报错在同一个chipId上：
+从收集的应用类日志中，找到发生AI Core Error问题附近时间的日志log/[run|debug]/plog/plog-pid_*.log，检查日志中的报错信息是否存在ECC相关报错（报错中有 “ECC”或“ECC error”关键字）或者存在多次报错在同一个chipId上：
 
 -  若不存在，则跳转到步骤3继续排查；
 
 若存在，则继续使用ascend-dmi工具压测AI Core，若压测异常，则表示已知硬件故障，需联系技术支持更换硬件（典型问题案例请参见2.1.5.4 AI Core硬件故障）；若压测正常，则需要在程序中指定其它Device，再执行程序看问题是否可以复现，如果复现则跳转步骤3继续排查，如果不复现则表示可能为硬件故障，需联系技术支持更换硬件。您可以获取日志后单击Link联系技术支持。
 
-ascend-dmi工具需要单独安装，压测AI Core的命令示例如下，若打屏报错 GENERAL_WARN或EMERGENCY_WARN表示可能存在AI Core问题：
+ascend-dmi工具需要单独安装，压测AI Core的命令示例如下，若报错 GENERAL_WARN或EMERGENCY_WARN表示可能存在AI Core问题：
 
 ascend-dmi --dg -i aicore -s
 
@@ -173,7 +178,7 @@ ascend-dmi工具在MindCluster ToolBox软件包中，该软件与CANN的配套�
 
 步骤3 排查软件故障。
 
-1. 从收集的Host应用类日志中，找到发生AI Core Error问题附近时间的日志log/[run|debug]/plog/plog-pid_*.log，检查日志中是否存在索引类算子0x800000的报错，若不存在，则跳转到步骤3.2继续排查；若存在，则参考2.1.5.5 索引类算子索引越界排查算子输入数据问题。
+1. 从收集的应用类日志中，找到发生AI Core Error问题附近时间的日志log/[run| debug]/plog/plog-pid_*.log，检查日志中是否存在索引类算子0x800000的报错， 若不存在，则跳转到步骤3.2继续排查；若存在，则参考2.1.5.5 索引类算子索引越界排查算子输入数据问题。
 
 典型索引类算子包括GatherV2、Scatter、GatherElements等。
 
@@ -191,7 +196,7 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 
 | 信息类别 | 用途说明 |
 | --- | --- |
-| 应用类日志 | 在Host或Device上运行应用程序产生的调试或运行日志，用于查看用户态代码信息。 |
+| 应用类日志 | 在Host或Device上运行应用程序产生的调试或运行日志，用于查看用户态日志。 |
 | trace日志 | 查看软件栈的维测信息。 |
 | 算子exception dump文件 | dump出来的数据包括算子输入、算子数据、workspace 数据等，用于后续由msaicerr工具分析问题时构造单算子用例。 |
 | 异常算子编译信息 | 算子.o和.json文件，用于后续由msaicerr工具分析问题时构造单算子用例。 |
@@ -210,7 +215,7 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 | 场景 | 是否复跑 |
 | --- | --- |
 | 依赖PyTorch/MindSpore/TensorFlow 框架的业务，例如训练、 在线推理等 | 无需复跑业务系统默认记录定位AI Core Error问题的信息。 |
-| 不依赖或不使用PyTorch/MindSpore/TensorFlow 框架的业务，例如离线推理、单算子调用、 Ascend Graph等。 | 需复跑业务用户手动收集部分信息时，需要先设置环境变量、再跑业务，才能收集。例如收集算子exception dump文件时，需要先设置NPU_COLLECT_PATH环境变量。关于 NPU_COLLECT_PATH的详细描述请参见《环境变量参考》中的“辅助功能 > 故障信息收集 > NPU_COLLECT_PATH”。关于手动收集信息的详细描述请参见用户手动收集步骤。 若设置了环境变量NPU_COLLECT_PATH，会导致业务变慢，影响性能，不建议长期开启，定位问题之后建议及时关闭。 说明性能敏感、但磁盘资源充足的情况下，后续希望在不复跑业务的情况下自动生成exception dump文件分析AI Core Error问题，可调用AscendCL提供的aclInit接口开启异常算子Dump配置（即在json文件中配置dump_scene参数）。该方式下，大部分网络，性能影响在1%以下，但开启后，多次AI Core Error问题生成的dump文件会消耗磁盘空间，用户需自行清理历史 dump数据。详细接口说明请参见《AscendCL应用开发指南 (C&C++)》中的“acl API参考 > 系统配置 > aclInit”章节。 |
+| 不依赖或不使用PyTorch/MindSpore/TensorFlow 框架的业务，例如离线推理、单算子调用、构图等。 | 需复跑业务用户手动收集部分信息时，需要先设置环境变量、再跑业务，才能收集。例如收集算子exception dump文件时，需要先设置NPU_COLLECT_PATH环境变量。关于 NPU_COLLECT_PATH的详细描述请参见《环境变量参考》中的“故障信息收集 > NPU_COLLECT_PATH”。 关于手动收集信息的详细描述请参见用户手动收集步骤。 若设置了环境变量NPU_COLLECT_PATH，会导致业务变慢，影响性能，不建议长期开启，定位问题之后建议及时关闭。 说明性能敏感、但磁盘资源充足的情况下，后续希望在不复跑业务的情况下自动生成exception dump文件分析AI Core Error问题，可调用aclInit接口开启异常算子Dump配置（即在json文件中配置dump_scene参数）。该方式下，大部分网络，性能影响在1%以下，但开启后，多次AI Core Error问题生成的dump文件会消耗磁盘空间，用户需自行清理历史dump数据。详细接口说明请参见《应用开发指南 (C&C++)》中的“acl API参考 （C）> 系统配置 > aclInit”章节。 |
 
 收集信息方式介绍
 
@@ -227,11 +232,11 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 
 a. 创建一个空目录（此处以aic_err_info为例），用于统一存放收集到的AI Core Error问题信息。 mkdir ${HOME}/aic_err_info
 
-b. 收集应用类日志、trace日志、exception dump文件、异常算子编译信息，拷贝至${HOME}/aic_err_info目录下统一管理。
+b. 收集应用类日志、trace日志、exception dump文件、异常算子编译信息，移到至${HOME}/aic_err_info目录下统一管理。
 
 先从以下环境变量指定的目录下获取这部分信息：
--  环境变量ASCEND_PROCESS_LOG_PATH指定的路径中存放应用类日志。关于ASCEND_PROCESS_LOG_PATH的详细描述请参见“辅助功能 > 日志 > ASCEND_PROCESS_LOG_PATH”。
--  环境变量ASCEND_WORK_PATH指定的路径中存放应用类日志、trace日志、exception dump文件。关于ASCEND_WORK_PATH的详细描述请参见“安装配置相关 > 落盘文件配置 > ASCEND_WORK_PATH”。
+-  环境变量ASCEND_PROCESS_LOG_PATH指定的路径中存放应用类日志。关于ASCEND_PROCESS_LOG_PATH的详细描述请参见“日志 > ASCEND_PROCESS_LOG_PATH”。
+-  环境变量ASCEND_WORK_PATH指定的路径中存放应用类日志、trace日志、exception dump文件。关于ASCEND_WORK_PATH的详细描述请参见“安装配置相关 > ASCEND_WORK_PATH”。
 -  若两个环境变量同时存在，则从ASCEND_PROCESS_LOG_PATH环境变量指定的路径中获取应用类日志，从ASCEND_WORK_PATH环境变量指定的路径下获取trace日志、exception dump文件、异常算子编译信息。
 
 若当前环境中未配置对应的环境变量，可从各类信息的默认目录下获取：
@@ -253,7 +258,7 @@ b. 收集应用类日志、trace日志、exception dump文件、异常算子编�
 c. 收集Device侧系统类日志和其他维测信息，包括slog日志、syslog日志、黑匣子等。
 
 在Host侧以root用户运行msnpureport工具，将这部分日志导出到Host侧， 然后再移动至aic_err_info目录下：
-\# 在Host上有读写权限的目录下（例如${HOME}/ascend/report）执行msnpureport命令 Driver安装目录/driver/tools/msnpureport -f
+\# 在Host上有读写权限的目录下（例如${HOME}/ascend/report）执行msnpureport命令 msnpureport -f
 
 ```
 # 移动日志文件到aic_err_info目录
@@ -282,9 +287,9 @@ export NPU_COLLECT_PATH=${HOME}/aic_err_info/
 ```
 
 关于环境变量的详细说明及约束，请参见《环境变量参考》中的以下章节：
--  “安装配置相关 > 落盘文件配置 > ASCEND_WORK_PATH”
--  “辅助功能 > 日志 > ASCEND_PROCESS_LOG_PATH”
--  “辅助功能 > 故障信息收集 > NPU_COLLECT_PATH”
+-  “安装配置相关 > ASCEND_WORK_PATH”
+-  “日志 > ASCEND_PROCESS_LOG_PATH”
+-  “故障信息收集 > NPU_COLLECT_PATH”
 
 c. 复跑业务，即再次运行用户的业务程序，可从环境变量指定的路径下获取应用类日志、trace日志、exception dump文件、异常算子编译信息。
 
@@ -312,7 +317,7 @@ task表示要复跑的任务，output表示收集信息所存放的目录，详�
 
 说明
 
-使用工具收集信息后，需检查dfx/data-dump目录下是否存在dump文件、异常算子编译信息 （算子编译*.o和*.json文件）、检查dfx/log/host/cann目录下是否日志文件，若不存在，则无法使用msaicerr工具提取AI Core Error信息。
+使用工具收集信息后，需检查dfx/data-dump目录下是否存在dump文件、异常算子编译信息 （算子编译*.o和*.json文件）、检查dfx/log/host/cann目录下是否存在日志文件，若不存在，则无法使用msaicerr工具提取AI Core Error信息。
 
 2.1.4 使用msaicerr 工具分析AI Core Error 问题
 
@@ -349,14 +354,6 @@ task表示要复跑的任务，output表示收集信息所存放的目录，详�
 已配置CANN基础环境变量，需要以安装时的运行用户登录环境，执行source ${install_path}/set_env.sh命令设置环境变量，其中${install_path}为软件包的安装目录，例如：/usr/local/Ascend/ascend-toolkit。
 
 在使用msaicerr工具前，在“${install_path}/latest/toolkit/tools/msaicerr”目录下获取msaicerr.py。
-
-说明
-
--  如果执行msaicerr.py脚本报错“ModuleNotFoundError: No module named 'google'”，是由于缺少protobuf库（用于存储数据的一种数据格式），需使用pip3 install protobuf==3.20.3 --user命令安装protobuf库后，再执行脚本。
-
--  如果执行msaicerr.py脚本报错“ModuleNotFoundError: No module named 'chardet'”， 是由于缺少chardet库（用于检测字符编码），需使用pip3 install chardet --user命令安装 chardet库后，再执行脚本。
-
--  如果执行msaicerr.py脚本报错“ModuleNotFoundError: No module named 'bfloat16ext'”，是缺少bfloat16ext库（用于解析bf16类型的数据），需使用pip3 install bfloat16ext --user命令安装bfloat16ext库后，再执行脚本。
 
 使用msaicerr 工具分析
 
@@ -397,15 +394,9 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 | 关键信息 | 问题原因 | 典型案例及处理方法 |
 | --- | --- | --- |
 | Failed to execute the built-in sample operator. Check the environment. | 环境异常。 | 2.1.5.6 系统环境/硬件问题 |
-
-| 关键信息 | 问题原因 | 典型案例及处理方法 |
-| --- | --- | --- |
 | Failed to execute the single-operator test case. The operator logic may be incorrect. | 单算子实现异常或编译过程异常。 根据提示信息分析是用户自定义算子，还是 cann内置算子。 查看debug_info.txt文件中的如下提示，表示工具自动生成了单算子用例脚本，您可以执行该脚本复现单算子问题， 根据提示排查问题，如果复现不了问题或者排查不出问题，请联系技术支持。您可以获取日志后单击Link联系技术支持。 Run 'export PYTHONPATH=/usr/local/Ascend/CANN-7.3/tools/msaicerr/:$PYTHONPATH;cd /usr/local/Ascend/CANN-7.3/tools/msaicerr;python3 /home/xxxxxxx/xxx/info_xxxx/aicerror_xxxx/test_single_op.py' can test op! | 2.1.5.7 单算子运行报错 |
 | Atomic add has a precision overflow. Check the operator precision. Note that if tasks are concurrently executed on the NPU, a false warning may be reported. | 由于精度问题导致溢出。 | 2.1.5.8 atomic add精度溢出 |
 | The input/output memory address of the operator is abnormal (or the original dumped data fails). Check the framework or application. | 算子输入输出数据地址异常。 或者框架分配内存问题，此时需要区分是GE 或其它框架，联系技术支持。您可以获取日志后单击Link联系技术支持。 | 2.1.5.9 算子输入输出数据地址异常; 2.1.5.11 Dump数据失败 |
-
-| 关键信息 | 问题原因 | 典型案例及处理方法 |
-| --- | --- | --- |
 | If the arguments are inconsistent before and after operator execution, memory access may be out of bounds. You are advised to use the memory error detection model to locate the fault. | 算子输入输出参数异常。 | 2.1.5.10 算子输入args下发前后不一致 |
 | The number of AI Cores in the environment is less than that required by the operator. | 环境中的AI Core数量比算子所需的AI Core数量少。 | 请检查使用msaicerr工具的环境与真实出错环境的AI Core数量是否一致，若一致，再联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
 | The memset or atomic_clean operatoris not inserted before this operator in the graph, while memory cleanup is required before operator execution. | 构图异常。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
@@ -425,7 +416,7 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 
 问题现象
 
-Device的event日志（slog/dev-os-id/run/event/event_*.log）中存在 “event_id=0x80E01809”关键字。
+Device的event日志（slog/dev-os-id/run/event/event_*.log）中存在 “event_id=0x80E01809”或“event_id=0x80E01801”关键字。
 
 Device黑匣子日志（在hisi_logs/device-id/*/bbox目录中）中存在“Hardware Error” 报错关键字：
 
@@ -464,13 +455,21 @@ DIMM location: not present. DMI handle: 0x0000
 | 故障自处理模式 | 1.上报通知事件到设备管理，记录错误地址，尝试在线隔离，重启后进行离线隔离。; 2.记录错误日志。 |
 | 系统处理建议 | 无需操作。 |
 
+| Event ID | 0x80E01801 |
+| --- | --- |
+| 故障事件名称 | HBM用户内存空间内存颗粒访问多bit ECC错误。 |
+| 故障解释/可能原因 | HBM内存空间被访问，触发多bit ECC错误且地址热隔离失败，可能原因为HBM颗粒部分失效且失效地址仍被占用，通常是硬件问题。 |
+| 故障影响 | 访问HBM返回错误数据，可能导致NPU启动失败或者业务失败。 |
+| 故障自处理模式 | 1.上报故障事件到设备管理; 2.记录错误日志 |
+| 系统处理建议 | 如上报Host PID为零，建议复位SOC；如上报Host PID非零，kill进程，等待一个恢复时长后，如故障仍不恢复，建议复位SOC。 |
+
 2.1.5.2 icache 数据校验故障
 
 问题现象
 
 Device的event日志（slog/dev-os-id/run/event/event_*.log）中存在 “event_id=0x80C98000”关键字。
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件上，trace日志（默认在$HOME/ascend/atrace/路径下）中存在 “stars_print_error_pc_icache_and_hbm_info”报错关键字。
+Atlas A2 训练系列产品/Atlas A2 推理系列产品上，trace日志（默认在$HOME/ascend/atrace/路径下）中存在“stars_print_error_pc_icache_and_hbm_info”报错关键字。
 
 ```
 2024-04-22-09-06-17/hisi_logs/device-2/20240422090623-533810000/log/ts.log:5177:[ERROR]
@@ -529,7 +528,7 @@ Device的event日志（slog/dev-os-id/run/event/event_*.log）中存在 “event
 
 故障根因
 
-使用ascend-dmi工具压测AI Core，压测异常，打屏提示a timeout error occurred， 表示AI Core超时。打屏示例如下所示：
+使用ascend-dmi工具压测AI Core，压测异常，提示a timeout error occurred，表示 AI Core超时。报错示例如下所示：
 
 ```
 Hardware:
@@ -576,7 +575,7 @@ fixp_error0 info: 0xff1cf9b, fixp_error1 info: 0xf3 fsmId:0, tslot:0, ctxid:0, b
 
 故障根因
 
-使用ascend-dmi工具压测AI Core，压测异常，打屏提示EMERGENCY_WARN，表示 AI Core故障。
+使用ascend-dmi工具压测AI Core，压测异常，提示EMERGENCY_WARN，表示AI Core故障。
 
 ascend-dmi工具需要单独安装，压测AI Core的命令示例如下：
 
@@ -623,9 +622,7 @@ Failed to execute the built-in sample operator. Check the environment.
 
 故障根因
 
-在执行msaicerr工具分析时，会运行一个标杆算子，该标杆算子不进行复杂的运算， 仅调用了从gm（Global Memory）搬运到ub（Unified Buffer）、从ub搬运到gm、从
-
-ub搬运到ub、vector指令、cube指令（这些指令是一个算子的最小流程所必需的指令）。正常情况该算子能够正常运行，如果出现分析结果中的情况，说明标杆算子运行失败，系统环境/硬件功能异常。
+在执行msaicerr工具分析时，会运行一个标杆算子，该标杆算子不进行复杂的运算， 仅调用了从gm（Global Memory）搬运到ub（Unified Buffer）、从ub搬运到gm、从 ub搬运到ub、vector指令、cube指令（这些指令是一个算子的最小流程所必需的指令）。正常情况该算子能够正常运行，如果出现分析结果中的情况，说明标杆算子运行失败，系统环境/硬件功能异常。
 
 说明
 
@@ -648,11 +645,39 @@ Failed to execute the single-operator test case. The operator logic may be incor
 
 此时可以结合info.txt文件中的以下信息，通过单算子复现的方法进行问题处理。还可以执行python3 test_single_op.py进一步查看异常算子执行过程中的报错信息，便于分析异常算子的报错原因。
 
-1. Basic information中给出的算子信息，示例如下： ***********************1. Basic information******************** error time   : 2023-06-09-06:55:34.798.772 device id    : 0 core id      : 0 task id      : 6 stream id    : 7 node name    : GatherV2 kernel name  : te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1 flip num     : kernel file  :
-te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o json file  : te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.json cce file          : rts_block_dim     : 8 driver_aicore_num : 24 2. AICERROR code中给出的详细报错信息，示例如下： ***********************2. Ai Core DFX Register*********************** error code  : 0x10 CCU_ERR_INFO:
-0x2c6290000324442 ccu_err_addr bit[22:8]=011001001000100  meaning:CCU Error Address [17:3]  approximate:0x19220 ccu_illegal_instr，非法执行：1.指令的binary错误  2.指令地址非对齐 3. Instructions中给出的大概报错的cce行号，示例如下： ***********************3. Operator Error Line Number************************ start   pc   : 0x1000124080064000 current pc   : 0x124080067d2c Error occurred most likely at line: 3d08
-
 ```
+1.
+Basic information中给出的算子信息，示例如下：
+***********************1. Basic information********************
+error time   : 2023-06-09-06:55:34.798.772
+device id    : 0
+core id      : 0
+task id      : 6
+stream id    : 7
+node name    : GatherV2
+kernel name  :
+te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1
+flip num     :
+kernel file  :
+te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o
+json file  :
+te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.json
+cce file          :
+rts_block_dim     : 8
+driver_aicore_num : 24
+2.
+AICERROR code中给出的详细报错信息，示例如下：
+***********************2. Ai Core DFX Register***********************
+error code  : 0x10
+CCU_ERR_INFO: 0x2c6290000324442
+ccu_err_addr bit[22:8]=011001001000100  meaning:CCU Error Address [17:3]  approximate:0x19220
+ccu_illegal_instr，非法执行：1.指令的binary错误  2.指令地址非对齐
+3.
+Instructions中给出的大概报错的cce行号，示例如下：
+***********************3. Operator Error Line Number************************
+start   pc   : 0x1000124080064000
+current pc   : 0x124080067d2c
+Error occurred most likely at line: 3d08
 /home/HwHiAiUser/tf/info_20230609065654/aicerror_0_20230609065534/
 te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o.txt:3d08
 te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.cce:1364
@@ -684,25 +709,6 @@ te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o
 -  输入数据错误。通常输入数据是作为索引输入，错误的索引导致算子的非法访问。
 
 -  tilingdata数据计算或选择问题。
-
-msaicerr工具提供了一键解析tilingdata的能力。进入“${Toolkit包安装路径}/tools/msaicerr”目录，执行如下命令，其plog日志文件路径需根据实际情况替换：
-
-python3 msaicerr.py -t plog_xxxxxx.log
-
-工具执行结果如下：
-
-```
-root@ubuntu:/home/HwHiAiUser/tf/aicerr/asys_output_20240124171303003/dfx/log/host/cann/
-debug/plog# python3 /usr/local/Ascend/latest/tools/msaicerr/msaicerr.py -t
-plog-141054_20240124171303866.log
-2024-04-25 11:30:43 (488) - [INFO] The tool directory will be used to as the output address of the
-analysis report.
-2024-04-25 11:30:43 (488) - [INFO] Total device count: 1
-2024-04-25 11:30:43 (488) - [INFO] Start to get tiling data.
-2024-04-25 11:30:43 (488) - [INFO] Tiling data saved in tilingdata_1714015843.bin
-```
-
-由于工具无法知道tiling的数据类型，因此，使用int32、int64、float16均做了解析。算子开发者可以根据tiling的数据类型选择查看。并且根据tiling参数的含义判断tiling是否正确，例如，tilingdata中有core_num的个数，如果该数字出现非 32、48这类的数字，可以认为tiling数据有问题。
 
 处理方法
 
@@ -744,7 +750,7 @@ KERNEL(4128,sklogd):2024-01-22-05:03:02.259.649 [klogd.c:253][2572550.901383] [a
 devid=0; vfid=0; ret=64; fault_addr=0x1240f1fa0000; start=0x1240f1fa0000)
 ```
 
-Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件上，由于硬件优化，不会出现atomic add精度溢出问题。
+Atlas A2 训练系列产品/Atlas A2 推理系列产品上，由于硬件优化，不会出现atomic add精度溢出问题。
 
 故障根因
 
@@ -754,7 +760,7 @@ Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件
 
 此类问题一般为输入数据错误导致，应通过精度调优手段进行下一步定位。
 
-推理场景下，请参考《AscendCL应用开发指南 (C&C++)》中的“精度/性能优化”章节调优精度。
+推理场景下，请参考《应用开发指南 (C&C++)》中的“精度/性能优化”章节调优精度。
 
 训练场景下，对于TensorFlow框架，请参考《TensorFlow 2.6.5模型迁移指南》的 “精度调优”章节调优精度。
 
@@ -915,7 +921,7 @@ output[0] addr: 0x1240c0057000 end_addr:0x1240c0057008 size: 0x8
 
 问题现象
 
-在Atlas 训练系列产品上，Host应用类日志（log/[run|debug]/plog/plog-pid_*.log） 中存在如下报错：
+Host应用类日志（log/[run|debug]/plog/plog-pid_*.log）中存在如下报错：
 
 ```
 [ERROR] RUNTIME(85483,python):2024-04-19-18:13:17.186.318 [task_info.cc:1678]85658
@@ -930,9 +936,9 @@ ext=none, program id=9, hash=10612039229658031084.
 
 故障根因
 
-在plog日志的报错信息中，args(xxxx) after execute部分的日志很关键，需检查args after execute处的参数地址是否合理，如果出现0，或者一些非常奇怪的值，可以认定是地址分配错误导致，例如，在Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件上，地址不是0x1240开头，如果出现0x1240开头的地址则可能异常，需排查；其它产品上，地址是0x1240开头，如果出现不是0x1240开头的地址则可能异常，需排查。
+在plog日志的报错信息中，args(xxxx) after execute部分的日志很关键，需检查args after execute处的参数地址是否合理，如果出现0，或者一些非常奇怪的值，可以认定是地址分配错误导致。例如，在Atlas 训练系列产品上，地址是0x1240开头，如果出现不是0x1240开头的地址则可能异常，需排查。以上报错日志中，在Atlas 训练系列产品上，args after execute处0x4f453840、0x124201ea7400、0x12420240cc00、 0x1241c006dc28等信息，其中第一个参数0x4f453840，非0x1240开头，怀疑该参数地址是Host内存地址而不是Device内存地址，导致AI Core读取错误。
 
-以上报错日志中，在Atlas 训练系列产品上，args after execute处0x4f453840、 0x124201ea7400、0x12420240cc00、0x1241c006dc28等信息，其中第一个参数 0x4f453840，非0x1240开头，怀疑该参数地址是Host内存地址而不是Device内存地址，导致AI Core读取错误。
+在Atlas A2 训练系列产品/Atlas A2 推理系列产品上，地址不是0x1240开头，如果出现0x1240开头的地址则可能异常，需排查。
 
 处理方法
 
@@ -991,9 +997,7 @@ msnpureport report --type 2
 
 须知
 
-- Atlas 200/300/500 推理产品不支持使用本步骤的定位方法。
-
-- 昇腾AI应用进程运行过程中不支持使用本步骤中的定位方法，可能会导致应用进程运行异常或本步骤中的命令执行异常，需应用进程退出后才能使用。
+- 基于昇腾AI处理器的AI应用进程运行过程中不支持使用本步骤中的定位方法，可能会导致应用进程运行异常或本步骤中的命令执行异常，需应用进程退出后才能使用。
 
 2.1.6.2 手动收集算子编译信息（算子.o 和.json 文件）
 
@@ -1079,7 +1083,7 @@ aclrtMallocPhysical: [INIT][DEFAULT]malloc physical memory failed, runtime resul
 
 针对该场景的问题，则可在日志中搜索“_svm_mem_stats_show”关键字，查看各组件申请内存的统计信息，日志分析方法请参见2.2.4.2 查看CANN各组件内存统计信息，若各组件占用的内存不符合预期，需联系技术支持进一步定位问题。
 
--  如果报错处的提示信息是使用CANN提供的aclrtMalloc或aclrtMallocPhysical或 hi_mpi_dvpp_malloc或hi_mpi_dvpp_malloc接口申请Device内存，则是因为 Device内存问题导致OOM。
+-  如果报错处的提示信息是使用CANN提供的aclrtMalloc、aclrtMallocPhysical、 hi_mpi_dvpp_malloc等接口申请Device内存，则是因为Device内存问题导致 OOM。
 
 针对该场景的问题，可在日志中搜索“_svm_mem_stats_show”关键字，查看各组件或框架申请内存的统计信息，日志分析方法请参见2.2.4.2 查看CANN各组件内存统计信息，若各组件占用的内存不符合预期，需联系技术支持进一步定位问题。
 
@@ -1106,12 +1110,12 @@ aclrtMallocPhysical: [INIT][DEFAULT]malloc physical memory failed, runtime resul
 2. 应用类日志的默认路径为Host服务器的${HOME}/ascend/log目录。将日志文件移动至err_log_info目录下: mv ${HOME}/ascend/log ${HOME}/err_log_info/
 
 3. 使用msnpureport工具将Device侧系统类日志和其他维测信息导出到Host侧，包括slog日志、syslog日志、黑匣子等。
-\# 在${HOME}/err_log_info目录下一个存放日志和文件的目录 cd ${HOME}/err_log_info mkdir report
+\# 在${HOME}/err_log_info目录下创建一个存放日志和文件的目录 cd ${HOME}/err_log_info mkdir report
 
 ```
 # 在report目录下执行msnpureport命令
 cd report
-Driver安装目录/driver/tools/msnpureport -f
+msnpureport -f
 ```
 
 关于日志级别、日志路径以及日志文件的详细介绍请参见《日志参考》。
@@ -1122,7 +1126,7 @@ asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asy
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
-asys collect [--output="path"]
+asys collect --output="path"
 
 output表示收集信息所存放的目录，详细参数说明及约束请参见故障信息收集。
 
@@ -1144,7 +1148,7 @@ asan是一款面向C/C++语言的第三方内存错误问题检查工具，可�
 
 LD_PRELOAD=/usr/lib64/libasan.so.6.0.0 ./main
 
-步骤3 应用程序执行时，若asan检查出了内存问题，用户可参考asan打屏日志分析代码问
+步骤3 应用程序执行时，若asan检查出了内存问题，用户可参考asan打印日志分析代码问
 
 题。
 
@@ -1253,7 +1257,7 @@ alloced_peak_size=20781957120; alloc_cnt=996; free_cnt=0)
 ○ HCCL：HCCL占用内存 = 通信链路占用内存 + 缓冲区内存，通信链路占用的内存与集群规模、通信链路有关，缓冲区占用的内存与通信域个数、单个通信域占用的缓冲区大小有关。
 
 例如，集群中有1024个server，需建立10个通信链路，3个通信域， 每个通信域占用“2 * HCCL_BUFFSIZE”大小的收发内存 （HCCL_BUFFSIZE是环境变量，由用户配置，默认值200M）， 则：单算子模式下通信链路占用的内存 = 通信链路个数 * 4M =10 * 4M = 40M，图模式下通信链路占用的内存 = 通信链路个数 * 图里的算子个数 * 0.3M = 10 * 图里的算子个数 * 0.3M = 图里的算子个数 * 3M，缓冲区内存 = 通信域个数 * 每个通信域占用的收发内存 =3 * 2 * 200M
--  推理场景下，以Pytorch模型为例，转换为昇腾om模型后，在昇腾上执行推理时，关键组件占用的内存参考值如下，供分析问题时参考，若 CANN组件占用内存较大，则需联系技术支持分析：
+-  推理场景下，以Pytorch模型为例，转换为适配昇腾AI处理器的离线模型进行推理时，关键组件占用的内存参考值如下，供分析问题时参考，若 CANN组件占用内存较大，则需联系技术支持分析：
 
 ○ GE：约86M
 
@@ -1323,7 +1327,7 @@ Mem stats (Bytes). (module_name=CUSTOM; module_id=76; total_size=75505664)
 
 准备阶段，需收集CANN日志文件。如何收集CANN日志文件（包括应用类日志、 Device侧系统类日志），请参见2.3.3 收集进程中断问题信息。收集的日志所存放的目录，下文以${HOME}/err_log_info/为例。
 
-在应用类日志中${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log中，执行 grep -rn "ERROR"命令，若首报错存在错误码（但E*9***类的错误除外，这部分错误码表示系统内部错误码），可以参见错误码参考中解决方法尝试解决，若无法解决再联系技术支持；若首报错不存在错误码，则继续下面的步骤排查问题。
+在Host应用类日志中${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log 中，执行grep -rn "ERROR"命令，若首报错存在错误码（但E*9***类的错误除外，这部分错误码表示系统内部错误码），可以参见错误码参考中解决方法尝试解决，若无法解决再联系技术支持；若首报错不存在错误码，则继续下面的步骤排查问题。
 
 步骤1 排查接口使用类错误。
 
@@ -1461,12 +1465,12 @@ Host应用类日志${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log日�
 2. 应用类日志的默认路径为Host服务器的${HOME}/ascend/log目录。将日志文件移动至err_log_info目录下： mv ${HOME}/ascend/log ${HOME}/err_log_info/
 
 3. 使用msnpureport工具将Device侧系统类日志和其他维测信息导出到Host侧，包括slog日志、syslog日志、黑匣子等。
-\# 在${HOME}/err_log_info目录下一个存放日志和文件的目录 cd ${HOME}/err_log_info mkdir report
+\# 在${HOME}/err_log_info目录下创建一个存放日志和文件的目录 cd ${HOME}/err_log_info mkdir report
 
 ```
 # 在report目录下执行msnpureport命令
 cd report
-Driver安装目录/driver/tools/msnpureport -f
+msnpureport -f
 ```
 
 关于日志级别、日志路径以及日志文件的详细介绍请参见《日志参考》。
@@ -1479,7 +1483,7 @@ asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asy
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
-asys collect [--output="path"]
+asys collect --output="path"
 
 output表示收集信息所存放的目录，详细参数说明及约束请参见故障信息收集。
 
@@ -1514,7 +1518,7 @@ module_name=EE8888
 
 SetDevice操作相关的接口调用异常，导致无可用Context。
 
-AscendCL对应接口：aclrtSetDevice
+acl对应接口：aclrtSetDevice
 
 runtime对应接口为：rtSetDevice/rtSetDeviceEx
 
@@ -2077,7 +2081,7 @@ asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asy
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
-asys collect [--output="path"]
+asys collect --output="path"
 
 output表示收集信息所存放的目录，详细参数说明及约束请参见故障信息收集。
 
@@ -2166,7 +2170,7 @@ Python社区也有相关说明：python社区有相同问题的issue：https://g
 
 -  方式二：修改客户业务代码，显式使用forkserver或者spawn方式。
 
-注意事项：如果涉及修改fork的地方比较多的或工作量比较大，建议采用方式一，防止修改遗漏。
+注意事项：如果涉及修改fork的地方比较多或工作量比较大，建议采用方式一， 防止修改遗漏。
 
 a. 找到Python安装目录
 
@@ -2216,7 +2220,7 @@ c. 复跑训练业务，再次查看Python堆栈。
 
 -  组件检测：当前只支持AI Vector组件检测，不支持并行执行 。
 
--  trace/coredump/stackcore/coretrace文件解析：解析各类文件，以便后续定位问题。
+-  trace文件解析/coredump文件解析/stackcore文件解析/coretrace文件解析：解析各类文件，以便后续定位问题。
 
 -  实时堆栈导出：该功能适用于业务进程卡住场景，以便导出堆栈信息定位问题。
 
@@ -2229,11 +2233,14 @@ c. 复跑训练业务，再次查看Python堆栈。
 | 分类 | 描述 |
 | --- | --- |
 | 软件信息 | 涉及软件包版本，环境变量，软件依赖，系统信息。 |
-| 日志信息 | 包括以下信息：; • Host侧CANN软件栈日志。; • Host侧message日志。; • Device侧固件日志：device-*日志（需root权限）。; • Device侧系统日志：message日志，device-os日志（需 root权限）。; • 黑匣子、Stackcore文件（需root权限）。; • 任务打屏日志。; • run包安装日志（需run包安装用户与应用程序执行用户一致才可收集）。 |
+| 日志信息 | 包括以下信息：; • Host侧CANN软件栈日志。; • Host侧message日志。; • Device侧固件日志：device-*日志（需root权限）。; • Device侧系统日志：message日志，device-os日志（需 root权限）。; • 黑匣子、stackcore文件、coretrace文件（需root权限）。; • 任务打印日志。; • run包安装日志（需run包安装用户与应用程序执行用户一致才可收集）。 |
 | dump信息 | 包括以下信息：; • GE dump图。; • TF Adapter dump图。; • 发生AI Core Error时生成的dump文件。 |
 | 算子编译*.o、*.json文件 | - |
 | 算子编译过程信息文件 | 仅支持在业务复跑时收集算子编译过程信息文件，文件内容包括编译成功失败、编译结果是复用的缓存/在线编译/二进制等。 asys工具是否能收集到算子编译过程信息，取决于用户是否设置NPU_COLLECT_PATH环境变量（用于设置故障信息的保存路径），若设置，则系统会在该环境变量设置的目录下新建子目录/extra-info/ops/，在子目录下新建 op_compile_stats.log，将算子编译过程信息写入log文件， 此时asys工具则可以收集到算子编译过程信息文件；若不设置，则系统不会生成对应的log文件，因此asys工具也不会收集该文件。 |
-| 自定义算子配置信息 （*.json文件） | asys工具是否能收集到自定义算子配置信息，取决于用户是否设置以下环境变量：; • 若用户设置ASCEND_OPP_PATH环境变量（用于设置算子库的安装路径），则asys工具会根据${ASCEND_OPP_PATH}/vendors/confgi .ini文件 load_priority字段，收集${ASCEND_OPP_PATH}/vendors目录下的自定义算子配置信息（即config/*.json 文件）；否则，asys工具不收集。; • 若用户设置ASCEND_CUSTOM_OPP_PATH环境变量 （用于设置自定义算子包安装路径），则收集${ASCEND_CUSTOM_OPP_PATH}目录下的自定义算子配置信息（即config/*.json文件）；否则，asys工具不收集。 |
+
+| 分类 | 描述 |
+| --- | --- |
+| 自定义算子配置信息 （*.json文件） | asys工具是否能收集到自定义算子配置信息，取决于用户是否设置以下环境变量：; • 若用户设置ASCEND_OPP_PATH环境变量（用于设置算子库的安装路径），则asys工具会根据${ASCEND_OPP_PATH}/vendors/config.ini文件 load_priority字段，收集${ASCEND_OPP_PATH}/vendors目录下的自定义算子配置信息（即config/*.json 文件）；否则，asys工具不收集。; • 若用户设置ASCEND_CUSTOM_OPP_PATH环境变量 （用于设置自定义算子包安装路径），则收集${ASCEND_CUSTOM_OPP_PATH}目录下的自定义算子配置信息（即confgi /*.json文件）；否则，asys工具不收集。 |
 | 用户用例执行的命令信息 | - |
 | 调试版本的二进制信息 | 即${ASCEND_OPP_PATH}/debug_kernel目录下的信息， 但需提前配置环境变量ASCEND_OPP_PATH（用于设置算子库的安装路径）。若未配置ASCEND_OPP_PATH环境变量或该环境变量配置不正确，则默认不收集调试版本的二进制信息。 |
 
@@ -2255,7 +2262,7 @@ c. 复跑训练业务，再次查看Python堆栈。
 
 6. asys工具会检索trace日志所在的目录，若trace日志文件过多，可能会导致asys工具执行时间长。
 
-trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详细介绍请参见《日志参考》中的查看trace日志。
+trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详细介绍请参见《日志参考》中的“查看trace日志”。
 
 3.1.2 asys 工具使用指导（Ascend EP 形态）
 
@@ -2278,7 +2285,7 @@ trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详�
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -2317,7 +2324,7 @@ trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详�
        ├── ops                      // 算子编译信息，包括算子编译*.o和*.json文件、自定义算子配置信息
 等
        ├── stackcore                // 报错触发coredump时的core文件信息
-├── atrace                   // trace落盘信息，包括trace二进制文件解析的明文文件
+       ├── atrace                   // trace落盘信息，包括trace二进制文件解析的明文文件
        └── log
            ├── device
            │     ├──dev-os-{id}
@@ -2330,10 +2337,11 @@ trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详�
                 ├── install         // 包历史安装情况的日志
                 ├── cann            // 应用类日志
                 └── driver          // Host侧驱动日志
-其中，用户可根据需求自行定义software_info.txt文件中收集的第三方依赖软件
-的版本信息。在asys工具目录下的“ascend_system_advisor/conf/
-dependent_package.csv”文件中，增加或删除配置项，每行对应一个配置项，逗
-号分割依赖项名字和查询指令，逗号后无空格。示例片段如下：
+```
+
+其中，用户可根据需求自行定义software_info.txt文件中收集的第三方依赖软件的版本信息。在asys工具目录下的“ascend_system_advisor/conf/dependent_package.csv”文件中，增加或删除配置项，每行对应一个配置项，逗号分割依赖项名字和查询指令，逗号后无空格。示例片段如下：
+
+```
 make,make --version
 cmake,cmake --version
 unzip,unzip -v
@@ -2358,7 +2366,7 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -2367,9 +2375,7 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 
 – 业务复跑默认开启算子编译文件、GE dump图和TF Adapter dump图收集功能。
 
-– asys launch命令执行时会自动开启NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_HOST_LOG_FILE_NUM、 ASCEND_WORK_PATH环境变量临时存放收集到的信息，asys launch命令执行结束时会自动关闭这些环境变量，若用户在执行asys launch命令前手动设置了这些环境变量，则用户设置的这部分环境变量会被覆盖、不生效；若复跑的用户任务脚本中涉及NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_HOST_LOG_FILE_NUM、 ASCEND_WORK_PATH这些环境变量，则可能导致asys工具设置的环境变量
-
-被覆盖、不生效，进而导致无法收集对应的信息。各环境变量的详细说明及约束，请参见《环境变量参考》。
+– asys launch命令执行时会自动开启NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_HOST_LOG_FILE_NUM、 ASCEND_WORK_PATH环境变量临时存放收集到的信息，asys launch命令执行结束时会自动关闭这些环境变量，若用户在执行asys launch命令前手动设置了这些环境变量，则用户设置的这部分环境变量会被覆盖、不生效；若复跑的用户任务脚本中涉及NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_HOST_LOG_FILE_NUM、 ASCEND_WORK_PATH这些环境变量，则可能导致asys工具设置的环境变量被覆盖、不生效，进而导致无法收集对应的信息。各环境变量的详细说明及约束，请参见《环境变量参考》。
 
 – asys launch命令会拉起子进程执行业务命令，若用户主动终止launch命令， 业务子进程可能未退出，这时需要用户自行终止业务子进程。
 
@@ -2405,11 +2411,12 @@ log_level = INFO                // 应用类日志的全局日志级别及各模
 ASCEND_GLOBAL_LOG_LEVEL
 log_event_enable = TRUE         // 应用类日志是否开启Event日志，取值范围：TRUE开启、FALSE不
 开启，对应环境变量ASCEND_GLOBAL_EVENT_ENABLE
-log_print_to_stdout = FALSE     // 是否开启日志打屏，取值范围：TRUE开启、FALSE不开启，对应
-环境变量ASCEND_SLOG_PRINT_TO_STDOUT
+log_print_to_stdout = FALSE     // 是否开启在终端屏幕打印日志，取值范围：TRUE开启、FALSE不
+开启，对应环境变量ASCEND_SLOG_PRINT_TO_STDOUT
+asys工具启动时，环境变量默认使用该文件里的配置值，但如果复跑任务脚
+本中将这些环境变量配置为其它值，则会发生环境变量覆盖，以复跑任务脚
+本中设置的值为准。因此，可能造成收集到的维测信息不满足定位需求。
 ```
-
-asys工具启动时，环境变量默认使用该文件里的配置值，但如果复跑任务脚本中将这些环境变量配置为其它值，则会发生环境变量覆盖，以复跑任务脚本中设置的值为准。因此，可能造成收集到的维测信息不满足定位需求。
 
 b. 执行业务复跑+故障信息收集命令。 asys launch --task="sh ../run.sh" --tar="True" --output=$HOME/dfx_info
 
@@ -2424,7 +2431,7 @@ b. 执行业务复跑+故障信息收集命令。 asys launch --task="sh ../run.
 号、内存和硬盘使用情况等， device信息包括设备个数、aicpu个数等
    ├── status_info.txt              // 收集device的信息，包含芯片型号、CPU和AI Core利用率等
    ├── health_result.txt            // 收集device健康信息，包括故障码和故障信息
-└── dfx
+   └── dfx
        ├── bbox                     // Device侧的黑匣子信息
        ├── data-dump                // 发生Aicore err时，生成的dump文件
        ├── graph                    // dump图信息，包含GE与TF Adapter的dump图
@@ -2444,7 +2451,8 @@ b. 执行业务复跑+故障信息收集命令。 asys launch --task="sh ../run.
                 ├── install         // 包历史安装情况的日志
                 ├── cann            // 应用类日志
                 ├── driver          // Host侧驱动日志
-                ├── screen.txt      // 打屏日志（如果内容为空，则可能应用任务中设置了重定向。）
+                ├── screen.txt      // 打印到终端屏幕的日志（如果内容为空，则可能应用任务中设置了重定
+向。）
                 └── user_cmd        // 用户执行任务的命令
 ```
 
@@ -2475,7 +2483,7 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -2490,7 +2498,7 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 -  software：显示Host的软件信息，包含系统和内核版本、CANN包版本等信息。
 -  hardware：显示Host和Device的硬件信息，包括Host的CPU型号&核数、内存容量和硬盘容量，Device的NPU个数&型号，AI CPU/AI Core/AI Vector个数等信息。
 
-– d：可选参数，指定需要展示信息的deviceId，不设置该参数，默认展示 device 0的信息；仅-r=status时有效。
+– d：可选参数，指定需要展示信息的deviceId，不设置该参数，默认展示 device 0的信息, 仅-r=status时有效。
 
 -  使用示例 asys info -r="status" -d=0
 
@@ -2515,7 +2523,7 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
  | AI Core Count                    | 20                     |
  | AI Core Usage (%)                | 0                      |
  | AI Core Frequency (MHZ)          | 800                    |
- | AI Core Voltage (MV)             | 900.0                  |
+ | AI Core Voltage (MV)             | 900                    |
  +--- Memory Information -----------+------------------------+
  | HBM Total (MB)                   | 65536                  |
  | HBM Used (MB)                    | 3382.52                |
@@ -2537,7 +2545,7 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -2580,7 +2588,7 @@ asys health -d=0
  +-------------------+------------------------------+
 ```
 
-您可以单击《黑匣子异常错误码信息列表》和《健康管理故障定义》获取对应版本的手册，查阅故障码的详细描述，其中故障级别与asys health命令返回的健康状态对应关系为：提示-Healthy（没有问题、正常状态也会显示 Healthy），次要-Warning，重要-Alarm，紧急-Critical。
+您可以单击《黑匣子异常错误码信息列表》和《健康管理故障定义》获取对应版本的手册，查阅故障码的详细描述，其中故障级别与asys health命令返回的健康状态对应关系为：提示-Healthy（没有问题、正常状态也会显示 Healthy），次要-Warning，重要-Alarm，紧急-Critical，未知-Unknown。
 
 综合检测
 
@@ -2595,7 +2603,7 @@ asys health -d=0
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | x |
 | Atlas 推理系列产品 | x |
 | Atlas 训练系列产品 | x |
@@ -2632,9 +2640,10 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 ○ 若一个或多个device状态不一致时，则依次显示每个device的状态， 例如4个device时，显示Pass, Warn, Warn, Warn。
 
-○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志，并根据日志文件中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；2开头的错误码表示精度比对失败；3 开头的错误码表示硬件问题。
+○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）， 并根据日志文件中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；2开头的错误码表示精度比对失败； 3开头的错误码表示硬件问题。
 
 ○ 若检测结果为Pass，表示检测成功。
+
 -  hbm_detect：HBM检测
 
 显示检测结果时：
@@ -2645,7 +2654,7 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 ○ 若一个或多个device状态不一致时，则依次显示每个device的状态， 例如4个device时，显示Pass, Warn, Warn, Warn。
 
-○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志，并根据日志文件中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；4开头的错误码表示硬件问题。
+○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）， 并根据日志文件中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；4开头的错误码表示硬件问题。
 
 ○ 若检测结果为Pass，表示检测成功。针对hbm检测，若返回的数值 >0，该数值表示检测后新增ECC错误的个数，用于提前激发风险地址报错并隔离，保证后续业务正常运行。
 -  cpu_detect：CPU检测
@@ -2660,7 +2669,7 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 ○ 若检测结果为Fail，表示检测出硬件故障，需联系技术支持。
 
-○ 若检测结果为Warn，表示检测过程中任务调度出现问题。可查看 Host侧plog日志中的详细信息定位问题。
+○ 若检测结果为Warn，表示检测过程中任务调度出现问题。可查看 Host侧plog日志中的详细信息定位问题，plog日志默认路径为 $HOME/ascend/log/run|debug/plog/plog-pid_*.log。
 
 ○ 若检测结果为Pass，表示检测成功。
 
@@ -2668,7 +2677,7 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 – timeout：可选参数，指定硬件检测时间，单位秒。不传默认检测600秒。仅 HBM检测、CPU检测时生效，HBM检测时取值范围：[0, 604800]，设置为0 时表示仅执行一轮HBM检测；CPU检测时取值范围：[1, 604800]。
 
-– output：可选参数，其值作为检测结果文件 diagnose_result_{time_stamp}.txt的保存目录。命令行中不带output参数时，输出结果不落盘仅打屏显示；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+– output：可选参数，其值作为检测结果文件 diagnose_result_{time_stamp}.txt的保存目录。命令行中不带output参数时，输出结果不落盘仅在终端屏幕显示；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
 -  使用示例&输出说明
 
@@ -2684,7 +2693,7 @@ asys diagnose -r=stress_detect
  +------------------------+ -----------------------+
 asys diagnose -r=hbm_detect --timeout=3000
  +------------------------+------------------------+
- | Group of 4 Device      | Diagnostic Result      |
+| Group of 4 Device      | Diagnostic Result      |
  +========================+========================+
  +--- Hardware -----------+------------------------+
  | HBM Detect             | Pass - All             |
@@ -2697,12 +2706,11 @@ asys diagnose -r=cpu_detect --timeout=3000
  +--- Hardware -----------+------------------------+
  | CPU Detect             | Pass - All             |
  +------------------------+------------------------+
-```
-
-– 不指定device，部分device正常，此处以四卡为例： asys diagnose -r=stress_detect +------------------------+ -----------------------+
-
-```
-| Group of 4 Device      | Diagnostic Result      |
+–
+不指定device，部分device正常，此处以四卡为例：
+asys diagnose -r=stress_detect
+ +------------------------+ -----------------------+
+ | Group of 4 Device      | Diagnostic Result      |
  +========================+ =======================+
  +--- Performance --------+ -----------------------+
  | Stress Detect          | Pass, Warn, Pass, Warn |
@@ -2760,7 +2768,7 @@ asys diagnose -d=0 -r=cpu_detect
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -2776,38 +2784,20 @@ asys diagnose -d=0 -r=cpu_detect
 -  不指定device但device只有一个时，仅显示这个device的状态。
 -  显示所有device的检测结果时，若所有device的状态都为Pass、Fail，则直接显示Pass - All、Fail - All。
 -  若一个或多个device状态不一致时，则依次显示每个device的状态，例如 4个device时，显示Pass, Pass, Fail, Fail。
--  若检测结果为Fail，表示AI Vector算子执行失败。
+-  若检测结果为Fail，可查看debug_info.txt日志定位问题。
 
 – d：可选参数，指定待检测的deviceId。不设置该参数，默认显示所有device 的检测结果。Pass表示正常，Warn表示异常。
 
-– output：可选参数，其值作为检测结果文件 diagnose_result_{time_stamp}.txt的保存目录。命令行中不带output参数时，输出结果不落盘仅打屏显示；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+– output：可选参数，其值作为检测结果文件 diagnose_result_{time_stamp}.txt的保存目录。命令行中不带output参数时，输出结果不落盘仅在终端屏幕显示；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
 -  使用示例&输出说明
 
+– 不指定device，所有device正常，此处以四卡为例： asys diagnose -r=component +------------------------+------------------------+ | Group of 4 Device      | Diagnostic Result      | +========================+========================+ +--- Component ----------+------------------------+ | AI Vector              | Pass - All             | +------------------------+------------------------+ –
+不指定device，部分device正常，此处以四卡为例： asys diagnose -r=component +------------------------+------------------------+ | Group of 4 Device      | Diagnostic Result      | +========================+========================+ +--- Component ----------+------------------------+ | AI Vector              | Pass, Fail, Pass, Fail | +------------------------+------------------------+ –
+指定device，此处以device 0为例： asys diagnose -d=0 -r=component +------------------------+------------------------+
+
 ```
-–
-不指定device，所有device正常，此处以四卡为例：
- asys diagnose -r=component
- +------------------------+------------------------+
- | Group of 4 Device      | Diagnostic Result      |
- +========================+========================+
- +--- Component ----------+------------------------+
- | AI Vector              | Pass - All             |
- +------------------------+------------------------+
-–
-不指定device，部分device正常，此处以四卡为例：
-asys diagnose -r=component
- +------------------------+------------------------+
- | Group of 4 Device      | Diagnostic Result      |
- +========================+========================+
- +--- Component ----------+------------------------+
- | AI Vector              | Pass, Fail, Pass, Fail |
- +------------------------+------------------------+
-–
-指定device，此处以device 0为例：
-asys diagnose -d=0 -r=component
- +------------------------+------------------------+
- | Device ID: 0           | Diagnostic Result      |
+| Device ID: 0           | Diagnostic Result      |
  +========================+========================+
  +--- Component ----------+------------------------+
  | AI Vector              | Pass                   |
@@ -2821,13 +2811,15 @@ trace 文件解析
 
 解析trace文件。
 
+若需获取trace文件（*.bin格式），请参见《日志参考》中的“查看trace日志”。
+
 - 
 产品支持情况
 
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -2869,7 +2861,7 @@ coredump 文件解析
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -2904,7 +2896,7 @@ coredump解析功能依赖gdb，需提前安装gdb，可通过包管理（如apt
 
 – 将symbol指定为0（解析所有地址行） asys analyze -r=coredump --exe_file=atrace_test --core_file=core_atrace_test_001 --symbol=0 --output=$HOME/dfx_info
 
-解析后的stackcore格式文件示例：
+解析后的stackcore格式文件示例如下，后续可以使用asys工具的stackcore文件解析功能进一步解析。
 
 ```
 [process]
@@ -2929,7 +2921,7 @@ Thread 1 (37246)
 
 – 将symbol指定为1（只解析in ?? () 行） asys analyze -r=coredump --exe_file=atrace_test --core_file=core_atrace_test_002 --symbol=1 --output=$HOME/dfx_info
 
-解析后的stackcore格式文件示例：
+解析后的stackcore格式文件示例如下，后续可以使用asys工具的stackcore文件解析功能进一步解析。
 
 ```
 [process]
@@ -2964,13 +2956,21 @@ stackcore 文件解析
 
 解析stackcore文件。
 
+stackcore文件有多种获取来源：
+
+– Host侧stackcore文件（stackcore_tracer_*.txt），请参见《日志参考》中的 “查看trace日志”章节获取stackcore文件。
+
+– Device侧stackcore文件，请参见《msnpureport工具使用指南》中的“导出 Device侧系统类日志和其他维测信息 > 单次导出Device侧系统类日志和其他维测信息”章节导出stackcore文件。
+
+– 使用asys工具的coredump文件解析功能获得的stackcore文件。
+
 - 
 产品支持情况
 
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -2998,7 +2998,12 @@ asys analyze -r=stackcore --path=directory --symbol_path=path1,path2 --output=pa
 
 – output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
--  使用示例及输出说明 asys analyze -r=stackcore --file=stackcore_tracer_test.txt --symbol_path=$HOME/test1,$HOME/test2 --output=$HOME/dfx_info
+-  使用示例及输出说明
+
+```
+asys analyze -r=stackcore --file=stackcore_tracer_test.txt --symbol_path=$HOME/test1,$HOME/
+test2 --output=$HOME/dfx_info
+```
 
 解析后的txt文件示例如下，其中，线程信息以"Thread num (线程id，线程名)"开头，线程名获取失败则显示"unknown"：
 
@@ -3047,36 +3052,41 @@ coretrace 文件解析
 
 解析coretrace文件。
 
+若需获取coretrace文件，请参见《msnpureport工具使用指南》中的“导出 Device侧系统类日志和其他维测信息 > 单次导出Device侧系统类日志和其他维测信息”章节导出coretrace文件。
+
 - 
 产品支持情况
 
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | x |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | x |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | x |
 | Atlas 200I/500 A2 推理产品 | x |
 | Atlas 推理系列产品 | x |
 | Atlas 训练系列产品 | x |
 
 -  注意事项
 
-coretrace解析功能依赖addr2line进行堆栈函数名和行号的解析，两者都是linux系统自带工具，请确保addr2line已安装且执行该脚本的用户有权限执行。
+coretrace解析功能依赖addr2line进行堆栈函数名和行号的解析，这是linux系统自带工具，请确保addr2line已安装且执行该脚本的用户有权限执行。
 
--  命令格式 asys analyze -r=coretrace--file=filename --symbol_path=path1,path2 --output=path3
-
-或
+-  命令格式 asys analyze -r=coretrace --file=filename --symbol_path=path1,path2 --output=path3 或
 
 asys analyze -r=coretrace --path=directory --symbol_path=path1,path2 --output=path3
 
 - 
 参数说明
 
-– r ： 解析模式，此处设置为coretrace，用于解析coretrace格式的文件（*.txt 文件），供后续定位使用。
+– r ： 解析模式，此处设置为coretrace，用于解析coretrace格式的文件 （coretrace.*文件），供后续定位使用。
 
-– file：用于解析单个文件，此处设置为包含路径的文件名，coretrace模式必选。 – path：指定目录，用于解析指定目录及其子目录下的多个文件，coretrace模式下选择path参数、file参数中的一个，两者不能同时存在。 – symbol_path：coretrace模式解析所需要的动态库目录，可传多个目录，用逗号隔开，symbol_path只扫描当前目录下的动态库，先找路径1，再找路径 2，不扫描子目录，为防止误解析建议将相关动态库放在一个路径下。 coretrace模式可选，不指定symbol_path参数时从coretrace文件中获取所需要的动态库路径，为防止找不到动态库文件，建议仅在发生coredump错误的环境上使用。 –
-output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+– file：用于解析单个文件，此处设置为包含路径的文件名，coretrace模式必选。
 
--  使用示例及输出说明 asys analyze -r=coretrace --file=coretrace.log-daemon.12335.11.1749181305 --symbol_path= $HOME/test1,$HOME/test2 --output=$HOME/dfx_info 解析后的txt文件示例如下，其中，线程信息以"PID num (线程id，线程名)"开头，解析后的内容按“{地址} {函数名} {二进制名}”格式输出，例如： “0xdfffcac78a68 0x00000000000b4a68: clock_nanosleep at ??:? /usr/lib64/libc.so.6”。若函数名获取失败，则显示解析过程中自动计算出来的十六进制值，
+– path：指定目录，用于解析指定目录及其子目录下的多个文件，coretrace模式下选择path参数、file参数中的一个，两者不能同时存在。
+
+– symbol_path：coretrace模式解析所需要的动态库目录，可传多个目录，用逗号隔开，symbol_path只扫描当前目录下的动态库，先找路径1，再找路径 2，不扫描子目录，为防止误解析建议将相关动态库放在一个路径下。 coretrace模式可选，不指定symbol_path参数时从coretrace文件中获取所需要的动态库路径，为防止找不到动态库文件，建议仅在发生coredump错误的环境上使用。
+
+– output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+
+-  使用示例及输出说明 asys analyze -r=coretrace --file=coretrace.log-daemon.12335.11.1749181305 --symbol_path= $HOME/test1,$HOME/test2 --output=$HOME/dfx_info 解析后的文件示例如下，其中，线程信息以"PID num (线程id，线程名)"开头， 解析后的内容按“{地址} {函数名} {二进制名}”格式输出，例如： “0xdfffcac78a68 0x00000000000b4a68: clock_nanosleep at ??:? /usr/lib64/libc.so.6”。若函数名获取失败，则显示解析过程中自动计算出来的十六进制值，
   此时需检查symbol_path配置目录是否正确以及该目录下的动态库文件是否正确。
 
 ```
@@ -3110,15 +3120,16 @@ log-daemon
 0xdfffcac46168    0x0000000000082164: pthread_condattr_setpshared at ??:?    /usr/lib64/libc.so.6
 0xdfffcacad8dc    0x00000000000e98d8: clone at ??:?    /usr/lib64/libc.so.6
 ......
-–
-解析后的txt文件如果存在?这个字符，可能存在以下原因：
-▪
-编译选项：该动态库文件编译时没有使用 -g选项，以在文件中保留调试
-信息
 ```
 
+– 解析后的文件如果存在?这个字符，可能存在以下原因：
+-  编译选项：该动态库文件编译时没有使用 -g选项，以在文件中保留调试信息
 -  未添加链接参数：未使用-rdynamic来通知链接器将所有符号添加到动态符号表中
 -  未找到动态库：未找到相匹配的动态库
+
+– coretrace解析函数名和行号时，部分动态库解析出的行号会有少许偏差，原因如下：
+-  编译选项： 不同的编译选项，特别是与调试信息相关的选项，可能会造成影响。
+-  优化级别：较高的优化级别可能会导致代码的重组和优化，从而使行号与原始源代码的对应关系发生了偏差。
 
 实时堆栈导出
 
@@ -3133,14 +3144,14 @@ log-daemon
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
 
 -  注意事项
 
-导出实时堆栈信息时，asys工具会检索trace日志所在的目录，若trace日志文件过多，可能会导致asys工具执行时间长，因此建议先清理trace日志（trace日志默认存放路径为$HOME/ascend/atrace/），再执行asys工具导出实时堆栈信息。关于 trace日志的详细介绍请参见《日志参考》中的查看trace日志。
+导出实时堆栈信息时，asys工具会检索trace日志所在的目录，若trace日志文件过多，可能会导致asys工具执行时间长，因此建议先清理trace日志（trace日志默认存放路径为$HOME/ascend/atrace/），再执行asys工具导出实时堆栈信息。关于 trace日志的详细介绍请参见《日志参考》中的“查看trace日志”。
 
 -  命令格式 asys collect -r=stacktrace --remote=pid --all --quiet
 
@@ -3191,7 +3202,7 @@ stackcore_tracer_35_468625_atrace_test_20250401025910399934.txt
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | x |
 | Atlas 推理系列产品 | x |
 | Atlas 训练系列产品 | x |
@@ -3221,9 +3232,8 @@ asys config -d=deviceId --restore --stress_detect
 
 -  使用示例及输出示例
 
-各产品型号的输出信息有所不同，请以实际输出信息为准。
-
 ```
+各产品型号的输出信息有所不同，请以实际输出信息为准。
 # 获取压测配置
 asys config -d=0 --get --stress_detect
 +--------------------------------+---------------------------------+
@@ -3250,7 +3260,7 @@ AI Core Error 故障信息解析
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -3273,9 +3283,7 @@ b. 避免循环拷贝，--output目录不能为--path目录或者其子目录。
 
 – path：可选参数，存放日志和dump文件等故障信息的目录，如何收集AI Core Error的故障信息请参见2.1.3 收集AI Core Error问题信息。
 
-如果不配置该参数，asys工具会自动收集这些故障信息。自动收集会受环境变量影响，因此执行asys命令时，环境变量值需与业务运行时的值保持一致，否则可能收集到的信息不准确。涉及的环境变量如下： ASCEND_PROCESS_LOG_PATH、NPU_COLLECT_PATH、 DUMP_GRAPH_PATH、ASCEND_WORK_PATH、ASCEND_CACHE_PATH、
-
-ASCEND_CUSTOM_OPP_PATH，各环境变量的详细说明及约束，请参见《环境变量参考》。如果这些环境变量都不存在，会从执行asys命令的当前目录下收集故障信息。
+如果不配置该参数，asys工具会自动收集这些故障信息。自动收集会受环境变量影响，因此执行asys命令时，环境变量值需与业务运行时的值保持一致，否则可能收集到的信息不准确。涉及的环境变量如下： ASCEND_PROCESS_LOG_PATH、NPU_COLLECT_PATH、 DUMP_GRAPH_PATH、ASCEND_WORK_PATH、ASCEND_CACHE_PATH、 ASCEND_CUSTOM_OPP_PATH，各环境变量的详细说明及约束，请参见《环境变量参考》。如果这些环境变量都不存在，会从执行asys命令的当前目录下收集故障信息。
 
 – output：可选参数，其值作为asys工具的结果输出目录。命令行中不带 output参数时，输出结果存放在命令行执行目录下；若output指定值为空、 无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
@@ -3323,7 +3331,9 @@ b. ASCEND_COREDUMP_SIGNAL环境变量被设置为none，关闭了部分信号集
 
 c. 用户业务执行完成，实时堆栈导出功能相关的资源已释放。
 
-这时，可根据plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）中的unregister all signal handler, can not capture signal关键字判断实时堆栈导出功能相关的资源已释放，需再次执行用户业务，才可以导出实时堆栈信息。
+这时，可根据plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）中的unregister all signal handlers, can not capture
+
+signal关键字判断实时堆栈导出功能相关的资源已释放，需再次执行用户业务，才可以导出实时堆栈信息。
 
 d. 实时堆栈导出功能异常。
 
@@ -3371,14 +3381,6 @@ msaicerr工具可用于分析AI Core Error问题、解析Dump文件、检查环�
 
 在使用msaicerr工具前，在“${install_path}/latest/toolkit/tools/msaicerr”目录下获取msaicerr.py。
 
-说明
-
--  如果执行msaicerr.py脚本报错“ModuleNotFoundError: No module named 'google'”，是由于缺少protobuf库（用于存储数据的一种数据格式），需使用pip3 install protobuf==3.20.3 --user命令安装protobuf库后，再执行脚本。
-
--  如果执行msaicerr.py脚本报错“ModuleNotFoundError: No module named 'chardet'”， 是由于缺少chardet库（用于检测字符编码），需使用pip3 install chardet --user命令安装 chardet库后，再执行脚本。
-
--  如果执行msaicerr.py脚本报错“ModuleNotFoundError: No module named 'bfloat16ext'”，是缺少bfloat16ext库（用于解析bf16类型的数据），需使用pip3 install bfloat16ext --user命令安装bfloat16ext库后，再执行脚本。
-
 分析AI Core Error 问题
 
 - 
@@ -3401,7 +3403,7 @@ there is an xx aivec error
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -3429,6 +3431,8 @@ there is an xx aivec error
 
 执行命令后，用户根据终端界面提示的info.txt文件所在的路径，通过info.txt文件中的提示信息进行问题分析和定位，info.txt文件示例及各类问题的分析方法请参见2.1.4 使用msaicerr工具分析AI Core Error问题。若故障信息中存在多个AI Core Error问题，则msaicerr工具按日志时间解析第一次出现的AI Core Error问题。
 
+在执行msaicerr.py工具后，在执行msaicerr.py工具的同级目录下，会生成 “debug_info.txt”或“info_{时间戳}/debug_info.txt”文件，用于记录工具执行过程中的日志信息。
+
 解析Dump 文件
 
 - 
@@ -3442,7 +3446,7 @@ there is an xx aivec error
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -3462,7 +3466,9 @@ there is an xx aivec error
 
 -  输出说明 [INFO] The dump file directory will be used to as the output directory of the parsed results. [INFO] Parse dump file finished, result path is: /demo/dfx/data-dump/0
 
-根据打屏提示，获取解析结果文件。
+根据提示，获取解析结果文件。
+
+在执行msaicerr.py工具后，在执行msaicerr.py工具的同级目录下，会生成 debug_info.txt文件，用于记录工具执行过程中的日志信息。若debug_info.txt中提示Can not read with dtype xxx，则表示存在工具不能识别的数据类型，需由用户自行安装第三方库文件，例如，若提示Can not read with dtype bfloat16， 则需安装bfloat16ext库。
 
 检查环境
 
@@ -3477,7 +3483,7 @@ there is an xx aivec error
 | 产品 | 是否支持 |
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas 800I A2 推理产品/A200I A2 Box 异构组件 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
 | Atlas 200I/500 A2 推理产品 | √ |
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
@@ -3505,6 +3511,8 @@ there is an xx aivec error
 [INFO] The build-in sample operator runs successfully, The environment is normal.
 ```
 
+在执行msaicerr.py工具后，在执行msaicerr.py工具的同级目录下，会生成 debug_info.txt文件，用于记录工具执行过程中的日志信息。
+
 ---
 
 ## 4.1 通过Device日志获取故障ID并排查RAS硬件故障
@@ -3519,7 +3527,9 @@ RAS硬件故障是指与硬件的可靠性（Reliability）、可用性（Availa
 
 息，包括slog日志、syslog日志、event日志、黑匣子等。
 
-在某个有读、写、执行权限的目录（如“/var/log/npu/report”，下文以此路径为例）下执行msnpureport工具，msnpureport工具命令示例如下，其中/usr/local/Ascend是驱动包的默认安装路径，请根据实际情况替换。 /usr/local/Ascend/driver/tools/msnpureport -f
+在某个有读、写、执行权限的目录（如“/var/log/npu/report”，下文以此路径为例）下执行msnpureport工具。
+
+msnpureport工具命令示例如下： msnpureport -f
 
 导出的日志和文件默认存放在/var/log/npu/report目录下。
 
@@ -3555,7 +3565,7 @@ npu-smi info -t health -i id -c chip_id
 
 report”，下文以此路径为例）下执行msnpureport工具，通过msnpureport工具导出 Device侧系统类日志和其他维测信息。
 
-msnpureport工具命令示例如下，其中/usr/local/Ascend是驱动包的默认安装路径，请根据实际情况替换。 /usr/local/Ascend/driver/tools/msnpureport -f
+msnpureport工具命令示例如下： msnpureport -f
 
 Device侧系统进程产生的运行日志默认在/var/log/npu/report/*/slog/device-os-id/run/device-os/目录下，其中，*表示时间戳，device-os-id中的id表示Device ID。
 
@@ -3570,97 +3580,78 @@ memory usage alarm：出现了内存占用率超过阈值上限（90%）的告�
 memory usage stat：一个周期（一小时）结束时，如果周期内有告警事件，打印该周期的统计结果。
 
 ```
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:16:[INFO] SYSMONITOR(2150,log-
-daemon):1970-01-01-08:00:09.728.115 [sys_monitor_frame.c:60][tid:2168]>>> system resource
-monitor start, period: 10000ms
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:151:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:03.421.505 [sys_memory_monitor.c:233][tid:2168]>>> memory usage
-alarm: 93.7%
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:165:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.581.257 [sys_memory_monitor.c:225][tid:2168]>>> PID VSZ %VSZ
-COMMAND
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:166:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.422 [sys_memory_monitor.c:225][tid:2168]>>> 2112 950m
-2.1 /usr/bin/mdc/base-plat/aosservice/iammgr
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:167:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.519 [sys_memory_monitor.c:225][tid:2168]>>> 2096 969m 2.1 /var/
-slogd
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:168:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.529 [sys_memory_monitor.c:225][tid:2168]>>> 2142 734m 1.6 /var/
-resource_mgr
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:169:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.537 [sys_memory_monitor.c:225][tid:2168]>>> 2088 726m
-1.6 /usr/bin/mdc/base-plat/process-manager/process-manager
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:170:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.544 [sys_memory_monitor.c:225][tid:2168]>>> 2150 622m 1.4 /var/
-log-daemon
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:171:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.550 [sys_memory_monitor.c:225][tid:2168]>>> 2241 522m 1.1 /var/
-tsdaemon
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:172:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.558 [sys_memory_monitor.c:225][tid:2168]>>> 2195 510m
-1.1 /usr/bin/mdc/base-plat/process-manager/proc_launcher
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:173:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.564 [sys_memory_monitor.c:225][tid:2168]>>> 2155 486m 1.0 /var/
-dmp_daemon
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:174:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.570 [sys_memory_monitor.c:225][tid:2168]>>> 2222 284m 0.6 /var/
-hdcd
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:175:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.576 [sys_memory_monitor.c:225][tid:2168]>>> 2211 284m 0.6 /var/
-hdcd
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:176:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-17:17:33.503.564 [sys_memory_monitor.c:251][tid:2168]>>> memory usage
-stat: minUsage= 2.3%, maxUsage=93.7%, avgUsage= 2.6%, alarmNum=1, resumeNum=1,
-duration=10000ms
+[INFO] SYSMONITOR(2150,log-daemon):1970-01-01-08:00:09.728.115 [sys_monitor_frame.c:60]
+[tid:2168] system resource monitor start, period: 10000ms
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:03.421.505 [sys_memory_monitor.c:233]
+[tid:2168] memory usage alarm: 93.7%
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.581.257 [sys_memory_monitor.c:225]
+[tid:2168] PID VSZ %VSZ COMMAND
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.422 [sys_memory_monitor.c:225]
+[tid:2168] 2112 950m 2.1 /usr/bin/mdc/base-plat/aosservice/iammgr
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.519 [sys_memory_monitor.c:225]
+[tid:2168] 2096 969m 2.1 /var/slogd
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.529 [sys_memory_monitor.c:225]
+[tid:2168] 2142 734m 1.6 /var/resource_mgr
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.537 [sys_memory_monitor.c:225]
+[tid:2168] 2088 726m 1.6 /usr/bin/mdc/base-plat/process-manager/process-manager
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.544 [sys_memory_monitor.c:225]
+[tid:2168] 2150 622m 1.4 /var/log-daemon
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.550 [sys_memory_monitor.c:225]
+[tid:2168] 2241 522m 1.1 /var/tsdaemon
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.558 [sys_memory_monitor.c:225]
+[tid:2168] 2195 510m 1.1 /usr/bin/mdc/base-plat/process-manager/proc_launcher
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.564 [sys_memory_monitor.c:225]
+[tid:2168] 2155 486m 1.0 /var/dmp_daemon
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.570 [sys_memory_monitor.c:225]
+[tid:2168] 2222 284m 0.6 /var/hdcd
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-16:22:07.741.576 [sys_memory_monitor.c:225]
+[tid:2168] 2211 284m 0.6 /var/hdcd
+[INFO] SYSMONITOR(2150,log-daemon):2024-04-26-17:17:33.503.564 [sys_memory_monitor.c:251]
+[tid:2168] memory usage stat: minUsage= 2.3%, maxUsage=93.7%, avgUsage= 2.6%, alarmNum=1,
+resumeNum=1, duration=10000ms
 ```
 
 -  查看CPU占用率
 
-cpu usage alarm：出现了cpu占用率超过阈值上限（90%）的告警。
+cpu usage alarm：某个cpu占用率超过阈值上限（90%）时，会将Device上所有 cpu的占用率都打印出来。
 
 cpu usage stat：一个周期（一小时）结束时，如果周期内有告警事件，打印该周期的统计结果。
 
 ```
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:16:[INFO] SYSMONITOR(2150,log-
-daemon):1970-01-01-08:00:09.728.115 [sys_monitor_frame.c:60][tid:2168]>>> system resource
-monitor start, period: 10000ms
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:151:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:03.421.505 [sys_cpu_monitor.c:176][tid:2168]>>> cpu usage alarm: 95.2%
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:165:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.581.257 [sys_cpu_monitor.c:168][tid:2168]>>> PID CPU %CPU
-COMMAND
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:166:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.422 [sys_cpu_monitor.c:168][tid:2168]>>> 2112 0
-12.1 /usr/bin/mdc/base-plat/aosservice/iammgr
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:167:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.519 [sys_cpu_monitor.c:168][tid:2168]>>> 2096 0 2.1 /var/slogd
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:168:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.529 [sys_cpu_monitor.c:168][tid:2168]>>> 2142 0 1.6 /var/
-resource_mgr
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:169:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.537 [sys_cpu_monitor.c:168][tid:2168]>>> 2088 0 1.6 /usr/bin/mdc/
-base-plat/process-manager/process-manager
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:170:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.544 [sys_cpu_monitor.c:168][tid:2168]>>> 2150 0 1.4 /var/log-
-daemon
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:171:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.550 [sys_cpu_monitor.c:168][tid:2168]>>> 2241 0 1.1 /var/
-tsdaemon
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:172:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.558 [sys_cpu_monitor.c:168][tid:2168]>>> 2195 0 1.1 /usr/bin/mdc/
-base-plat/process-manager/proc_launcher
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:173:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.564 [sys_cpu_monitor.c:168][tid:2168]>>> 2155 0 1.0 /var/
-dmp_daemon
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:174:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.570 [sys_cpu_monitor.c:168][tid:2168]>>> 2222 0 0.6 /var/hdcd
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:175:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-16:22:07.741.576 [sys_cpu_monitor.c:168][tid:2168]>>> 2211 0 0.6 /var/hdcd
-slog/dev-os-0/run/device-os/device-os_19700101080010358.log:176:[INFO] SYSMONITOR(2150,log-
-daemon):2024-04-26-17:17:33.503.564 [sys_cpu_monitor.c:184][tid:2168]>>> cpu usage stat:
-minUsage= 1.8%, maxUsage=95.2%, avgUsage= 3.6%, alarmNum=1, resumeNum=1,
-duration=10000ms
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:48.906.045 [sys_cpu_monitor.c:216]
+[tid:4739] cpu usage alarm, total: 17.6%, cpu0: 100.0%, cpu1:  5.6%, cpu2: 13.4%, cpu3: 17.6%,
+cpu4:  1.0%, cpu5:  0.7%, cpu6:  0.7%, cpu7:  0.7%
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.508 [sys_cpu_monitor.c:199]
+[tid:4739]   PID  PPID USER     STAT   VSZ %VSZ CPU %CPU COMMAND
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.543 [sys_cpu_monitor.c:199]
+[tid:4739]   492     2 root     RW       0  0.0   0  9.3 [kcompactd32]
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.551 [sys_cpu_monitor.c:199]
+[tid:4739]  7623  4989 HwHiAiUs S<   14.0t22939.3   0  3.4 aicpu_scheduler --deviceId=0 --
+pid=2547436 --pidSign=000000000000000000000000000000000000000000000000 --profilingMode=0
+--vfId=0 --logLevelInPid=103 --ccecpuLogLevel= --aicpuLogLevel= --deviceMode=0 --
+aicpuSchedMode=0 --groupNameList= --groupNameNum=0 --hostProcName=
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.557 [sys_cpu_monitor.c:199]
+[tid:4739]  7645  4989 HwHiAiUs S<    553m  0.8   0  2.3 hccp_service.bin --deviceId=0 --pid=2547436
+--pidSign=000000000000000000000000000000000000000000000000 --logLevelInPid=103 --
+hdcType=18
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.562 [sys_cpu_monitor.c:199]
+[tid:4739] 30582 30581 HwHiAiUs R    11632  0.0   0  1.1 top -bn1
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.567 [sys_cpu_monitor.c:199]
+[tid:4739]  4989  4659 HwHiAiUs S<   2196m  3.4   0  0.0 /var/tsdaemon
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.572 [sys_cpu_monitor.c:199]
+[tid:4739]  4726  4659 HwDmUser S<   1675m  2.6   0  0.0 /var/dmp_daemon -I -U 8087
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.577 [sys_cpu_monitor.c:199]
+[tid:4739]  4667  4659 HwHiAiUs S    1541m  2.4   0  0.0 /var/slogd -n
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.582 [sys_cpu_monitor.c:199]
+[tid:4739]  4926  4659 HwHiAiUs S<   1261m  1.9   0  0.0 /var/hdcd 3
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.587 [sys_cpu_monitor.c:199]
+[tid:4739]  4659     1 root     S     884m  1.3   0  0.0 /usr/bin/mdc/base-plat/process-manager/process-
+manager /etc/mdc/base-plat/process-manager/startup_procmgr.yaml
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-21:45:49.049.591 [sys_cpu_monitor.c:199]
+[tid:4739]  4722  4659 HwHiAiUs S     876m  1.3   0  0.0 /var/log-daemon -n
+[INFO] SYSMONITOR(4722,log-daemon):2025-07-07-22:17:17.503.564 [sys_cpu_monitor.c:184]
+[tid:4739] cpu usage stat: minUsage= 1.8%, maxUsage=100%, avgUsage= 3.6%, alarmNum=1,
+resumeNum=1, duration=10000ms
 ```
 
 -  查看文件句柄数
@@ -3671,17 +3662,17 @@ fd usage stat： 一个周期（一小时）结束时，如果周期内有告警
 
 ```
 [INFO] SYSMONITOR(2170,log-daemon):2024-05-15-03:17:43.820.774 [sys_fd_monitor.c:156]
-[tid:2187]>>> fd total: 4454775, used: 4445866, fd usage alarm: 99.8%
+[tid:2187] fd total: 4454775, used: 4445866, fd usage alarm: 99.8%
 [INFO] SYSMONITOR(2170,log-daemon):2024-05-15-03:17:43.820.865 [sys_fd_monitor.c:126]
-[tid:2187]>>> sysmonitor fd process top three
+[tid:2187] sysmonitor fd process top three
 [INFO] SYSMONITOR(2170,log-daemon):2024-05-15-03:17:43.933.536 [sys_fd_monitor.c:147]
-[tid:2187]>>> pid: 12170 , fd used: 4445532
+[tid:2187] pid: 12170 , fd used: 4445532
 [INFO] SYSMONITOR(2170,log-daemon):2024-05-15-03:17:43.933.641 [sys_fd_monitor.c:147]
-[tid:2187]>>> pid: 2271 , fd used: 28
+[tid:2187] pid: 2271 , fd used: 28
 [INFO] SYSMONITOR(2170,log-daemon):2024-05-15-03:17:43.933.650 [sys_fd_monitor.c:147]
-[tid:2187]>>> pid: 2116 , fd used: 26
+[tid:2187] pid: 2116 , fd used: 26
 [INFO] SYSMONITOR(2170,log-daemon):2024-05-15-03:27:43.856.787 [INFO] SYSMONITOR(2170,log-
-daemon):2024-05-15-03:27:43.856.787 [sys_fd_monitor.c:162][tid:2187]>>> fd usage stat: minUsage=
+daemon):2024-05-15-03:27:43.856.787 [sys_fd_monitor.c:162][tid:2187] fd usage stat: minUsage=
 0.0%, maxUsage= 99.8%, avgUsage= 87.3%, alarmNum=1, resumeNum=1, duration=80000ms
 ```
 
@@ -3693,9 +3684,9 @@ zombie process count stat：一个周期（一小时）结束时，如果周期�
 
 ```
 [INFO] SYSMONITOR(2166,log-daemon):2024-05-15-00:01:24.019.292 [sys_zp_monitor.c:119]
-[tid:2195]>>> zombie process count alarm: 98
+[tid:2195] zombie process count alarm: 98
 [INFO] SYSMONITOR(2166,log-daemon):2024-05-15-00:01:24.019.356 [sys_zp_monitor.c:134]
-[tid:2195]>>> zombie process count stat: minCount=0, maxCount=98, avgCount=98, alarmNum=1,
+[tid:2195] zombie process count stat: minCount=0, maxCount=98, avgCount=98, alarmNum=1,
 resumeNum=0, duration=120000ms
 ```
 
@@ -3717,7 +3708,9 @@ Ascend EP 形态
 
 步骤2 通过msnpureport工具导出Device侧系统类日志和其他维测信息。
 
-在某个有读、写、执行权限的目录（如“/var/log/npu/report”，下文以此路径为例）下执行msnpureport工具，msnpureport工具命令示例如下，其中/usr/local/Ascend是驱动包的默认安装路径，请根据实际情况替换。 /usr/local/Ascend/driver/tools/msnpureport -f
+在某个有读、写、执行权限的目录（如“/var/log/npu/report”，下文以此路径为例）下执行msnpureport工具。
+
+msnpureport工具命令示例如下： msnpureport -f
 
 步骤3 在导出的Device侧非Control CPU上的系统类日志根目录下，查询进程创建与销毁相关
 
@@ -3857,7 +3850,7 @@ py-spy dump -p pid > pyspy.log
 
 由于软件在持续优化中，新旧版本之间的日志信息可能存在差异，本章中各案例的日志片段举例仅供参考。
 
-更多案例请参见昇腾社区故障案例库。
+更多案例请参见故障案例库。
 
 ---
 
@@ -3951,7 +3944,11 @@ aclrtRecordEvent: record event failed, runtime result = 207007
 
 用户捕获异常退出信号，并在信号处理函数中释放已申请资源，下一次执行时会报执行失败。此时查看日志，会发现unbind model stream failed报错。
 
-图5-2 unbind model stream failed
+```
+device-0_20200904215108557.log:482494:[ERROR] TSCH(-1,null):2020-09-04-21:51:13.452.762 63696
+(cpuid:0) task_scheduler_engine.c:707 proc_model_stream_unbind: unbind model stream failed, stream is
+running. stream->model_id=512, model_id=512, task.sq_id=514, task.task_id=3
+```
 
 可能原因
 
@@ -4027,7 +4024,7 @@ process_low_power_cmd: ts suspend ack ret=1.
 
 解决办法
 
-用户需要确保AI应用进程已经运行结束或者优雅退出，推荐使用kill -2 PID退出相关进程，PID需按照替换为实际进程ID。
+用户需要确保AI应用进程已经运行结束或者优雅退出，推荐使用kill -2 PID退出相关进程，PID需替换为实际进程ID。
 
 5.2.7 内存申请失败，出现OOM
 
@@ -4068,6 +4065,43 @@ type=0, env_type=3, drvRetCode=6!
 
 通过event实现H2D或D2H异步拷贝任务的同步等待时，在调用aclrtQueryEventStatus 确认任务完成后，先调用aclrtFreeHost释放Host内存再调用aclrtDestroyEvent接口， 可能会有如下报错信息打印：
 
+```
+[Event] DRV(78295,python):2023-01-10-11:21:48.757.930 [ascend] [curpid: 78295, 78295][drv][common]
+[share_log_read 544][ascend] [ERROR] [devmm] <python:3960,3960> Set free error. (ref_lock=1; ref_free=0;
+ref_count=3)
+[ascend] [ERROR] [devmm] <python:3960,3960> Oper address failed. (va=0x120043200000;
+ref_flag=0x108; ref_lock=0; ref_free=0; ref_count=3; convert=1; async=0)
+[ascend] [ERROR] [devmm] <python:3960,3960> Vaddress can not oper. (cmd=Ox42204d04; cmd_id=Ox4;
+ret=-22)
+[ERROR] DRV(78295,python):2023-01-10-11:21:48,757,946 [ascend][curpid: 78295, 78295][drv][devmm]
+[devmm_ioctl_free_pages 138]<errno:26, 17> Ioctl device error. (ret=17)
+[ERROR] DRV(78295,python):2023-01-10-11:21:48,757,951 [ascend][curpid: 78295, 78295][drv][devmm]
+[devmm_virt_heap_free_pages 294]<errno:26, 17> Devmm_iotcl_free failed. (ptr=0x120043200000;
+heap_type=4025417729)
+[ERROR] DRV(78295,python):2023-01-10-11:21:48,757,956 [ascend][curpid: 78295, 78295][drv][devmm]
+[devmm_free_phymem_heap_oper 323]<errno:26, 17> Heap ops failed. (ret=17; va=0x120043200000)
+[ERROR] DRV(78295,python):2023-01-10-11:21:48,757,962 [ascend][curpid: 78295, 78295][drv][devmm]
+[devmm_free_nocache_mem_process 992]<errno:26, 17> Free error. (va=Ox120043200000; size=123731968;
+total=123731968; ret=17)
+[ERROR] DRV(78295,python):2023-01-10-11:21:48,757,970 [ascend][curpid: 78295, 78295][drv][devmm]
+[devmm_free_to_normal_heap 704]<errno:26, 17> Virt_heap_free_mem failed. (ret=17;
+va=Ox120043200000)
+[ERROR] RUNTIME(78295,python):2023-01-10-11:21:48.758.013 [npu_driver.cc:1531]78295 HostMemFree:
+[FINAL][FINAL]report error module_type=1, module_name=EL9999
+[ERROR] RUNTIME(78295,python):2023-01-10-11:21:48.758.021 [npu_driver.cc:1531]78295 HostMemFree:
+[FINAL][FINAL] [drv api] halMemFree failed: drvRetCode=17!
+[ERROR] RUNTIME(78295,python):2023-01-10-11:21:48.758.073 [logger.cc:388]78295 HostFree:[FINAL]
+[FINAL]Free host memory failed.
+[ERROR] RUNTIME(78295,python):2023-01-10-11:21:48.758.097 [api_c.cc:1077]78295 rtFreeHost:[FINAL]
+[FINAL]ErrCode=507899, desc=[driver error:internal error], InnerCode=0x7020022
+[ERROR] RUNTIME(78295,python):2023-01-10-11:21:48.758.102 [error_message_manage.cc:49]78295
+FuncErrorReason:[FINAL][FINAL]report error module_type=3, module_name=EE8888
+[ERROR] RUNTIME(78295,python):2023-01-10-11:21:48.758.110 [error_message_manage.cc:49]78295
+FuncErrorReason:[FINAL][FINAL]rtFreeHost execute failed, reason=[driver error:internal error]
+[ERROR] ASCENDCL(78295,python):2023-01-10-11:21:48.758.133 [memory.cpp:242]78295 aclrtFreeHost:
+[FINAL][FINAL]free host memory failed, runtime result = 507899
+```
+
 可能原因
 
 报错是因为使用了异步拷贝任务之后下发了一个event record任务，期望使用 aclrtQueryEventStatus查询到event record任务是否完成，从而判断异步拷贝任务是否完成，而后释放内存调用aclrtFreeHost。
@@ -4082,11 +4116,11 @@ type=0, env_type=3, drvRetCode=6!
 
 方案二：使用aclrtQueryEventStatus接口时，先调用aclrtDestroyEvent接口，再调用 aclrtFreeHost接口，保证无时序问题。
 
-5.2.9 低版本内核使用asan 导致单算子执行失败
+5.2.9 低版本内核使用asan 导致算子执行失败
 
 问题现象描述
 
-执行单算子时，算子输入数据正确，但输出数据异常，全为0，Host侧plog日志中的报错示例如下：
+执行算子时，算子输入数据正确，但输出数据异常，全为0，Host侧plog日志中的报错示例如下：
 
 ```
 [ERROR] RUNTIME(2082291,python3):2024-07-04-14:14:25.036.721 [stars_engine.cc:1321]2082291
@@ -4264,7 +4298,7 @@ class ResourceManager {
   ResourceManager() = default;
   // 全局变量析构
   ~ResourceManager() {
-    // 去初始化
+// 去初始化
     (void) aclFinalize();
   }
   aclError Init() {
@@ -4330,7 +4364,7 @@ int main() {
              }
         ],
         "dump_mode":"output",
-        "dump_path":"/home/test/output/dump"
+"dump_path":"/home/test/output/dump"
     }
 }
 ```
@@ -4401,8 +4435,8 @@ ReportFuncErrorReason:rtDevBinaryRegister execute failed, reason=[program regist
 
 ```
 [INFO] GE(2284607, ir_build):2021-11-08-19:31:33.920.888 [task_context.cc:257]2284607 AllocateOutput:
-To allocate output for node: add2. index = 0, tensor desc = [TensorDescl DataType = 6 ， Format = 2 ·
-Shape = [50, ]
+To allocate output for node: add2. index = 0, tensor desc = [TensorDescl DataType = 6 , Format = 2 · Shape
+= [50, ]
 [ERROR] GE(2284607, ir_build):2021-11-08-19:31:33.920.900 [task_context.cc:257]2284607 AllocateOutput:
 ErrorNo: 50331649() [LOAD][LOAD][Check][Size] add2(Add) index[0] mem size out of range! Expected
 size: 128, but given input size: 2.
@@ -5043,7 +5077,7 @@ E19999 The opp version of the model does not match the current opp run package, 
 
 解决措施
 
-动态Shape算子场景下或者昇腾虚拟化实例场景下，单算子模型数据加载环境中的算子库包安装版本需与om模型文件编译环境的算子库包安装版本需保持一致，出现该报错后，需排查安装版本，选择更换算子加载环境的opp包版本或更换编译算子om文件环境的opp包版本，若选择更换后者，则需要重新转换模型。
+动态Shape算子场景下或者昇腾虚拟化实例场景下，单算子模型数据加载环境中的算子库包安装版本需与om模型文件编译环境的算子库包安装版本保持一致，出现该报错后，需排查安装版本，选择更换算子加载环境的opp包版本或更换编译算子om文件环境的opp包版本，若选择更换后者，则需要重新转换模型。
 
 ---
 
@@ -5055,9 +5089,26 @@ E19999 The opp version of the model does not match the current opp run package, 
 
 问题现象描述
 
-视频解码失败，Device日志提示-512返回码：[dvpp_ioct1_vpc 845] call proc failed:-512, engine_id:1，如图5-3所示。
+视频解码失败，Device日志提示-512返回码：[dvpp_ioct1_vpc 845] call proc failed:-512, engine_id:1，如下所示。
 
-图5-3 DVPP 引擎返回-512 异常码
+```
+[ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.714 [8078.067669] [dvpp] [dvpp_print_vpc_job
+156] outctl out2_select:0
+[ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.740 [8078.067672] [dvpp] [dvpp_print_vpc_job
+184] OUT
+[ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.764 [8078.067673] [dvpp] [dvpp_print vpc_job
+185] out use_flag:1
+[ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.789 [8078.067675] [dvpp] [dvpp_print_vpc_job
+186] wr0 addr_frame_start:ffff35a00000
+[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07,421.823 [8078.067677] [dvpp] [dvpp_print_vpc_job
+187] wr1 addr_frame_start:ffff35aca800
+[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07,421.853 [8078.067679] [dvpp] [dvpp_print_vpc_job
+188] wr2 addr_frame_start:0
+[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07,421.880 [8078.067680] [dvpp] [dvpp_print_vpc_job
+189] wr3 addr_frame_start:0
+[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07,421.905 [8078.067693] [dvpp] [dvpp_ioctl_vpc 845]
+call proc failed:-512, engine_id:1
+```
 
 可能原因
 
@@ -5071,13 +5122,13 @@ E19999 The opp version of the model does not match the current opp run package, 
 
 除样例VPC引擎返回的-512异常码外，DVPP驱动引擎还有其他引擎及各自的返回码， 如表5-1所示。
 
-您可以参考上述样例的方法，根据自身业务类型及Device日志中记录的异常返回码信息，先判断返回异常码的引擎类型，再根据返回码数值获取对应的返回码说明，初步判断故障原因。
+您可以参考上述样例的方法，根据自身业务类型及Device日志文件中记录的异常返回码信息，先判断返回异常码的引擎类型，再根据返回码数值获取对应的返回码说明， 初步判断故障原因。
 
 表5-1 DVPP 驱动引擎异常返回码
 
 | 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
 | --- | --- | --- | --- |
-| JPEGE | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “JPEGE time wait, engine_id:xx”编码超时(执行器输入编码参数不对等导致)。; • 返回值-512：日志 “Signal interrupted, engine_id:xx”编码错误(编码被异常中断)。 |
+| JPEGE | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “JPEGE time wait, engine_id:xx”编码超时（执行器输入编码参数不对等导致）。; • 返回值-512：日志 “Signal interrupted, engine_id:xx”编码错误（编码被异常中断）。 |
 |  | -11 | 引擎处理异常， 需要重试 |  |
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
@@ -5085,21 +5136,50 @@ E19999 The opp version of the model does not match the current opp run package, 
 |  | -5 | 编码失败且复位成功 |  |
 |  | 5 | 编码失败且复位失败 |  |
 |  | -512 | 等待编码时被异常中断 |  |
-| PNGD | -22 -14 -16 -5 5 | 参数错误或者不支持 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码失败且复位成功 解码失败且复位失败 | 常见错误打印：; • 返回值5/-5：日志1 “Time out: wait failed xx”解码超时 (图片格式不正确等码流异常等导致)。; • 返回值5/-5：日志2 “Signal interrupted:xx, engine_id:xx”解码时被异常中断。 |
-| JPEGD | -22 -14 -16 -1 -2/-3 -23 -24/-25 | 参数错误或者不支持或者解码成功但是重置寄存器失败 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码失败且复位成功 解码超时且复位成功 解码失败并且复位失败 解码超时并且复位失败 | 常见错误打印：; • 返回值-1/-23：日志 “Decode abnormal, abnormal status:xx decode error! engine id:xx”硬件上报异常中断(图片格式不正确等码流异常导致)。; • 返回值-2/-24：日志 “Decode abnormal, abnormal status:xx decode over time!, engine id:xx”解码超时(总线繁忙，系统缺页等导致)。 |
-| VPC | -22 -11 -14 -16 -35 -512 -32 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码超时 等待解码时被异常中断 硬件解码失败驱动捕捉到异常 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时(总线繁忙、异常缺页等导致)。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误(码流异常等导致)。 |
-| VPC_cmdlist | -22 -11 -14 -16 -35 -512 -32 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码超时 等待解码时被异常中断 硬件解码失败 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时(总线繁忙、异常缺页等导致)。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误(码流异常等导致)。 |
-| VENC | -22 -11 -14 -16 -35 -61 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 未等到完成中断，编码失败 上报编码超时中断 | 常见错误打印：; • 返回值-35：日志 “wait timeout, Ret value is xx”未等到完成中断，编码失败(执行器配置参数错误或者总线繁忙等导致)。; • 返回值-61：日志 “venc err interrupt state = xx, wait_time_remain = xx”编码失败(执行器配置参数错误)。 |
+| PNGD | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值5/-5：日志1 “Time out: wait failed xx”解码超时 （图片格式不正确等码流异常等导致）。; • 返回值5/-5：日志2 “Signal interrupted:xx, engine_id:xx”解码时被异常中断。 |
+|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
+|  | -16 | 申请引擎失败 |  |
+|  | -5 | 解码失败且复位成功 |  |
+|  | 5 | 解码失败且复位失败 |  |
 
 | 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
 | --- | --- | --- | --- |
-| VDEC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “VDM wait time out,wait_time_remain = xx ,engine_id:xx”解码超时(码流异常、总线繁忙等导致)。; • 返回值=-61：日志 “wait_time_remain = xx,have vdm_error,p_vdm_bac kup_state->VdmState=xx ,engin e_id:xx”上报解码错误中断(码流异常等导致)。 |
+| JPEGD | -22 | 参数错误或者不支持或者解码成功但是重置寄存器失败 | 常见错误打印：; • 返回值-1/-23：日志 “Decode abnormal, abnormal status:xx decode error! engine id:xx”硬件上报异常中断（图片格式不正确等码流异常导致）。; • 返回值-2/-24：日志 “Decode abnormal, abnormal status:xx decode over time!, engine id:xx”解码超时（总线繁忙，系统缺页等导致）。 |
+|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
+|  | -16 | 申请引擎失败 |  |
+|  | -1 | 解码失败且复位成功 |  |
+|  | -2/-3 | 解码超时且复位成功 |  |
+|  | -23 | 解码失败并且复位失败 |  |
+|  | -24/-25 | 解码超时并且复位失败 |  |
+| VPC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时（总线繁忙、异常缺页等导致）。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误（码流异常等导致）。 |
 |  | -11 | 引擎处理异常， 需要重试 |  |
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
 |  | -35 | 解码超时 |  |
-|  | -61 | 上报解码错误中断 |  |
-|  | -4 | 等待解码被异常中断 |  |
+|  | -512 | 等待解码时被异常中断 |  |
+|  | -32 | 硬件解码失败驱动捕捉到异常 |  |
+
+| 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
+| --- | --- | --- | --- |
+| VPC_cmdlist | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时（总线繁忙、异常缺页等导致）。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误（码流异常等导致）。 |
+|  | -11 | 引擎处理异常， 需要重试 |  |
+|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
+|  | -16 | 申请引擎失败 |  |
+|  | -35 | 解码超时 |  |
+|  | -512 | 等待解码时被异常中断 |  |
+|  | -32 | 硬件解码失败 |  |
+| VENC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “wait timeout, Ret value is xx”未等到完成中断，编码失败（执行器配置参数错误或者总线繁忙等导致）。; • 返回值-61：日志 “venc err interrupt state = xx, wait_time_remain = xx”编码失败（执行器配置参数错误）。 |
+|  | -11 | 引擎处理异常， 需要重试 |  |
+|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
+|  | -16 | 申请引擎失败 |  |
+|  | -35 | 未等到完成中断，编码失败 |  |
+|  | -61 | 上报编码超时中断 |  |
+| VDEC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “VDM wait time out,wait_time_remain = xx ,engine_id:xx”解码超时（码流异常、总线繁忙等导致）。; • 返回值=-61：日志 “wait_time_remain = xx,have vdm_error,p_vdm_bac kup_state->VdmState=xx ,engin e_id:xx”上报解码错误中断（码流异常等导致）。 |
+|  | -11 | 引擎处理异常， 需要重试 |  |
+|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
+|  | -16 | 申请引擎失败 |  |
+|  | -35 | 解码超时 |  |
+|  | -61 -4 | 上报解码错误中断 等待解码被异常中断 |  |
 
 5.5.2 两个版本的DVPP 接口混用导致应用程序报错退出
 
@@ -5159,7 +5239,7 @@ acl and himpi mode is incompatible, please check! used channel-num: 10
 
 解决方法
 
-1. 检查代码，根据《AscendCL应用开发指南 (C&C++)》中的“acl API参考 > 媒体数据处理V1 > VPC图像处理功能”或“acl API参考 > 媒体数据处理V2 > VPC图像处理功能”，检查对应格式的内存大小要求;
+1. 检查代码，根据《应用开发指南 (C&C++)》中的“acl API参考 > 媒体数据处理 V1 > VPC图像处理功能”或“acl API参考 > 媒体数据处理V2 > VPC图像处理功能”，检查对应格式的内存大小要求;
 
 2. 在代码中增加打印内存长度的日志，检查VPC任务接口传入的buffer size是否与实际申请的内存长度一致。
 
@@ -5216,10 +5296,8 @@ allocated by acldvppMalloc!
 
 日志信息（6）：
 
-RoiNum(0): inputConfigure cropArea, leftOffset(26) should be smaller than rightOffset(25)! RoiNum(0): inputConfigure cropArea, upOffset(80) should be smaller than downOffset(79)! RoiNum(0): inputConfigure cropArea, cropWidth(1931) should not be bigger than width(1920)!
-
-RoiNum(0): inputConfigure cropArea, cropHeight(1270) should not be bigger than height(1088)! RoiNum(0): inputConfigure cropArea, cropWidth(9) should be between [10, 8192]! RoiNum(0): inputConfigure cropArea, cropHeight(4) should be between [6, 8192]! RoiNum(0): inputConfigure cropArea, rightOffset(1921) should be smaller than width(1920)! RoiNum(0): inputConfigure cropArea,
-downOffset(1089) should be smaller than height(1088)!
+RoiNum(0): inputConfigure cropArea, leftOffset(26) should be smaller than rightOffset(25)! RoiNum(0): inputConfigure cropArea, upOffset(80) should be smaller than downOffset(79)! RoiNum(0): inputConfigure cropArea, cropWidth(1931) should not be bigger than width(1920)! RoiNum(0): inputConfigure cropArea, cropHeight(1270) should not be bigger than height(1088)! RoiNum(0):
+inputConfigure cropArea, cropWidth(9) should be between [10, 8192]! RoiNum(0): inputConfigure cropArea, cropHeight(4) should be between [6, 8192]! RoiNum(0): inputConfigure cropArea, rightOffset(1921) should be smaller than width(1920)! RoiNum(0): inputConfigure cropArea, downOffset(1089) should be smaller than height(1088)!
 
 日志信息（7）：
 
@@ -5247,7 +5325,7 @@ RoiNum(0): scale must be in [1/32, 16], cropWidth(1920), pasteWidth(10)! RoiNum(
 
 1. 根据日志描述的错误信息，找到VPC对应的配置参数，根据提示进行修改。
 
-2. 根据日志描述的错误信息，参考《AscendCL应用开发指南 (C&C++)》中的“acl API参考 > 媒体数据处理V1 > VPC图像处理功能”或“acl API参考 > 媒体数据处理V2 > VPC图像处理功能”章节的约束修改。
+2. 根据日志描述的错误信息，参考《应用开发指南 (C&C++)》中的“acl API参考 > 媒体数据处理V1 > VPC图像处理功能”或“acl API参考 > 媒体数据处理V2 > VPC 图像处理功能”章节的约束修改。
 
 解决方法
 
@@ -5325,7 +5403,7 @@ buffer address is null
 
 1. 根据日志描述的错误信息，找到VPC对应的配置参数，根据提示进行修改。
 
-2. 根据日志描述的错误信息，参考《AscendCL应用开发指南 (C&C++)》中的“acl API参考 > 媒体数据处理V1 > VPC图像处理功能”或“acl API参考 > 媒体数据处理V2 > VPC图像处理功能”章节的约束修改。
+2. 根据日志描述的错误信息，参考《应用开发指南 (C&C++)》中的“acl API参考 > 媒体数据处理V1 > VPC图像处理功能”或“acl API参考 > 媒体数据处理V2 > VPC 图像处理功能”章节的约束修改。
 
 解决方法
 
@@ -5714,9 +5792,9 @@ pstLogicFs->IsDummyFs == 0 fail
 
 问题现象描述
 
-输入码流给VDEC进行解码，得到的解码数据不正确，产生花屏现象，如图5-4所示。 并且日志中存在类似“decode error”、“input stream error, can't decode, report to user”、“num_ref_idx_l0_active(30) out of range(0,16)”、 “dvpp_vdec_vdm_process failed”、“Chan 0 ErrRatio = 44”信息。
+输入码流给VDEC进行解码，得到的解码数据不正确，产生花屏现象，如图5-2所示。 并且日志中存在类似“decode error”、“input stream error, can't decode, report to user”、“num_ref_idx_l0_active(30) out of range(0,16)”、 “dvpp_vdec_vdm_process failed”、“Chan 0 ErrRatio = 44”信息。
 
-图5-4 视频花屏
+图5-2 视频花屏
 
 可能原因
 
@@ -5738,7 +5816,7 @@ pstLogicFs->IsDummyFs == 0 fail
 
 -  通过对应版本的sample，解码这段保留下来的码流，验证码流是否正常或VDEC是否支持该格式。
 
-如果sample解码正常，那就是开发本身的代码逻辑有问题，可以参考 《AscendCL应用开发指南 (C&C++)》中的“媒体数据处理（含图像/视频等） >DVPP图像/视频处理（媒体数据处理V1）>VDEC视频解码”或“媒体数据处理 （含图像/视频等）>DVPP图像/视频处理（媒体数据处理V2）>VDEC视频解码” 章节优化代码逻辑。
+如果sample解码正常，那就是开发本身的代码逻辑有问题，可以参考《应用开发指南 (C&C++)》中的“媒体数据处理（含图像/视频等）>DVPP图像/视频处理 （媒体数据处理V1）>VDEC视频解码”或“媒体数据处理（含图像/视频等） >DVPP图像/视频处理（媒体数据处理V2）>VDEC视频解码”章节优化代码逻辑。
 
 ----结束
 
@@ -5762,9 +5840,9 @@ VDEC解码性能下降，小于VDEC对外发布的性能规格，导致发生卡
 
 针对上述可能的故障原因，可以参考以下方式进行处理：
 
-步骤1 在回调函数中打点测试耗时，查看耗时是否过长(回调函数允许的最大耗时和帧率相
+步骤1 在回调函数中打点测试耗时，查看耗时是否过长。
 
-关，计算公式为：最大耗时=1/帧率，例如帧率=30fps，则最大耗时=1/（30fps） =0.033s)。
+回调函数允许的最大耗时和帧率相关，计算公式为：最大耗时=1/帧率，例如帧率 =30fps，则最大耗时=1/（30fps）=0.033s
 
 步骤2 使用第三方工具打开输入码流，查看I帧比例是否过大。一般GOP值为30(即I帧间隔为
 
@@ -5782,9 +5860,7 @@ VDEC解码性能下降，小于VDEC对外发布的性能规格，导致发生卡
 
 视频解码失败，日志中打印如下所示的异常信息，不同版本日志信息可能有所不同：
 
--  日志信息：Invalid width or height [HiDvpp][A618] [Vfmw] vdec_drv_check_video_wh [Line]:127 device 0 chn 0 type(255) pic size(32x32) is out of range[128,128]x[4096,4096].
-
-或
+-  日志信息：Invalid width or height [HiDvpp][A618] [Vfmw] vdec_drv_check_video_wh [Line]:127 device 0 chn 0 type(255) pic size(32x32) is out of range[128,128]x[4096,4096]. 或
 
 ```
 [ERROR] DVPP:2020-12-31-20:50:51.318.218 [VDEC][IsValidResolution:639][T56] Invalid width or
@@ -5794,7 +5870,7 @@ realHeight = 18
 condition: ret == OMX_ErrorNone fail
 [ERROR] DVPP:2020-12-31-20:50:51.318.429 [VDEC][EventHandLer:386][T56] Dynamic Resources
 Unavailable now
-[ERROR] DVPP:2020-12-31-20:50:51.368.106 [VDEC][hanlde_release_instance:1352][T56] wait
+[ERROR] DVPP:2020-12-31-20:50:51.368.106 [VDEC][handle_release_instance:1352][T56] wait
 Componment Exit Message Thread
 ●
 日志信息：bit_depth_luma(*) not equal *
@@ -5818,7 +5894,7 @@ hevc only support 8 or 10 bit depth.
 
 处理步骤
 
-根据《AscendCL应用开发指南 (C&C++)》中的“AscendCL API参考>媒体数据处理 V1”或“AscendCL API参考>媒体数据处理V2”章节下的VDEC功能约束，使用第三方工具（如：eseye u等）对输入码流进行检查，查看码流类型、码流宽高等信息是否符合要求。如果码流不满足要求，请替换符合要求的码流。
+根据《应用开发指南 (C&C++)》中的“acl API参考>媒体数据处理V1”或“acl API参考>媒体数据处理V2”章节下的VDEC功能约束，使用第三方工具（如：eseye u等）对输入码流进行检查，查看码流类型、码流宽高等信息是否符合要求。如果码流不满足要求，请替换符合要求的码流。
 
 5.5.4.9 VDEC 视频帧解码失败不触发回调函数
 
@@ -5893,9 +5969,9 @@ Device内存不足，AI CPU无法处理VDEC解码任务，导致任务超时。
 
 处理步骤
 
-步骤1 在使用媒体数据处理V1版本的VDEC视频解码功能前，可查看《AscendCL应用开发指
+步骤1 在使用媒体数据处理V1版本的VDEC视频解码功能前，可查看《应用开发指南 (C&C+
 
-南 (C&C++)》中的“AscendCL API参考>媒体数据处理V1”或“AscendCL API参考> 媒体数据处理V2”章节下的VDEC功能约束，参考“每路VDEC解码的内存消耗计算公式”，预估需使用的Device内存，并合理规划Device上的内存。
++)》中的“acl API参考>媒体数据处理V1”或“acl API参考>媒体数据处理V2”章节下的VDEC功能约束，参考“每路VDEC解码的内存消耗计算公式”，预估需使用的 Device内存，并合理规划Device上的内存。
 
 步骤2 优化应用程序的代码逻辑，增加异常处理机制，获取VDEC解码异常信息，强制退出进
 
@@ -6039,11 +6115,11 @@ aclrtProcessReport failed, ret = 107012
 
 其中，需关注以下注意点：
 
--  创建新线程，并自定义线程函数，在线程函数内调用aclrtProcessReport接口，等待指定时间后，触发回调函数中的回调函数。
+-  创建新线程，并自定义线程函数，在线程函数内调用aclrtProcessReport接口，等待指定时间后，触发回调函数。
 
 -  需调用aclvdecSetChannelDescThreadId接口绑定用户创建的新线程。
 
--  释放资源时，依次销毁通道、销毁通道描述信息后，才可以销毁中用户创建的新线程。
+-  释放资源时，依次销毁通道、销毁通道描述信息后，才可以销毁用户创建的新线程。
 
 5.5.4.13 复用输出图片描述类型，VDEC 视频解码报错，提示有不支持的图片格式
 
@@ -6335,7 +6411,7 @@ Ascend RC形态下，登录板端环境，执行cat /proc/umap/vdec命令，可�
 
 Device日志示例如下：
 
-User send more than one stream date, but only send one outbuf
+User send more than one stream data, but only send one outbuf
 
 说明
 
@@ -6373,7 +6449,7 @@ RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出�
 
 解决方法
 
-参见《AscendCL应用开发指南 (C&C++)》中的“AscendCL API参考>媒体数据处理 V1”或“AscendCL API参考>媒体数据处理V2”章节下的VDEC性能指标数据，自行调整送帧间隔。
+参见《应用开发指南 (C&C++)》中的“acl API参考>媒体数据处理V1”或“acl API参考>媒体数据处理V2”章节下的VDEC性能指标数据，自行调整送帧间隔。
 
 5.5.4.21 解码器帧存大小以及参考帧个数设置过小，VDEC 视频解码卡住
 
@@ -6585,7 +6661,7 @@ a. 入参的结构体没有进行memset初始化，导致有些参数如果没�
 
 b. 头文件不匹配，导致枚举类型传入和预期不符合;
 
-c. 参数支持范围不了解，各个参数的支持范围可以详细查看《AscendCL应用开发指南 (C&C++)》中的媒体数据处理接口说明。
+c. 参数支持范围不了解，各个参数的支持范围可以详细查看《应用开发指南 (C&C++)》中的媒体数据处理接口说明。
 
 -  如果是0xa0088004，则说明用户试图创建已经存在的通道，比如开始创建了通道号为0的通道，在这个通道还没销毁的情况下，又去创建通道号为0的通道 [Venc]:venc_create_chn [Line]:2449 device:0 chnl:0 had been created!
 
@@ -6619,7 +6695,7 @@ a. 入参的结构体没有进行memset初始化，导致有些参数如果没�
 
 b. 头文件不匹配，导致枚举类型传入和预期不符合;
 
-c. 参数支持范围不了解，各个参数的支持范围可以详细查看《AscendCL应用开发指南 (C&C++)》中的媒体数据处理接口说明。
+c. 参数支持范围不了解，各个参数的支持范围可以详细查看《应用开发指南 (C&C++)》中的媒体数据处理接口说明。
 
 -  如果是0xa008800d，则说明VENC的输入空闲队列已满，此时无法再继续往内部送入数据帧，这种问题一般是由于用户送帧的频率太快，大于了芯片处理的速度，导致输入队列堆积，VENC的输入空闲队列长度为6帧，只要堆积到了6帧再继续往里送就会出现这个报错。这种情况建议用户控制调用 hi_mpi_venc_send_frame的时间间隔，比如编码帧率30fps，调用的间隔可以控制在33ms一帧。
 
@@ -6719,7 +6795,7 @@ VENC通道创建，发送帧都成功，但调用VENC获取码流的接口 hi_mp
 
 通过码流分析工具查看SPS字段的video_full_range_flag，flag=1表示原始YUV是 full_range的，flag=0表示是limited_range的。
 
-3. 解码时指定video_full_range_flag，然后再将解码后YUV文件后与原始YUV对比亮暗。
+3. 解码时指定video_full_range_flag，然后再将解码后YUV文件与原始YUV对比亮暗。
 
 不同解码器的video_full_range_flag使用方式不同，此处仅以FFmpeg为例，可以通过-vf参数指定目标输出video_full_range_flag，默认为输出limited_range。
 
@@ -6731,9 +6807,9 @@ ffmpeg -i ${instream} -pix_fmt nv12 -vf scale=out_range=full/limited -y ${outyuv
 
 – vui0_ffmpeg0和vui1_ffmpeg1结果一致，并且对比过源YUV也是一致的， 这是因为vui和ffmpeg参数一致，直接解压输出YUV；
 
-– vui0_ffmpeg1图像"更暗"，这是因为ffmpeg认为需要从limited_range转换为full_range，所以对像素值分布进行了往两侧拉伸，而该场景本身偏暗，像素值更多地往0值靠拢，表现为变暗；
+– vui0_ffmpeg1图像“更暗”，这是因为ffmpeg认为需要从limited_range转换为full_range，所以对像素值分布进行了往两侧拉伸，而该场景本身偏暗， 像素值更多地往0值靠拢，表现为变暗；
 
-– vui1_ffmpeg0图像"更亮"，因为ffmpeg做了标准的值域压缩，从0~255压到 16~235，图中大量低像素值往中间区间抬升，图像表现为变亮。
+– vui1_ffmpeg0图像“更亮”，因为ffmpeg做了标准的值域压缩，从0~255压到16~235，图中大量低像素值往中间区间抬升，图像表现为变亮。
 
 参考信息
 
@@ -6897,6 +6973,8 @@ dump图片后发现图片为花图。
 
 在执行播音业务时，不能正常播音，并产生报错，返回错误码0xa0168009。
 
+sample_comm_audio_start_ao: hi_mpi_ao_set_pub_attr(2) failed with 0xa0168009!
+
 可能原因
 
 没有插入播音相关的ko。
@@ -7058,6 +7136,31 @@ sample_comm_audio_start_ao: hi_mpi_ao_set_pub_attr(2) failed with 0xa0168003!
 
 在执行通过VO模块及HDMI接口送显业务时，在日志中产生如下的不支持多进程错误。
 
+```
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.632.632 [klogd.c:246][3146.786343] [drv_vo][ERR]
+[vo_open:433]:VO functions must work in the same pid!!!
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.632.666 [klogd.c:246][3146.786375] [drv_vo][ERR]
+[vo_open:433]:VO functions must work in the same pid!!!
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.647.470 [klogd.c:246][3146.793796] [drv_vo][ERR]
+[vo_open:433]:VO functions must work in the same pid!!!
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.662.320 [klogd.c:246][3146.801217] [drv_vo][ERR]
+[vo_open:433]:VO functions must work in the same pid!!!
+ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.662.343 [klogd.c:246][3146.808650] [drv_vo][ERR]
+[vo_open:433]:VO functions must work in the same pid!!!
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.662.353 [klogd.c:246][3146.816065] [drv_vo][ERR][vo
+open:433]:VO functions must work in the same pid!!!
+[ERROR] DSS(5303,vo test nvr hdmi hi test):2023-01-01-08:52:26.669.726 [mpi hdmi com.c:264][Lib_hdmi]
+[mpi hdmi_com_init]:open HDMI err.
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.678.229 [klogd.c:246][3146.823479] [drv_hdmi][ERR]
+[hdmi file open:2750]:HDMI functions must work in the same pid!!!
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:38.192.079 [klogd.c:246][3158.345748] [drv_vo][ERR]
+[vo_open:433]:VO functions must work in the same pid!!!
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:38.192.199 [klogd.c:246][3158.345800] [drv_vo][ERR]
+[vo_open:433]:VO functions must work in the same pid!!!
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:38.207.148 [klogd.c:246][3158.353257] [drv_vo][ERR]
+[vo_open:433]:VO functions must work in the same pid!!!
+```
+
 可能原因
 
 有其他调用了VO、HDMI接口的用例在后台执行。
@@ -7168,21 +7271,19 @@ Makefile:129: recipe for target 'all' failed
 
 回显信息示例如下（若无回显信息，则环境变量未配置，跳转到步骤4配置该环境变量）：
 
-/home/HwHiAiUser/Ascend/ascend-toolkit/latest
+/xxxx/xxxxxxxx/Ascend/ascend-toolkit/latest
 
 -  查看{NPU_HOST_LIB}环境变量的值： echo $NPU_HOST_LIB
 
 回显信息示例如下（若无回显信息，则环境变量未配置，跳转到步骤4配置该环境变量）：
 
-/home/HwHiAiUser/Ascend/ascend-toolkit/latest/runtime/lib64/stub
+/xxxx/xxxxxxxx/Ascend/ascend-toolkit/latest/runtime/lib64/stub
 
 步骤2 根据步骤1中获取到的{DDK_PATH}环境变量值，检查对应路径下是否存在头文件。
 
 样例中的编译脚本会根据“{DDK_PATH}环境变量值/runtime/include/acl”目录查找编译依赖的头文件，因此可先检查“{DDK_PATH}环境变量值/runtime/include/acl” 路径是否存在，若存在，则检查该路径下的acl.h头文件是否存在；若路径或头文件有一个不存在，则需要重新配置{DDK_PATH}环境变量，跳转到步骤4。
 
--  检查路径是否存在，命令示例如下： cd /home/HwHiAiUser/Ascend/ascend-toolkit/latest/runtime/include/acl
-
--  检查acl.h是否存在，命令示例如下： ll acl.h
+进入到{DDK_PATH}环境变量配置的路径下，命令示例如下： cd $DDK_PATH
 
 步骤3 根据步骤1中获取到的{NPU_HOST_LIB}环境变量值，检查对应路径下是否存在库文
 
@@ -7190,22 +7291,22 @@ Makefile:129: recipe for target 'all' failed
 
 样例中的编译脚本会根据{NPU_HOST_LIB}环境变量指向的路径查找编译依赖的库文件，因此可先检查{NPU_HOST_LIB}环境变量指向的路径是否存在，若存在，则检查该路径下的libascendcl.so库文件是否存在；若路径或库文件有一个不存在，则需要重新配置{NPU_HOST_LIB}环境变量，跳转到步骤4。
 
--  检查路径是否存在，命令示例如下： cd /home/HwHiAiUser/Ascend/ascend-toolkit/latest/runtime/lib64/stub
-
--  检查libascendcl.so是否存在，命令示例如下： ll libascendcl.so
+进入到{NPU_HOST_LIB}环境变量配置的路径下，命令示例如下： cd $NPU_HOST_LIB
 
 步骤4 配置环境变量。
 
-编译脚本会根据“{DDK_PATH}环境变量值/runtime/include/acl”目录查找编译依赖的头文件，根据{NPU_HOST_LIB}环境变量指向的目录查找编译依赖的库文件。 “$HOME/Ascend”请替换“Ascend-cann-toolkit”包的实际安装路径。
+编译脚本会根据“{DDK_PATH}环境变量值/runtime/include/acl”目录查找编译依赖的头文件，根据{NPU_HOST_LIB}环境变量指向的目录查找编译依赖的库文件。
 
--  当开发环境与运行环境的操作系统架构相同时，配置示例如下所示： export DDK_PATH=$HOME/Ascend/ascend-toolkit/latest export NPU_HOST_LIB=$DDK_PATH/runtime/lib64/stub
+${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。若安装的Ascend-cann-toolkit软件包，以root安装举例，则安装后文件存储路径为：/usr/local/Ascend/ascend-toolkit/latest。
+
+-  当开发环境与运行环境的操作系统架构相同时，配置示例如下所示： export DDK_PATH=${INSTALL_DIR} export NPU_HOST_LIB=$DDK_PATH/runtime/lib64/stub
 
 -  当开发环境与运行环境的操作系统架构不同时，配置示例如下所示：
 
 例如，当开发环境为X86架构、运行环境为AArch64架构时，则涉及交叉编译，需在开发环境上安装AArch64架构的软件包，将{DDK_PATH}环境变量的路径指向 AArch64架构的软件包安装目录（如下所示），便于使用与运行环境架构相同的软件包中的头文件和库文件来编译代码。
 
 ```
-export DDK_PATH=$HOME/Ascend/ascend-toolkit/latest/arm64-linux
+export DDK_PATH=${INSTALL_DIR}/arm64-linux
 export NPU_HOST_LIB=$DDK_PATH/runtime/lib64/stub
 ```
 
@@ -7273,13 +7374,9 @@ EL0003: The argument is invalid.
 
 1. 首先，确认Device是否正常启动。
 
-a. 以root用户登录安装Driver包的环境，执行以下命令查询其安装路径。 cat /etc/ascend_install.info
+a. 以root用户登录安装Driver包的环境，执行以下命令查询其安装路径。 cat /etc/ascend_install.info 在该文件中，Driver_Install_Path_Param表示Driver包的安装路径。
 
-在该文件中，Driver_Install_Path_Param表示Driver包的安装路径。
-
-b. 进入Driver安装路径，使用upgrade-tool工具查看下Device侧运行文件系统版本，如果能正常查询，则说明Device侧已经正常启动。 ./upgrade-tool --device_index -1 --system_version
-
-正常查询返回信息类似如下：
+b. 进入Driver安装路径，使用upgrade-tool工具查看下Device侧运行文件系统版本，如果能正常查询，则说明Device侧已经正常启动。 ./upgrade-tool --device_index -1 --system_version 正常查询返回信息类似如下：
 
 2. 其次，检查运行应用程序的用户权限是否正确。
 
@@ -7289,7 +7386,7 @@ b. 进入Driver安装路径，使用upgrade-tool工具查看下Device侧运行�
 
 usermod -g 组名 用户名
 
-3. 如果以上方法解决不了问题，则需要参考如下步骤将获取日志，联系技术支持。 您可以获取日志后单击Link联系技术支持。
+3. 如果以上方法解决不了问题，则需要参考如下步骤获取日志，联系技术支持。您可以获取日志后单击Link联系技术支持。
 
 a. 登录到运行应用程序的环境，执行如下命令将日志级别设置为Debug。 export ASCEND_GLOBAL_LOG_LEVEL=0
 
@@ -7359,12 +7456,6 @@ ascendcl acl_dvpp stdc++)
 
 6.1 使用说明
 
-产生机制
-
-用户执行模型构建、推理运行、训练脚本等场景时发生异常错误，例如检查到输入错误（命令行输入参数错误、API输入参数错误、输入文件错误、算子不支持、Shape/Format不支持……）、环境错误，此时通过调用REPORT_INPUT_ERROR()、 REPORT_EVN_ERROR()等接口函数，在用户界面展示报错的错误码信息。
-
-错误码展示方式说明
-
 错误码以6位字符形式体现，例如E10035，其中：
 
 -  第1位表示级别，分为E、W、I，分别表示错误、告警、提示类。
@@ -7395,7 +7486,7 @@ ascendcl acl_dvpp stdc++)
 
 – G：AOE
 
-– H：AscendCL
+– H：ACL
 
 – I：HCCL
 
@@ -7411,17 +7502,19 @@ ascendcl acl_dvpp stdc++)
 
 – O：AMCT
 
+– P：Dump
+
 – Z：算子公共错误码和算子API执行接口错误码（例如aclnn类算子API）
 
 -  剩下4位表示错误码，0000~8999为用户类错误，9000~9999为内部错误码。
 
-由于场景不同、用例不同、发生故障的原因不同，造成打印的错误码信息有区别，因此，本文中以[%s]变量形式替代实际的打印日志，[%s]替代的实际日志以屏幕打印为准。例如E10035错误码在手册中的表示形式为：
+由于场景不同、用例不同、发生故障的原因不同，造成打印的错误码信息有区别，因此，本文中以[%s]变量形式替代实际的打印日志，[%s]替代的实际日志以屏幕打印为准。例如E10035错误码信息在手册中的表示形式为：
 
-E10035: The [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument has [%s] profiles, which is less than the minimum [%s].
+The [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument has [%s] profiles, which is less than the minimum [%s].
 
-用户界面实际报错示例如下，会增加PID和时间戳：
+用户界面实际报错示例如下，会将[%s]变量替换为实际的信息：
 
-E10035: [PID: xxxxxx] 时间戳 The [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument has [1] profiles, which is less than the minimum [2].
+The [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument has [1] profiles, which is less than the minimum [2].
 
 说明
 
@@ -7437,17 +7530,17 @@ E10035: [PID: xxxxxx] 时间戳 The [--dynamic_batch_size], [--dynamic_image_siz
 
 6.2 GE Errors
 
-6.2.1 E10001 Invalid Argument
+6.2.1 E10001 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [%s] is invalid. Reason: %s.
+Value [%s] for parameter [%s] is invalid. Reason: %s
 
 Solution
 
 Try again with a valid argument.
 
-6.2.2 E10002 Invalid --input_shape Argument
+6.2.2 E10002 Invalid_--input_shape Argument
 
 Symptom
 
@@ -7457,17 +7550,17 @@ Solution
 
 The valid format is [input_name1:n1,c1,h1,w1;input_name2:n2,c2,h2,w2]. Replace [input_name#] with node names. Ensure that the shape values are integers.
 
-6.2.3 E10003 Invalid Argument
+6.2.3 E10003 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [--%s] is invalid. Reason: %s.
+Value [%s] for parameter [--%s] is invalid. Reason: %s
 
 Solution
 
 Run the "atc -h" command to view the usage. For details, see ATC Instructions.
 
-6.2.4 E10004 Invalid Argument
+6.2.4 E10004 Invalid_Argument
 
 Symptom
 
@@ -7477,7 +7570,7 @@ Solution
 
 Set a valid parameter value.
 
-6.2.5 E10005 Invalid Argument
+6.2.5 E10005 Invalid_Argument
 
 Symptom
 
@@ -7487,7 +7580,7 @@ Solution
 
 Set a valid parameter value. The parameter value can only be true or false.
 
-6.2.6 E10006 Invalid Argument
+6.2.6 E10006 Invalid_Argument
 
 Symptom
 
@@ -7497,7 +7590,7 @@ Solution
 
 Set a valid parameter value. The parameter value can only be 1 or 0.
 
-6.2.7 E10007 Invalid Argument
+6.2.7 E10007 Invalid_Argument
 
 Symptom
 
@@ -7507,7 +7600,7 @@ Solution
 
 Set a valid parameter value.
 
-6.2.8 E10008 Invalid Argument
+6.2.8 E10008 Invalid_Argument
 
 Symptom
 
@@ -7519,7 +7612,7 @@ Solution
 
 2. If the source model framework is not Caffe, try again with a valid [--framework] argument.
 
-6.2.9 E10009 Invalid Dynamic Shape Argument
+6.2.9 E10009 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7531,7 +7624,7 @@ Solution
 
 2. In static shape scenarios, remove these options from your command line.
 
-6.2.10 E10010 Invalid --log Argument
+6.2.10 E10010 Invalid_--log Argument
 
 Symptom
 
@@ -7541,11 +7634,11 @@ Solution
 
 Select the value from [debug], [info], [warning], [error], and [null].
 
-6.2.11 E10011 Invalid --input_shape Argument
+6.2.11 E10011 Invalid_--input_shape Argument
 
 Symptom
 
-Value [%s] for parameter [--input_shape] is invalid. Shape values must be positive integers. The error value in the shape is %s.
+Value [%s] for parameter [--input_shape] is invalid. Shape values must be positive integers. The error value in the shape is %s
 
 Solution
 
@@ -7553,7 +7646,7 @@ Solution
 
 2. In dynamic shape scenarios, add the related dynamic-input option in your command line, such as [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims].
 
-6.2.12 E10012 Invalid --input_shape Argument
+6.2.12 E10012 Invalid_--input_shape Argument
 
 Symptom
 
@@ -7565,7 +7658,7 @@ Solution
 
 2. In dynamic shape scenarios, set the corresponding axis of the dynamic-shape input in [--input_shape] to -1.
 
-6.2.13 E10013 Invalid Argument
+6.2.13 E10013 Invalid_Argument
 
 Symptom
 
@@ -7575,7 +7668,7 @@ Solution
 
 Run the "atc -h" command to view the usage. For details, see ATC Instructions.
 
-6.2.14 E10014 Invalid Argument
+6.2.14 E10014 Invalid_Argument
 
 Symptom
 
@@ -7585,7 +7678,7 @@ Solution
 
 Run the "atc -h" command to view the usage. For details, see ATC Instructions.
 
-6.2.15 E10015 Invalid Argument
+6.2.15 E10015 Invalid_Argument
 
 Symptom
 
@@ -7599,7 +7692,7 @@ Solution
 
 Run the "atc -h" command to view the usage. For details, see ATC Instructions.
 
-6.2.16 E10016 Invalid Node Name
+6.2.16 E10016 Invalid_Node Name
 
 Symptom
 
@@ -7609,7 +7702,7 @@ Solution
 
 Specify the name of an existing node in the graph.
 
-6.2.17 E10017 Invalid Argument
+6.2.17 E10017 Invalid_Argument
 
 Symptom
 
@@ -7619,7 +7712,7 @@ Solution
 
 Run the "atc -h" command to view the usage. For details, see ATC Instructions.
 
-6.2.18 E10018 Invalid Dynamic Shape Argument
+6.2.18 E10018 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7633,7 +7726,7 @@ Solution
 
 Try again with a valid [--input_shape] argument. Make sure that non-batch size axes are not –1.
 
-6.2.19 E10019 Invalid --input_shape Argument
+6.2.19 E10019 Invalid_--input_shape_Argument
 
 Symptom
 
@@ -7649,7 +7742,7 @@ Solution
 
 Try again with a valid [--input_shape] argument. Make sure that axes other than height and width are not –1.
 
-6.2.20 E10020 Invalid --dynamic_image_size Argument
+6.2.20 E10020 Invalid_--dynamic_image_size_Argument
 
 Symptom
 
@@ -7659,17 +7752,17 @@ Solution
 
 The value must be formatted as [imagesize1_height,imagesize1_width;imagesize2_height,imagesize2_width]. Make sure that each profile has two dimensions. For details, see ATC Instructions.
 
-6.2.21 E10021 Invalid Argument
+6.2.21 E10021 Invalid_Argument
 
 Symptom
 
-Path for parameter [--%s] is too long. Keep the length within %s.
+Path for parameter [--%s] is too long. Keep the length within %s
 
 Solution
 
 The path name exceeds the maximum length. Specify a valid path name.
 
-6.2.22 E10022 Invalid Argument
+6.2.22 E10022 Invalid_Argument
 
 Symptom
 
@@ -7679,7 +7772,7 @@ Solution
 
 Add the file name to the path.
 
-6.2.23 E10023 Invalid --singleop Argument
+6.2.23 E10023 Invalid_--singleop_Argument
 
 Symptom
 
@@ -7693,7 +7786,7 @@ Solution
 
 Check whether the input file exists.
 
-6.2.24 E10024 Invalid --singleop Argument
+6.2.24 E10024 Invalid_--singleop_Argument
 
 Symptom
 
@@ -7703,17 +7796,17 @@ Solution
 
 Check the owner group and permission settings and ensure that the user who runs the ATC command has enough permission to open the file.
 
-6.2.25 E10025 Invalid --singleop Argument
+6.2.25 E10025 Invalid_--singleop_Argument
 
 Symptom
 
-File [%s] specified by [--singleop] is not a valid JSON file. Reason: %s.
+File [%s] specified by [--singleop] is not a valid JSON file. Reason: %s
 
 Solution
 
 Check that the file is in valid JSON format.
 
-6.2.26 E10026 Invalid --singleop Argument
+6.2.26 E10026 Invalid_--singleop_Argument
 
 Symptom
 
@@ -7723,7 +7816,7 @@ Solution
 
 Check that no Op name is empty in the file.
 
-6.2.27 E10027 Invalid --singleop Argument
+6.2.27 E10027 Invalid_--singleop_Argument
 
 Symptom
 
@@ -7733,7 +7826,7 @@ Solution
 
 Try again with a valid tensor dtype and format.
 
-6.2.28 E10029 Invalid --singleop Argument
+6.2.28 E10029 Invalid_--singleop_Argument
 
 Symptom
 
@@ -7743,7 +7836,7 @@ Solution
 
 Check that no Op attribute name is empty in the file.
 
-6.2.29 E10030 Invalid --singleop Argument
+6.2.29 E10030 Invalid_--singleop_Argument
 
 Symptom
 
@@ -7753,7 +7846,7 @@ Solution
 
 Check that no Op attribute value is invalid in the file.
 
-6.2.30 E10031 Invalid --input_shape Argument
+6.2.30 E10031 Invalid_--input_shape_Argument
 
 Symptom
 
@@ -7769,7 +7862,7 @@ Solution
 
 2. In dynamic shape scenarios, set the corresponding axis of the dynamic-shape input in [--input_shape] to -1.
 
-6.2.31 E10032 Invalid Json File
+6.2.31 E10032 Invalid_Json_File
 
 Symptom
 
@@ -7779,7 +7872,7 @@ Solution
 
 Check whether the json file is valid.
 
-6.2.32 E10034 Invalid --input_fp16_nodes Argument
+6.2.32 E10034 Invalid_--input_fp16_nodes_Argument
 
 Symptom
 
@@ -7791,7 +7884,7 @@ Solution
 
 2. If AIPP is not required, remove the [--insert_op_conf] option from your ATC command line.
 
-6.2.33 E10035 Invalid Dynamic Shape Argument
+6.2.33 E10035 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7801,7 +7894,7 @@ Solution
 
 Ensure that the number of profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] is at least the minimum.
 
-6.2.34 E10036 Invalid Dynamic Shape Argument
+6.2.34 E10036 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7811,7 +7904,7 @@ Solution
 
 Ensure that the number of profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] is at most the maximum.
 
-6.2.35 E10037 Invalid Dynamic Shape Argument
+6.2.35 E10037 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7821,7 +7914,7 @@ Solution
 
 Ensure that the profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] have the same dimension count.
 
-6.2.36 E10038 Invalid Dynamic Shape Argument
+6.2.36 E10038 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7831,7 +7924,7 @@ Solution
 
 Set the shape values of each profile to positive in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims].
 
-6.2.37 E10039 Invalid Dynamic Shape Argument
+6.2.37 E10039 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7841,7 +7934,7 @@ Solution
 
 Check that the profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] are unique.
 
-6.2.38 E10040 Invalid --input_shape Argument
+6.2.38 E10040 Invalid_--input_shape_Argument
 
 Symptom
 
@@ -7859,7 +7952,7 @@ Solution
 
 3. In dynamic shape scenarios, remove the [--dynamic_batch_size], [--dynamic_image_size] or [--dynamic_dims] option from your command line and set [--input_shape] to -1 or n1~n2.
 
-6.2.39 E10041 Invalid --framework or --model Argument
+6.2.39 E10041 Invalid _--framework_or_--model_Argument
 
 Symptom
 
@@ -7873,7 +7966,7 @@ Solution
 
 3. Check that the [--framework] argument matches the actual framework of the model file.
 
-6.2.40 E10042 Invalid Argument
+6.2.40 E10042 Invalid_Argument
 
 Symptom
 
@@ -7887,7 +7980,7 @@ Solution
 
 Refer to other printed error codes or view logs.
 
-6.2.41 E10044 Insufficient Memory
+6.2.41 E10044 Insufficient_Memory
 
 Symptom
 
@@ -7897,7 +7990,7 @@ Solution
 
 Stop unnecessary processes and ensure that the required minimum system memory is available.
 
-6.2.42 E10045 Invalid Dynamic Shape Argument
+6.2.42 E10045 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7907,7 +8000,7 @@ Solution
 
 Ensure that the number of -1 axes in the [--input_shape] argument matches the dimension count per profile in [--dynamic_dims].
 
-6.2.43 E10046 Invalid Dynamic Shape Argument
+6.2.43 E10046 Invalid_Dynamic_Shape_Argument
 
 Symptom
 
@@ -7917,7 +8010,7 @@ Solution
 
 Ensure that the total number of -1 axes in the [--input_shape] argument is less than the dimension count per profile in [--dynamic_dims].
 
-6.2.44 E10047 Invalid Argument
+6.2.44 E10047 Invalid_Argument
 
 Symptom
 
@@ -7927,7 +8020,7 @@ Solution
 
 Remove either of them and try again.
 
-6.2.45 E10048 Invalid --input_shape_range or dynamic_inputs_shape_range Argument
+6.2.45 E10048 Invalid_--input_shape_range_or_dynamic_inputs_shape_range_Argumen t
 
 Symptom
 
@@ -7937,7 +8030,7 @@ Solution
 
 Try again with a valid argument.
 
-6.2.46 E10049 Invalid --input_shape Argument
+6.2.46 E10049 Invalid_--input_shape_Argument
 
 Symptom
 
@@ -7947,7 +8040,7 @@ Solution
 
 Set the dimension count in [--input_shape] according to the dimension count of the node.
 
-6.2.47 E10050 Invalid --input_shape_range Argument
+6.2.47 E10050 Invalid_--input_shape_range_Argument
 
 Symptom
 
@@ -7957,7 +8050,7 @@ Solution
 
 Set the dimension size according to [--input_shape_range].
 
-6.2.48 E10051 Invalid --job_id Argument
+6.2.48 E10051 Invalid_--job_id_Argument
 
 Symptom
 
@@ -7967,27 +8060,27 @@ Solution
 
 Try again with a valid argument.
 
-6.2.49 E10052 Invalid AIPP Configuration
+6.2.49 E10052 Invalid_AIPP_Configuration
 
 Symptom
 
-AIPP configuration is invalid. Reason: %s.
+AIPP configuration is invalid. Reason: %s
 
 Solution
 
 Run the "atc -h" command to view the usage. For details, see ATC Instructions.
 
-6.2.50 E10053 Invalid Argument
+6.2.50 E10053 Invalid_Argument
 
 Symptom
 
-There is an error in the command line. Reason: %s.
+There is an error in the command line. Reason: %s
 
 Solution
 
 Check whether the command line parameter or used function is correct.
 
-6.2.51 E10054 Invalid Argument
+6.2.51 E10054 Invalid_Argument
 
 Symptom
 
@@ -7997,7 +8090,7 @@ Solution
 
 Check whether the command line parameter format is correct.
 
-6.2.52 E10055 Unsupported Feature
+6.2.52 E10055 Unsupported_Feature
 
 Symptom
 
@@ -8007,7 +8100,7 @@ Solution
 
 Check whether the configured parameter or used function is supported.
 
-6.2.53 E10056 Invalid Argument
+6.2.53 E10056 Invalid_Argument
 
 Symptom
 
@@ -8017,17 +8110,17 @@ Solution
 
 The two parameters cannot be set at the same time. View the parameter descriptions by referring to Instructions.
 
-6.2.54 E10057 Invalid Argument
+6.2.54 E10057 Invalid_Argument
 
 Symptom
 
-[--%s] and [--%s] can only be used together.
+[--%s] and [--%s] can only be used together
 
 Solution
 
 If the value of --mode is 6, it only needs to be used with --om. Please check and try again.
 
-6.2.55 E10401 Invalid Operator Input Count
+6.2.55 E10401 Invalid_Operator_Input_Count
 
 Symptom
 
@@ -8037,7 +8130,7 @@ Solution
 
 Try again with a valid number of inputs.
 
-6.2.56 E10402 Invalid Input Buffer Allocation for Operator Execution
+6.2.56 E10402 Invalid_Input_Buffer_Allocation_for_Operator_Execution
 
 Symptom
 
@@ -8047,7 +8140,7 @@ Solution
 
 Check whether the data type, dimensions, and shape are correctly set.For details, see the aclGetTensorDescSize API description in AscendCL API Reference.
 
-6.2.57 E10403 Invalid Operator Output Count
+6.2.57 E10403 Invalid_Operator_Output_Count
 
 Symptom
 
@@ -8061,7 +8154,7 @@ Solution
 
 Check whether the number of elements in numoutputs is correctly set. The aclopCompile, aclopExecuteV2, and aclopCompileAndExecute APIs may be involved. For details, see AscendCL API Reference.
 
-6.2.58 E10404 Invalid Output Buffer Allocation for Operator Execution
+6.2.58 E10404 Invalid_Output_Buffer_Allocation_for_Operator_Execution
 
 Symptom
 
@@ -8071,7 +8164,7 @@ Solution
 
 Check whether the data type, dimensions, and shape are correctly set. For details, see the aclGetTensorDescSize API description in AscendCL API Reference.
 
-6.2.59 E10405 Inconsistent Input Buffer Count and Input Tensor Count for Operator Execution
+6.2.59 E10405 Inconsistent_Input_Buffer_Count_and_Input_Tensor_Count_for_Operator_Execution
 
 Symptom
 
@@ -8081,7 +8174,7 @@ Solution
 
 Check whether the number of elements in inputDesc and inputs of the operator is correctly set. The aclopExecuteV2 and aclopCompileAndExecute APIs may be involved. For details, see AscendCL API Reference.
 
-6.2.60 E10406 Inconsistent Output Buffer Count and Output Tensor Count for Operator Execution
+6.2.60 E10406 Inconsistent_Output_Buffer_Count_and_Output_Tensor_Count_for_Operator_Execution
 
 Symptom
 
@@ -8091,7 +8184,7 @@ Solution
 
 Check whether the number of elements in outputDesc and outputs of the operator is correctly set. The aclopExecuteV2 and aclopCompileAndExecute APIs may be involved. For details, see AscendCL API Reference.
 
-6.2.61 E10410 Invalid Argument
+6.2.61 E10410 Invalid_Argument
 
 Symptom
 
@@ -8105,7 +8198,7 @@ Solution
 
 Try again with a valid file directory.
 
-6.2.62 E10501 Unsupported Operator
+6.2.62 E10501 Unsupported_Operator
 
 Symptom
 
@@ -8123,7 +8216,7 @@ Solution
 
 2. Check whether the operator prototype has been registered. For details, see the operator developer guide.
 
-6.2.63 E11001 Caffe Model Data Error
+6.2.63 E11001 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8137,7 +8230,7 @@ Solution
 
 Remove either of [--input_dim] and [--input_shape] from your atc command line.
 
-6.2.64 E11003 Caffe Model Data Error
+6.2.64 E11003 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8151,7 +8244,7 @@ Solution
 
 Modify your Caffe model and try again.
 
-6.2.65 E11004 Caffe Model Data Error
+6.2.65 E11004 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8161,7 +8254,7 @@ Solution
 
 Modify your Caffe model and try again.
 
-6.2.66 E11005 Invalid --input_shape Argument
+6.2.66 E11005 Invalid_--input_shape_Argument
 
 Symptom
 
@@ -8171,7 +8264,7 @@ Solution
 
 Modify your Caffe model, or add the shape of the input to the [--input_shape] argument in your atc command line.
 
-6.2.67 E11008 Caffe Model Data Error
+6.2.67 E11008 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8181,7 +8274,7 @@ Solution
 
 Modify your Caffe model and replace DetectionOutput operators with FSRDetectionOutput or SSDDetectionOutput.
 
-6.2.68 E11009 Unsupported Caffe Operator
+6.2.68 E11009 Unsupported_Caffe_Operator
 
 Symptom
 
@@ -8191,7 +8284,7 @@ Solution
 
 Check whether the Caffe plugin of the operator has been registered.
 
-6.2.69 E11012 Caffe Model Data Error
+6.2.69 E11012 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8201,7 +8294,7 @@ Solution
 
 Modify your Caffe model and try again.
 
-6.2.70 E11014 Caffe Model Data Error
+6.2.70 E11014 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8215,7 +8308,7 @@ Solution
 
 Modify your Caffe model and try again.
 
-6.2.71 E11015 Caffe Model Data Error
+6.2.71 E11015 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8229,7 +8322,7 @@ Solution
 
 Modify your Caffe model and try again.
 
-6.2.72 E11016 Invalid --out_nodes Argument
+6.2.72 E11016 Invalid_--out_nodes_Argument
 
 Symptom
 
@@ -8239,7 +8332,7 @@ Solution
 
 Try again with a valid [--out_nodes] argument.
 
-6.2.73 E11017 Invalid --out_nodes Argument
+6.2.73 E11017 Invalid_--out_nodes_Argument
 
 Symptom
 
@@ -8249,7 +8342,7 @@ Solution
 
 Try again with a valid [--out_nodes] argument.
 
-6.2.74 E11018 Caffe Model Data Error
+6.2.74 E11018 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8259,7 +8352,7 @@ Solution
 
 Allowed characters include: letters, digits, hyphens (-), periods (.), underscores (_), and slashes (/). Modify the Op name and try again.
 
-6.2.75 E11021 Caffe Model Data Error
+6.2.75 E11021 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8269,7 +8362,7 @@ Solution
 
 Replace [layers] with [layer].
 
-6.2.76 E11022 Caffe Model Data Error
+6.2.76 E11022 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8283,7 +8376,7 @@ Solution
 
 Invalid Caffe model. Modify the Caffe model and add the layer field.
 
-6.2.77 E11023 Caffe Model Data Error
+6.2.77 E11023 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8293,7 +8386,7 @@ Solution
 
 Replace [layers] with [layer].
 
-6.2.78 E11024 Caffe Model Data Error
+6.2.78 E11024 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8307,7 +8400,7 @@ Solution
 
 Invalid Caffe weight file. Modify the Caffe weight file and add the layer field.
 
-6.2.79 E11027 Caffe Model Data Error
+6.2.79 E11027 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8317,7 +8410,7 @@ Solution
 
 Invalid Caffe model. Modify the input shape of the node.
 
-6.2.80 E11029 Caffe Model Data Error
+6.2.80 E11029 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8327,7 +8420,7 @@ Solution
 
 Try again with a valid Caffe model or weight file. Ensure that the two files match with each other.
 
-6.2.81 E11032 Caffe File Error
+6.2.81 E11032 Caffe_File_Error
 
 Symptom
 
@@ -8337,7 +8430,7 @@ Solution
 
 Check whether the Caffe model supports the field.
 
-6.2.82 E11033 The Caffe weight file is invalid.
+6.2.82 E11033 The_Caffe_weight_file_is_invalid
 
 Symptom
 
@@ -8351,7 +8444,7 @@ Solution
 
 Try again with a valid Caffe model or weight file. Ensure that the two files match with each other.
 
-6.2.83 E11035 Caffe Model Data Error
+6.2.83 E11035 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8361,7 +8454,7 @@ Solution
 
 Invalid Caffe model. Change the number of outputs for the data node to 1.
 
-6.2.84 E11036 Caffe Model Data Error
+6.2.84 E11036 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8371,7 +8464,7 @@ Solution
 
 Invalid Caffe model. Make sure the data node has a unique output name.
 
-6.2.85 E11037 Caffe Model Data Error
+6.2.85 E11037 Caffe_Model_Data_Error
 
 Symptom
 
@@ -8381,7 +8474,7 @@ Solution
 
 Nodes in the Caffe model must have at least one output.
 
-6.2.86 E12004 Operator Prototype Registration Error
+6.2.86 E12004 Operator_Prototype_Registration_Error
 
 Symptom
 
@@ -8391,7 +8484,7 @@ Solution
 
 When the Const input is converted to an attribute, check whether the input index is correctly set.
 
-6.2.87 E12009 TensorFlow Model Data Error
+6.2.87 E12009 TensorFlow_Model_Data_Error
 
 Symptom
 
@@ -8405,7 +8498,7 @@ Solution
 
 Try again with a valid TensorFlow model.
 
-6.2.88 E12013 TensorFlow Model Data Error
+6.2.88 E12013 TensorFlow_Model_Data_Error
 
 Symptom
 
@@ -8417,7 +8510,7 @@ Solution
 
 2. Run the [func2graph.py] script in the ATC installation directory to save the subgraphs to [graph_def_library.pbtxt].
 
-6.2.89 E12029 TensorFlow Model Data Error
+6.2.89 E12029 TensorFlow_Model_Data_Error
 
 Symptom
 
@@ -8433,7 +8526,7 @@ Solution
 
 2. Run the [func2graph.py] script in the ATC installation directory to save the subgraphs to [graph_def_library.pbtxt].
 
-6.2.90 E14001 Invalid Argument for Operator Compilation
+6.2.90 E14001 Invalid_Argument_for_Operator_Compilation
 
 Symptom
 
@@ -8443,7 +8536,7 @@ Solution
 
 Check whether the type, input, and output of the operator match the configured parameters.
 
-6.2.91 E14002 Failed to Obtain Tensor Attribute
+6.2.91 E14002 Failed_to_Obtain_Tensor_Attribute
 
 Symptom
 
@@ -8453,7 +8546,7 @@ Solution
 
 The attribute in the error message must be set for the operator.
 
-6.2.92 E16001 ONNX Model Data Error
+6.2.92 E16001 ONNX_Model_Data_Error
 
 Symptom
 
@@ -8463,7 +8556,7 @@ Solution
 
 Check whether the ONNX model contains the input node.
 
-6.2.93 E16002 ONNX Model Data Error
+6.2.93 E16002 ONNX_Model_Data_Error
 
 Symptom
 
@@ -8473,7 +8566,7 @@ Solution
 
 Check the version of the installation package and reinstall the package. For details, see the operator specifications.
 
-6.2.94 E16004 ONNX Model Data Error
+6.2.94 E16004 ONNX_Model_Data_Error
 
 Symptom
 
@@ -8483,7 +8576,7 @@ Solution
 
 Invalid ONNX model. Modify the ONNX model and add the graph information.
 
-6.2.95 E16005 ONNX Model Data Error
+6.2.95 E16005 ONNX_Model_Data_Error
 
 Symptom
 
@@ -8493,7 +8586,7 @@ Solution
 
 Invalid ONNX model. Modify the ONNX model. If no domain is specified on the operator node, only one domain can be specified on the model.
 
-6.2.96 E19000 Invalid Directory
+6.2.96 E19000 Invalid_Directory
 
 Symptom
 
@@ -8507,7 +8600,7 @@ Solution
 
 Try again with a valid directory.
 
-6.2.97 E19001 Failure to Open File
+6.2.97 E19001 Failure_to_Open_File
 
 Symptom
 
@@ -8517,7 +8610,7 @@ Solution
 
 Fix the error according to the error message.
 
-6.2.98 E19002 Too Long File Directory
+6.2.98 E19002 Too_Long_File_Directory
 
 Symptom
 
@@ -8527,7 +8620,7 @@ Solution
 
 Try again with a valid file directory.
 
-6.2.99 E19003 Failure to Read File
+6.2.99 E19003 Failure_to_Read_File
 
 Symptom
 
@@ -8541,7 +8634,7 @@ Solution
 
 Fix the error according to the error message.
 
-6.2.100 E19004 Failure to Write File
+6.2.100 E19004 Failure_to_Write_File
 
 Symptom
 
@@ -8551,7 +8644,7 @@ Solution
 
 Fix the error according to the error message.
 
-6.2.101 E19005 Failure to Parse File
+6.2.101 E19005 Failure_to_Parse_File
 
 Symptom
 
@@ -8561,7 +8654,7 @@ Solution
 
 Check that a matched Protobuf version is installed and try again with a valid file. For details, see section "--framework" in ATC Instructions.
 
-6.2.102 E19009 Operator Name Conflict
+6.2.102 E19009 Operator_Name_Conflict
 
 Symptom
 
@@ -8571,7 +8664,7 @@ Solution
 
 Ensure that the operators in the graph have unique names.
 
-6.2.103 E19010 Unsupported Operator
+6.2.103 E19010 Unsupported_Operator
 
 Symptom
 
@@ -8581,7 +8674,7 @@ Solution
 
 Check the version of the installation package and reinstall the package. For details, see the operator specifications.
 
-6.2.104 E19014 Operator Data Verification Failure
+6.2.104 E19014 Operator_Data_Verification_Failure
 
 Symptom
 
@@ -8591,7 +8684,7 @@ Solution
 
 Invalid operator information. Check the operator information in the error message.
 
-6.2.105 E19015 File size invalid
+6.2.105 E19015 File_size_invalid
 
 Symptom
 
@@ -8601,7 +8694,7 @@ Solution
 
 The file size exceeds the range. It is not supported currently.
 
-6.2.106 E19018 Failure to Parse File
+6.2.106 E19018 Failure_to_Parse_File
 
 Symptom
 
@@ -8615,7 +8708,7 @@ Solution
 
 Check whether the Protobuf file is valid.
 
-6.2.107 E19022 Insufficient Memory
+6.2.107 E19022 Insufficient_Memory
 
 Symptom
 
@@ -8627,7 +8720,7 @@ Solution
 
 2. If the error persists when the batch size is reduced to 1, modify the model structure to reduce the model size.
 
-6.2.108 E19023 Too Large OM Model
+6.2.108 E19023 Too_Large_OM_Model
 
 Symptom
 
@@ -8641,7 +8734,7 @@ Solution
 
 Reduce the model size.
 
-6.2.109 E19024 Invalid Environment Variable
+6.2.109 E19024 Invalid_Environment_Variable
 
 Symptom
 
@@ -8651,7 +8744,7 @@ Solution
 
 Reset the environment variable by referring to the setup guide.
 
-6.2.110 E19025 Input Tensor Error
+6.2.110 E19025 Input_Tensor_Error
 
 Symptom
 
@@ -8661,7 +8754,7 @@ Solution
 
 Invalid operator information. Check the operator information in the error message.
 
-6.2.111 E19026 Input Path Name Error
+6.2.111 E19026 Input_Path_Name_Error
 
 Symptom
 
@@ -8671,7 +8764,7 @@ Solution
 
 Check whether the input file exists.
 
-6.2.112 E19027 Input Config Item Error
+6.2.112 E19027 Input_Config_Item_Error
 
 Symptom
 
@@ -8685,7 +8778,7 @@ Solution
 
 Check ipaddr, port or token in the configuration file, ensure that the configuration is correct.
 
-6.2.113 E19028 Custom Fusion Pass Execution Failure
+6.2.113 E19028 Custom_Fusion_Pass_Execution_Failure
 
 Symptom
 
@@ -8699,7 +8792,7 @@ Solution
 
 Check the error log for details and verify whether the fusion logic is correct.
 
-6.2.114 E19029 Custom Fusion Pass Load Failure
+6.2.114 E19029 Custom_Fusion_Pass_Load_Failure
 
 Symptom
 
@@ -8719,7 +8812,7 @@ Analyze the failure reason mentioned above. Below are some typical solutions for
 
 3. Check that all dependencies are available using the 'ldd' command.
 
-6.2.115 E19999 System Terminated
+6.2.115 E19999 System_Terminated
 
 Symptom
 
@@ -8733,7 +8826,7 @@ Solution
 
 In this scenario, use SdkInfoCollector to collect the logs generated when the fault occurs and locate the fault based on the logs.
 
-6.2.116 W11001 Operator Missing High-Priority Performance
+6.2.116 W11001 Operator_Missing_High_Priority_Performance
 
 Symptom
 
@@ -8747,7 +8840,7 @@ Solution
 
 Submit an issue to request for support at https://gitee.com/ascend.
 
-6.2.117 W11002 Invalid Weight Configuration
+6.2.117 W11002 Invalid_Weight_Configuration
 
 Symptom
 
@@ -8757,13 +8850,27 @@ Solution
 
 Check whether the weight file matches the model file.
 
+6.2.118 W11003 Config_Error_Operator_Missing_Implementation
+
+Symptom
+
+Operator [%s] lacks required implementation [%s].
+
+Possible Cause
+
+Incomplete operator implementation.
+
+Solution
+
+Ensure all operator required implementations(e.g., tiling) are provided. See acl API Reference for details.
+
 ---
 
 ## 6.3 FE Errors
 
 6.3 FE Errors
 
-6.3.1 E20001 Op Compilation Failure
+6.3.1 E20001 Op_Compilation_Failure
 
 Symptom
 
@@ -8777,11 +8884,11 @@ Solution
 
 For a custom operator, check the operator implementation and arguments based on the error log. For a Huawei built-in operator, submit an issue to request for support at https://gitee.com/ascend or contact Huawei technical support.
 
-6.3.2 E20002 Invalid Environment Variable
+6.3.2 E20002 Invalid_Environment_Variable
 
 Symptom
 
-Value [%s] for environment variable [%s] is invalid when %s.
+Value [%s] for environment variable [%s] is invalid when %s
 
 Possible Cause
 
@@ -8791,11 +8898,11 @@ Solution
 
 Reset the environment variable by referring to the Installation guide.
 
-6.3.3 E20003 Invalid Content
+6.3.3 E20003 Invalid_Content
 
 Symptom
 
-Configuration file [%s] for parameter [%s] has invalid content. Reason: [%s]
+Configuration file [%s] for parameter [%s] has invalid content. Reason: %s
 
 Possible Cause
 
@@ -8805,7 +8912,7 @@ Solution
 
 Modify the configuration file by referring to the specifications in the user guide.
 
-6.3.4 E20007 Fusion Pass Execution Failure
+6.3.4 E20007 Fusion_Pass_Execution_Failure
 
 Symptom
 
@@ -8821,11 +8928,11 @@ Solution
 
 2. If the pass code is not custom, perform a complete or partial dump by using npucollect.sh and then send the dump to Huawei technical support for fault locating.
 
-6.3.5 E20101 Invalid CANN Initialization Argument
+6.3.5 E20101 Invalid_CANN_Initialization_Argument
 
 Symptom
 
-Value [%s] for parameter [%s] is invalid. Reason: %s.
+Value [%s] for parameter [%s] is invalid. Reason: %s
 
 Possible Cause
 
@@ -8835,7 +8942,7 @@ Solution
 
 Adjust the parameters according to the error message.
 
-6.3.6 E20103 Invalid Platform Initialization Argument
+6.3.6 E20103 Invalid_Platform_Initialization_Argument
 
 Symptom
 
@@ -8849,7 +8956,7 @@ Solution
 
 Adjust the parameters to the specified range according to the error message.
 
-6.3.7 E21001 File Opening Failure
+6.3.7 E21001 File_Opening_Failure
 
 Symptom
 
@@ -8871,11 +8978,11 @@ Solution
 
 3. Reinstall the system environment.
 
-6.3.8 E21002 File Read Failure
+6.3.8 E21002 File_Read_Failure
 
 Symptom
 
-Failed to read file [%s]. Reason: %s.
+Failed to read file [%s]. Reason: %s
 
 Possible Cause
 
@@ -8885,7 +8992,7 @@ Solution
 
 Configure the file path correctly.
 
-6.3.9 E22001 Compile result is not found
+6.3.9 E22001 Compile_result_is_not_found
 
 Symptom
 
@@ -8905,7 +9012,7 @@ Check the process cause of the segmentation fault.
 
 6.4 AI CPU Errors
 
-6.4.1 E30003 NN Process Count Limit Exceeded
+6.4.1 E30003 NN_Process_Count_Limit_Exceeded
 
 Symptom
 
@@ -8919,7 +9026,7 @@ Solution
 
 Wait for 10s after the last training process exited and try again.
 
-6.4.2 E30004 NN Process Bin Error
+6.4.2 E30004 NN_Process_Bin_Error
 
 Symptom
 
@@ -8933,7 +9040,7 @@ Solution
 
 Reinstall the driver package.
 
-6.4.3 E30005 Device Connection Failure
+6.4.3 E30005 Device_Connection_Failure
 
 Symptom
 
@@ -8951,7 +9058,7 @@ Solution
 
 2. Submit an issue on Gitee at https://gitee.com/ascend.
 
-6.4.4 E30006 OPP Verification Failure
+6.4.4 E30006 OPP_Verification_Failure
 
 Symptom
 
@@ -8965,7 +9072,7 @@ Solution
 
 Use a correct OPP.
 
-6.4.5 E30007 Cgroup Add Failure
+6.4.5 E30007 Cgroup_Add_Failure
 
 Symptom
 
@@ -8983,7 +9090,7 @@ Solution
 
 2. Submit an issue on Gitee at https://gitee.com/ascend
 
-6.4.6 E30008 AI CPU Timeout
+6.4.6 E30008 AI_CPU_Timeout
 
 Symptom
 
@@ -9001,7 +9108,7 @@ Solution
 
 2. For a custom operator, make sure its logic is proper.
 
-6.4.7 E39001 Invalid Argument
+6.4.7 E39001 Invalid_Argument
 
 Symptom
 
@@ -9015,7 +9122,7 @@ Solution
 
 See the host log for details, and then check the parameter where the error log is reported.
 
-6.4.8 E39002 Driver Function Call Failure
+6.4.8 E39002 Driver_Function_Call_Failure
 
 Symptom
 
@@ -9029,7 +9136,7 @@ Solution
 
 Check the device logs to see whether the device driver service is normal.
 
-6.4.9 E39004 AI CPU Scheduler Initialization Failure
+6.4.9 E39004 AI_CPU_Scheduler_Initialization_Failure
 
 Symptom
 
@@ -9043,7 +9150,7 @@ Solution
 
 Check the initialization information from device logs.
 
-6.4.10 E39005 TSDaemon Process Abnormal
+6.4.10 E39005 TSDaemon_Process_Abnormal
 
 Symptom
 
@@ -9057,7 +9164,7 @@ Solution
 
 Check the device logs to see if TSDaemon is normal.
 
-6.4.11 E39006 Failed to Send OPP to device
+6.4.11 E39006 Failed_to_Send_OPP_to_device
 
 Symptom
 
@@ -9073,7 +9180,7 @@ Solution
 
 Check the host and device logs to see if HDC is normal.
 
-6.4.12 E39007 Device Subprocess Startup Timeout
+6.4.12 E39007 Device_Subprocess_Startup_Timeout
 
 Symptom
 
@@ -9097,7 +9204,7 @@ Solution
 
 6.5 TEFusion Errors
 
-6.5.1 E40001 Invalid Environment Variable
+6.5.1 E40001 Invalid_Environment_Variable
 
 Symptom
 
@@ -9111,7 +9218,7 @@ Solution
 
 Reset the environment variable by referring to the installation guide.
 
-6.5.2 E40002 Invalid Python Version
+6.5.2 E40002 Invalid_Python_Version
 
 Symptom
 
@@ -9125,7 +9232,7 @@ Solution
 
 Update Python to the support version.
 
-6.5.3 E40003 Failed to Open JSON File
+6.5.3 E40003 Failed_to_Open_JSON File
 
 Symptom
 
@@ -9143,11 +9250,11 @@ Solution
 
 Run your program again in a single-user environment (to ensure that no other user accesses the file).
 
-6.5.4 E40020 Failure to Import Python Module
+6.5.4 E40020 Failure_to_Import_Python_Module
 
 Symptom
 
-Failed to import Python module [%s] and Reason is [%s].
+Failed to import Python module [%s] and Reason is %s
 
 Possible Cause
 
@@ -9157,7 +9264,7 @@ Solution
 
 Check that all required components are properly installed and the specified Python path matches the Python installation directory. (If the path does not match the directory, run set_env.sh in the installation package.)
 
-6.5.5 E40021 Failure to Compile Op
+6.5.5 E40021 Failure_to_Compile_Op
 
 Symptom
 
@@ -9171,7 +9278,7 @@ Solution
 
 See the host log for details, and then check the Python stack where the error log is reported.
 
-6.5.6 E40022 Invalid Argument
+6.5.6 E40022 Invalid_Argument
 
 Symptom
 
@@ -9185,11 +9292,11 @@ Solution
 
 Modify the parameter according to the effective value range.
 
-6.5.7 E40023 Invalid Path
+6.5.7 E40023 Invalid_Path
 
 Symptom
 
-Path [%s] for [%s] is invalid. Result: %s. Reason: %s.
+Path [%s] for [%s] is invalid. Result: %s. Reason: %s
 
 Possible Cause
 
@@ -9199,11 +9306,11 @@ Solution
 
 Change the path to the effective value.
 
-6.5.8 E40024 Call Python Func or Method Exception
+6.5.8 E40024 Call_Python_Func_or_Method_Exception
 
 Symptom
 
-Failed call Python Func/Method [%s], Reason[%s]
+Failed call Python Func/Method [%s], Reason: %s
 
 Possible Cause
 
@@ -9221,11 +9328,11 @@ ${install_path} indicates the CANN installation path, for example, /usr/local/As
 
 3. Reinstall the CANN package.
 
-6.5.9 W40010 Invalid Path
+6.5.9 W40010 Invalid_Path
 
 Symptom
 
-Path [%s] for [%s] is invalid. Result: %s. Reason: %s.
+Path [%s] for [%s] is invalid. Result: %s. Reason: %s
 
 Possible Cause
 
@@ -9235,11 +9342,11 @@ Solution
 
 Try again with a valid path.
 
-6.5.10 W40011 Failure to Create Disk Cache Directory
+6.5.10 W40011 Failure_to_Create_Disk_Cache_Directory
 
 Symptom
 
-Failed to create disk cache directory [%s]. Result: %s. Reason: %s.
+Failed to create disk cache directory [%s]. Result: %s. Reason: %s
 
 Possible Cause
 
@@ -9249,7 +9356,7 @@ Solution
 
 Modify the permission or directory name and try again.
 
-6.5.11 W40012 Invalid Argument
+6.5.11 W40012 Invalid_Argument
 
 Symptom
 
@@ -9269,7 +9376,7 @@ Modify the parameter according to the effective value range.
 
 6.6 Vector Operator Plugin Errors
 
-6.6.1 E76002 ONNX Model Data Error
+6.6.1 E76002 ONNX_Model_Data_Error
 
 Symptom
 
@@ -9289,7 +9396,7 @@ Submit an issue to request for support at https://gitee.com/ascend, or remove th
 
 6.7 Vector Operator Errors
 
-6.7.1 E80001 Invalid Config Value
+6.7.1 E80001 Invalid_Config_Value
 
 Symptom
 
@@ -9305,7 +9412,7 @@ Try to reinstall the OPP package.
 
 6.8 TBE Pass Compilation Tool Errors (Back-End)
 
-6.8.1 EB0000 Invalid IR
+6.8.1 EB0000 Invalid_IR
 
 Symptom
 
@@ -9319,7 +9426,7 @@ Solution
 
 Check that the Compute and Schedule APIs are used correctly. For details, see the TBE Custom Operator Developer Guide. If the error persists, contact Huawei technical support.
 
-6.8.2 EB1000 Primitives Error
+6.8.2 EB1000 Primitives_Error
 
 Symptom
 
@@ -9337,7 +9444,7 @@ Solution
 
 Check the schedule and compute statements to ensure that the schedule is correct.
 
-6.8.3 EB3000 Memory Error
+6.8.3 EB3000 Memory_Error
 
 Symptom
 
@@ -9351,7 +9458,7 @@ Solution
 
 Check whether the size of the specified memory is incorrectly calculated.
 
-6.8.4 EB4000 Emit Insn Error
+6.8.4 EB4000 Emit_Insn_Error
 
 Symptom
 
@@ -9365,7 +9472,7 @@ Solution
 
 Check whether the offset address of the instruction map is aligned and whether the correct instruction is selected.
 
-6.8.5 EB9000 Common Compilation Optimization Error
+6.8.5 EB9000 Common_Compilation_Optimization_Error
 
 Symptom
 
@@ -9379,7 +9486,7 @@ Solution
 
 N/A
 
-6.8.6 EB0500 Common Compilation Python Error
+6.8.6 EB0500 Common_Compilation_Python_Error
 
 Symptom
 
@@ -9399,7 +9506,7 @@ Please modify the configuration according to the ErrMessage.
 
 6.9 Auto Tune Errors
 
-6.9.1 EC0000 Remote Device Connection Failure
+6.9.1 EC0000 Communication_Error
 
 Symptom
 
@@ -9411,7 +9518,7 @@ Solution
 
 2. Check whether the remote device is normal.
 
-6.9.2 EC0001 Remote Device Login Failure
+6.9.2 EC0001 Permission_Error
 
 Symptom
 
@@ -9421,7 +9528,7 @@ Solution
 
 Check the username or password in the config.json file in the ${install_path}/python/site-packages/auto_tune/estimate/python/ directory.
 
-6.9.3 EC0002 Invalid NFS Mount Path
+6.9.3 EC0002 Directory_Operation_Error
 
 Symptom
 
@@ -9431,7 +9538,7 @@ Solution
 
 Try again with a valid NFS mount path.
 
-6.9.4 EC0003 File Not Found
+6.9.4 EC0003 File_Operation_Error_File_Not_Exist
 
 Symptom
 
@@ -9445,7 +9552,7 @@ Solution
 
 N/A
 
-6.9.5 EC0004 Permission Denied
+6.9.5 EC0004 Permission_Error
 
 Symptom
 
@@ -9457,7 +9564,7 @@ Solution
 
 2. Check that the current user is the root user.
 
-6.9.6 EC0005 Invalid Argument
+6.9.6 EC0005 Invalid_Argument
 
 Symptom
 
@@ -9471,7 +9578,7 @@ Solution
 
 N/A
 
-6.9.7 EC0006 Directory Operation Failure
+6.9.7 EC0006 Directory_Operation_Error
 
 Symptom
 
@@ -9485,7 +9592,7 @@ Solution
 
 N/A
 
-6.9.8 EC0007 Invalid Environment Variable
+6.9.8 EC0007 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
@@ -9499,7 +9606,7 @@ Solution
 
 N/A
 
-6.9.9 EC0008 Invalid Environment Variable
+6.9.9 EC0008 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
@@ -9513,7 +9620,7 @@ Solution
 
 N/A
 
-6.9.10 EC0009 Resources Insufficient
+6.9.10 EC0009 Resource_Error
 
 Symptom
 
@@ -9531,7 +9638,7 @@ Solution
 
 2. Check whether the file handle usage reaches the system limit.
 
-6.9.11 EC0010 Failure to Import Python Module
+6.9.11 EC0010 Environment_Error_Failed_To_Import_Python_Module
 
 Symptom
 
@@ -9543,9 +9650,9 @@ N/A
 
 Solution
 
-Check that all required components are properly installed and the specified Python path matches the Python installation directory. (If the path does not match the directory, run set_env.sh in the installation package.)
+Check that all required components are properly installed and the specified Python path matches the Python installation directory. If the path does not match the directory, run set_env.sh in the installation package.
 
-6.9.12 EC0011 User Permission Denied
+6.9.12 EC0011 Permission_Error_User_Permission_Denied
 
 Symptom
 
@@ -9559,7 +9666,7 @@ Solution
 
 Check that the current user has the \"rwx\" permissions in custom strategy file path or check that the current user is the root user.
 
-6.9.13 EC0012 Invalid Environment Variable
+6.9.13 EC0012 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
@@ -9573,13 +9680,23 @@ Solution
 
 Reset the environment variable by referring to the product documentation.
 
+6.9.14 EC0013 File_Operation_Error
+
+Symptom
+
+File operation failed under %s. Reason: %s.
+
+Solution
+
+NA
+
 ---
 
 ## 6.10 RLTune Errors
 
 6.10 RLTune Errors
 
-6.10.1 ED0000 Device Check Failure
+6.10.1 ED0000 Communication_Error
 
 Symptom
 
@@ -9589,7 +9706,7 @@ Solution
 
 Check that the device is operating normally.
 
-6.10.2 ED0001 Invalid Argument
+6.10.2 ED0001 Invalid_Argument
 
 Symptom
 
@@ -9599,7 +9716,7 @@ Solution
 
 N/A
 
-6.10.3 ED0002 Invalid Environment Variable
+6.10.3 ED0002 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
@@ -9615,7 +9732,7 @@ N/A
 
 6.11 RTS Errors
 
-6.11.1 EE1001 Invalid Argument
+6.11.1 EE1001 Invalid_Argument
 
 Symptom
 
@@ -9627,7 +9744,7 @@ Solution
 
 2. Check the function invocation relationship.
 
-6.11.2 EE1002 Stream synchronize timeout
+6.11.2 EE1002 Stream_synchronize_timeout
 
 Symptom
 
@@ -9643,7 +9760,7 @@ Solution
 
 2. Check whether the network is normal.
 
-6.11.3 EE4001 Model Binding Errors
+6.11.3 EE4001 Model_Binding_Errors
 
 Symptom
 
@@ -9657,7 +9774,7 @@ Solution
 
 Remove the repeated binding operation on the stream from the code.
 
-6.11.4 EE4002 Model Unbinding Errors
+6.11.4 EE4002 Model_Unbinding_Errors
 
 Symptom
 
@@ -9675,7 +9792,7 @@ Solution
 
 2. Ensure that the model is not running.
 
-6.11.5 EE4004 Profiling Enable Errors
+6.11.5 EE4004 Profiling_Enable_Errors
 
 Symptom
 
@@ -9687,11 +9804,11 @@ Do not enable profiling repeatedly.
 
 ---
 
-## 6.12 LxFusion & AutoDeploy Errors
+## 6.12 LxFusion Errors
 
-6.12 LxFusion & AutoDeploy Errors
+6.12 LxFusion Errors
 
-6.12.1 EF0000 Invalid Directory
+6.12.1 EF0000 Directory_Operation_Error_Open_Failure
 
 Symptom
 
@@ -9701,7 +9818,7 @@ Solution
 
 Check the existence and permissions of the directory. If the directory does not exist, create one with read, write and execute permissions.
 
-6.12.2 EF0001 Invalid SoC Version
+6.12.2 EF0001 Invalid_Argument_SOC_Version
 
 Symptom
 
@@ -9711,7 +9828,7 @@ Solution
 
 N/A
 
-6.12.3 EF0003 Invalid Environment Variable
+6.12.3 EF0003 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
@@ -9721,7 +9838,7 @@ Solution
 
 N/A
 
-6.12.4 WF0000 File Read Failure
+6.12.4 WF0000 File_Operation_Error
 
 Symptom
 
@@ -9731,7 +9848,7 @@ Solution
 
 Check whether the config file exists according to the file path, whether the file is in Json format, and whether the user has the read permission.
 
-6.12.5 WF0001 Invalid Config Value
+6.12.5 WF0001 Invalid_Config_Value
 
 Symptom
 
@@ -9741,7 +9858,7 @@ Solution
 
 N/A
 
-6.12.6 WF0002 Model Performance Not Optimal
+6.12.6 WF0002 Model_Performance_Not_Optimal
 
 Symptom
 
@@ -9751,277 +9868,13 @@ Solution
 
 Re-tune the subgraphs with AOE SGAT.
 
-6.12.7 EF1001 Invalid Hierarchical Machine Configuration
-
-Symptom
-
-Configuration format %s is incorrect.
-
-Solution
-
-Set the environment variable or resource file correctly.
-
-6.12.8 EF1002 Repository File Not Exist
-
-Symptom
-
-Repository file %s does not exist.
-
-Solution
-
-N/A
-
-6.12.9 EF1003 Repository File Format Incorrect
-
-Symptom
-
-The repository file format is incorrect.
-
-Possible Cause
-
-The original repository file has been replaced by a file with a different format.
-
-Solution
-
-Make sure the format of the repository file is the same as that of the original repository file in the installed CANN compiler package.
-
-6.12.10 EF1004 Fused Optimizer Operator Partition Failure
-
-Symptom
-
-Failed when processing node %s (%s), which should be connected with Variable or VariableV2.
-
-Possible Cause
-
-The input graph is incorrect.
-
-Solution
-
-Pass a correct graph.
-
-6.12.11 EF1005 pulp Module Import Failure
-
-Symptom
-
-Failed to import the pulp module.
-
-Solution
-
-Install the pulp module before running AutoDeploy.
-
-6.12.12 EF1006 coin-or-cbc Not Installed or Correctly Configured
-
-Symptom
-
-coin-or-cbc Not Installed or Correctly Configured
-
-Solution
-
-Perform operations by referring to the AutoDeploy user guide.
-
-6.12.13 EF1007 Python Environment Failure
-
-Symptom
-
-Failed to call Python.
-
-Possible Cause
-
-Python is incorrectly installed or its path is incorrectly configure.
-
-Solution
-
-Recompile and install Python.
-
-6.12.14 EF1008 Dynamic Shape Not Supported
-
-Symptom
-
-Dynamic shape is not allowed in computation graphs.
-
-Solution
-
-N/A
-
-6.12.15 EF1009 Invalid Slice Number for a Node
-
-Symptom
-
-The slice number %s that you set for node %s (%s) is invalid.
-
-Possible Cause
-
-An invalid character string is set as the slice number for the node.
-
-Solution
-
-Set the slice number to a positive integer, or do not set the slice number at all, in which case the default slice number will be used.
-
-6.12.16 EF1010 Multiple Slice Numbers Set for a Node Scope
-
-Symptom
-
-Inconsistent custom slice numbers have been found in scope %s, for example %s and %s.
-
-Possible Cause
-
-Multiple slice numbers are set for a node scope to be sliced.
-
-Solution
-
-Set the expected slice number for only one node in the scope, or do not set the slice number at all, in which case the default slice number will be used.
-
-6.12.17 EF1011 Unsupported Attribute for a Node
-
-Symptom
-
-The attribute _process_node_engine_id marked as %s for node %s (%s) is invalid.
-
-Possible Cause
-
-The attribute _process_node_engine_id is marked with value other than 'NPU' for the node.
-
-Solution
-
-Unset the attribute _process_node_engine_id in the compute graph or set the value to 'NPU'.
-
-6.12.18 EF1012 Invalid Graph Parallel Option Configuration
-
-Symptom
-
-Configuration of graph parallel option is incorrect.
-
-Possible Cause
-
-Tensor parallel size or data parallel size is incorrect.
-
-Solution
-
-Make sure the options in graph_parallel_option.json are correct:
-
-1. If both tensor_parallel_option and data_parallel_option are set, the total parallel size (i.e. tensor_parallel_size * data_parallel_size) must equal the total device num in numa_config.json;
-
-2. If only either tensor_parallel_option or data_parallel_option is set, the tensor_parallel_size or data_parallel_option must equal the total device num in numa_config,json.
-
-6.12.19 EF1013 Invalid Optimize Shape Format
-
-Symptom
-
-Optimize shape format %s is incorrect.
-
-Possible Cause
-
-The format of ge.exec.dataInputsOptimizeShape is incorrect.
-
-Solution
-
-Make sure the format of ge.exec.dataInputsOptimizeShape is correct. For example, ge.exec.dataInputsOptimizeShape='input0:[100,16];input1:[100,100,16];input2: [100,100,16]'
-
-6.12.20 EF1014 Incorrect Value of the mode Argument
-
-Symptom
-
-The Session::ShardGraphs API does not support the mode argument %s in the configuration file specified by the ge.graphParallelOptionPath parameter.
-
-Possible Cause
-
-The mode argument is incorrectly set.
-
-Solution
-
-When calling the Session::ShardGraphs API, set the mode argument correctly by referring to the document.
-
-6.12.21 EF1015 Incorrect Value of the mode Argument
-
-Symptom
-
-The Session::RunGraph API does not support the mode argument %s in the configuration file specified by the ge.graphParallelOptionPath parameter.
-
-Possible Cause
-
-The mode argument is incorrectly set.
-
-Solution
-
-When calling the Session::RunGraph API, set the mode argument correctly by referring to the document.
-
-6.12.22 EF1016 Failed to Create the Directory
-
-Symptom
-
-Failed to create the %s directory.
-
-Possible Cause
-
-The directory has no write permission.
-
-Solution
-
-Make sure the directory has the write permission.
-
-6.12.23 EF1017 Unset Working Directory Argument
-
-Symptom
-
-The working directory argument is not set.
-
-Possible Cause
-
-The working directory argument is not set.
-
-Solution
-
-Before loading the strategy, set the working directory argument.
-
-6.12.24 EF1018 Strategy File Error
-
-Symptom
-
-The strategy file %s has an error. Cause: %s
-
-Possible Cause
-
-See the details in the error message.
-
-Solution
-
-See the solution in the error message.
-
-6.12.25 EF1019 Device Mesh Error
-
-Symptom
-
-The device mesh (%s) set during strategy loading is inconsistent with device mesh (%s) in the strategy file.
-
-Possible Cause
-
-The device mesh set during strategy loading has an error.
-
-Solution
-
-Make sure the device mesh set during strategy loading is consistent with that in the strategy file.
-
-6.12.26 EF1020 Offload Under a Non-SPMD Scenario Not Supported
-
-Symptom
-
-Cannot apply offload under a non-SPMD deploy mode. The current deploy mode is (%s).
-
-Possible Cause
-
-Offload is enabled but the deploy mode is not SPMD.
-
-Solution
-
-Disable offload or set the deploy mode to SPMD.
-
 ---
 
 ## 6.13 AOE Errors
 
 6.13 AOE Errors
 
-6.13.1 EG0000 Invalid Command Line Argument
+6.13.1 EG0000 Invalid_Argument_Command
 
 Symptom
 
@@ -10031,7 +9884,7 @@ Solution
 
 Run the aoe -h command to view the usage. For more details, refer to AOE Tool User Guide.
 
-6.13.2 EG0001 Invalid Configuration Argument
+6.13.2 EG0001 Invalid_Argument_Input_Configuration_Item
 
 Symptom
 
@@ -10041,7 +9894,7 @@ Solution
 
 N/A
 
-6.13.3 EG0002 Invalid Environment Variable Argument
+6.13.3 EG0002 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
@@ -10051,7 +9904,7 @@ Solution
 
 N/A
 
-6.13.4 EG0003 Invalid Option Argument
+6.13.4 EG0003 Invalid_Argument
 
 Symptom
 
@@ -10061,7 +9914,7 @@ Solution
 
 N/A
 
-6.13.5 EG0004 Invalid Command Line Argument
+6.13.5 EG0004 Invalid_Argument_Command
 
 Symptom
 
@@ -10071,7 +9924,7 @@ Solution
 
 For more details, refer to AOE Tool User Guide.
 
-6.13.6 EG0010 Directory Operation Failure
+6.13.6 EG0010 Directory_Operation_Error
 
 Symptom
 
@@ -10081,7 +9934,7 @@ Solution
 
 N/A
 
-6.13.7 EG0011 File Operation Failure
+6.13.7 EG0011 File_Operation_Error
 
 Symptom
 
@@ -10091,7 +9944,7 @@ Solution
 
 N/A
 
-6.13.8 EG0012 Invalid Component
+6.13.8 EG0012 Environment_Error
 
 Symptom
 
@@ -10101,7 +9954,7 @@ Solution
 
 N/A
 
-6.13.9 EG0013 Device Operation Failure
+6.13.9 EG0013 Invalid_Argument_Device_Id
 
 Symptom
 
@@ -10111,7 +9964,7 @@ Solution
 
 N/A
 
-6.13.10 EG10000 Network Communication Failure
+6.13.10 EG10000 Communication_Error
 
 Symptom
 
@@ -10121,7 +9974,7 @@ Solution
 
 N/A
 
-6.13.11 EG10001 Private Key/Certificate Verification Failure
+6.13.11 EG10001 Permission_Error_Private_Key/Certificate_Verification_Failure
 
 Symptom
 
@@ -10131,7 +9984,7 @@ Solution
 
 N/A
 
-6.13.12 WG0000 Memory Insufficient
+6.13.12 WG0000 Resource_Error_Insufficient_Host_Memory
 
 Symptom
 
@@ -10147,7 +10000,7 @@ N/A
 
 6.14 ACL Errors
 
-6.14.1 EH0001 Invalid Argument
+6.14.1 EH0001 Invalid_Argument
 
 Symptom
 
@@ -10157,7 +10010,7 @@ Solution
 
 N/A
 
-6.14.2 EH0002 Null Pointer
+6.14.2 EH0002 Null_Pointer
 
 Symptom
 
@@ -10167,7 +10020,7 @@ Solution
 
 Try again with a correct pointer argument.
 
-6.14.3 EH0003 Invalid Path
+6.14.3 EH0003 Invalid_Path
 
 Symptom
 
@@ -10177,7 +10030,7 @@ Solution
 
 N/A
 
-6.14.4 EH0004 Invalid File
+6.14.4 EH0004 Invalid_File
 
 Symptom
 
@@ -10187,7 +10040,7 @@ Solution
 
 N/A
 
-6.14.5 EH0005 Invalid AIPP Argument
+6.14.5 EH0005 Invalid_AIPP_Argument
 
 Symptom
 
@@ -10197,7 +10050,7 @@ Solution
 
 N/A
 
-6.14.6 EH0006 Unsupported Feature
+6.14.6 EH0006 Unsupported_Feature
 
 Symptom
 
@@ -10213,7 +10066,7 @@ N/A
 
 6.15 HCCL Errors
 
-6.15.1 EI0001 Invalid Environment Variable Configuration
+6.15.1 EI0001 Invalid_Environment_Variable_Configuration
 
 Symptom
 
@@ -10227,7 +10080,7 @@ Solution
 
 Try again with valid environment variable configuration.
 
-6.15.2 EI0002 Communication Operation Timeout
+6.15.2 EI0002 Communication_Operation_Timeout
 
 Symptom
 
@@ -10253,7 +10106,7 @@ Solution
 
 4. Ensure that the number of training samples of each NPU is consistent.
 
-6.15.3 EI0003 Invalid Collective Communication Op Argument
+6.15.3 EI0003 Invalid_Collective_Communication_Op_Argument
 
 Symptom
 
@@ -10263,7 +10116,7 @@ Solution
 
 Try again with a valid argument.
 
-6.15.4 EI0004 Invalid Ranktable Configuration
+6.15.4 EI0004 Invalid_Ranktable_Configuration
 
 Symptom
 
@@ -10273,7 +10126,7 @@ Solution
 
 Try again with a valid cluster configuration in the ranktable file. Ensure that the configuration matches the operating environment.
 
-6.15.5 EI0005 Inconsistent Collective Communication Arguments Between Ranks
+6.15.5 EI0005 Inconsistent_Collective_Communication_Arguments_Between_Ranks
 
 Symptom
 
@@ -10283,7 +10136,7 @@ Solution
 
 Check whether the training script and ranktable of each NPU are consistent.
 
-6.15.6 EI0006 Get Socket Timeout
+6.15.6 EI0006 Get_Socket_Timeout
 
 Symptom
 
@@ -10297,7 +10150,7 @@ Solution
 
 3. Check the connectivity of the communication link between nodes. (For example, run the 'hccn_tool -i $devid -tls -g' command to check the TLS status of each NPU).
 
-6.15.7 EI0007 Allocation Failure
+6.15.7 EI0007 Allocation_Failure
 
 Symptom
 
@@ -10311,7 +10164,7 @@ Solution
 
 N/A
 
-6.15.8 EI0008 Inconsistent CANN Versions
+6.15.8 EI0008 Inconsistent_CANN_Versions
 
 Symptom
 
@@ -10321,17 +10174,17 @@ Solution
 
 Install the same CANN version.
 
-6.15.9 EI0009 Transport Init Error
+6.15.9 EI0009 Transport_Init_Error
 
 Symptom
 
-Transport init Error. Reason: %s
+Transport init error. Reason: %s
 
 Solution
 
 Check other NPUs that are not reporting errors, or check if there are any abnormalities on the other end's NPU.
 
-6.15.10 EI0010 P2P Communication Failed
+6.15.10 EI0010 P2P_Communication_Failed
 
 Symptom
 
@@ -10347,7 +10200,7 @@ Ensure that the NPU card is normal and entering environment variables 'export HC
 
 6.16 HCCP Errors
 
-6.16.1 EJ0001 HCCP Process Initialization Failure
+6.16.1 EJ0001 HCCP_Process_Initialization_Failure
 
 Symptom
 
@@ -10357,7 +10210,7 @@ Solution
 
 Wait for 10s after killing the last training process and try again.
 
-6.16.2 EJ0002 Environment Error
+6.16.2 EJ0002 Environment_Error
 
 Symptom
 
@@ -10367,7 +10220,7 @@ Solution
 
 N/A
 
-6.16.3 EJ0003 Bind Failed
+6.16.3 EJ0003 Bind_Failed
 
 Symptom
 
@@ -10377,7 +10230,7 @@ Solution
 
 N/A
 
-6.16.4 EJ0004 Check Ip Failed
+6.16.4 EJ0004 Check_Ip_Failed
 
 Symptom
 
@@ -10393,7 +10246,7 @@ N/A
 
 6.17 Profiling Errors
 
-6.17.1 EK0001 Invalid Argument
+6.17.1 EK0001 Invalid_Argument
 
 Symptom
 
@@ -10403,7 +10256,7 @@ Solution
 
 N/A
 
-6.17.2 EK0002 Interface Call Sequence Error
+6.17.2 EK0002 Interface_Call_Sequence_Error
 
 Symptom
 
@@ -10413,7 +10266,7 @@ Solution
 
 N/A
 
-6.17.3 EK0003 Profiling Config Setting Error
+6.17.3 EK0003 Profiling_Config_Setting_Error
 
 Symptom
 
@@ -10423,7 +10276,7 @@ Solution
 
 N/A
 
-6.17.4 EK0004 API Support Error
+6.17.4 EK0004 API_Support_Error
 
 Symptom
 
@@ -10433,7 +10286,7 @@ Solution
 
 N/A
 
-6.17.5 EK0201 Memory Allocation Error
+6.17.5 EK0201 Memory_Allocation_Error
 
 Symptom
 
@@ -10447,7 +10300,7 @@ Solution
 
 Close unused applications.
 
-6.17.6 EK9999 System Terminated
+6.17.6 EK9999 System_Terminated
 
 Symptom
 
@@ -10463,7 +10316,7 @@ N/A
 
 6.18 Driver Errors
 
-6.18.1 EL0001 Device Absent/Abnormal
+6.18.1 EL0001 Device_Absent/Abnormal
 
 Symptom
 
@@ -10477,7 +10330,7 @@ Solution
 
 Check the error messages in the log.
 
-6.18.2 EL0002 Invalid Device ID
+6.18.2 EL0002 Invalid_Device_ID
 
 Symptom
 
@@ -10487,7 +10340,7 @@ Solution
 
 N/A
 
-6.18.3 EL0003 Invalid Argument
+6.18.3 EL0003 Invalid_Argument
 
 Symptom
 
@@ -10497,7 +10350,7 @@ Solution
 
 Try again with a valid argument.
 
-6.18.4 EL0004 Memory Allocation Failure
+6.18.4 EL0004 Memory_Allocation_Failure
 
 Symptom
 
@@ -10511,7 +10364,7 @@ Solution
 
 Close applications not in use.
 
-6.18.5 EL0005 Resource Busy
+6.18.5 EL0005 Resource_Busy
 
 Symptom
 
@@ -10531,7 +10384,7 @@ Solution
 
 2. Wait for a while and try again.
 
-6.18.6 EL0006 Insufficient Resources
+6.18.6 EL0006 Insufficient_Resources
 
 Symptom
 
@@ -10541,7 +10394,7 @@ Solution
 
 Close applications not in use.
 
-6.18.7 EL0007 No Permission
+6.18.7 EL0007 No_Permission
 
 Symptom
 
@@ -10559,7 +10412,7 @@ Solution
 
 2. Check that you have the required permission.
 
-6.18.8 EL0008 Insufficient Event Resources
+6.18.8 EL0008 Insufficient_Event_Resources
 
 Symptom
 
@@ -10569,7 +10422,7 @@ Solution
 
 Close applications not in use.
 
-6.18.9 EL0009 Insufficient Stream Resources
+6.18.9 EL0009 Insufficient_Stream_Resources
 
 Symptom
 
@@ -10579,7 +10432,7 @@ Solution
 
 Close applications not in use.
 
-6.18.10 EL0010 Insufficient Notify Resources
+6.18.10 EL0010 Insufficient_Notify_Resources
 
 Symptom
 
@@ -10589,7 +10442,7 @@ Solution
 
 Close applications not in use.
 
-6.18.11 EL0011 Insufficient Model Resources
+6.18.11 EL0011 Insufficient_Model_Resources
 
 Symptom
 
@@ -10599,7 +10452,7 @@ Solution
 
 Close applications not in use.
 
-6.18.12 EL0012 Full Service Queue
+6.18.12 EL0012 Full_Service_Queue
 
 Symptom
 
@@ -10613,7 +10466,7 @@ Solution
 
 Reduce service loads.
 
-6.18.13 EL0013 Insufficient CDQM Resources
+6.18.13 EL0013 Insufficient_CDQM_Resources
 
 Symptom
 
@@ -10627,7 +10480,7 @@ Solution
 
 Reduce service loads.
 
-6.18.14 EL0014 Operation Unsupported
+6.18.14 EL0014 Operation_Unsupported
 
 Symptom
 
@@ -10637,7 +10490,7 @@ Solution
 
 N/A
 
-6.18.15 EL0015 Invalid Device Access
+6.18.15 EL0015 Invalid_Device_Access
 
 Symptom
 
@@ -10661,7 +10514,7 @@ Solution
 
 6.19 Queue Schedule Errors
 
-6.19.1 EM9001 Group Attaching Failure
+6.19.1 EM9001 Group_Attaching_Failure
 
 Symptom
 
@@ -10671,7 +10524,7 @@ Solution
 
 Submit an issue to request for support at https://gitee.com/ascend or contact Huawei technical support.
 
-6.19.2 EM9002 Queue_Schedule Initialization Failure
+6.19.2 EM9002 Queue_Schedule_Initialization_Failure
 
 Symptom
 
@@ -10687,7 +10540,7 @@ Submit an issue to request for support at https://gitee.com/ascend or contact Hu
 
 6.20 DVPP Errors
 
-6.20.1 EN0001 Invalid Argument
+6.20.1 EN0001 Invalid_Argument
 
 Symptom
 
@@ -10697,7 +10550,7 @@ Solution
 
 N/A
 
-6.20.2 EN0002 Some Argument Invalid
+6.20.2 EN0002 Some_Argument_Invalid
 
 Symptom
 
@@ -10707,7 +10560,7 @@ Solution
 
 N/A
 
-6.20.3 EN0003 Null Pointer
+6.20.3 EN0003 Null_Pointer
 
 Symptom
 
@@ -10717,7 +10570,7 @@ Solution
 
 Try again with a correct pointer argument.
 
-6.20.4 EN0004 Unsupported Feature
+6.20.4 EN0004 Unsupported_Feature
 
 Symptom
 
@@ -10727,7 +10580,7 @@ Solution
 
 N/A
 
-6.20.5 EN0005 Channel Resource Error
+6.20.5 EN0005 Channel_Resource_Error
 
 Symptom
 
@@ -10737,7 +10590,7 @@ Solution
 
 Check the input channel ID or the number of created channels.
 
-6.20.6 EN0006 Memory Address Error
+6.20.6 EN0006 Memory_Address_Error
 
 Symptom
 
@@ -10747,7 +10600,7 @@ Solution
 
 Use the hi_mpi_dvpp_malloc API to allocate memory.
 
-6.20.7 EN0007 Operation Timeout
+6.20.7 EN0007 Operation_Timeout
 
 Symptom
 
@@ -10763,7 +10616,7 @@ Solution
 
 Set the timeout interval to a proper value.
 
-6.20.8 EN0008 Unsupported JPEG File
+6.20.8 EN0008 Unsupported_JPEG_File
 
 Symptom
 
@@ -10773,7 +10626,7 @@ Solution
 
 N/A
 
-6.20.9 EN0009 Unsupported PNG File
+6.20.9 EN0009 Unsupported_PNG_File
 
 Symptom
 
@@ -10789,7 +10642,7 @@ N/A
 
 6.21 AMCT Errors
 
-6.21.1 EO0001 Invalid compression_optimize_conf Value
+6.21.1 EO0001 Invalid_compression_optimize_conf_Value
 
 Symptom
 
@@ -10799,7 +10652,7 @@ Solution
 
 N/A
 
-6.21.2 EO0002 Invalid compression_optimize_conf Path
+6.21.2 EO0002 Invalid_compression_optimize_conf_Path
 
 Symptom
 
@@ -10809,7 +10662,7 @@ Solution
 
 N/A
 
-6.21.3 EO0003 Invalid Model
+6.21.3 EO0003 Invalid_Model
 
 Symptom
 
@@ -10819,7 +10672,7 @@ Solution
 
 N/A
 
-6.21.4 EO0004 Command Error
+6.21.4 EO0004 Command_Error
 
 Symptom
 
@@ -10829,7 +10682,7 @@ Solution
 
 N/A
 
-6.21.5 EO9999 System Terminated
+6.21.5 EO9999 System_Terminated
 
 Symptom
 
@@ -10841,11 +10694,37 @@ N/A
 
 ---
 
-## 6.22 Public Operator Errors
+## 6.22 DUMP Errors
 
-6.22 Public Operator Errors
+6.22 DUMP Errors
 
-6.22.1 EZ0001 Invalid Input Shape
+6.22.1 EP0001 Invalid_Argument
+
+Symptom
+
+Value [%s] for [%s] is invalid. Reason: %s.
+
+Solution
+
+Check and modify the configuration according to Reason. For details about the dump usage and restrictions, refer to the official website.
+
+6.22.2 EP0002 File_Operation_Error
+
+Symptom
+
+Abnormal operation on file[%s]. Reason: %s.
+
+Solution
+
+Check and modify the configuration according to Reason. For details about the dump usage and restrictions, refer to the official website.
+
+---
+
+## 6.23 Public Operator Errors
+
+6.23 Public Operator Errors
+
+6.23.1 EZ0001 Invalid_Input_Shape
 
 Symptom
 
@@ -10859,7 +10738,7 @@ Solution
 
 如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
-6.22.2 EZ0002 Invalid Attr
+6.23.2 EZ0002 Invalid_Attr
 
 Symptom
 
@@ -10869,7 +10748,7 @@ Solution
 
 Check the value of the attribute in this api.
 
-6.22.3 EZ0003 Invalid Attr Size
+6.23.3 EZ0003 Invalid_Attr_Size
 
 Symptom
 
@@ -10879,7 +10758,7 @@ Solution
 
 Check the size of the attribute in this api.
 
-6.22.4 EZ0004 Invalid Input
+6.23.4 EZ0004 Invalid_Input
 
 Symptom
 
@@ -10893,7 +10772,7 @@ Solution
 
 如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
-6.22.5 EZ0005 Invalid Input ShapeSize
+6.23.5 EZ0005 Invalid_Input_ShapeSize
 
 Symptom
 
@@ -10907,7 +10786,7 @@ Solution
 
 如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
-6.22.6 EZ0006 Invalid Input Format
+6.23.6 EZ0006 Invalid_Input_Format
 
 Symptom
 
@@ -10921,7 +10800,7 @@ Solution
 
 如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
-6.22.7 EZ0007 Invalid Input Dtype
+6.23.7 EZ0007 Invalid_Input_Dtype
 
 Symptom
 
@@ -10935,7 +10814,7 @@ Solution
 
 如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具用户指南》中的“参考 > dump图详细信息”章节。
 
-6.22.8 EZ0501 Unsupported Operator
+6.23.8 EZ0501 Unsupported_Operator
 
 Symptom
 
@@ -10949,7 +10828,7 @@ Solution
 
 Submit an issue to request for support at https://gitee.com/ascend, or remove this type of operators from your model.
 
-6.22.9 EZ3002 Unsupported Operator
+6.23.9 EZ3002 Unsupported_Operator
 
 Symptom
 
@@ -10963,7 +10842,7 @@ Solution
 
 Submit an issue to request for support at https://gitee.com/ascend, or remove this type of operators from your model.
 
-6.22.10 EZ3003 Unsupported Operator
+6.23.10 EZ3003 Unsupported_Operator
 
 Symptom
 
@@ -10979,7 +10858,7 @@ Solution
 
 2. Submit an issue to request for the support of this operator type.
 
-6.22.11 EZ9010 Unsupported Operator
+6.23.11 EZ9010 Unsupported_Operator
 
 Symptom
 
@@ -10995,11 +10874,11 @@ Submit an issue to request for support at https://gitee.com/ascend.
 
 ---
 
-## 6.23 AclNN Errors
+## 6.24 AclNN Errors
 
-6.23 AclNN Errors
+6.24 AclNN Errors
 
-6.23.1 EZ1001 AclNN Parameter Error
+6.24.1 EZ1001 AclNN_Parameter_Error
 
 Symptom
 
@@ -11009,7 +10888,7 @@ Solution
 
 Check whether the aclnn input param is correct.
 
-6.23.2 EZ9903 AclNN Runtime Error
+6.24.2 EZ9903 AclNN_Runtime_Error
 
 Symptom
 
@@ -11019,7 +10898,7 @@ Solution
 
 In this scenario, collect the plog when the fault occurs and locate the fault based on the plog.
 
-6.23.3 EZ9999 AclNN Inner Error
+6.24.3 EZ9999 AclNN_Inner_Error
 
 Symptom
 
@@ -11033,55 +10912,17 @@ Solution
 
 ---
 
-## 6.24 E*9*** Inner Error
+## 6.25 E*9*** Inner Error
 
-6.24 E*9*** Inner Error
+6.25 E*9*** Inner Error
 
 E*9***表示系统内部错误码，请根据报错信息进行问题排查。如果问题仍然存在，请联系技术支持。您可以获取日志后单击Link联系技术支持。
 
-各模块内部错误码如下（模块的介绍请参见错误码展示方式说明）：
+各模块内部错误码如下（模块的介绍请参见6.1 使用说明）：
 
 -  E19999
 
--  E29999
-
--  E39999
-
--  E49999
-
--  E59999
-
--  E69999
-
--  E79999
-
--  E89999
-
--  E99999
-
--  EA9999
-
--  EC9999
-
--  ED9999
-
--  EE9999
-
--  EF9999
-
--  EG9999
-
--  EH9999
-
--  EI9999
-
--  EJ9999
-
 -  EK9999
-
--  EL9999
-
--  EN9999
 
 -  EO9999
 

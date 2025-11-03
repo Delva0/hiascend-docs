@@ -1,16 +1,16 @@
-# CANN 8.2.RC1 Log Reference (ZH)
+# CANN 8.3.RC1 Log Reference (ZH)
 
-> Version: `CANN 8.2.RC1` | Sections: 8 | Source: CANN 8.2.RC1 Log Reference (ZH) (CANN 8.2.RC1, official PDF)
+> Version: `CANN 8.3.RC1` | Sections: 8 | Source: CANN 8.3.RC1 Log Reference (ZH) (CANN 8.3.RC1, official PDF)
 
 ## Table of Contents
 
 1. 1 日志简介
 2. 2 查看日志（Ascend EP标准形态）
 3. 3 查看日志（Ascend RC形态）
-4. 4 查看trace日志
-5. 5 设置日志级别
-6. 6 重启日志进程
-7. 7 查看日志配置文件
+4. 4 设置日志级别
+5. 5 重启日志进程
+6. 6 查看日志配置文件
+7. 7 查看trace日志
 8. 8 FAQ
 
 ---
@@ -21,7 +21,7 @@
 
 日志分类
 
-日志主要用于记录系统的运行过程及异常信息，帮助用户快速定位系统运行过程中出现的问题以及开发过程中的程序调试问题。日志分为如下两大类：
+日志主要用于记录系统的运行过程及异常信息，帮助用户快速定位系统运行过程中出现的问题以及开发过程中的程序调试问题。日志分为如下几类：
 
 -  系统类日志：系统运行时在Device侧产生的日志。主要包括：
 
@@ -40,6 +40,8 @@
 本文中提到的各形态详细说明请参见《昇腾产品形态说明》。
 
 本文中出现的日志文件名中的id和pid分别代表Device ID和业务进程ID，请以实际为准。
+
+程序运行过程中，还会将软件栈的维测信息记录在内存中，当程序运行出错或进程结束时落盘到文件，以免在程序运行过程中频繁产生和记录日志文件，影响性能，这部分信息保存在trace日志中，trace日志的产生机制比较独立，详细请参见7 查看trace日志。
 
 日志记录格式
 
@@ -111,7 +113,7 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 -  指定日志拥塞处理方式：在日志拥塞或IO访问性能差的情况下，为保证业务性能不劣化，系统可能会丢失日志。为便于问题定位，用户可通过 ASCEND_LOG_SYNC_SAVE配置在日志拥塞或IO访问性能差的情况下，不丢失日志。具体请参考《环境变量参考》。
 
--  设置日志展示方式：日志的默认输出方式为将日志保存在log文件中，如果想将日志打屏展示，可以配置环境变量ASCEND_SLOG_PRINT_TO_STDOUT，具体请参考《环境变量参考》。开始日志打屏展示后，也可以在启动应用进程时，通过输出重定向方式将日志保存到指定文件中。例如：./main > log.txt
+-  设置日志展示方式：日志的默认输出方式为将日志保存在log文件中，如果需要打印日志，可以配置环境变量ASCEND_SLOG_PRINT_TO_STDOUT，具体请参考 《环境变量参考》。开启日志打印功能后，也可以在启动应用进程时，通过输出重定向方式将日志保存到指定文件中。例如：./main > log.txt
 
 查看系统类日志
 
@@ -152,40 +154,9 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 ---
 
-## 4 查看trace日志
+## 4 设置日志级别
 
-4 查看trace 日志
-
-简介
-
-trace机制是指，在程序运行过程中将软件栈的维测信息记录在内存中，当程序运行出错或进程结束时落盘到文件，以免在程序运行过程中频繁产生和记录日志文件，影响性能。当前仅Ascend EP标准形态支持该功能。
-
-日志说明
-
-trace日志落盘根目录默认为$HOME/ascend/atrace/，也可以通过环境变量 ASCEND_WORK_PATH指定trace日志落盘路径，例如设置export ASCEND_WORK_PATH=/home/test，具体请参考《环境变量参考》。
-
-trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首次加载 trace动态库的进程pid}_{首次加载trace动态库的时间戳}/{event_name}_event_{当前进程pid}_{目录生成时的时间戳}/，其中event_name为事件类型，取值为：schedule （业务流程异常，如算子执行报错等）、stackcore（进程崩溃或收到异常信号）、 exit（进程正常退出析构）。
-
-表4-1 trace 日志文件说明
-
-| 存储路径 | 说明 |
-| --- | --- |
-| schedule_tracer_ts_{device_id}.tx t | 当发生AI Core Error、notify wait超时时， Task Schedule回传到host侧的维测信息，包括寄存器、硬件buffer、bitmap等。 |
-| stackcore_tracer_{signal}_{tid}_{program_name}_{time}.txt | 当Host业务进程崩溃时记录的轻量级core文件，包括栈帧地址和基地址，该文件需要使用 asys工具解析，具体请参见《故障处理》。 |
-| schedule_tracer_{object_name}.t xt | Runtime、HCCL等模块在运行过程中上报的轨迹信息，记录进程运行过程。 |
-| schedule_tracer_{object_name}.b in | AICPU等模块在运行过程中上报的轨迹信息， 记录进程运行过程。以二进制格式存储，需要使用asys工具解析，具体请参见《故障处理》。 |
-
-也可以通过环境变量ASCEND_LOG_DEVICE_FLUSH_TIMEOUT配置Device侧日志回传到Host侧的延时时间，具体请参考《环境变量参考》。
-
-说明
-
-以上目录是容器或物理机内所有应用程序共同使用的，会不断增加新的应用进程，日志会不断增多，因此需要用户定期清理该目录（可以使用系统自带的logrotate实现日志切分），否则可能导致磁盘空间不足，影响业务正常运行。
-
----
-
-## 5 设置日志级别
-
-5 设置日志级别
+4 设置日志级别
 
 简介
 
@@ -193,7 +164,7 @@ trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首
 
 日志级别等级由低到高顺序：DEBUG < INFO < WARNING < ERROR，级别越低，输出日志越详细。
 
-表5-1 日志级别简介
+表4-1 日志级别简介
 
 | 日志级别 | 定义 |
 | --- | --- |
@@ -221,15 +192,13 @@ trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首
 
 Ascend EP形态，通过msnpureport工具设置，具体方法请参见《msnpureport工具使用指南》。
 
-Ascend RC形态，对于Atlas 200/300/500 推理产品，通过/var/log/npu/conf/slog/slog.conf配置文件设置全局日志级别、模块日志级别和是否开启Event日志，具体请参见7 查看日志配置文件，设置后需重启slogd进程使配置生效，具体请参见6 重启日志进程。
-
-Ascend RC形态，对于Atlas 200I/500 A2 推理产品，通过/etc/slog.conf配置文件设置全局日志级别、模块日志级别和是否开启Event日志，具体请参见7 查看日志配置文件，设置后需重启slogd进程使配置生效，具体请参见6 重启日志进程。
+Ascend RC形态，对于Atlas 200I/500 A2 推理产品，通过/etc/slog.conf配置文件设置全局日志级别、模块日志级别和是否开启Event日志，具体请参见6 查看日志配置文件，设置后需重启slogd进程使配置生效，具体请参见5 重启日志进程。
 
 ---
 
-## 6 重启日志进程
+## 5 重启日志进程
 
-6 重启日志进程
+5 重启日志进程
 
 修改Device侧日志配置文件后，需要重启日志进程使配置生效。
 
@@ -253,20 +222,6 @@ kill -15 进程ID
 
 对于Atlas 200I/500 A2 推理产品，日志进程会自动重启，无需手动启动进程。
 
-对于Atlas 200/300/500 推理产品，需要重新手动启动日志进程。
-
-1. 执行如下命令切换到普通用户（如HwHiAiUser）。 su HwHiAiUser
-
-2. 执行如下命令手动启动日志进程。
-
-– 启动slogd进程。 nohup /var/slogd > /dev/null 2>&1 &
-
-– 启动sklogd进程。 nohup /var/sklogd > /dev/null 2>&1 &
-
-– 启动log-daemon进程。 nohup /var/log-daemon > /dev/null 2>&1 &
-
-3. 执行如下命令确认日志进程（slogd、sklogd或log-daemon）是否被启动。 ps -elf | grep log
-
 一段时间后，建议使用ps -elf | grep log命令确认是否重启成功，如果重启失败，您可以获取日志后单击Link联系技术支持。
 
 ----结束
@@ -285,17 +240,17 @@ kill -15 进程ID
 
 ---
 
-## 7 查看日志配置文件
+## 6 查看日志配置文件
 
-7 查看日志配置文件
+6 查看日志配置文件
 
 本节介绍Device侧的日志配置文件。该文件中记录了Device侧系统类日志的日志级别、日志输出路径、日志数量、单个日志文件大小等配置信息。
+
+对于Ascend EP标准形态，Host侧没有日志配置文件，且无Device侧的登录和修改日志配置文件的权限。一般情况下无需修改日志配置文件。
 
 整体配置说明
 
 -  日志配置文件路径，存储在Device侧如下目录：
-
-– Atlas 200/300/500 推理产品：/var/log/npu/conf/slog/slog.conf
 
 – Atlas 200I/500 A2 推理产品：/etc/slog.conf
 
@@ -303,11 +258,11 @@ kill -15 进程ID
 
 -  用户在修改日志配置项时，请严格按照相关配置项说明表格中的要求，根据建议值或取值范围进行配置，若不按照配置项配置要求，可能会导致系统异常。
 
--  手动修改Device侧配置文件后，需要重启slogd进程，使配置生效。重启日志进程方法请参见6 重启日志进程。
+-  手动修改Device侧配置文件后，需要重启slogd进程，使配置生效。重启日志进程方法请参见5 重启日志进程。
 
 slog.conf 文件配置项说明
 
-表7-1 slog.conf 文件配置项说明
+表6-1 slog.conf 文件配置项说明
 
 | 配置项 | 说明 |
 | --- | --- |
@@ -331,6 +286,37 @@ slog.conf 文件配置项说明
 
 ---
 
+## 7 查看trace日志
+
+7 查看trace 日志
+
+简介
+
+trace机制是指，在程序运行过程中将软件栈的维测信息记录在内存中，当程序运行出错或进程结束时落盘到文件，以免在程序运行过程中频繁产生和记录日志文件，影响性能。当前仅Ascend EP标准形态支持该功能。
+
+日志说明
+
+trace日志落盘根目录默认为$HOME/ascend/atrace/，也可以通过环境变量 ASCEND_WORK_PATH指定trace日志落盘路径，例如设置export ASCEND_WORK_PATH=/home/test，具体请参考《环境变量参考》。
+
+trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首次加载 trace动态库的进程pid}_{首次加载trace动态库的时间戳}/{event_name}_event_{当前进程pid}_{目录生成时的时间戳}/，其中event_name为事件类型，取值为：schedule （业务流程异常，如算子执行报错等）、stackcore（进程崩溃或收到异常信号）、 exit（进程正常退出析构）。
+
+表7-1 trace 日志文件说明
+
+| 存储路径 | 说明 |
+| --- | --- |
+| schedule_tracer_ts_{device_id}.tx t | 当发生AI Core Error、notify wait超时时， Task Schedule回传到host侧的维测信息，包括寄存器、硬件buffer、bitmap等。 |
+| stackcore_tracer_{signal}_{tid}_{program_name}_{time}.txt | 当Host业务进程崩溃时记录的轻量级core文件，包括栈帧地址和基地址，该文件需要使用 asys工具解析，具体请参见《故障处理》。 |
+| schedule_tracer_{object_name}.t xt | Runtime、HCCL等模块在运行过程中上报的轨迹信息，记录进程运行过程。 |
+| schedule_tracer_{object_name}.b in | AICPU等模块在运行过程中上报的轨迹信息， 记录进程运行过程。以二进制格式存储，需要使用asys工具解析，具体请参见《故障处理》。 |
+
+也可以通过环境变量ASCEND_LOG_DEVICE_FLUSH_TIMEOUT配置Device侧日志回传到Host侧的延时时间，具体请参考《环境变量参考》。
+
+说明
+
+以上目录是容器或物理机内所有应用程序共同使用的，会不断增加新的应用进程，日志会不断增多，因此需要用户定期清理该目录（可以使用系统自带的logrotate实现日志切分），否则可能导致磁盘空间不足，影响业务正常运行。
+
+---
+
 ## 8 FAQ
 
 8 FAQ
@@ -339,7 +325,7 @@ slog.conf 文件配置项说明
 
 修改环境时区后，日志打印的时间戳不正确
 
-未设置日志打屏环境变量，但是在屏幕上仍有日志显示
+未设置日志打印环境变量，但是在屏幕上仍有日志显示
 
 8.1 日志没有正常落盘
 
@@ -421,15 +407,7 @@ ps -elf | grep slogd
 
 对于Atlas 200I/500 A2 推理产品，若slogd进程不存在，您可以获取日志后单击Link 联系技术支持。
 
-对于Atlas 200/300/500 推理产品，若slogd进程不存在，可以执行如下步骤尝试手动启动slogd进程。
-
-1. 执行如下命令切换到普通用户（如HwHiAiUser）。 su HwHiAiUser
-
-2. 执行如下命令手动启动slogd进程。 nohup /var/slogd > /dev/null 2>&1 &
-
-3. 执行如下命令确认slogd进程是否被启动。 ps -elf | grep slogd
-
-步骤4 若以上均无问题，但应用类日志仍没有正常落盘，可以尝试参考6 重启日志进程内容
+步骤4 若以上均无问题，但应用类日志仍没有正常落盘，可以尝试参考5 重启日志进程内容
 
 处理日志进程启动异常。
 
@@ -447,19 +425,13 @@ ps -elf | grep log
 
 对于Atlas 200I/500 A2 推理产品，若进程不存在，您可以获取日志后单击Link联系技术支持。
 
-对于Atlas 200/300/500 推理产品，若进程不存在，可以执行如下步骤尝试手动启动相关日志进程：
-
-1. 执行如下命令切换到普通用户（如HwHiAiUser）。 su HwHiAiUser 2. 执行如下命令手动启动相关日志进程。
-
-– 启动slogd进程。 nohup /var/slogd > /dev/null 2>&1 & – 启动sklogd进程。 nohup /var/sklogd > /dev/null 2>&1 & 3. 执行如下命令确认相关日志进程是否被启动。 ps -elf | grep log
-
 步骤2 执行如下命令查看日志落盘路径（“/var/log/npu/slog”）所在的磁盘空间是否已
 
 满。
 
 df -h
 
-步骤3 若以上均无问题，但系统类日志仍没有正常落盘，可以尝试参考6 重启日志进程内容
+步骤3 若以上均无问题，但系统类日志仍没有正常落盘，可以尝试参考5 重启日志进程内容
 
 处理日志进程启动异常。
 
@@ -479,11 +451,11 @@ df -h
 
 重新启动AI任务。
 
-8.3 未设置日志打屏环境变量，但是在屏幕上仍有日志显示
+8.3 未设置日志打印环境变量，但是在屏幕上仍有日志显示
 
 异常现象
 
-用户未设置日志打屏环境变量（export ASCEND_SLOG_PRINT_TO_STDOUT=1）， 但是在屏幕上仍有日志显示。
+用户未设置日志打印环境变量（export ASCEND_SLOG_PRINT_TO_STDOUT=1）， 但是在屏幕上仍有日志显示。
 
 可能原因
 
