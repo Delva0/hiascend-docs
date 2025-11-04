@@ -424,53 +424,53 @@
       "file_count": 1,
       "files": [
         {
-          "bytes": 6691,
+          "bytes": 6663,
           "pages": [
             5,
-            13
+            14
           ],
           "path": "docs/ops/mindcluster-release-notes-zh.md",
-          "title": "MindCluster 7.1.RC1 Release Notes (ZH)"
+          "title": "MindCluster 7.2.RC1 Release Notes (ZH)"
         }
       ],
       "first_body_page": 5,
       "id": "hist-mc-releasenote",
       "kind": "local_pdf",
       "out_path": "docs/ops/mindcluster-release-notes-zh.md",
-      "pdf_pages": 13,
-      "pdf_sha256": "4eaf906718051df21a0a58d3505c99e063c0695f5a6b06378acf640c5e0ee3a1",
-      "published_at": "2025-07-24",
-      "source_url": "MindCluster 7.1.RC1 Release Notes (ZH) (MindCluster 7.1.RC1, official PDF)",
-      "title": "MindCluster 7.1.RC1 Release Notes (ZH)",
-      "total_bytes": 6691,
-      "version": "MindCluster 7.1.RC1"
+      "pdf_pages": 14,
+      "pdf_sha256": "a9661d8474c2a0ac3812fa91e2e227e3f3d5ad70c86684d42540368358e55ee5",
+      "published_at": "2025-11-04",
+      "source_url": "MindCluster 7.2.RC1 Release Notes (ZH) (MindCluster 7.2.RC1, official PDF)",
+      "title": "MindCluster 7.2.RC1 Release Notes (ZH)",
+      "total_bytes": 6663,
+      "version": "MindCluster 7.2.RC1"
     },
     {
       "doc_version": "01",
       "file_count": 1,
       "files": [
         {
-          "bytes": 377952,
+          "bytes": 401584,
           "pages": [
             9,
-            255
+            269
           ],
           "path": "docs/ops/mindcluster-toolbox-ascend-dmi-zh.md",
           "sections": 37,
-          "title": "MindCluster 7.1.RC1 ToolBox (Ascend-DMI) Guide (ZH)"
+          "title": "MindCluster 7.2.RC1 ToolBox (Ascend-DMI) Guide (ZH)"
         }
       ],
       "first_body_page": 9,
       "id": "hist-mc-toolbox",
       "kind": "local_pdf",
       "out_path": "docs/ops/mindcluster-toolbox-ascend-dmi-zh.md",
-      "pdf_pages": 255,
-      "pdf_sha256": "6cb676384e0712ff056354534c61b056c759a0b99a0f16842dde3bd2772813f7",
-      "published_at": "2025-07-24",
-      "source_url": "MindCluster 7.1.RC1 ToolBox (Ascend-DMI) Guide (ZH) (MindCluster 7.1.RC1, official PDF)",
-      "title": "MindCluster 7.1.RC1 ToolBox (Ascend-DMI) Guide (ZH)",
-      "total_bytes": 377952,
-      "version": "MindCluster 7.1.RC1"
+      "pdf_pages": 269,
+      "pdf_sha256": "63d31a1dca5d67bf29593136543df72e4918b3aa6bdf7eb5f68d632ecb1c0fc1",
+      "published_at": "2025-11-04",
+      "source_url": "MindCluster 7.2.RC1 ToolBox (Ascend-DMI) Guide (ZH) (MindCluster 7.2.RC1, official PDF)",
+      "title": "MindCluster 7.2.RC1 ToolBox (Ascend-DMI) Guide (ZH)",
+      "total_bytes": 401584,
+      "version": "MindCluster 7.2.RC1"
     },
     {
       "doc_version": "01",
