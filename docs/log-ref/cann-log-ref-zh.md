@@ -1,12 +1,12 @@
-# CANN 8.3.RC1 Log Reference (ZH)
+# CANN 8.5.0 Log Reference (ZH)
 
-> Version: `CANN 8.3.RC1` | Sections: 8 | Source: CANN 8.3.RC1 Log Reference (ZH) (CANN 8.3.RC1, official PDF)
+> Version: `CANN 8.5.0` | Sections: 8 | Source: CANN 8.5.0 Log Reference (ZH) (CANN 8.5.0, official PDF)
 
 ## Table of Contents
 
 1. 1 日志简介
-2. 2 查看日志（Ascend EP标准形态）
-3. 3 查看日志（Ascend RC形态）
+2. 2 查看日志（Ascend EP）
+3. 3 查看日志（Ascend RC）
 4. 4 设置日志级别
 5. 5 重启日志进程
 6. 6 查看日志配置文件
@@ -60,7 +60,7 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 | 字段 | 说明 |
 | --- | --- |
-| Level | 日志级别，包括以下几种： ERROR、WARNING、INFO、DEBUG、EVENT。 |
+| Level | 日志级别，包括以下几种： ERROR、WARNING、INFO、DEBUG。 |
 | ModuleName | 产生日志的模块的名称。 |
 | PID | 模块进程ID。 |
 | PName | 模块进程名称。 |
@@ -70,9 +70,11 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 ---
 
-## 2 查看日志（Ascend EP标准形态）
+## 2 查看日志（Ascend EP）
 
-2 查看日志（Ascend EP 标准形态）
+2 查看日志（Ascend EP）
+
+本节介绍Ascend EP形态下，日志文件存储路径以及各日志文件记录的主要信息。
 
 查看应用类日志
 
@@ -127,9 +129,9 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 ---
 
-## 3 查看日志（Ascend RC形态）
+## 3 查看日志（Ascend RC）
 
-3 查看日志（Ascend RC 形态）
+3 查看日志（Ascend RC）
 
 本节介绍Ascend RC形态下，日志文件存储路径以及各日志文件记录的主要信息。
 
@@ -176,7 +178,7 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 说明
 
-调试日志默认为ERROR级别，且支持调整日志级别；安全日志和运行日志不支持级别调整。
+调试日志默认为ERROR级别，且支持调整日志级别；安全日志默认为DEBUG级别，运行日志默认为INFO级别，且均不支持调整日志级别。
 
 下面介绍设置日志级别的具体方法，相关环境变量的具体说明请参考《环境变量参考》。
 
@@ -228,15 +230,9 @@ kill -15 进程ID
 
 重启异常处理
 
-如果重新启动日志进程失败，可能为以下原因导致，请参考处理：
+如果重新启动日志进程失败，可能为/var目录所在磁盘使用率过高导致，请参考处理：
 
--  slogd.pid属主异常
-
-进入/usr/slog目录，执行ls -l命令查看slogd.pid属主是否为root，如果属主是 root，建议删除该文件后重新启动日志进程。
-
--  /var目录所在磁盘使用率达100%
-
-进入根目录，运行命令df -h，如果/var目录所在磁盘使用率达到100%导致slogd 启动失败，则进入“/var/log/npu/slog”目录，手动删除一些较大的、时间较早的日志文件。删除完成后重新启动日志进程。
+进入根目录，运行命令df -h，如果/var目录所在磁盘使用率达到100%导致slogd启动失败，则进入“/var/log/npu/slog”目录，手动删除一些较大的、时间较早的日志文件。删除完成后重新启动日志进程。
 
 ---
 

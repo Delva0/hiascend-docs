@@ -1,6 +1,6 @@
-# CANN 8.3.RC1 Troubleshooting & Error Codes (ZH)
+# CANN 8.5.0 Troubleshooting & Error Codes (ZH)
 
-> Version: `CANN 8.3.RC1` | Sections: 45 | Source: CANN 8.3.RC1 Troubleshooting & Error Codes (ZH) (CANN 8.3.RC1, official PDF)
+> Version: `CANN 8.5.0` | Sections: 45 | Source: CANN 8.5.0 Troubleshooting & Error Codes (ZH) (CANN 8.5.0, official PDF)
 
 ## Table of Contents
 
@@ -31,7 +31,7 @@
 25. 6.5 TEFusion Errors
 26. 6.6 Vector Operator Plugin Errors
 27. 6.7 Vector Operator Errors
-28. 6.8 TBE Pass Compilation Tool Errors (Back-End)
+28. 6.8 TBE Pass Compiler Errors
 29. 6.9 Auto Tune Errors
 30. 6.10 RLTune Errors
 31. 6.11 RTS Errors
@@ -86,8 +86,6 @@ Device侧系统类日志和其他维测信息需要使用msnpureport工具导出
 
 故障排除是指根据不同的故障原因清除故障的过程。
 
--  记录故障处理过程
-
 故障排除后应记录故障处理要点，给出针对此类故障的防范和改进措施，避免同类故障再次发生。
 
 说明
@@ -113,7 +111,7 @@ Device侧系统类日志和其他维测信息需要使用msnpureport工具导出
    Ascend Error Message:
 -----------------------------------------
 EZ9999: Inner Error!
-EZ9999: The error from device(chipid:4, dieId:0), serial number is 2, there is an aivec error exception, core
+EZ9999: The error from device(chipId:4, dieId:0), serial number is 2, there is an aivec error exception, core
 id is 11, error code = 0x10, dump info: pc start: 0x1240c46650b8, vec error info: 0xd019ddc1a, mte error
 info: 0x2ffeba07af, ifu error info: 0x4e5c097530000, ccu error info: 0x30c255954a000023, cude error info:
 0,0, aic error mask: 0x65000020bd000288, para base: 0x1240c51b1dd0.[FUNC:ProcessStarsCoreErrorInfo]
@@ -136,7 +134,7 @@ hash=16296079633597215637.[FUNC:GetError][FILE:stream.cc][LINE:1467]
 
 报错日志解读：
 
--  chipId、dieId：分别表示报错芯片chipId及dieid，可用于判定是否固定chipId报错；
+-  chipId、dieId：分别表示报错芯片chipId及dieId，可用于判定是否固定chipId报错；
 
 -  core id：表示报错芯片核id，可用于判定是否在同一个core上执行报错；
 
@@ -215,7 +213,7 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 | 场景 | 是否复跑 |
 | --- | --- |
 | 依赖PyTorch/MindSpore/TensorFlow 框架的业务，例如训练、 在线推理等 | 无需复跑业务系统默认记录定位AI Core Error问题的信息。 |
-| 不依赖或不使用PyTorch/MindSpore/TensorFlow 框架的业务，例如离线推理、单算子调用、构图等。 | 需复跑业务用户手动收集部分信息时，需要先设置环境变量、再跑业务，才能收集。例如收集算子exception dump文件时，需要先设置NPU_COLLECT_PATH环境变量。关于 NPU_COLLECT_PATH的详细描述请参见《环境变量参考》中的“故障信息收集 > NPU_COLLECT_PATH”。 关于手动收集信息的详细描述请参见用户手动收集步骤。 若设置了环境变量NPU_COLLECT_PATH，会导致业务变慢，影响性能，不建议长期开启，定位问题之后建议及时关闭。 说明性能敏感、但磁盘资源充足的情况下，后续希望在不复跑业务的情况下自动生成exception dump文件分析AI Core Error问题，可调用aclInit接口开启异常算子Dump配置（即在json文件中配置dump_scene参数）。该方式下，大部分网络，性能影响在1%以下，但开启后，多次AI Core Error问题生成的dump文件会消耗磁盘空间，用户需自行清理历史dump数据。详细接口说明请参见《应用开发指南 (C&C++)》中的“acl API参考 （C）> 系统配置 > aclInit”章节。 |
+| 不依赖或不使用PyTorch/MindSpore/TensorFlow 框架的业务，例如离线推理、单算子调用、构图等。 | 需复跑业务用户手动收集部分信息时，需要先设置环境变量、再跑业务，才能收集。例如收集算子exception dump文件时，需要先设置NPU_COLLECT_PATH环境变量。关于 NPU_COLLECT_PATH的详细描述请参见《环境变量参考》中的“故障信息收集 > NPU_COLLECT_PATH”。 关于手动收集信息的详细描述请参见用户手动收集步骤。 若设置了环境变量NPU_COLLECT_PATH，会导致业务变慢，影响性能，不建议长期开启，定位问题之后建议及时关闭。 说明性能敏感、但磁盘资源充足的情况下，后续希望在不复跑业务的情况下自动生成exception dump文件分析AI Core Error问题，可调用aclInit接口开启异常算子Dump配置（即在json文件中配置dump_scene参数）。该方式下，大部分网络，性能影响在1%以下，但开启后，多次AI Core Error问题生成的dump文件会消耗磁盘空间，用户需自行清理历史dump数据。详细接口说明请参见《应用开发指南 (C&C++)》中的“acl API参考 （C） > 系统配置 > aclInit”章节。 |
 
 收集信息方式介绍
 
@@ -232,7 +230,7 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 
 a. 创建一个空目录（此处以aic_err_info为例），用于统一存放收集到的AI Core Error问题信息。 mkdir ${HOME}/aic_err_info
 
-b. 收集应用类日志、trace日志、exception dump文件、异常算子编译信息，移到至${HOME}/aic_err_info目录下统一管理。
+b. 收集应用类日志、trace日志、exception dump文件、异常算子编译信息，移至${HOME}/aic_err_info目录下统一管理。
 
 先从以下环境变量指定的目录下获取这部分信息：
 -  环境变量ASCEND_PROCESS_LOG_PATH指定的路径中存放应用类日志。关于ASCEND_PROCESS_LOG_PATH的详细描述请参见“日志 > ASCEND_PROCESS_LOG_PATH”。
@@ -293,7 +291,7 @@ export NPU_COLLECT_PATH=${HOME}/aic_err_info/
 
 c. 复跑业务，即再次运行用户的业务程序，可从环境变量指定的路径下获取应用类日志、trace日志、exception dump文件、异常算子编译信息。
 
-此处要先检查下环境变量NPU_COLLECT_PATH指定的路径下是否有算子编译信息（*.o和*.json文件），如果没有，则可先从CANN软件默认安装路径为/usr/local/Ascend/ascend-toolkit下查找，再从默认目录${HOME}/atc_data下查找。具体查找方法请参见2.1.6.2 手动收集算子编译信息（算子.o和.json文件）。
+此处要先检查下环境变量NPU_COLLECT_PATH指定的路径下是否有算子编译信息（*.o和*.json文件），如果没有，则可先从CANN软件默认安装路径为/usr/local/Ascend/cann下查找，再从默认目录${HOME}/atc_data下查找。具体查找方法请参见2.1.6.2 手动收集算子编译信息（算子.o和.json文件）。
 
 d. 收集Device侧系统类日志和其他维测信息的方法与不复跑业务场景下的收集方法相同，请参见c。
 
@@ -303,15 +301,15 @@ mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
 
 工具自动收集步骤
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（Ascend EP形态）处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 环境准备处的前提条件说明。
 
 -  无需复跑业务场景，执行asys collect命令，直接收集故障信息： asys collect --output=path
 
-output表示收集信息所存放的目录，详细参数说明及约束请参见故障信息收集。
+output表示收集信息所存放的目录，详细参数说明及约束请参见3.1.3 故障信息收集。
 
 -  需复跑业务场景，执行asys launch命令，同时执行业务复跑和收集故障信息： asys launch --task="sh ../app_run.sh" --output=path
 
-task表示要复跑的任务，output表示收集信息所存放的目录，详细参数说明及约束请参见业务复跑+故障信息收集。
+task表示要复跑的任务，output表示收集信息所存放的目录，详细参数说明及约束请参见3.1.4 业务复跑+故障信息收集。
 
 注意：离线推理场景下，若需要重新构建模型（例如通过ATC工具转换模型）， 需先使用asys launch命令复跑构建模型的任务，再使用重新编译的模型、使用 asys launch命令复跑推理业务。另外，还需将构建模型时收集的维测信息与推理时收集的维测信息放到一个目录下，例如：$HOME/asys_output。
 
@@ -351,9 +349,9 @@ task表示要复跑的任务，output表示收集信息所存放的目录，详�
 
 已在CANN运行环境上安装Toolkit软件包。详细安装请参见《CANN 软件安装指南》。
 
-已配置CANN基础环境变量，需要以安装时的运行用户登录环境，执行source ${install_path}/set_env.sh命令设置环境变量，其中${install_path}为软件包的安装目录，例如：/usr/local/Ascend/ascend-toolkit。
+安装CANN软件后，使用CANN运行用户进行编译、运行时，需要以CANN运行用户登录环境，执行source ${install_path}/set_env.sh命令设置环境变量。其中${install_path}为CANN软件的安装目录，例如：/usr/local/Ascend/cann。
 
-在使用msaicerr工具前，在“${install_path}/latest/toolkit/tools/msaicerr”目录下获取msaicerr.py。
+使用msaicerr工具前，需先进入到msaicerr.py脚本所在的目录“${install_path}/tools/msaicerr”。
 
 使用msaicerr 工具分析
 
@@ -405,8 +403,8 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 | 关键信息 | 问题原因 | 典型案例及处理方法 |
 | --- | --- | --- |
 | The single-operator test case is successfully executed. In case of an unknown error mode, you are advised to: (1) check the operator again by using the msSanitizer tool. (2) If out-of-bounds memory access occurson other operators, you are advised to enable memory error detection with op_debug_config=oom and then check the operators. For details: https://www.hiascend.com/zh /document. (3) For details aboutthe framework, contact technical support. | 单算子复现执行成功。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
-| Internal error. Contact technical support. | 内部错误 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
-| The maintenance and test information is insufficient or the format is incorrect, contact technical support. | 维测信息不足或格式错误。根据具体报错信息修改维测数据或格式 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
+| Internal error. Contact technical support. | 内部错误。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
+| The maintenance and test information is insufficient or the format is incorrect, contact technical support. | 维测信息不足或格式错误。根据具体报错信息修改维测数据或格式。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
 
 ----结束
 
@@ -460,7 +458,7 @@ DIMM location: not present. DMI handle: 0x0000
 | 故障事件名称 | HBM用户内存空间内存颗粒访问多bit ECC错误。 |
 | 故障解释/可能原因 | HBM内存空间被访问，触发多bit ECC错误且地址热隔离失败，可能原因为HBM颗粒部分失效且失效地址仍被占用，通常是硬件问题。 |
 | 故障影响 | 访问HBM返回错误数据，可能导致NPU启动失败或者业务失败。 |
-| 故障自处理模式 | 1.上报故障事件到设备管理; 2.记录错误日志 |
+| 故障自处理模式 | 1.上报故障事件到设备管理。; 2.记录错误日志。 |
 | 系统处理建议 | 如上报Host PID为零，建议复位SOC；如上报Host PID非零，kill进程，等待一个恢复时长后，如故障仍不恢复，建议复位SOC。 |
 
 2.1.5.2 icache 数据校验故障
@@ -681,8 +679,8 @@ Error occurred most likely at line: 3d08
 /home/HwHiAiUser/tf/info_20230609065654/aicerror_0_20230609065534/
 te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.o.txt:3d08
 te_gatherv2_657cb48fa1743a43209d7bc779fe8c294760a5b09b3079a3323fdf18376fc408_1.cce:1364
-/usr/local/Ascend/latest/opp/built-in/op_impl/ai_core/tbe/impl/dynamic/gather_v2.py:1214
-/usr/local/Ascend/latest/opp/built-in/op_impl/ai_core/tbe/impl/dynamic/gather_v2.py:1214
+....../opp/built-in/op_impl/ai_core/tbe/impl/dynamic/gather_v2.py:1214
+....../opp/built-in/op_impl/ai_core/tbe/impl/dynamic/gather_v2.py:1214
 related instructions (error occurred before the mark *):
 3d08: <not available>
 3d0c: <not available>
@@ -936,13 +934,15 @@ ext=none, program id=9, hash=10612039229658031084.
 
 故障根因
 
-在plog日志的报错信息中，args(xxxx) after execute部分的日志很关键，需检查args after execute处的参数地址是否合理，如果出现0，或者一些非常奇怪的值，可以认定是地址分配错误导致。例如，在Atlas 训练系列产品上，地址是0x1240开头，如果出现不是0x1240开头的地址则可能异常，需排查。以上报错日志中，在Atlas 训练系列产品上，args after execute处0x4f453840、0x124201ea7400、0x12420240cc00、 0x1241c006dc28等信息，其中第一个参数0x4f453840，非0x1240开头，怀疑该参数地址是Host内存地址而不是Device内存地址，导致AI Core读取错误。
+在plog日志的报错信息中，args(xxxx) after execute部分的日志很关键，需检查args after execute处的参数地址是否合理，如果出现0，可以认定是地址分配错误导致。
+
+在Atlas 训练系列产品上，地址是0x1240开头，如果出现不是0x1240开头的地址则可能异常，需排查。以上报错日志中，在Atlas 训练系列产品上，args after execute处 0x4f453840、0x124201ea7400、0x12420240cc00、0x1241c006dc28等信息，其中第一个参数0x4f453840，非0x1240开头，怀疑该参数地址是Host内存地址而不是 Device内存地址，导致AI Core读取错误。
 
 在Atlas A2 训练系列产品/Atlas A2 推理系列产品上，地址不是0x1240开头，如果出现0x1240开头的地址则可能异常，需排查。
 
 处理方法
 
-通过与用户联合排查训练脚本，发现用户使用除法时，使用了cpu_tensor/npu_tensor，cpu_tensor是Host内存地址，npu_tensor是Device内存地址，导致AI Core读取错误，需修改为都是Device内存地址。
+需排查训练脚本，对于使用除法的地方，例如使用了cpu_tensor/npu_tensor，由于 cpu_tensor是Host内存地址，而npu_tensor又是Device内存地址，这会导致AI Core读取错误，应将两张都修改为Device内存地址。
 
 2.1.6 参考信息
 
@@ -958,17 +958,17 @@ ext=none, program id=9, hash=10612039229658031084.
 
 msnpureport config --get --device 0
 
--  设置TaskSchedule是否自动复位加速器，以便导出更详细、更精准的寄存器信息定位问题，但该配置后会影响执行性能。
+-  设置TaskSchedule不自动复位加速器，以便导出更详细、更精准的寄存器信息定位问题，但该配置后会影响执行性能。设置为该值、完成问题定位后，必须重启运行环境恢复AI Core业务，重启环境后，默认自动复位加速器。
 
 命令示例如下，表示在Device 1上设置不自动复位加速器：
 
 msnpureport config --set --device 1 --accelerator_recover 0
 
--  设置AI Core的singlecommit，设置后，需再次收集故障信息、分析问题。
+-  开启AI Core的singlecommit模式，设置后，需再次收集故障信息、分析问题。收集完故障信息后，需及时关闭AI Core singlecommit模式（--singlecommit 0）， 否则会影响执行性能。
 
-命令示例如下，表示在Device 1上关闭AI Core singlecommit模式，此时AI Core 内部多指令并行：
+命令示例如下，表示在Device 1上开启AI Core singlecommit模式：
 
-msnpureport config --set --device 1 --singlecommit 0
+msnpureport config --set --device 1 --singlecommit 1
 
 -  屏蔽指定AI Core或Vector Core上的任务执行，以便排查哪个AI Core或Vector Core故障。设置后，需再次收集故障信息、分析问题。
 
@@ -1001,25 +1001,25 @@ msnpureport report --type 2
 
 2.1.6.2 手动收集算子编译信息（算子.o 和.json 文件）
 
-先从CANN软件安装路径下查找算子.json和.o文件，CANN软件默认安装路径为/usr/local/Ascend/ascend-toolkit，如果找不到，再从缓存目录下查找，默认为${HOME}/atc_data目录，如果配置了ASCEND_CACHE_PATH环境变量，则从该环境变量配置的路径下查找。关于环境变量的详细说明及约束，请参见《环境变量参考》。
+先从CANN软件安装路径下查找算子.json和.o文件，CANN软件默认安装路径为/usr/local/Ascend/cann，如果找不到，再从缓存目录下查找，默认为${HOME}/atc_data 目录，如果配置了ASCEND_CACHE_PATH环境变量，则从该环境变量配置的路径下查找。关于环境变量的详细说明及约束，请参见《环境变量参考》。
 
-查找算子.json文件时，以日志中的kernel_name为关键字，但如果kernel_name中包含_mix_aic或_mix_aiv，在搜索时需剔除_mix_aic或_mix_aiv，例如kernel_name为 xxx_mix_aic_kernel0，在搜索时需使用xxx_kernel0关键字来搜索；再例如 kernel_name为xxx_tilingkey_mix_aic，在搜索时需以关键字xxx_tilingkey来搜索。查找命令示例如下，在/usr/local/Ascend/ascend-toolkit目录下查找：
+查找算子.json文件时，以日志中的kernel_name为关键字，但如果kernel_name中包含_mix_aic或_mix_aiv，在搜索时需剔除_mix_aic或_mix_aiv，例如kernel_name为 xxx_mix_aic_kernel0，在搜索时需使用xxx_kernel0关键字来搜索；再例如 kernel_name为xxx_tilingkey_mix_aic，在搜索时需以关键字xxx_tilingkey来搜索。查找命令示例如下，在/usr/local/Ascend/cann目录下查找：
 
 ```
 # 剔除_mix_aic或_mix_aiv，其中xxxxxx需替换为实际的kernel_name
 kernel_name=xxxxxx
 kernel_name=$(echo $kernel_name | sed 's/_mix_aic//g' | sed 's/_mix_aiv//g' )
 # 找到对应的json文件
-find /usr/local/Ascend/ascend-toolkit -name "*.json"|xargs grep -rn $kernel_name
+find /usr/local/Ascend/cann -name "*.json"|xargs grep -rn $kernel_name
 # 将对应的.json文件拷贝到aic_err_info目录中
 cp  xxxxxx.json aic_err_info/
 ```
 
-查找算子.o文件时，以算子.json文件中的binFileName字段值（该值为.o文件名）为关键字搜索。查找命令示例如下，在/usr/local/Ascend/ascend-toolkit目录下查找：
+查找算子.o文件时，以算子.json文件中的binFileName字段值（该值为.o文件名）为关键字搜索。查找命令示例如下，在/usr/local/Ascend/cann目录下查找：
 
 ```
 # 在json文件中查看"binFileName":xxxxxx获取到.o文件名
-find /usr/local/Ascend/ascend-toolkit -name xxxxxx.o
+find /usr/local/Ascend/cann -name xxxxxx.o
 # 将对应的.o文件拷贝到aic_err_info目录中
 cp  xxxxxx.o aic_err_info/
 ```
@@ -1071,13 +1071,13 @@ aclrtMallocPhysical: [INIT][DEFAULT]malloc physical memory failed, runtime resul
 
 准备阶段，需收集CANN日志文件。如何收集CANN日志文件（包括应用类日志、 Device侧系统类日志），请参见2.2.3 收集内存OOM问题信息。收集的日志所存放的目录，下文以${HOME}/err_log_info/为例。
 
-步骤1 排查C/C++语言接口问题。
+步骤1 排查C语言原生接口问题。
 
 用户检查应用程序中是否使用C标准接口malloc/memset等申请Host内存，若使用C标准接口申请Host内存，可使用第三方asan工具检测内存问题并优化代码逻辑。
 
-步骤2 在Host应用类日志中${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log
+步骤2 排查CANN内存申请问题。
 
-中，根据报错接口判断问题类别。
+在Host应用类日志中${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log 中，根据报错接口判断问题类别。
 
 -  如果报错处的提示信息使用CANN提供的aclrtMallocHost接口申请Host内存，则是因为Host内存问题导致OOM。
 
@@ -1122,13 +1122,13 @@ msnpureport -f
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（Ascend EP形态）处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 环境准备处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
 asys collect --output="path"
 
-output表示收集信息所存放的目录，详细参数说明及约束请参见故障信息收集。
+output表示收集信息所存放的目录，详细参数说明及约束请参见3.1.3 故障信息收集。
 
 2.2.4 日志分析手段&典型案例
 
@@ -1248,6 +1248,7 @@ alloced_peak_size=20781957120; alloc_cnt=996; free_cnt=0)
 – 若统计信息处module_name为APP的组件占用内存多，表示用户的应用进程占用内存多，用户需分析已申请内存和预估值的差距，若差距较大，用户需分析原因、排查并优化应用代码中内存申请的逻辑。
 
 – 若module_name为GE、RUNTIME、HCCL等组件，表示CANN组件占用的内存，在分析CANN各组件内存是否占用过多时，可参考如下内存占用值：
+
 -  训练场景下，针对不同框架CANN各组件占用的内存不同，以Pytorch框架场景为例，关键组件占用的内存参考值如下，供分析问题时参考，若 CANN组件占用内存较大，则需联系技术支持分析：
 
 ○ GE：约3M
@@ -1269,9 +1270,20 @@ alloced_peak_size=20781957120; alloc_cnt=996; free_cnt=0)
 
 1. 查看并解读日志
 
-关键字：host侧用户态plog日志中搜索 “svm_mem_stats_show_device_proc_mem”，搜索结果示例如下所示： run/plog/plog-4176893_20240629161823165.log:474:[INFO] DRV(4176893,python3.7):2024-06-29-16:19:29.085.761 [ascend][curpid: 4176893, 4185695][drv] [devmm][svm_mem_stats_show_device_proc_mem 358]DEV_PROC_MEM dev6 Mem stats (Bytes). (module_name=AICPU; module_id=36; total_size=75464704)
-run/plog/plog-4176893_20240629161823165.log:475:[INFO] DRV(4176893,python3.7):2024-06-29-16:19:29.085.765 [ascend][curpid: 4176893, 4185695][drv] [devmm][svm_mem_stats_show_device_proc_mem 358]DEV_PROC_MEM dev6 Mem stats (Bytes). (module_name=CUSTOM; module_id=76; total_size=75464704) DEV_PROC_MEM表示Device侧进程，module_name用于区分Device侧的不同进程（例如AI
-CPU进程、自定义算子CUSTOM进程、HCCP进程等），total_size 表示不同进程占用物理内存的情况，包括这些进程本身malloc占用的常驻物理内存，还包括这些进程调buff申请接口申请的sharepool类型内存。
+```
+关键字：host侧用户态plog日志中搜索
+“svm_mem_stats_show_device_proc_mem”，搜索结果示例如下所示：
+run/plog/plog-4176893_20240629161823165.log:474:[INFO]
+DRV(4176893,python3.7):2024-06-29-16:19:29.085.761 [ascend][curpid: 4176893, 4185695][drv]
+[devmm][svm_mem_stats_show_device_proc_mem 358]DEV_PROC_MEM dev6 Mem stats (Bytes).
+(module_name=AICPU; module_id=36; total_size=75464704)
+run/plog/plog-4176893_20240629161823165.log:475:[INFO]
+DRV(4176893,python3.7):2024-06-29-16:19:29.085.765 [ascend][curpid: 4176893, 4185695][drv]
+[devmm][svm_mem_stats_show_device_proc_mem 358]DEV_PROC_MEM dev6 Mem stats (Bytes).
+(module_name=CUSTOM; module_id=76; total_size=75464704)
+```
+
+DEV_PROC_MEM表示Device侧进程，module_name用于区分Device侧的不同进程（例如AI CPU进程、自定义算子CUSTOM进程、HCCP进程等），total_size 表示不同进程占用物理内存的情况，包括这些进程本身malloc占用的常驻物理内存，还包括这些进程调buff申请接口申请的sharepool类型内存。
 
 2. 查找哪个Device业务进程申请内存增加导致的oom
 
@@ -1440,9 +1452,7 @@ module_type=5, module_name=EZ9999
 
 -  Device侧syslog日志（${HOME}/err_log_info/report/*/message目录下）中存在 “fatal panic”关键字，则表示Control CPU心跳丢失，需要联系技术支持进一步定位问题。
 
-步骤4 排查资源管理异常问题。
-
-Host应用类日志${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log日志中存在“RESOURCE_ALLOC_FAIL”关键字，表示存在资源未释放的情况，需检查应用程序的代码逻辑，在内存等资源使用完成后，需及时释放。
+-  Host应用类日志${HOME}/err_log_info/log/[run|debug]/plog/plog-pid_*.log日志中存在“RESOURCE_ALLOC_FAIL”关键字，表示存在资源未释放的情况，需检查应用程序的代码逻辑，在内存等资源使用完成后，需及时释放。
 
 ----结束
 
@@ -1479,13 +1489,13 @@ msnpureport -f
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（Ascend EP形态）处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 环境准备处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
 asys collect --output="path"
 
-output表示收集信息所存放的目录，详细参数说明及约束请参见故障信息收集。
+output表示收集信息所存放的目录，详细参数说明及约束请参见3.1.3 故障信息收集。
 
 2.3.4 典型案例
 
@@ -1833,26 +1843,25 @@ os.environ["xxxxxxxxx"] = "xxxxxxxxx"
 
 您可以按如下步骤定位问题，若无法解决问题，再联系技术支持。您可以获取日志后单击Link联系技术支持。
 
-准备阶段，需收集CANN日志文件。如何CANN日志文件，请参见2.4.3 收集进程卡住问题信息。收集的日志所存放的目录，下文以${HOME}/err_log_info/为例。
+准备阶段，需收集CANN日志文件。如何收集CANN日志文件，请参见2.4.3 收集进程卡住问题信息。收集的日志所存放的目录，下文以${HOME}/err_log_info/为例。
 
-步骤1 通过gdb命令观察卡住进程的调用栈信息，同时结合plog运行日志排查框架在线编译算
+步骤1 使用asys工具获取卡住进程的调用栈信息，同时结合plog运行日志排查框架在线编译
 
-子时间长的问题。
+算子时间长的问题。
 
 ```
-若环境中未安装gdb，则需要安装gdb，可通过包管理（如apt-get install gdb、yum
-install gdb）进行安装，详细安装步骤及使用方法请参见GDB官方文档。
-# 先执行gdb命令,pid表示卡住的用户进程ID，请根据实际情况替换
-gdb -p pid
-# 再查看调用栈
-(gdb)bt
+asys工具命令示例如下，其安装及详细参数说明请参见3.1.2 环境准备。
+# pid表示卡住的用户进程ID，请根据实际情况替换
+asys collect -r=stacktrace --remote=pid --all --quiet
 ```
 
-在终端窗口显示的调用栈信息中（可在终端窗口打开查找菜单直接搜索关键字，或者将调用栈信息拷贝到文本文件中再搜索）：
+asys命令执行成功后，可根据终端窗口中的stackcore file path提示获取堆栈结果文件。若使用gdb工具，也可参见查看C/C++应用程序的堆栈中的内容获取堆栈信息。
+
+根据堆栈信息及日志，定位过程如下：
 
 -  如果栈信息中没有任何CANN内部关键函数，说明任务没有下发到CANN，需定位客户脚本任务下发的问题。
 
-CANN内部函数来源于CANN软件安装目录下的库文件，CANN软件默认安装目录为“usr/local/Ascend”。
+CANN内部函数来源于CANN软件安装目录下的库文件，CANN软件默认安装目录为“/usr/local/Ascend”。
 
 -  如果plog运行日志中有“watchdog timeout”关键字，说明可能算子在线编译时间长导致进程卡住，需要联系技术支持进一步定位问题。
 
@@ -1969,9 +1978,51 @@ times:1|reuse check fail times:7
 
 栈信息片段示例如下：
 
+```
+[stack]
+Thread 1 (3491807)
+#00 0x0000ffff32ccfd84 0x0000ffff32992000 /usr/local/Ascend/8.3.RC1/aarch64-linux/lib64/
+libruntime_v100.so (_ZN3cce7runtime16DirectHwtsEngine11TaskReclaimEjbRj)
+#01 0x0000ffff32ccdedc 0x0000ffff32992000 /usr/local/Ascend/8.3.RC1/aarch64-linux/lib64/
+libruntime_v100.so (_ZN3cce7runtime16DirectHwtsEngine11SendingWaitEPNS0_6StreamERh)
+#02 0x0000ffff32bf30e8 0x0000ffff32992000 /usr/local/Ascend/8.3.RC1/aarch64-linux/lib64/
+libruntime_v100.so (_ZN3cce7runtime6Engine8SendTaskEPNS0_15tagTaskInfoStruERtPj)
+#03 0x0000ffff32cce49c 0x0000ffff32992000 /usr/local/Ascend/8.3.RC1/aarch64-linux/lib64/
+libruntime_v100.so (_ZN3cce7runtime16DirectHwtsEngine10SubmitSendEPNS0_15tagTaskInfoStruEPj)
+#04 0x0000ffff32bf3ec8 0x0000ffff32992000 /usr/local/Ascend/8.3.RC1/aarch64-linux/lib64/
+libruntime_v100.so (_ZN3cce7runtime6Engine16SubmitTaskNormalEPNS0_15tagTaskInfoStruEPj)
+#05 0x0000ffff32bf4d28 0x0000ffff32992000 /usr/local/Ascend/8.3.RC1/aarch64-linux/lib64/
+libruntime_v100.so (_ZN3cce7runtime6Engine10SubmitTaskEPNS0_15tagTaskInfoStruEPji)
+```
+
 -  如果栈信息中有“Synchronize”关键函数，说明卡在任务执行阶段，需跳转到步骤2继续追溯卡住任务。
 
 栈信息片段示例如下：
+
+```
+[stack]
+Thread 1 (332418, rtstest_host)
+#00 0x00007fe235f255cb 0x00007fe235e11000 /usr/lib/x86_64-linux-gnu/libc-2.31.so (ioctl)
+#01 0x00007fe1f06456f5 0x00007fe1f0570000 /usr/local/Ascend/driver/lib64/driver/libascend_hal.so
+(trs_dev_ioctl)
+#02 0x00007fe1e9bcc5ca 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/
+libruntime_v200.so
+(_ZN3cce7runtime9NpuDriver15LogicCqReportV2ERKNS0_15LogicCqWaitInfoEPhjRj)
+#03 0x00007fe1e9b2a417 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/
+libruntime_v200.so (_ZN3cce7runtime8SyncTaskEPNS0_6StreamEji)
+#04 0x00007fe1e9b28ae7 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/
+libruntime_v200.so (_ZN3cce7runtime18SubmitTaskPostProcEPNS0_6StreamEjbi)
+#05 0x00007fe1e9ad849d 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/
+libruntime_v200.so (_ZN3cce7runtime20ProcStreamRecordTaskEPNS0_6StreamEi)
+#06 0x00007fe1e9b68fc6 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/
+libruntime_v200.so (_ZN3cce7runtime11DavidStream16SubmitRecordTaskEi)
+#07 0x00007fe1e9b4c723 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/
+libruntime_v200.so (_ZN3cce7runtime6Stream16StarsWaitForTaskEjbi)
+#08 0x00007fe1e9b550f2 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/
+libruntime_v200.so (_ZN3cce7runtime6Stream11SynchronizeEbi)
+#09 0x00007fe1e9982895 0x00007fe1e97b3000 /usr/local/Ascend/8.5.0/x86_64-linux/lib64/
+libruntime_v200.so (_ZN3cce7runtime7ApiImpl17StreamSynchronizeEPNS0_6StreamEi)
+```
 
 步骤2 查看日志，找到卡住的流，确定卡住的任务。
 
@@ -1985,10 +2036,9 @@ stars_wait_sqe_is_timeout: Timeout: sq_pid=80029, sq_id=3, is_need_process=1, ex
 time_out=10, stream_id=3, task_id=47, cur_head=47, wait_sqe_head=47.
 [ERROR] TSCH(-1,null):2024-02-08-01:41:14.977.431 3987 (dieid:0,cpuid:0) stars_interrupt.c:1221
 stars_proc_wait_timeout: wait task timeout, rtsq_id=3, type=5, sq_pid=80029
-2.
-在trace日志（schedule_tracer_*.txt文件）中根据stream_id查找dump出来的流信
-息，例如执行grep -rn "stream_id=3"命令搜索关键字。
 ```
+
+2. 在trace日志（schedule_tracer_*.txt文件）中根据stream_id查找dump出来的流信息，例如执行grep -rn "stream_id=3"命令搜索关键字。
 
 日志示例及解析如下：
 
@@ -2077,13 +2127,13 @@ pos=48: stream_id=32771, task_id=48, sqe_type=3, post_p=0
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具使用指导（Ascend EP形态）处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 环境准备处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
 asys collect --output="path"
 
-output表示收集信息所存放的目录，详细参数说明及约束请参见故障信息收集。
+output表示收集信息所存放的目录，详细参数说明及约束请参见3.1.3 故障信息收集。
 
 2.4.4 典型案例
 
@@ -2128,10 +2178,9 @@ py-spy dump -p pid > pyspy.log
 步骤2 查看C/C++堆栈，堆栈信息中包含acquire_lock关键字。
 
 通过gdb命令观察卡住进程的调用栈信息，若环境中未安装gdb，则需要安装gdb，可通过包管理（如apt-get install gdb、yum install gdb）进行安装，详细安装步骤及使用方法请参见GDB官方文档。
+\# 先执行gdb命令,pid表示卡住的用户进程ID，请根据实际情况替换 gdb -p pid
 
 ```
-# 先执行gdb命令,pid表示卡住的用户进程ID，请根据实际情况替换
-gdb -p pid
 # 再查看调用栈
 (gdb)bt
 ```
@@ -2206,7 +2255,9 @@ c. 复跑训练业务，再次查看Python堆栈。
 
 功能介绍
 
-为提高系统故障维测效率，提供故障信息收集工具asys一键式收集信息，支持以下功能：
+为提高系统故障维测效率，提供故障信息收集工具asys一键式收集信息。该工具仅支持在Ascend EP形态下使用。
+
+工具支持以下功能：
 
 -  故障信息收集：不复跑业务，仅收集故障信息，例如软硬件信息、日志等。
 
@@ -2227,6 +2278,8 @@ c. 复跑训练业务，再次查看Python堆栈。
 -  环境配置：获取或恢复指定配置。
 
 -  AI Core Error故障信息解析：执行业务时，若日志文件或屏幕打印信息中包含AI Core Error报错（例如“there is an aivec error exception”或“there is an aicore error exception”），可使用AI Core Error故障信息解析功能，快速定位AI Core Error问题的原因，提高排查效率。
+
+-  性能数据采集：采集关键性能数据，辅助用户分析性能问题。
 
 表3-1 asys 工具支持收集的信息列表
 
@@ -2250,29 +2303,29 @@ c. 复跑训练业务，再次查看Python堆栈。
 
 使用约束
 
-1. 相同用户、相同时间段内，同机器同时作业时，收集到的数据会有交叉。
+1. 不支持在Ascend RC形态下使用。
 
-2. 非root用户，获取到的数据范围会受限，具体限制参考功能介绍处的权限要求。
+2. 相同用户、相同时间段内，同机器同时作业时，收集到的数据会有交叉。
 
-3. 集群、容器、虚拟机、云场景不支持一键式工具收集故障信息。
+3. 非root用户，获取到的数据范围会受限，具体限制参考功能介绍处的权限要求。
 
-4. asys工具涉及大量维测信息的收集，因此涉及内存占用，不建议多进程并行执行，否则可能导致asys工具执行出错或环境异常。
+4. 集群、容器、虚拟机、云场景不支持一键式工具收集故障信息。
 
-5. 该工具不支持Ascend RC形态。
+5. asys工具涉及大量维测信息的收集，因此涉及内存占用，不建议多进程并行执行，否则可能导致asys工具执行出错或环境异常。
 
 6. asys工具会检索trace日志所在的目录，若trace日志文件过多，可能会导致asys工具执行时间长。
 
 trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详细介绍请参见《日志参考》中的“查看trace日志”。
 
-3.1.2 asys 工具使用指导（Ascend EP 形态）
-
-前提条件
+3.1.2 环境准备
 
 已在CANN运行环境上安装Toolkit软件包。详细安装请参见《CANN 软件安装指南》。
 
-在使用asys工具前，需要以安装时的运行用户登录环境，执行source ${install_path}/latest/bin/setenv.bash命令设置环境变量，然后直接输入asys命令符，不用带asys工具完整路径的命令方式（即python3 ${install_path}/latest/toolkit/tools/ascend_system_advisor/asys/asys.py）。其中${install_path}为软件包的安装目录，例如：/usr/local/Ascend/ascend-toolkit。
+安装CANN软件后，使用CANN运行用户进行编译、运行时，需要以CANN运行用户登录环境，执行source ${install_path}/set_env.sh命令设置环境变量。其中${install_path}为CANN软件的安装目录，例如：/usr/local/Ascend/cann。
 
-故障信息收集
+设置环境变量后，可直接输入asys命令符使用asys工具，无需进入asys工具所在的目录。
+
+3.1.3 故障信息收集
 
 - 
 功能说明
@@ -2303,7 +2356,7 @@ trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详�
 
 – output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
--  使用示例 asys collect --task_dir=/$HOME/cache_path --tar="True" --output=$HOME/dfx_info
+-  使用示例 asys collect --task_dir=$HOME/cache_path --tar="True" --output=$HOME/dfx_info
 
 -  输出说明
 
@@ -2337,11 +2390,10 @@ trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详�
                 ├── install         // 包历史安装情况的日志
                 ├── cann            // 应用类日志
                 └── driver          // Host侧驱动日志
-```
-
-其中，用户可根据需求自行定义software_info.txt文件中收集的第三方依赖软件的版本信息。在asys工具目录下的“ascend_system_advisor/conf/dependent_package.csv”文件中，增加或删除配置项，每行对应一个配置项，逗号分割依赖项名字和查询指令，逗号后无空格。示例片段如下：
-
-```
+其中，用户可根据需求自行定义software_info.txt文件中收集的第三方依赖软件
+的版本信息。在asys工具目录下的“ascend_system_advisor/conf/
+dependent_package.csv”文件中，增加或删除配置项，每行对应一个配置项，逗
+号分割依赖项名字和查询指令，逗号后无空格。示例片段如下：
 make,make --version
 cmake,cmake --version
 unzip,unzip -v
@@ -2353,7 +2405,7 @@ libssl-dev,dpkg -l libssl-dev| grep libssl-dev| grep ii
 libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 ```
 
-业务复跑+故障信息收集
+3.1.4 业务复跑+故障信息收集
 
 - 
 功能说明
@@ -2413,10 +2465,9 @@ log_event_enable = TRUE         // 应用类日志是否开启Event日志，取�
 开启，对应环境变量ASCEND_GLOBAL_EVENT_ENABLE
 log_print_to_stdout = FALSE     // 是否开启在终端屏幕打印日志，取值范围：TRUE开启、FALSE不
 开启，对应环境变量ASCEND_SLOG_PRINT_TO_STDOUT
-asys工具启动时，环境变量默认使用该文件里的配置值，但如果复跑任务脚
-本中将这些环境变量配置为其它值，则会发生环境变量覆盖，以复跑任务脚
-本中设置的值为准。因此，可能造成收集到的维测信息不满足定位需求。
 ```
+
+asys工具启动时，环境变量默认使用该文件里的配置值，但如果复跑任务脚本中将这些环境变量配置为其它值，则会发生环境变量覆盖，以复跑任务脚本中设置的值为准。因此，可能造成收集到的维测信息不满足定位需求。
 
 b. 执行业务复跑+故障信息收集命令。 asys launch --task="sh ../run.sh" --tar="True" --output=$HOME/dfx_info
 
@@ -2470,7 +2521,7 @@ libssl-dev,dpkg -l libssl-dev| grep libssl-dev| grep ii
 libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 ```
 
-软硬件、Device 状态信息展示
+3.1.5 软硬件、Device 状态信息展示
 
 - 
 功能说明
@@ -2532,7 +2583,7 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
  +----------------------------------+------------------------+
 ```
 
-健康检查
+3.1.6 健康检查
 
 - 
 功能说明
@@ -2555,7 +2606,7 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 - 
 参数说明
 
-– d：可选参数，指定需要显示健康状态的deviceId。不指定device时，显示所有device的健康状态；指定device时，若device有异常，则在终端屏幕上显示故障码和故障信息，仅显示前5组故障，在故障信息收集和业务复跑+故障信息收集时会将所有故障码和故障信息写入health_result.txt文件。
+– d：可选参数，指定需要显示健康状态的deviceId。不指定device时，显示所有device的健康状态；指定device时，若device有异常，则在终端屏幕上显示故障码和故障信息，仅显示前5组故障，在3.1.3 故障信息收集和3.1.4 业务复跑+故障信息收集时会将所有故障码和故障信息写入health_result.txt文件。
 
 -  使用示例及输出说明
 
@@ -2590,7 +2641,7 @@ asys health -d=0
 
 您可以单击《黑匣子异常错误码信息列表》和《健康管理故障定义》获取对应版本的手册，查阅故障码的详细描述，其中故障级别与asys health命令返回的健康状态对应关系为：提示-Healthy（没有问题、正常状态也会显示 Healthy），次要-Warning，重要-Alarm，紧急-Critical，未知-Unknown。
 
-综合检测
+3.1.7 综合检测
 
 - 
 功能说明
@@ -2604,9 +2655,9 @@ asys health -d=0
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
 | Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | x |
-| Atlas 推理系列产品 | x |
-| Atlas 训练系列产品 | x |
+| Atlas 200I/500 A2 推理产品 | ☓ |
+| Atlas 推理系列产品 | ☓ |
+| Atlas 训练系列产品 | ☓ |
 
 -  注意事项
 
@@ -2630,7 +2681,7 @@ asys diagnose -r=cpu_detect -d=deviceId --timeout=num --output=path
 
 该功能涉及执行算子，因此环境中需提前安装算子二进制文件包（包名为Ascend-cann-kernels-*_linux.run）。
 
-AICore压力检测涉及到对device侧部分电压调整，当压力检测正常结束时，可自行恢复；但部分压力检测异常退出时，存在电压不能自行恢复，这时用户可以根据asys环境配置功能手动恢复电压。建议在执行AI Core压力检测前、后，用户可以分别获取电压，用于判断电压是否异常、以及是否需要恢复电压。获取及恢复电压请参见环境配置。
+AICore压力检测涉及到对device侧部分电压调整，当压力检测正常结束时，可自行恢复；但部分压力检测异常退出时，存在电压不能自行恢复，这时用户可以根据asys环境配置功能手动恢复电压。建议在执行AI Core压力检测前、后，用户可以分别获取电压，用于判断电压是否异常、以及是否需要恢复电压。获取及恢复电压请参见3.1.14 环境配置。
 
 显示检测结果时：
 
@@ -2640,10 +2691,9 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 ○ 若一个或多个device状态不一致时，则依次显示每个device的状态， 例如4个device时，显示Pass, Warn, Warn, Warn。
 
-○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）， 并根据日志文件中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；2开头的错误码表示精度比对失败； 3开头的错误码表示硬件问题。
+○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）， 根据关键字“[ERROR] AML”查看日志信息，并根据其中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；2开头的错误码表示精度比对失败；3开头的错误码表示硬件问题。
 
 ○ 若检测结果为Pass，表示检测成功。
-
 -  hbm_detect：HBM检测
 
 显示检测结果时：
@@ -2654,7 +2704,7 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 ○ 若一个或多个device状态不一致时，则依次显示每个device的状态， 例如4个device时，显示Pass, Warn, Warn, Warn。
 
-○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）， 并根据日志文件中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；4开头的错误码表示硬件问题。
+○ 若检测结果为Warn，表示检测失败，可查看Host侧plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）， 根据关键字“[ERROR] AML”查看日志信息，并根据其中的错误码定位并排除问题：1开头的错误码表示用例执行失败、任务下发失败等；4开头的错误码表示硬件问题。
 
 ○ 若检测结果为Pass，表示检测成功。针对hbm检测，若返回的数值 >0，该数值表示检测后新增ECC错误的个数，用于提前激发风险地址报错并隔离，保证后续业务正常运行。
 -  cpu_detect：CPU检测
@@ -2669,7 +2719,7 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 ○ 若检测结果为Fail，表示检测出硬件故障，需联系技术支持。
 
-○ 若检测结果为Warn，表示检测过程中任务调度出现问题。可查看 Host侧plog日志中的详细信息定位问题，plog日志默认路径为 $HOME/ascend/log/run|debug/plog/plog-pid_*.log。
+○ 若检测结果为Warn，表示检测过程中任务调度出现问题。可查看 Host侧plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）中的详细信息定位问题，可先根据关键字 “[ERROR] AML”筛选日志信息。
 
 ○ 若检测结果为Pass，表示检测成功。
 
@@ -2755,7 +2805,7 @@ asys diagnose -d=0 -r=cpu_detect
  +------------------------+------------------------+
 ```
 
-组件检测
+3.1.8 组件检测
 
 - 
 功能说明
@@ -2778,7 +2828,7 @@ asys diagnose -d=0 -r=cpu_detect
 - 
 参数说明
 
-– r：检测模式，此处设置为component，表示组件检测。
+– r：必选参数，检测模式，此处设置为component，表示组件检测。
 
 显示检测结果时：
 -  不指定device但device只有一个时，仅显示这个device的状态。
@@ -2804,7 +2854,7 @@ asys diagnose -d=0 -r=cpu_detect
  +------------------------+------------------------+
 ```
 
-trace 文件解析
+3.1.9 trace 文件解析
 
 - 
 功能说明
@@ -2829,7 +2879,7 @@ trace 文件解析
 - 
 参数说明
 
-– r ： 解析模式，此处设置为trace，用于将trace日志文件（*.bin文件）解析为.txt格式的文件，使用asys工具的环境版本要与产生trace日志的环境版本保持一致。
+– r ： 必选参数，解析模式，此处设置为trace，用于将trace日志文件（*.bin文件）解析为.txt格式的文件，使用asys工具的环境版本要与产生trace日志的环境版本保持一致。
 
 – file：用于解析单个文件，此处设置为包含路径的文件名，trace模式必选。
 
@@ -2848,7 +2898,7 @@ deviceIdArray0[0, 1], hostIdArray0[1, 2, 3, 4]
 hostIdArray1[1, 2, 3, 4]
 ```
 
-coredump 文件解析
+3.1.10 coredump 文件解析
 
 - 
 功能说明
@@ -2875,7 +2925,7 @@ coredump解析功能依赖gdb，需提前安装gdb，可通过包管理（如apt
 - 
 参数说明
 
-– r ： 解析模式，此处设置为coredump。在执行任务过程中进程中断退出，软件在退出时会报Segmentation fault等错误，可以使用该功能解析coredump 生成的core文件，获取stackcore格式的堆栈文件（*.txt文件），供后续定位使用。
+– r ：必选参数，解析模式，此处设置为coredump。在执行任务过程中进程中断退出，软件在退出时会报Segmentation fault等错误，可以使用该功能解析coredump生成的core文件，获取stackcore格式的堆栈文件（*.txt文件）， 供后续定位使用。
 
 – exe_file：程序coredump时的可执行文件，此处设置为包含路径的文件名， coredump模式必选，需要保证与core_file相匹配，否则解析结果错误。
 
@@ -2949,7 +2999,7 @@ dict@entry=0x0, suppress=suppress@entry=0) at Objects/object.c:1268
 ......
 ```
 
-stackcore 文件解析
+3.1.11 stackcore 文件解析
 
 - 
 功能说明
@@ -2988,7 +3038,7 @@ asys analyze -r=stackcore --path=directory --symbol_path=path1,path2 --output=pa
 - 
 参数说明
 
-– r ： 解析模式，此处设置为stackcore，用于解析stackcore格式的文件（*.txt 文件），供后续定位使用。
+– r ： 必选参数，解析模式，此处设置为stackcore，用于解析stackcore格式的文件（*.txt文件），供后续定位使用。
 
 – file：用于解析单个文件，此处设置为包含路径的文件名，stackcore模式必选。
 
@@ -3045,7 +3095,7 @@ python3.7
 -  编译选项： 不同的编译选项，特别是与调试信息相关的选项，可能会造成影响。
 -  优化级别：较高的优化级别可能会导致代码的重组和优化，从而使行号与原始源代码的对应关系发生了偏差。
 
-coretrace 文件解析
+3.1.12 coretrace 文件解析
 
 - 
 功能说明
@@ -3059,11 +3109,11 @@ coretrace 文件解析
 
 | 产品 | 是否支持 |
 | --- | --- |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | x |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | x |
-| Atlas 200I/500 A2 推理产品 | x |
-| Atlas 推理系列产品 | x |
-| Atlas 训练系列产品 | x |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | ☓ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | ☓ |
+| Atlas 200I/500 A2 推理产品 | ☓ |
+| Atlas 推理系列产品 | ☓ |
+| Atlas 训练系列产品 | ☓ |
 
 -  注意事项
 
@@ -3076,7 +3126,7 @@ asys analyze -r=coretrace --path=directory --symbol_path=path1,path2 --output=pa
 - 
 参数说明
 
-– r ： 解析模式，此处设置为coretrace，用于解析coretrace格式的文件 （coretrace.*文件），供后续定位使用。
+– r ： 必选参数，解析模式，此处设置为coretrace，用于解析coretrace格式的文件（coretrace.*文件），供后续定位使用。
 
 – file：用于解析单个文件，此处设置为包含路径的文件名，coretrace模式必选。
 
@@ -3131,12 +3181,12 @@ log-daemon
 -  编译选项： 不同的编译选项，特别是与调试信息相关的选项，可能会造成影响。
 -  优化级别：较高的优化级别可能会导致代码的重组和优化，从而使行号与原始源代码的对应关系发生了偏差。
 
-实时堆栈导出
+3.1.13 实时堆栈导出
 
 - 
 功能说明
 
-该功能适用于业务进程卡住场景，以便导出堆栈信息定位问题。在业务未卡死时，执行实时堆栈导出，可能有：信号发送失败、bin文件生成超时、bin文件解析失败等异常，无法正常导出堆栈信息。另外，不支持对同一个卡住进程并行导出堆栈信息，否则可能执行命令失败。
+该功能适用于训练、推理业务进程卡住场景，以便导出堆栈信息定位问题。在业务未卡死时，执行实时堆栈导出，可能有：信号发送失败、bin文件生成超时、 bin文件解析失败等异常，无法正常导出堆栈信息。另外，不支持对同一个卡住进程并行导出堆栈信息，否则可能执行命令失败。
 
 - 
 产品支持情况
@@ -3158,9 +3208,9 @@ log-daemon
 - 
 参数说明
 
-– r ： 此处设置为stacktrace，用于实时导出堆栈信息，供后续定位使用。若不设置本参数，则表示执行故障信息收集功能，但此时不能与--remote、--all、--quiet参数混用。
+– r ： 必选参数，此处设置为stacktrace，用于实时导出堆栈信息，供后续定位使用。若不设置本参数，则表示执行故障信息收集功能，但此时不能与--remote、--all、--quiet参数混用。
 
-命令执行成功后，根据终端屏幕提示获取导出的bin文件。
+命令执行成功后，根据终端屏幕提示获取导出的文件。
 
 – remote：指定卡住进程的进程ID，在-r=stacktrace时必选。ID取值要求大于或等于2，若此处传入的进程ID不存在，asys命令报错退出。
 
@@ -3189,7 +3239,7 @@ stackcore_tracer_35_468625_atrace_test_20250401025910399934.txt
 2025-04-01 02:59:11,151 [ASYS] [INFO]: asys finish.
 ```
 
-环境配置
+3.1.14 环境配置
 
 - 
 功能说明
@@ -3203,9 +3253,9 @@ stackcore_tracer_35_468625_atrace_test_20250401025910399934.txt
 | --- | --- |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
 | Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | x |
-| Atlas 推理系列产品 | x |
-| Atlas 训练系列产品 | x |
+| Atlas 200I/500 A2 推理产品 | ☓ |
+| Atlas 推理系列产品 | ☓ |
+| Atlas 训练系列产品 | ☓ |
 
 -  注意事项
 
@@ -3247,7 +3297,7 @@ asys config -d=0 --restore --stress_detect
 [ASYS] [INFO]: Configuration successfully restore, on device 0.
 ```
 
-AI Core Error 故障信息解析
+3.1.15 AI Core Error 故障信息解析
 
 - 
 功能说明
@@ -3277,7 +3327,7 @@ b. 避免循环拷贝，--output目录不能为--path目录或者其子目录。
 - 
 参数说明
 
-– r ：解析模式，此处设置为aicore_error。
+– r ：必选参数，解析模式，此处设置为aicore_error。
 
 – d：可选参数，指定待操作的deviceId，不设置该参数，默认device 0的配置。
 
@@ -3292,11 +3342,81 @@ b. 避免循环拷贝，--output目录不能为--path目录或者其子目录。
 
 执行命令后，用户根据终端界面提示的info.txt文件所在的路径，通过info.txt文件中的提示信息进行问题分析和定位，重点关注表2-1中的内容。若收集的信息中存在多个AI Core Error问题，则本工具按日志时间解析第一次出现的AI Core Error问题。
 
+3.1.16 性能数据采集
+
+- 
+功能说明
+
+采集性能数据。
+
+- 
+产品支持情况
+
+| 产品 | 是否支持 |
+| --- | --- |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
+| Atlas 200I/500 A2 推理产品 | ☓ |
+| Atlas 推理系列产品 | ☓ |
+| Atlas 训练系列产品 | ☓ |
+
+-  命令格式 asys profiling -r=aicore -p=time -d=deviceId --output=./ --aic_metrics=PipeUtilization
+
+- 
+参数说明
+
+– r ：必选参数，采集类型，类型为字符串枚举，取值范围：dvpp、aicore，支持输入多个枚举类型，以英文逗号分隔。
+
+– p：必选参数，采集间隔，单位为秒，最小值为1，最大值30*24*3600。
+
+– d：必选参数，指定待操作的deviceId，支持输入多个deviceId，以英文逗号分隔。
+
+– output：必选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}。若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+
+结果文件的详细解释请参见《性能调优工具用户指南》中的性能数据文件参考。
+
+– aic_metrics：可选参数，AI Core PMU（performance monitor unit，性能监测单元）类型，当采集类型包含aicore时该参数生效。
+
+取值范围：
+-  PipeUtilization：默认值，计算单元和搬运单元耗时占比。
+-  ArithmeticUtilization：cube及vector类型指令耗时和占比。
+-  Memory：内存读写带宽速率。
+-  MemoryL0：L0读写带宽速率。
+-  MemoryUB：UB读写带宽速率。
+-  ResourceConflictRatio：资源冲突占比。
+-  L2Cache：L2Cache命中率。
+
+-  使用示例及输出说明
+
+```
+# 采集AI Core的性能数据
+asys profiling -r=aicore -p=10 -d=0 --output=./ --aic_metrics=PipeUtilization
+```
+
+命令执行成功后，会提示如下信息，并在{output}目录下生成采集结果文件：
+
+```
+2025-11-27 20:15:45,141 [ASYS] [INFO]: asys start.
+2025-11-27 20:15:45,141 [ASYS] [INFO]: Start run: msprof --output=./ --sys-period=10 --sys-devices=0
+--ai-core=on --aic-mode=sample-based --aic-metrics=PipeUtilization, please wait about 10 seconds.
+2025-11-27 20:16:04,335 [ASYS] [INFO]: Succeeded in running aicore profiling, [INFO] Start profiling....
+[INFO] Start export data in PROF_000001_20251127201545157_03062849EPFNHDPB.
+......
+[INFO] Query all data in PROF_000001_20251127201545157_03062849EPFNHDPB done.
+[INFO] Profiling finished.
+[INFO] Process profiling data complete. Data is saved in /usr/local/Ascend/8.5.0/tools/
+ascend_system_advisor/asys/PROF_000001_20251127201545157_03062849EPFNHDPB
+2025-11-27 20:16:04,336 [ASYS] [INFO]: profiling task execute finish.
+2025-11-27 20:16:04,336 [ASYS] [INFO]: asys finish.
+```
+
+3.1.17 FAQ
+
 业务复跑报错FAQ
 
 -  问题现象
 
-先使用ctrl+z中止业务复跑task，接着再次拉起业务复跑task，屏显日志显示业务复跑task错误。如图3-1所示。
+先使用ctrl+z中止业务复跑task，接着再次拉起业务复跑task，屏显日志显示业务复跑task错误，如下图所示。
 
 图3-1 业务复跑报task occurred error
 
@@ -3331,9 +3451,7 @@ b. ASCEND_COREDUMP_SIGNAL环境变量被设置为none，关闭了部分信号集
 
 c. 用户业务执行完成，实时堆栈导出功能相关的资源已释放。
 
-这时，可根据plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）中的unregister all signal handlers, can not capture
-
-signal关键字判断实时堆栈导出功能相关的资源已释放，需再次执行用户业务，才可以导出实时堆栈信息。
+这时，可根据plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）中的unregister all signal handlers, can not capture signal关键字判断实时堆栈导出功能相关的资源已释放，需再次执行用户业务，才可以导出实时堆栈信息。
 
 d. 实时堆栈导出功能异常。
 
@@ -3377,9 +3495,9 @@ msaicerr工具可用于分析AI Core Error问题、解析Dump文件、检查环�
 
 已在CANN运行环境上安装Toolkit软件包。详细安装请参见《CANN 软件安装指南》。
 
-已配置CANN基础环境变量，需要以安装时的运行用户登录环境，执行source ${install_path}/set_env.sh命令设置环境变量，其中${install_path}为软件包的安装目录，例如：/usr/local/Ascend/ascend-toolkit。
+安装CANN软件后，使用CANN运行用户进行编译、运行时，需要以CANN运行用户登录环境，执行source ${install_path}/set_env.sh命令设置环境变量。其中${install_path}为CANN软件的安装目录，例如：/usr/local/Ascend/cann。
 
-在使用msaicerr工具前，在“${install_path}/latest/toolkit/tools/msaicerr”目录下获取msaicerr.py。
+使用msaicerr工具前，需先进入到msaicerr.py脚本所在的目录“${install_path}/tools/msaicerr”。
 
 分析AI Core Error 问题
 
@@ -3412,9 +3530,7 @@ there is an xx aivec error
 
 在收集到的故障信息中，请提前检查dfx/data-dump目录下是否存在dump文件、 是否存在异常算子编译信息（算子编译*.o和*.json文件），检查dfx/log/host/cann 目录下是否存在日志文件，若不存在，则无法使用msaicerr工具提取AI Core Error 信息。
 
--  命令格式
-
-进入“${Toolkit包安装路径}/tools/msaicerr”目录，执行以下命令分析AI Core Error故障信息。 python3 msaicerr.py -p path1 -out path2 -dev 0
+-  命令格式 python3 msaicerr.py -p path1 -out path2 -dev 0
 
 - 
 参数说明
@@ -3451,9 +3567,7 @@ there is an xx aivec error
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
 
--  命令格式
-
-进入“${Toolkit包安装路径}/tools/msaicerr”目录，执行以下命令解析Dump文件。 python3 msaicerr.py -d path1 -out path2
+-  命令格式 python3 msaicerr.py -d path1 -out path2
 
 - 
 参数说明
@@ -3468,7 +3582,9 @@ there is an xx aivec error
 
 根据提示，获取解析结果文件。
 
-在执行msaicerr.py工具后，在执行msaicerr.py工具的同级目录下，会生成 debug_info.txt文件，用于记录工具执行过程中的日志信息。若debug_info.txt中提示Can not read with dtype xxx，则表示存在工具不能识别的数据类型，需由用户自行安装第三方库文件，例如，若提示Can not read with dtype bfloat16， 则需安装bfloat16ext库。
+在执行msaicerr.py工具后，在执行msaicerr.py工具的同级目录下，会生成 debug_info.txt文件，用于记录工具执行过程中的日志信息。若debug_info.txt中
+
+提示Can not read with dtype xxx，则表示存在工具不能识别的数据类型，需由用户自行安装第三方库文件，例如，若提示Can not read with dtype bfloat16， 则需安装bfloat16ext库。
 
 检查环境
 
@@ -3488,9 +3604,7 @@ there is an xx aivec error
 | Atlas 推理系列产品 | √ |
 | Atlas 训练系列产品 | √ |
 
--  命令格式
-
-进入“${Toolkit包安装路径}/tools/msaicerr”目录，执行以下命令检查环境。 python3 msaicerr.py -e -dev 0
+-  命令格式 python3 msaicerr.py -e -dev 0
 
 - 
 参数说明
@@ -4203,30 +4317,23 @@ PrintErrorInfoForDavinciTask:[INIT][DEFAULT][AIC_INFO] after execute:args print 
 
 进入gdb模式，调试coredump文件，命令示例如下。其中，main表示产生 coredump文件的可执行程序名称，可根据实际情况修改；coredump文件名需根据实际文件名称修改。
 
-gdb main core*.*
-
-执行命令后，gdb工具会将发生异常的代码、其所在的函数、文件名和所在文件的行数打印到屏幕，堆栈信息的最上面是最底层的调用栈信息，方便定位问题。堆栈信息举例如下：
+gdb main core*.* 执行命令后，gdb工具会将发生异常的代码、其所在的函数、文件名和所在文件的行数打印到屏幕，堆栈信息的最上面是最底层的调用栈信息，方便定位问题。堆栈信息举例如下：
 
 ```
 Thread 1 "main" received signal SIGSEGV, Segmentation fault.
-0x0000ffffa70747c8 in ge::PluginManager::~PluginManager() () from /usr/local/Ascend/latest/lib64/
-libge_common.so
+0x0000ffffa70747c8 in ge::PluginManager::~PluginManager() () from ******/lib64/libge_common.so
 (gdb) bt
-#0 0x0000ffffa70747c8 in ge::PluginManager::~PluginManager() () from /usr/local/Ascend/latest/
-lib64/libge_common.so
-#1 0x0000ffffa707c900 in ge::RuntimePluginLoader::Finalize() () from /usr/local/Ascend/latest/lib64/
-libge_common.so
-#2 0x0000ffffa29485d0 in ge::GeExecutor::FinalizeEx() () from /usr/local/Ascend/latest/lib64/
-libge_executor.so
-#3 0x0000ffffb06fabc in aclFinalize() from /usr/local/Ascend/latest/lib64/libascendcl.so
-#4 0x0000ffffbd5a98ec in ResourceManager::~ResourceManager() () from /home/miniconda3/
-envs/gly/lib/pythons3.7/site-packages/mindspore/_c_dataengine.cpython-37m-aarch64-linux-gnu.so
+#0 0x0000ffffa70747c8 in ge::PluginManager::~PluginManager() () from ******/lib64/libge_common.so
+#1 0x0000ffffa707c900 in ge::RuntimePluginLoader::Finalize() () from ******/lib64/libge_common.so
+#2 0x0000ffffa29485d0 in ge::GeExecutor::FinalizeEx() () from ******/lib64/libge_executor.so
+#3 0x0000ffffb06fabc in aclFinalize() from ******/lib64/libascendcl.so
+#4 0x0000ffffbd5a98ec in ResourceManager::~ResourceManager() () from ******/envs/gly/lib/
+pythons3.7/site-packages/mindspore/_c_dataengine.cpython-37m-aarch64-linux-gnu.so
 #5 0x0000ffffbd5a9f80 in std::Sp_counted_ptr<ResourceManager*,
-(__gnu_cxx::Lock_policy)2>::_M_dispose() () from /home/miniconda3/envs/gly/lib/pythons3.7/site-
-packages/mindspore/_c_dataengine.cpython-37m-aarch64-linux-gnu.so
-#6 0x0000ffffbd5a97f0 in std::shared_ptr<ResourceManager>::~shared_ptr() () from /home/
-miniconda3/envs/gly/lib/pythons3.7/site-packages/mindspore/_c_dataengine.cpython-37m-aarch64-
-linux-gnu.so
+(__gnu_cxx::Lock_policy)2>::_M_dispose() () from ******/envs/gly/lib/pythons3.7/site-packages/
+mindspore/_c_dataengine.cpython-37m-aarch64-linux-gnu.so
+#6 0x0000ffffbd5a97f0 in std::shared_ptr<ResourceManager>::~shared_ptr() () from ******/envs/gly/lib/
+pythons3.7/site-packages/mindspore/_c_dataengine.cpython-37m-aarch64-linux-gnu.so
 ```
 
 注意，调试coredump文件、打印堆栈信息要在出现问题的运行环境中，如果换一套环境，可能导致调试的堆栈信息不准确。
@@ -4239,7 +4346,9 @@ linux-gnu.so
 
 5. 排查应用程序代码中aclFinalize接口的调用逻辑。
 
-排查代码逻辑，发现该aclFinalize接口在析构函数中被调用，但该接口存在使用约束：不建议在析构函数中调用aclFinalize接口，否则在进程退出时可能由于单例析构顺序未知而导致进程异常退出的问题。因此判断是由于在析构函数中调用 aclFinalize接口导致应用进程coredump。
+排查代码逻辑，发现该aclFinalize接口在析构函数中被调用，但该接口存在使用约束：不建议在析构函数中调用aclFinalize接口，否则在进程退出时可能由于单例析
+
+构顺序未知而导致进程异常退出的问题。因此判断是由于在析构函数中调用 aclFinalize接口导致应用进程coredump。
 
 处理步骤
 
@@ -4298,14 +4407,14 @@ class ResourceManager {
   ResourceManager() = default;
   // 全局变量析构
   ~ResourceManager() {
-// 去初始化
+    // 去初始化
     (void) aclFinalize();
   }
   aclError Init() {
     // 初始化
     // 此处的..表示相对路径，相对可执行文件所在的目录，例如，编译出来的可执行文件存放在out目录
 下，此处的..就表示out目录的上一级目录
-    const char *aclConfigPath = "../src/acl.json";
+const char *aclConfigPath = "../src/acl.json";
     return aclInit(aclConfigPath);
   }
 };
@@ -4364,7 +4473,7 @@ int main() {
              }
         ],
         "dump_mode":"output",
-"dump_path":"/home/test/output/dump"
+        "dump_path":"/home/test/output/dump"
     }
 }
 ```
@@ -4453,7 +4562,7 @@ aligned_size:3145760, outputs.length:3145728, input_sizes_:18446744073709551615
 145000(Parameter invalid.) [FINALI][FlNALl][CheCkl][Param.Outputs]Output Size mismatch. index = 0,
 model expect  18446744073709551615, but given ....
 [ERROR] ASCENDCL(130191,python):2021-09-27-17:23:17,922.213 [op_executor.cpp:68]131511
-DoExecteAsync:  [FINALI][FlNALl][Exec][Op]Execte op failed. ge result = 145000
+DoExecteAsync:  [FINALI][FlNALl][Exec][Op]Execute op failed. ge result = 145000
 ```
 
 可能原因
@@ -4530,19 +4639,15 @@ Check op[%s]'s type[%s] failed, it is not supported.
 
 可能原因
 
-根据日志分析，可能存在以下可能原因：
-
 -  算子插件so未加载成功。
 
 -  算子未注册映射关系，或者未编译到算子的插件so中。
 
 解决措施
 
-针对分析可能的故障原因，可以参考下面步骤处理：
-
 步骤1 确认算子插件so是否加载成功。
 
--  算子插件so加载成功打印类似信息： plugin load /usr/local/Ascend/opp/built-in/framework/onnx/libops_all_onnx_plugin.so success.
+-  算子插件so加载成功打印类似信息： plugin load ******/opp/built-in/framework/onnx/libops_all_onnx_plugin.so success.
 
 -  加载失败的告警关键信息： dlopen failed, plugin name:%s. Message(%s).
 
@@ -4550,7 +4655,7 @@ Check op[%s]'s type[%s] failed, it is not supported.
 
 件so中了。
 
-使用nm命令查看so符号表， 如果没有注册， 则需要注册该算子插件， 可以参考 《TBE&AI CPU算子开发指南》中的“算子开发过程 > 算子适配”章节内容实现。
+使用nm命令查看so符号表，如果没有注册，则需要注册该算子插件，可以参考 《TBE&AI CPU算子开发指南》中的“算子开发过程 > 算子适配”章节内容实现。
 
 说明
 
@@ -4578,25 +4683,21 @@ op[%s] type[%s]中的%s分别表示具体的算子名称和算子类型。
 
 可能原因
 
-根据日志分析，可能存在以下可能原因：
-
 -  算子原型so未加载成功。
 
--  算子未定义注册该类型算子， 并编译到算子的原型so中。
+-  算子未定义注册该类型算子，并编译到算子的原型so中。
 
 解决措施
 
-针对分析可能的故障原因，可以参考下面步骤处理：
-
 步骤1 确认算子原型so是否加载成功。
 
--  算子原型so加载成功打印类似信息： OpsProtoManager plugin load /usr/local/Ascend/opp/built-in/op_proto/libopsproto.so success.
+-  算子原型so加载成功打印类似信息： OpsProtoManager plugin load ******/opp/built-in/op_proto/libopsproto.so success.
 
 -  加载失败的告警关键信息： OpsProtoManager dlopen failed, plugin name:%s. Message(%s).
 
-步骤2 如果算子原型so加载成功， 需要确认算子原型定义是否编译进加载的so中了。
+步骤2 如果算子原型so加载成功，需要确认算子原型定义是否编译进加载的so中了。
 
-使用nm查看so符号表， 如果没有注册， 则需要注册该算子原型， 可以参考 《TBE&AI CPU算子开发指南》中的“算子开发过程 > 算子原型定义”章节内容实现。
+使用nm查看so符号表，如果没有注册，则需要注册该算子原型，可以参考《TBE&AI CPU算子开发指南》中的“算子开发过程 > 算子原型定义”章节内容实现。
 
 说明
 
@@ -4678,7 +4779,7 @@ func_name=te_add_729e2a87c649f49de98ac1a6fd491b3262ee7db9c1c2d6f4add7d7439aa3d22
 
 处理步骤
 
-该类型错误，需要联系技术支持定位排查。 您可以获取日志后单击Link联系技术支持。
+该类型错误，需要联系技术支持定位排查。
 
 可能导致的故障
 
@@ -4837,7 +4938,7 @@ nowTick:1846897065957, startTick:1845482875742, timeOut:1400000000, tickFreq:500
 
 根据报错信息检查算子代码是否正确，包括检查输入的数据维度/格式、是否越界、是否超时（参考处理步骤处理）等。
 
-若仍无法解决请联系技术支持定位排查。 您可以获取日志后单击Link联系技术支持。
+若仍无法解决，您可以获取日志后单击Link联系技术支持。
 
 5.4.5 AI CPU 算子维度超过8 维报错
 
@@ -4873,7 +4974,7 @@ AI CPU算子输入/输出参数的维度超过最大维度限制（8维）。
 
 根据报错信息修改算子参数输入/输出维度，确保不超过8维。
 
-若仍无法解决请联系技术支持定位排查。 您可以获取日志后单击Link联系技术支持。
+若仍无法解决， 您可以获取日志后单击Link联系技术支持。
 
 5.4.6 AI CPU 算子执行超时报错
 
@@ -4911,19 +5012,13 @@ InnerCode=0x715002a
 
 处理步骤
 
-步骤1 该类型的错误，可尝试使用aclrtSetOpExecuteTimeOut接口，适当调大算子执行的
-
-超时时间。
+该类型的错误，可尝试使用aclrtSetOpExecuteTimeOut接口，适当调大算子执行的超时时间。
 
 接口原型定义如下:
 
 aclError aclrtSetOpExecuteTimeOut(uint32_t timeout)      // timeout单位为秒
 
-步骤2 若步骤1仍未能解决问题，可联系技术支持定位排查。您可以获取日志后单击Link联系
-
-技术支持。
-
-----结束
+若仍无法解决， 您可以获取日志后单击Link联系技术支持。
 
 5.4.7 AI CPU 算子输入标量执行报错
 
@@ -4985,13 +5080,9 @@ Ascend RC形态，日志默认在$HOME/ascend/log/[run|debug]/device-app-pid路�
 
 处理步骤
 
-步骤1 将算子输入的标量按照1维Tensor创建。
+将算子输入的标量按照1维Tensor创建。
 
-步骤2 若步骤1仍未能解决问题，可联系技术支持定位排查。您可以获取日志后单击Link联系
-
-技术支持。
-
-----结束
+若仍无法解决， 您可以获取日志后单击Link联系技术支持。
 
 5.4.8 单算子匹配失败
 
@@ -5041,21 +5132,13 @@ double free or corruption(!prev)
 
 处理步骤
 
-通过gdb挂载可执行文件，通过查看栈信息做排查：
-
--  重复释放内存代码是否是用户自身代码bug，如果是则需修复代码bug。
-
--  提供栈信息。
-
-具体步骤如下：
-
 步骤1 gdb挂载可执行文件。
 
 步骤2 执行gdb调试。
 
 步骤3 查看调用栈。
 
-如果该问题非用户代码问题，需要联系技术支持定位排查。 您可以获取日志后单击 Link联系技术支持。
+步骤4 若仍无法解决， 您可以获取日志后单击Link联系技术支持。
 
 ----结束
 
@@ -5079,6 +5162,143 @@ E19999 The opp version of the model does not match the current opp run package, 
 
 动态Shape算子场景下或者昇腾虚拟化实例场景下，单算子模型数据加载环境中的算子库包安装版本需与om模型文件编译环境的算子库包安装版本保持一致，出现该报错后，需排查安装版本，选择更换算子加载环境的opp包版本或更换编译算子om文件环境的opp包版本，若选择更换后者，则需要重新转换模型。
 
+5.4.11 网络问题导致Moe Dispatch/Combine 算子执行报错
+
+问题现象
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品场景下，Host侧Runtime执行报错，在应用程序运行日志中Runtime打印了fault kernel_name和func_name的关键信息，其中fault kernel_name为MoeDistributeDispatchV2、MoeDistributeCombineV2算子， 报错Error为“ errcode:(0x800000, 0, 0) errorStr: The DDR address of the MTE instruction is out of range”。
+
+Ascend EP形态，应用程序运行日志默认在$HOME/ascend/log/[run|debug]/plog路径下，日志文件为plog-pid_*.log。
+
+```
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:05.598.128 [stars_engine.cc:1502]1254
+ProcLogicCqReport:Task run failed, device_id=9, stream_id=3, task_id=5981, sqe_type=7(notify wait),
+errType=0x20(sq sw status error), sqSwStatus=0x16620324
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:05.598.682 [device_error_core_proc.cc:333]1254
+ProcessStarsCoreErrorInfo:report error module_type=5, module_name=EZ9999
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:05.598.690 [device_error_core_proc.cc:333]1254
+ProcessStarsCoreErrorInfo:The error from device(chipId:4, dieId:1), serial number is 1, there is an exception
+of fftsplus aivector error, core id is 18, error code = 0x800000, dump info: pc start: 0x12c0c6ce5000, current:
+0x12c0c6ce5a6c, vec error info: 0xc3117b71b5, mte error info: 0x960700006b, ifu error info:
+0x77688bb0aec0, ccu error info: 0x7ccdbee64ba3149b, cube error info: 0, biu error info: 0, aic error mask:
+0x6500020bd00028c, para base: 0x12c0c86c2a98.
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:05.598.722 [device_error_core_proc.cc:353]1254
+ProcessStarsCoreErrorInfo:report error module_type=5, module_name=EZ9999
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:05.598.725 [device_error_core_proc.cc:353]1254
+ProcessStarsCoreErrorInfo:The extend info: errcode:(0x800000, 0, 0) errorStr: The DDR address of the
+MTE instruction is out of range. fixp_error0 info: 0x700006b, fixp_error1 info: 0x96, fsmId:1, tslot:7,
+thread:0, ctxid:0, blk:1, sublk:0, subErrType:4.
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.237 [device_error_core_proc.cc:246]1254
+HasMemUceErr:Get isSmmuFault is 0.
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.245 [device_error_core_proc.cc:369]1254
+ProcessStarsCoreErrorInfo:mte error, devId=9, streamId=1634, taskId=804, errorCode=546.
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.263 [stream.cc:3285]1254
+EnterFailureAbort:stream_id=3 enter failure abort.
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.281 [stream.cc:1188]1254
+GetError:Stream Synchronize failed, stream_id=3, retCode=0x222, [suspect remote error].
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.285
+[model_execute_task_info.cc:593]1254 ReportErrorInfoForModelExecuteTask:model execute error,
+retCode=0x91, [the model stream execute failed].
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.324
+[model_execute_task_info.cc:551]1254 PrintErrorInfoForModelExecuteTask:stream_id=3, task_id=5980,
+sqVirtualAddr=0, head equal tail flag=0.
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.326
+[model_execute_task_info.cc:507]1254
+PrintErrorModelExecuteTaskFuncCall:funcCallSvmMem=0x1252011a9000, funCallMemSize=816.
+[ERROR] RUNTIME(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.764 [davinci_kernel_task.cc:1471]1254
+PrintErrorInfoForDavinciTask:Aicore kernel execute failed, device_id=9, stream_id=1634, report_stream_id=3,
+task_id=804, flip_num=0, fault
+kernel_name=te_moedistributecombinev2_2dec9514b32cf64e557fcc584b62d9e99571340395f19b500a6362e
+b101348634ff5f1847bfbf56fb634f3ea4a8c75f0fc95d46f8ac4af1a2420c2bb85b154c9_static_bin, fault kernel
+info
+ext=te_moedistributecombinev2_2dec9514b32cf64e557fcc584b62d9e99571340395f19b500a6362eb1013486
+3, program id=213, hash=12167788236099877968.
+[ERROR] GE(1254,ker_DP25_EP25):2025-12-19-15:50:06.805.807 [error_tracking.cc:113]1254
+ErrorTrackingCallback: ErrorNo: 4294967295(failed) Error happened, origin_op_name
+[MoeDistributeCombineV2_48], op_name [MoeDistributeCombineV2_48], task_id 804, stream_id 1634.
+```
+
+可能导致的故障
+
+该问题会导致流同步失败，acl接口报错“Execute model failed”，并记录在plog日志中，最终可能会导致推理服务中断。
+
+```
+[ERROR] ASCENDCL(4150867,msame):2022-09-22-09:27:46.404.834 [model.cpp:699]4150867
+ModelExecute: [EXEC][DEFAULT][Exec][Model]Execute model failed, ge result[507011], modelId[1]
+[ERROR] ASCENDCL(4150867,msame):2022-09-22-09:27:46.404.857 [model.cpp:1547]4150867
+aclmdlExecute: [EXEC][DEFAULT][Exec][Model]modelId[1] execute failed, result[507011]
+```
+
+可能原因
+
+-  原因1：如果该问题是服务启动后必定出现的问题，请检查EP域的组成Rank是否跨越了超节点：MTE方案依赖HCCS链路，算子执行Rank的通信域必须在一个超节点内。
+
+-  原因2：（长稳时高优排查）检查报错时间点是否出现网络交换机故障，例如网络闪断、交换机故障、光链路问题导致超时代答等。灵渠网络的超时代答机制会使跨卡通信算子以error code为0x800000的“MTE out of range”报错形式表现。
+
+-  原因3：（长稳时高优排查）排查EP域其他卡上的服务进程有无异常退出：远端进程退出会导致映射至本端的远端进程地址资源释放，本端通信访问远端时会表现为算子error code为0x800000的“MTE out of range”报错，需要找到远端进程退出原因，可优先确认是否有core文件产生。
+
+-  原因4：如果所有卡都存在报错，请确认报错时间点，优先排查最先报错的几张卡 ERROR（实例被推理服务主动释放退出时，其他卡可能来不及报错，plog无报错信息）。
+
+-  原因5：若上述表现均正常，可以梳理进程退出的先后顺序，找到最先退出的进程，分析该进程退出的原因。
+
+解决方法
+
+步骤1 收集所有Rank的plog日志，并按照可能原因进行环境、日志排查确认。
+
+步骤2 在plog日志中搜索关键字fault_kernel_name，确认所有卡是否存在算子报错。
+
+-  场景1：如果plog日志有报错信息，参见步骤4，按报错时间顺序分析，先查看首报错日志信息。
+
+-  场景2：如果EP域Rank对应的plog日志无报错信息，检查对应Rank有无Host CoreDump现象，并优先确认coreDump问题。若无Host异常，参见步骤3，通过 Device系统日志确认业务退出时间点。
+
+步骤3 基于msnpureport工具收集Server端Device系统日志（实例跨多Server时都要收集），
+
+进入slog目录，全局搜索关键字“app exit begin”并按照时间排序，确认首报错Rank 再进行步骤4。详细的处理过程可参见故障示例。
+
+步骤4 对首报错信息进行排序。
+
+若首报错卡plog日志的op_type为MoedistributeDispatch或MoeDistributeCombine， 且错误为“The DDR address of the MTE instruction is out of range”，请检查报错时间点是否存在网络交换机故障；否则EP域内的“The DDR address of the MTE instruction is out of range”报错为首报错进程异常所导致，需进一步检查Rank在退出时间点的HOST、plog日志，检查是否有其他异常行为。
+
+步骤5 若仍未解决问题，您可以获取日志后单击Link联系技术支持。
+
+----结束
+
+故障示例
+
+本示例通过Device系统类日志找到最早退出的进程，并确认其属于上述的场景1或场景 2。
+
+1. 登陆Server物理机自带的msnpureport工具，执行如下命令收集Device系统类日志。
+
+说明
+
+工具的获取和参数介绍参见《msnpureport工具使用指南》。
+
+msnpureport -f
+
+执行完后，在当前路径下生成以时间戳命名的文件夹，假设为 “2025-12-20-19-11-27”。
+
+2. 进入Device日志slog目录，全局搜索"app exit begin"关键字并按时间排序。 cd 2025-12-20-19-11-27/slog grep -rn "app exit begin" | grep 2025-12-19-15 | awk -F"):" '{print $2}' | awk '{print $1}' | sort
+
+输出行数取决于单Device（die）上进程数量，如单die只有1个进程，应该会有16 条（对应16个die）；如果单die有2进程，会有32条，依此类推。输出按时间从小到大排序，第一行为最早退出时间。
+
+跨Server的decode实例，需将同个EP域内另外一个Server一并查看，如两机 32die。
+
+3. 根据最早时间搜索并确认是哪张卡。
+
+例如确认最早的时间戳是 “15:50:03.650.471“，执行如下命令，确认最早退出的device为device-1。
+
+grep -rn "app exit begin" | grep 2025-12-19-15 | grep "15:50:03.650.471"
+
+说明
+
+Atlas A3 训练系列产品/Atlas A3 推理系列产品：该产品为双die架构，两个die共用os， dev-os-0内包含了device-0和device-1。
+
+4. 分析device-1进程退出前有无报错以及报错的直接原因。
+
+打开device-1进程log文件，查看对应报错时间点的"app exit begin"上下文，检查进程退出前有无报错和报错的直接原因。 vi dev-os-0/debug/device-1/device-1_20251219114418919.log
+
+通过日志发现device-1在“app exit begin”前（即退进程动作开始前）发生了 task error。这个error导致了进程退出，具体表现为device-1的plog中Moe通信算子执行报错。因此，基本可以确认该报错是引发实例异常的直接原因。
+
 ---
 
 ## 5.5 DVPP处理图片/视频问题
@@ -5100,13 +5320,13 @@ E19999 The opp version of the model does not match the current opp run package, 
 185] out use_flag:1
 [ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.789 [8078.067675] [dvpp] [dvpp_print_vpc_job
 186] wr0 addr_frame_start:ffff35a00000
-[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07,421.823 [8078.067677] [dvpp] [dvpp_print_vpc_job
+[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07.421.823 [8078.067677] [dvpp] [dvpp_print_vpc_job
 187] wr1 addr_frame_start:ffff35aca800
-[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07,421.853 [8078.067679] [dvpp] [dvpp_print_vpc_job
+[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07.421.853 [8078.067679] [dvpp] [dvpp_print_vpc_job
 188] wr2 addr_frame_start:0
-[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07,421.880 [8078.067680] [dvpp] [dvpp_print_vpc_job
+[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07.421.880 [8078.067680] [dvpp] [dvpp_print_vpc_job
 189] wr3 addr_frame_start:0
-[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07,421.905 [8078.067693] [dvpp] [dvpp_ioctl_vpc 845]
+[ERROR] KERNEL(1200,sk1ogd):2019-11-29-21:42:07.421.905 [8078.067693] [dvpp] [dvpp_ioctl_vpc 845]
 call proc failed:-512, engine_id:1
 ```
 
@@ -5136,14 +5356,14 @@ call proc failed:-512, engine_id:1
 |  | -5 | 编码失败且复位成功 |  |
 |  | 5 | 编码失败且复位失败 |  |
 |  | -512 | 等待编码时被异常中断 |  |
+
+| 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
+| --- | --- | --- | --- |
 | PNGD | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值5/-5：日志1 “Time out: wait failed xx”解码超时 （图片格式不正确等码流异常等导致）。; • 返回值5/-5：日志2 “Signal interrupted:xx, engine_id:xx”解码时被异常中断。 |
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
 |  | -5 | 解码失败且复位成功 |  |
 |  | 5 | 解码失败且复位失败 |  |
-
-| 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
-| --- | --- | --- | --- |
 | JPEGD | -22 | 参数错误或者不支持或者解码成功但是重置寄存器失败 | 常见错误打印：; • 返回值-1/-23：日志 “Decode abnormal, abnormal status:xx decode error! engine id:xx”硬件上报异常中断（图片格式不正确等码流异常导致）。; • 返回值-2/-24：日志 “Decode abnormal, abnormal status:xx decode over time!, engine id:xx”解码超时（总线繁忙，系统缺页等导致）。 |
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
@@ -5156,30 +5376,19 @@ call proc failed:-512, engine_id:1
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
 |  | -35 | 解码超时 |  |
-|  | -512 | 等待解码时被异常中断 |  |
-|  | -32 | 硬件解码失败驱动捕捉到异常 |  |
+|  | -512 -32 | 等待解码时被异常中断 硬件解码失败驱动捕捉到异常 |  |
+| VPC_cmdlist | -22 -11 -14 -16 -35 -512 -32 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码超时 等待解码时被异常中断 硬件解码失败 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时（总线繁忙、异常缺页等导致）。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误（码流异常等导致）。 |
+| VENC | -22 -11 -14 -16 -35 -61 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 未等到完成中断，编码失败 上报编码超时中断 | 常见错误打印：; • 返回值-35：日志 “wait timeout, Ret value is xx”未等到完成中断，编码失败（执行器配置参数错误或者总线繁忙等导致）。; • 返回值-61：日志 “venc err interrupt state = xx, wait_time_remain = xx”编码失败（执行器配置参数错误）。 |
 
 | 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
 | --- | --- | --- | --- |
-| VPC_cmdlist | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时（总线繁忙、异常缺页等导致）。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误（码流异常等导致）。 |
-|  | -11 | 引擎处理异常， 需要重试 |  |
-|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
-|  | -16 | 申请引擎失败 |  |
-|  | -35 | 解码超时 |  |
-|  | -512 | 等待解码时被异常中断 |  |
-|  | -32 | 硬件解码失败 |  |
-| VENC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “wait timeout, Ret value is xx”未等到完成中断，编码失败（执行器配置参数错误或者总线繁忙等导致）。; • 返回值-61：日志 “venc err interrupt state = xx, wait_time_remain = xx”编码失败（执行器配置参数错误）。 |
-|  | -11 | 引擎处理异常， 需要重试 |  |
-|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
-|  | -16 | 申请引擎失败 |  |
-|  | -35 | 未等到完成中断，编码失败 |  |
-|  | -61 | 上报编码超时中断 |  |
 | VDEC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “VDM wait time out,wait_time_remain = xx ,engine_id:xx”解码超时（码流异常、总线繁忙等导致）。; • 返回值=-61：日志 “wait_time_remain = xx,have vdm_error,p_vdm_bac kup_state->VdmState=xx ,engin e_id:xx”上报解码错误中断（码流异常等导致）。 |
 |  | -11 | 引擎处理异常， 需要重试 |  |
 |  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
 |  | -16 | 申请引擎失败 |  |
 |  | -35 | 解码超时 |  |
-|  | -61 -4 | 上报解码错误中断 等待解码被异常中断 |  |
+|  | -61 | 上报解码错误中断 |  |
+|  | -4 | 等待解码被异常中断 |  |
 
 5.5.2 两个版本的DVPP 接口混用导致应用程序报错退出
 
@@ -5296,8 +5505,10 @@ allocated by acldvppMalloc!
 
 日志信息（6）：
 
-RoiNum(0): inputConfigure cropArea, leftOffset(26) should be smaller than rightOffset(25)! RoiNum(0): inputConfigure cropArea, upOffset(80) should be smaller than downOffset(79)! RoiNum(0): inputConfigure cropArea, cropWidth(1931) should not be bigger than width(1920)! RoiNum(0): inputConfigure cropArea, cropHeight(1270) should not be bigger than height(1088)! RoiNum(0):
-inputConfigure cropArea, cropWidth(9) should be between [10, 8192]! RoiNum(0): inputConfigure cropArea, cropHeight(4) should be between [6, 8192]! RoiNum(0): inputConfigure cropArea, rightOffset(1921) should be smaller than width(1920)! RoiNum(0): inputConfigure cropArea, downOffset(1089) should be smaller than height(1088)!
+RoiNum(0): inputConfigure cropArea, leftOffset(26) should be smaller than rightOffset(25)! RoiNum(0): inputConfigure cropArea, upOffset(80) should be smaller than downOffset(79)! RoiNum(0): inputConfigure cropArea, cropWidth(1931) should not be bigger than width(1920)!
+
+RoiNum(0): inputConfigure cropArea, cropHeight(1270) should not be bigger than height(1088)! RoiNum(0): inputConfigure cropArea, cropWidth(9) should be between [10, 8192]! RoiNum(0): inputConfigure cropArea, cropHeight(4) should be between [6, 8192]! RoiNum(0): inputConfigure cropArea, rightOffset(1921) should be smaller than width(1920)! RoiNum(0): inputConfigure cropArea,
+downOffset(1089) should be smaller than height(1088)!
 
 日志信息（7）：
 
@@ -5871,7 +6082,7 @@ condition: ret == OMX_ErrorNone fail
 [ERROR] DVPP:2020-12-31-20:50:51.318.429 [VDEC][EventHandLer:386][T56] Dynamic Resources
 Unavailable now
 [ERROR] DVPP:2020-12-31-20:50:51.368.106 [VDEC][handle_release_instance:1352][T56] wait
-Componment Exit Message Thread
+Component Exit Message Thread
 ●
 日志信息：bit_depth_luma(*) not equal *
 [HiDvpp][A618] [Vfmw] process_sps [Line]:8994 bit_depth_luma(%d) not equal 8.
@@ -5883,9 +6094,9 @@ hevc only support 8 or 10 bit depth.
 
 ```
 [ERROR] DVPP(13757,dvpp_performance):2020-12-31-21:18:26.998.657 [VDEC][ProcessSPS:9055]
-[T26] bit_depth_luma(10) not epual 8.
+[T26] bit_depth_luma(10) not equal 8.
 [ERROR] DVPP(13757,dvpp_performance):2020-12-31-21:18:26.998.763 [VDEC][ProcessSPS:9070]
-[T26] bit_depth_chroma(10) not epual 8.
+[T26] bit_depth_chroma(10) not equal 8.
 ```
 
 可能原因
@@ -7145,7 +7356,7 @@ sample_comm_audio_start_ao: hi_mpi_ao_set_pub_attr(2) failed with 0xa0168003!
 [vo_open:433]:VO functions must work in the same pid!!!
 [ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.662.320 [klogd.c:246][3146.801217] [drv_vo][ERR]
 [vo_open:433]:VO functions must work in the same pid!!!
-ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.662.343 [klogd.c:246][3146.808650] [drv_vo][ERR]
+[ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.662.343 [klogd.c:246][3146.808650] [drv_vo][ERR]
 [vo_open:433]:VO functions must work in the same pid!!!
 [ERROR] KERNEL(3720,sklogd):2023-01-01-08:52:26.662.353 [klogd.c:246][3146.816065] [drv_vo][ERR][vo
 open:433]:VO functions must work in the same pid!!!
@@ -7269,15 +7480,11 @@ Makefile:129: recipe for target 'all' failed
 
 -  查看{DDK_PATH}环境变量的值： echo $DDK_PATH
 
-回显信息示例如下（若无回显信息，则环境变量未配置，跳转到步骤4配置该环境变量）：
-
-/xxxx/xxxxxxxx/Ascend/ascend-toolkit/latest
+若无回显信息，则环境变量未配置，跳转到步骤4配置该环境变量。
 
 -  查看{NPU_HOST_LIB}环境变量的值： echo $NPU_HOST_LIB
 
-回显信息示例如下（若无回显信息，则环境变量未配置，跳转到步骤4配置该环境变量）：
-
-/xxxx/xxxxxxxx/Ascend/ascend-toolkit/latest/runtime/lib64/stub
+若无回显信息，则环境变量未配置，跳转到步骤4配置该环境变量。
 
 步骤2 根据步骤1中获取到的{DDK_PATH}环境变量值，检查对应路径下是否存在头文件。
 
@@ -7297,7 +7504,7 @@ Makefile:129: recipe for target 'all' failed
 
 编译脚本会根据“{DDK_PATH}环境变量值/runtime/include/acl”目录查找编译依赖的头文件，根据{NPU_HOST_LIB}环境变量指向的目录查找编译依赖的库文件。
 
-${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。若安装的Ascend-cann-toolkit软件包，以root安装举例，则安装后文件存储路径为：/usr/local/Ascend/ascend-toolkit/latest。
+${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，则安装后文件存储路径为：/usr/local/Ascend/cann。
 
 -  当开发环境与运行环境的操作系统架构相同时，配置示例如下所示： export DDK_PATH=${INSTALL_DIR} export NPU_HOST_LIB=$DDK_PATH/runtime/lib64/stub
 
@@ -7314,11 +7521,7 @@ export NPU_HOST_LIB=$DDK_PATH/runtime/lib64/stub
 
 -  您可以登录对应的环境，执行uname -a命令查询其操作系统的架构。
 
--  如果不清楚软件包（包名为Ascend-cann-toolkit_{version}_linux-{arch}.run）的安装路径， 也可以使用find -name "filename"命令，查找acl.h、libascendcl.so文件所在的路径，再配置环境变量。
-
-当环境上安装多个软件版本时，请根据实际情况选择版本，其中，latest目录默认指向最后安装的软件版本。
-
-当同一个版本下有多个acl.h、libascendcl.so文件时，是由于兼容旧版本的原因，其中部分文件是软链接，方便用户在旧版本下编译应用源码。
+-  如果不清楚头文件acl.h、库文件libascendcl.so所在的路径，也可以使用find -name "filename"命令查找文件路径，再配置环境变量。
 
 ----结束
 
@@ -7374,9 +7577,13 @@ EL0003: The argument is invalid.
 
 1. 首先，确认Device是否正常启动。
 
-a. 以root用户登录安装Driver包的环境，执行以下命令查询其安装路径。 cat /etc/ascend_install.info 在该文件中，Driver_Install_Path_Param表示Driver包的安装路径。
+a. 以root用户登录安装Driver包的环境，执行以下命令查询其安装路径。 cat /etc/ascend_install.info
 
-b. 进入Driver安装路径，使用upgrade-tool工具查看下Device侧运行文件系统版本，如果能正常查询，则说明Device侧已经正常启动。 ./upgrade-tool --device_index -1 --system_version 正常查询返回信息类似如下：
+在该文件中，Driver_Install_Path_Param表示Driver包的安装路径。
+
+b. 进入Driver安装路径，使用upgrade-tool工具查看下Device侧运行文件系统版本，如果能正常查询，则说明Device侧已经正常启动。 ./upgrade-tool --device_index -1 --system_version
+
+正常查询返回信息类似如下：
 
 2. 其次，检查运行应用程序的用户权限是否正确。
 
@@ -7534,37 +7741,37 @@ The [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument
 
 Symptom
 
-Value [%s] for parameter [%s] is invalid. Reason: %s
+Value %s for parameter %s is invalid. Reason: %s
 
 Solution
 
-Try again with a valid argument.
+N/A
 
-6.2.2 E10002 Invalid_--input_shape Argument
+6.2.2 E10002 Invalid_Argument_Tensor_Input_Shape
 
 Symptom
 
-Value [%s] for parameter [--input_shape] is invalid. Reason: %s. The value must be formatted as [%s].
+Value %s for parameter --input_shape is invalid. Reason: %s. The value must be formatted as %s.
 
 Solution
 
-The valid format is [input_name1:n1,c1,h1,w1;input_name2:n2,c2,h2,w2]. Replace [input_name#] with node names. Ensure that the shape values are integers.
+The valid format is input_name1:n1,c1,h1,w1;input_name2:n2,c2,h2,w2. Replace input_name with node names. Ensure that the shape values are integers.
 
 6.2.3 E10003 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [--%s] is invalid. Reason: %s
+Value %s for parameter --%s is invalid. Reason: %s
 
 Solution
 
-Run the "atc -h" command to view the usage. For details, see ATC Instructions.
+N/A
 
 6.2.4 E10004 Invalid_Argument
 
 Symptom
 
-Value for [--%s] is empty.
+Value for --%s is empty.
 
 Solution
 
@@ -7574,7 +7781,7 @@ Set a valid parameter value.
 
 Symptom
 
-Value [%s] for parameter [--%s] is invalid. The value must be either [true] or [false].
+Value %s for parameter --%s is invalid. The value must be either true or false.
 
 Solution
 
@@ -7584,7 +7791,7 @@ Set a valid parameter value. The parameter value can only be true or false.
 
 Symptom
 
-Value [%s] for parameter [--%s] is invalid. The value must be either 1 or 0.
+Value %s for parameter --%s is invalid. The value must be either 1 or 0.
 
 Solution
 
@@ -7594,7 +7801,7 @@ Set a valid parameter value. The parameter value can only be 1 or 0.
 
 Symptom
 
-[--%s] is required. The value must be [%s].
+--%s is required. The value must be %s.
 
 Solution
 
@@ -7604,65 +7811,66 @@ Set a valid parameter value.
 
 Symptom
 
-[--weight] must not be empty when [--framework] is set to 0 (Caffe).
+--weight must not be empty when --framework is set to 0 (Caffe).
 
 Solution
 
-1. If the source model framework is Caffe, try again with a valid [--weight] argument.
+1. If the source model framework is Caffe, try again with a valid --weight argument.
 
-2. If the source model framework is not Caffe, try again with a valid [--framework] argument.
+2. If the source model framework is not Caffe, try again with a valid --framework argument.
 
-6.2.9 E10009 Invalid_Dynamic_Shape_Argument
+6.2.9 E10009 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-[--dynamic_batch_size], [--dynamic_image_size], [--input_shape_range], and [--dynamic_dims] are mutually exclusive.
+--dynamic_batch_size, --dynamic_image_size, --input_shape_range, and --dynamic_dims are mutually exclusive.
 
 Solution
 
 1. In dynamic shape scenarios, include only one of these options in your command line.
 
+2.
 2. In static shape scenarios, remove these options from your command line.
 
-6.2.10 E10010 Invalid_--log Argument
+6.2.10 E10010 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [--log] is invalid.
+Value %s for parameter --log is invalid.
 
 Solution
 
-Select the value from [debug], [info], [warning], [error], and [null].
+Select the value from debug, info, warning, error, and null.
 
-6.2.11 E10011 Invalid_--input_shape Argument
+6.2.11 E10011 Invalid_Argument_Tensor_Input_Shape
 
 Symptom
 
-Value [%s] for parameter [--input_shape] is invalid. Shape values must be positive integers. The error value in the shape is %s
+Value %s for parameter --input_shape is invalid. Shape values must be positive integers. The error value in the shape is %s.
 
 Solution
 
-1. In static shape scenarios, set the shape values in [--input_shape] to positive integers.
+1. In static shape scenarios, set the shape values in --input_shape to positive integers.
 
-2. In dynamic shape scenarios, add the related dynamic-input option in your command line, such as [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims].
+2. In dynamic shape scenarios, add the related dynamic-input option in your command line, such as --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims.
 
-6.2.12 E10012 Invalid_--input_shape Argument
+6.2.12 E10012 Invalid_Argument_Tensor_Input_Shape
 
 Symptom
 
-[--dynamic_batch_size] is included, but the dimension count of the dynamic-shape input configured in [--input_shape] is less than 1.
+--dynamic_batch_size is included, but the dimension count of the dynamic-shape input configured in --input_shape is less than 1.
 
 Solution
 
-1. In static shape scenarios, remove the [--dynamic_batch_size] option from your command line.
+1. In static shape scenarios, remove the --dynamic_batch_size option from your command line.
 
-2. In dynamic shape scenarios, set the corresponding axis of the dynamic-shape input in [--input_shape] to -1.
+2. In dynamic shape scenarios, set the corresponding axis of the dynamic-shape input in --input_shape to -1.
 
 6.2.13 E10013 Invalid_Argument
 
 Symptom
 
-Value [%s] for [--%s] is out of range.
+Value %s for --%s is out of range.
 
 Solution
 
@@ -7672,111 +7880,87 @@ Run the "atc -h" command to view the usage. For details, see ATC Instructions.
 
 Symptom
 
-Value [%s] for parameter [--%s] is invalid.
+Value %s for parameter --%s is invalid.
 
 Solution
 
 Run the "atc -h" command to view the usage. For details, see ATC Instructions.
 
-6.2.15 E10015 Invalid_Argument
+6.2.15 E10016 Invalid_Argument_Operator_Name
 
 Symptom
 
-Value [%s] for [--%s] is invalid.
-
-Possible Cause
-
-Try again with a valid argument.
-
-Solution
-
-Run the "atc -h" command to view the usage. For details, see ATC Instructions.
-
-6.2.16 E10016 Invalid_Node Name
-
-Symptom
-
-Opname [%s] specified in [--%s] is not found in the model, confirm whether this node name exists, or node is not split with the specified delimiter ';'
+Opname %s specified in --%s is not found in the model. Confirm whether this node name exists, or the node is not split with the specified delimiter ';'.
 
 Solution
 
 Specify the name of an existing node in the graph.
 
-6.2.17 E10017 Invalid_Argument
+6.2.16 E10017 Invalid_Argument
 
 Symptom
 
-Input Op [%s] specified in [--%s] is invalid. The Op type must be Data.
+Input Op %s specified in --%s is invalid. The Op type must be Data.
 
 Solution
 
-Run the "atc -h" command to view the usage. For details, see ATC Instructions.
+N/A
 
-6.2.18 E10018 Invalid_Dynamic_Shape_Argument
+6.2.17 E10018 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-Value [%s] for shape [%s] is invalid. When [--dynamic_batch_size] is included, only batch size N can be –1 in [--input_shape].
-
-Possible Cause
-
-When [--dynamic_batch_size] is included, only batch size N can be –1 in the shape.
+Value %s for shape %s is invalid. When --dynamic_batch_size is included, only batch size N can be -1 in --input_shape.
 
 Solution
 
-Try again with a valid [--input_shape] argument. Make sure that non-batch size axes are not –1.
+Try again with a valid --input_shape argument. Make sure that non-batch size axes are not -1.
 
-6.2.19 E10019 Invalid_--input_shape_Argument
+6.2.18 E10019 Invalid_Argument_Tensor_Input_Shape
 
 Symptom
 
-When [--dynamic_image_size] is included, only the height and width axes can be –
-1 in [--input_shape].
-
-Possible Cause
-
-When [--dynamic_image_size] is included, only the height and width axes can be –
-1 in the shape.
+When --dynamic_image_size is included, only the height and width axes can be -1 in --input_shape.
 
 Solution
 
-Try again with a valid [--input_shape] argument. Make sure that axes other than height and width are not –1.
+Try again with a valid --input_shape argument. Make sure that axes other than height and width are not -1.
 
-6.2.20 E10020 Invalid_--dynamic_image_size_Argument
+6.2.19 E10020 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [--dynamic_image_size] is invalid.
+Value %s for parameter --dynamic_image_size is invalid.
 
 Solution
 
-The value must be formatted as [imagesize1_height,imagesize1_width;imagesize2_height,imagesize2_width]. Make sure that each profile has two dimensions. For details, see ATC Instructions.
+The value must be formatted as "imagesize1_height,imagesize1_width;imagesize2_height,imagesize2_width". Make sure that each profile has two dimensions.
 
-6.2.21 E10021 Invalid_Argument
+6.2.20 E10021 Invalid_Argument
 
 Symptom
 
-Path for parameter [--%s] is too long. Keep the length within %s
+Path for parameter --%s is too long. Keep the length within %s.
 
 Solution
 
 The path name exceeds the maximum length. Specify a valid path name.
 
-6.2.22 E10022 Invalid_Argument
+6.2.21 E10022 Invalid_Argument
 
 Symptom
 
-Path [%s] for parameter [--%s] does not include the file name.
+Path %s for parameter --%s does not include the file name.
 
 Solution
 
 Add the file name to the path.
 
-6.2.23 E10023 Invalid_--singleop_Argument
+6.2.22 E10023 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [--singleop] is invalid.
+Value %s for parameter --singleop is invalid.
 
 Possible Cause
 
@@ -7786,365 +7970,337 @@ Solution
 
 Check whether the input file exists.
 
-6.2.24 E10024 Invalid_--singleop_Argument
+6.2.23 E10024 Invalid_Argument
 
 Symptom
 
-Failed to open file [%s] specified by [--singleop].
+Failed to open file %s specified by --singleop.
 
 Solution
 
 Check the owner group and permission settings and ensure that the user who runs the ATC command has enough permission to open the file.
 
-6.2.25 E10025 Invalid_--singleop_Argument
+6.2.24 E10025 Invalid_Argument
 
 Symptom
 
-File [%s] specified by [--singleop] is not a valid JSON file. Reason: %s
+File %s specified by --singleop is not a valid JSON file. Reason: %s.
 
 Solution
 
 Check that the file is in valid JSON format.
 
-6.2.26 E10026 Invalid_--singleop_Argument
+6.2.25 E10026 Invalid_Argument
 
 Symptom
 
-Empty Op name in the file specified by [--singleop].
+The Op name is empty in the file specified by --singleop.
 
 Solution
 
-Check that no Op name is empty in the file.
+Check that the Op name is not empty in the file.
 
-6.2.27 E10027 Invalid_--singleop_Argument
+6.2.26 E10027 Invalid_Argument
 
 Symptom
 
-Attribute [%s] of [%s] tensor [%s] for Op [%s] is invalid when [--singleop] is specified.
+Attribute %s of %s tensor %s for Op %s is invalid when --singleop is specified.
 
 Solution
 
 Try again with a valid tensor dtype and format.
 
-6.2.28 E10029 Invalid_--singleop_Argument
+6.2.27 E10029 Invalid_Argument
 
 Symptom
 
-Attribute name of Op [%s] is empty in the file specified by [--singleop].
+Attribute name of Op %s is empty in the file specified by --singleop.
 
 Solution
 
-Check that no Op attribute name is empty in the file.
+Check that the Op attribute name is not empty in the file.
 
-6.2.29 E10030 Invalid_--singleop_Argument
+6.2.28 E10030 Invalid_Argument
 
 Symptom
 
-There is an invalid value for attribute name [%s] of Op [%s] in the file specified by [--singleop].
+There is an invalid value for attribute name %s of Op %s in the file specified by --singleop.
 
 Solution
 
-Check that no Op attribute value is invalid in the file.
+Check that the Op attribute value is valid in the file.
 
-6.2.30 E10031 Invalid_--input_shape_Argument
+6.2.29 E10031 Invalid_Argument_Tensor_Input_Shape
 
 Symptom
 
-[--dynamic_batch_size] is included, but none of the nodes specified in [--input_shape] have a batch size equaling -1.
+--dynamic_batch_size is included, but none of the nodes specified in --input_shape has a batch size equaling -1.
 
 Possible Cause
 
-As [--dynamic_batch_size] is included, ensure that at least one of the nodes specified in [--input_shape] has a batch size equaling -1.
+As --dynamic_batch_size is included, ensure that at least one of the nodes specified in --input_shape has a batch size equaling -1.
 
 Solution
 
-1. In static shape scenarios, remove the [--dynamic_batch_size] option from your command line.
+1. In static shape scenarios, remove the --dynamic_batch_size option from your command line.
 
-2. In dynamic shape scenarios, set the corresponding axis of the dynamic-shape input in [--input_shape] to -1.
+2. In dynamic shape scenarios, set the corresponding axis of the dynamic-shape input in --input_shape to -1.
 
-6.2.31 E10032 Invalid_Json_File
+6.2.30 E10032 File_Operation_Error_Parse
 
 Symptom
 
-Parse json file [%s] failed, reason: %s. %s
+Parse json file %s failed. Reason: %s.
 
 Solution
 
 Check whether the json file is valid.
 
-6.2.32 E10034 Invalid_--input_fp16_nodes_Argument
+6.2.31 E10034 Invalid_Argument
 
 Symptom
 
-Nodes (for example, [%s]) connected to AIPP must not be of type fp16.
+Nodes (for example, %s) connected to AIPP must not be of type fp16.
 
 Solution
 
-1. To enable AIPP, remove the nodes connected to AIPP from the [--input_fp16_nodes] argument.
+1. To enable AIPP, remove the nodes connected to AIPP from the --input_fp16_nodes argument.
 
-2. If AIPP is not required, remove the [--insert_op_conf] option from your ATC command line.
+2. If AIPP is not required, remove the --insert_op_conf option from your ATC command line.
 
-6.2.33 E10035 Invalid_Dynamic_Shape_Argument
+6.2.32 E10035 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-[--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] has [%s] profiles, which is less than the minimum ([%s]).
+--dynamic_batch_size, --dynamic_image_size, or --dynamic_dims has %s profiles, which is less than the minimum %s.
 
 Solution
 
-Ensure that the number of profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] is at least the minimum.
+Ensure that the number of profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims is at least the minimum.
 
-6.2.34 E10036 Invalid_Dynamic_Shape_Argument
+6.2.33 E10036 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-[--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] has [%s] profiles, which is greater than the maximum ([%s]).
+--dynamic_batch_size, --dynamic_image_size, or --dynamic_dims has %s profiles, which is greater than the maximum %s.
 
 Solution
 
-Ensure that the number of profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] is at most the maximum.
+Ensure that the number of profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims is at most the maximum.
 
-6.2.35 E10037 Invalid_Dynamic_Shape_Argument
+6.2.34 E10037 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-The profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] have inconsistent dimension counts. A profile has %s dimensions while another has %s dimensions.
+The profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims have inconsistent dimension counts. A profile has %s dimensions while another has %s dimensions.
 
 Solution
 
-Ensure that the profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] have the same dimension count.
+Ensure that the profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims have the same dimension count.
 
-6.2.36 E10038 Invalid_Dynamic_Shape_Argument
+6.2.35 E10038 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-Dimension size [%s] is invalid. The value must be greater than 0.
+Dimension size %s is invalid. The value must be greater than 0.
 
 Solution
 
-Set the shape values of each profile to positive in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims].
+Set the shape values of each profile to positive in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims.
 
-6.2.37 E10039 Invalid_Dynamic_Shape_Argument
+6.2.36 E10039 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-The [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument have duplicate profiles.
+The --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims argument have duplicate profiles.
 
 Solution
 
-Check that the profiles configured in [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] are unique.
+Check that the profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims are unique.
 
-6.2.38 E10040 Invalid_--input_shape_Argument
+6.2.37 E10040 Invalid_Argument_Tensor_Input_Shape
 
 Symptom
 
-As the [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument is included, the corresponding nodes specified in [--input_shape] must have –1 axes and can not have '~'.
-
-Possible Cause
-
-In dynamic shape scenarios, when [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument is included, the corresponding shape value in the input node must be set to –1 and can not have '~'.
+As the --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims argument is included, the corresponding nodes specified in --input_shape must have -1 axes and cannot have '~'.
 
 Solution
 
-1. In static shape scenarios, remove the [--dynamic_batch_size], [--dynamic_image_size] or [--dynamic_dims] option from your command line.
+1. In static shape scenarios, remove the --dynamic_batch_size, --dynamic_image_size or --dynamic_dims option from your command line.
 
-2. In dynamic multi-batch scenarios, set the corresponding axis of the dynamic-shape input in [--input_shape] to –1.
+2. In dynamic multi-batch scenarios, set the corresponding axis of the dynamic-shape input in --input_shape to -1.
 
-3. In dynamic shape scenarios, remove the [--dynamic_batch_size], [--dynamic_image_size] or [--dynamic_dims] option from your command line and set [--input_shape] to -1 or n1~n2.
+3. In dynamic shape scenarios, remove the --dynamic_batch_size, --dynamic_image_size or --dynamic_dims option from your command line and set --input_shape to -1 or n1~n2.
 
-6.2.39 E10041 Invalid _--framework_or_--model_Argument
+6.2.38 E10041 Invalid_Argument_Model
 
 Symptom
 
-Failed to load the model from [%s].
+Failed to load the model from %s.
 
 Solution
 
 1. Check that the model file is valid.
 
-2. Check that the weight file or path is valid when model is more than 2G.
+2. Check that the weight file or path is valid when the model is more than 2 GB.
 
-3. Check that the [--framework] argument matches the actual framework of the model file.
+3. Check that the --framework argument matches the actual framework of the model file.
 
-6.2.40 E10042 Invalid_Argument
+6.2.39 E10045 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-GenerateOfflineModel execute failed.
-
-Possible Cause
-
-Inner errors occurred during GenerateOfflineModel, possibly due to exceptions or unsupported functions.
+The number of -1 axes in the --input_shape argument exceeds the dimension count per profile in --dynamic_dims.
 
 Solution
 
-Refer to other printed error codes or view logs.
+Ensure that the number of -1 axes in the --input_shape argument matches the dimension count per profile in --dynamic_dims.
 
-6.2.41 E10044 Insufficient_Memory
+6.2.40 E10046 Invalid_Argument_Tensor_Dynamic_Shape
 
 Symptom
 
-The available memory is [%s KB], which is less than the required minimum [%s KB].
+The total number of -1 axes in the --input_shape argument is greater than the dimension count per profile in --dynamic_dims.
 
 Solution
 
-Stop unnecessary processes and ensure that the required minimum system memory is available.
+Ensure that the total number of -1 axes in the --input_shape argument is less than the dimension count per profile in --dynamic_dims.
 
-6.2.42 E10045 Invalid_Dynamic_Shape_Argument
-
-Symptom
-
-The number of -1 axes in the [--input_shape] argument exceeds the dimension count per profile in [--dynamic_dims].
-
-Solution
-
-Ensure that the number of -1 axes in the [--input_shape] argument matches the dimension count per profile in [--dynamic_dims].
-
-6.2.43 E10046 Invalid_Dynamic_Shape_Argument
+6.2.41 E10047 Invalid_Argument
 
 Symptom
 
-The total number of -1 axes in the [--input_shape] argument is greater than the dimension count per profile in [--dynamic_dims].
-
-Solution
-
-Ensure that the total number of -1 axes in the [--input_shape] argument is less than the dimension count per profile in [--dynamic_dims].
-
-6.2.44 E10047 Invalid_Argument
-
-Symptom
-
-[--%s] and [--%s] are mutually exclusive.
+--%s and --%s are mutually exclusive.
 
 Solution
 
 Remove either of them and try again.
 
-6.2.45 E10048 Invalid_--input_shape_range_or_dynamic_inputs_shape_range_Argumen t
+6.2.42 E10048 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [--input_shape_range] or [dynamic_inputs_shape_range] is invalid. Reason: %s The value must be formatted as [%s].
+Value %s for parameter --input_shape_range or dynamic_inputs_shape_range is invalid. Reason: %s. The value must be formatted as %s.
 
 Solution
 
 Try again with a valid argument.
 
-6.2.46 E10049 Invalid_--input_shape_Argument
+6.2.43 E10049 Invalid_Argument_Tensor_Input_Shape
 
 Symptom
 
-Dimension count [%s] configured in [--input_shape] does not match dimension count [%s] of the node.
+Dimension count %s configured in --input_shape does not match dimension count %s of the node.
 
 Solution
 
-Set the dimension count in [--input_shape] according to the dimension count of the node.
+Set the dimension count in --input_shape according to the dimension count of the node.
 
-6.2.47 E10050 Invalid_--input_shape_range_Argument
+6.2.44 E10050 Invalid_Argument_Tensor_Input_Shape_Range
 
 Symptom
 
-Current dimension size [%s] is not in the range of [%s–%s] specified by [--input_shape_range].
+Current dimension size %s is not in the range of %s–%s specified by --input_shape.
 
 Solution
 
-Set the dimension size according to [--input_shape_range].
+Set the dimension size according to --input_shape.
 
-6.2.48 E10051 Invalid_--job_id_Argument
+6.2.45 E10051 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [--job_id] exceeds the allowed maximum ([%s]).
+Value %s for parameter --job_id exceeds the allowed maximum %s.
 
 Solution
 
 Try again with a valid argument.
 
-6.2.49 E10052 Invalid_AIPP_Configuration
+6.2.46 E10052 Invalid_Argument
 
 Symptom
 
-AIPP configuration is invalid. Reason: %s
+AIPP configuration is invalid. Reason: %s.
 
 Solution
 
-Run the "atc -h" command to view the usage. For details, see ATC Instructions.
+N/A
 
-6.2.50 E10053 Invalid_Argument
-
-Symptom
-
-There is an error in the command line. Reason: %s
-
-Solution
-
-Check whether the command line parameter or used function is correct.
-
-6.2.51 E10054 Invalid_Argument
+6.2.47 E10054 Invalid_Argument
 
 Symptom
 
-The required parameter [%s] for ATC is empty. Another possible reason is that the value of some parameter is not enclosed by quotation marks ("").
+The required parameter %s for ATC is empty. Another possible reason is that the values of some parameters are not enclosed by quotation marks (\"\").
 
 Solution
 
 Check whether the command line parameter format is correct.
 
-6.2.52 E10055 Unsupported_Feature
+6.2.48 E10055 Not_Supported
 
 Symptom
 
-The operation is not supported. Reason: %s
+The operation is not supported. Reason: %s.
 
 Solution
 
 Check whether the configured parameter or used function is supported.
 
-6.2.53 E10056 Invalid_Argument
+6.2.49 E10056 Invalid_Argument
 
 Symptom
 
-Cannot config both parameters [%s] and [%s] simultaneously.
+Cannot configure both parameters %s and %s simultaneously.
 
 Solution
 
-The two parameters cannot be set at the same time. View the parameter descriptions by referring to Instructions.
+The two parameters cannot be set at the same time. View the parameter descriptions by referring to the documentation.
 
-6.2.54 E10057 Invalid_Argument
+6.2.50 E10057 Invalid_Argument
 
 Symptom
 
-[--%s] and [--%s] can only be used together
+--%s and --%s can only be used together
 
 Solution
 
 If the value of --mode is 6, it only needs to be used with --om. Please check and try again.
 
-6.2.55 E10401 Invalid_Operator_Input_Count
+6.2.51 E10058 Invalid_Argument
 
 Symptom
 
-The number of operator inputs ([%s]) exceeds the allowed maximum ([%s]).
+Parameter %s is not configured or is empty.
+
+Solution
+
+N/A
+
+6.2.52 E10401 Invalid_Argument_Operator_Input_Count
+
+Symptom
+
+The number of operator inputs %s exceeds the allowed maximum %s.
 
 Solution
 
 Try again with a valid number of inputs.
 
-6.2.56 E10402 Invalid_Input_Buffer_Allocation_for_Operator_Execution
+6.2.53 E10402 Invalid_Argument_Operator_Input_Buffer
 
 Symptom
 
-Input indexed [%s] requires a %s buffer, but %s (aligned) are allocated.
+Input indexed %s requires a %s buffer, but %s aligned buffer is allocated.
 
 Solution
 
-Check whether the data type, dimensions, and shape are correctly set.For details, see the aclGetTensorDescSize API description in AscendCL API Reference.
+Check whether the data type, dimensions, and shape are correctly set. For details, see the aclGetTensorDescSize API description in API Reference.
 
-6.2.57 E10403 Invalid_Operator_Output_Count
+6.2.54 E10403 Invalid_Argument_Operator_Output_Count
 
 Symptom
 
-The number of operator outputs ([%s]) exceeds the allowed maximum ([%s]).
+The number of operator outputs %s exceeds the allowed maximum %s.
 
 Possible Cause
 
@@ -8152,57 +8308,57 @@ The number of outputs configured for operator execution does not match that desc
 
 Solution
 
-Check whether the number of elements in numoutputs is correctly set. The aclopCompile, aclopExecuteV2, and aclopCompileAndExecute APIs may be involved. For details, see AscendCL API Reference.
+Check whether the number of elements in numoutputs is correctly set. The aclopCompile, aclopExecuteV2, and aclopCompileAndExecute APIs may be involved. For details, see API Reference.
 
-6.2.58 E10404 Invalid_Output_Buffer_Allocation_for_Operator_Execution
+6.2.55 E10404 Invalid_Argument_Operator_Output_Buffer
 
 Symptom
 
-Output indexed [%s] requires a %s buffer, but %s (aligned) are allocated.
+Output indexed %s requires a %s buffer, but %s aligned buffer is allocated.
 
 Solution
 
-Check whether the data type, dimensions, and shape are correctly set. For details, see the aclGetTensorDescSize API description in AscendCL API Reference.
+Check whether the data type, dimensions, and shape are correctly set. For details, see the aclGetTensorDescSize API description in API Reference.
 
-6.2.59 E10405 Inconsistent_Input_Buffer_Count_and_Input_Tensor_Count_for_Operator_Execution
+6.2.56 E10405 Invalid_Argument
 
 Symptom
 
-The number of input buffers is [%s], which does not match the number of input tensors ([%s]).
+The number of input buffers is %s, which does not match the number of input tensors %s.
 
 Solution
 
-Check whether the number of elements in inputDesc and inputs of the operator is correctly set. The aclopExecuteV2 and aclopCompileAndExecute APIs may be involved. For details, see AscendCL API Reference.
+Check whether the number of elements in inputDesc and inputs of the operator is correctly set. The aclopExecuteV2 and aclopCompileAndExecute APIs may be involved. For details, see API Reference.
 
-6.2.60 E10406 Inconsistent_Output_Buffer_Count_and_Output_Tensor_Count_for_Operator_Execution
+6.2.57 E10406 Invalid_Argument
 
 Symptom
 
-The number of output buffers is [%s], which does not match the number of output tensors ([%s]).
+The number of output buffers is %s, which does not match the number of output tensors %s.
 
 Solution
 
-Check whether the number of elements in outputDesc and outputs of the operator is correctly set. The aclopExecuteV2 and aclopCompileAndExecute APIs may be involved. For details, see AscendCL API Reference.
+Check whether the number of elements in outputDesc and outputs of the operator is correctly set. The aclopExecuteV2 and aclopCompileAndExecute APIs may be involved. For details, see API Reference.
 
-6.2.61 E10410 Invalid_Argument
+6.2.58 E10410 File_Operation_Error_File_Not_Exist
 
 Symptom
 
-File [%s] does not exist.
+File %s does not exist.
 
 Possible Cause
 
-The file specified by the [--keep_dtype] or [--compress_weight_conf] argument does not exist.
+The file specified by the --keep_dtype or --compress_weight_conf argument does not exist.
 
 Solution
 
 Try again with a valid file directory.
 
-6.2.62 E10501 Unsupported_Operator
+6.2.59 E10501 Not_Supported_Operator
 
 Symptom
 
-IR for Op [%s, optype [%s]], is not registered.
+IR for Op %s with optype %s is not registered.
 
 Possible Cause
 
@@ -8216,55 +8372,47 @@ Solution
 
 2. Check whether the operator prototype has been registered. For details, see the operator developer guide.
 
-6.2.63 E11001 Caffe_Model_Data_Error
+6.2.60 E11001 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-[input_dim] and [input_shape] are mutually exclusive in [NetParameter] for Caffe model conversion.
-
-Possible Cause
-
-N/A
+input_dim and input_shape are mutually exclusive in NetParameter for Caffe model conversion.
 
 Solution
 
-Remove either of [--input_dim] and [--input_shape] from your atc command line.
+Remove either --input_dim or --input_shape from your atc command line.
 
-6.2.64 E11003 Caffe_Model_Data_Error
+6.2.61 E11003 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-The number of [input_dim] fields in the model is [%s], which is not 4x the input count [%s].
-
-Possible Cause
-
-N/A
+The number of input_dim fields in the model is %s, which is not 4x the input count %s.
 
 Solution
 
 Modify your Caffe model and try again.
 
-6.2.65 E11004 Caffe_Model_Data_Error
+6.2.62 E11004 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-The number of input shapes is [%s], which does not match the number of inputs [%s].
+The number of input shapes is %s, which does not match the number of inputs %s.
 
 Solution
 
 Modify your Caffe model and try again.
 
-6.2.66 E11005 Invalid_--input_shape_Argument
+6.2.63 E11005 Invalid_Argument_Tensor_Input_Shape
 
 Symptom
 
-Shape is not defined by using [--input_shape] for input [%s].
+The shape is not defined by using --input_shape for input %s.
 
 Solution
 
-Modify your Caffe model, or add the shape of the input to the [--input_shape] argument in your atc command line.
+Modify your Caffe model, or add the input shape to the --input_shape argument in your atc command line.
 
-6.2.67 E11008 Caffe_Model_Data_Error
+6.2.64 E11008 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
@@ -8274,31 +8422,31 @@ Solution
 
 Modify your Caffe model and replace DetectionOutput operators with FSRDetectionOutput or SSDDetectionOutput.
 
-6.2.68 E11009 Unsupported_Caffe_Operator
+6.2.65 E11009 Not_Supported_Operator
 
 Symptom
 
-No Caffe parser is registered for Op [%s, optype [%s]].
+No Caffe parser is registered for Op %s with optype %s.
 
 Solution
 
 Check whether the Caffe plugin of the operator has been registered.
 
-6.2.69 E11012 Caffe_Model_Data_Error
+6.2.66 E11012 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Unknown bottom blob [%s] at layer [%s]. The bottom blob is indexed [%s].
+Unknown bottom blob %s at layer %s. The bottom blob is indexed %s.
 
 Solution
 
 Modify your Caffe model and try again.
 
-6.2.70 E11014 Caffe_Model_Data_Error
+6.2.67 E11014 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Failed to find the top blob for layer [%s].
+Failed to find the top blob for layer %s.
 
 Possible Cause
 
@@ -8308,11 +8456,11 @@ Solution
 
 Modify your Caffe model and try again.
 
-6.2.71 E11015 Caffe_Model_Data_Error
+6.2.68 E11015 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Failed to find the bottom blob for layer [%s].
+Failed to find the bottom blob for layer %s.
 
 Possible Cause
 
@@ -8322,47 +8470,47 @@ Solution
 
 Modify your Caffe model and try again.
 
-6.2.72 E11016 Invalid_--out_nodes_Argument
+6.2.69 E11016 Invalid_Argument
 
 Symptom
 
-Failed to add Op [%s] to NetOutput. Op output index [%s] is not less than [%s]. NetOutput input_index [%s] is not less than [%s].
+Failed to add Op %s to NetOutput. Op output index %s is not less than %s. NetOutput input_index %s is not less than %s.
 
 Solution
 
-Try again with a valid [--out_nodes] argument.
+Try again with a valid --out_nodes argument.
 
-6.2.73 E11017 Invalid_--out_nodes_Argument
+6.2.70 E11017 Invalid_Argument
 
 Symptom
 
-Failed to find node [%s] specified by [--out_nodes].
+Failed to find node %s specified by --out_nodes.
 
 Solution
 
-Try again with a valid [--out_nodes] argument.
+Try again with a valid --out_nodes argument.
 
-6.2.74 E11018 Caffe_Model_Data_Error
+6.2.71 E11018 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Op name [%s] contains invalid characters.
+Op name %s contains invalid characters.
 
 Solution
 
 Allowed characters include: letters, digits, hyphens (-), periods (.), underscores (_), and slashes (/). Modify the Op name and try again.
 
-6.2.75 E11021 Caffe_Model_Data_Error
+6.2.72 E11021 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Model file [%s] contains [layers] structures, which have been deprecated in Caffe and unsupported by ATC.
+Model file %s contains "layers" structures, which have been deprecated in Caffe and unsupported by ATC.
 
 Solution
 
-Replace [layers] with [layer].
+Replace layers with layer.
 
-6.2.76 E11022 Caffe_Model_Data_Error
+6.2.73 E11022 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
@@ -8370,23 +8518,23 @@ Invalid prototxt file.
 
 Possible Cause
 
-No [layer] structures are found in the Caffe model.
+No layer structures are found in the Caffe model.
 
 Solution
 
 Invalid Caffe model. Modify the Caffe model and add the layer field.
 
-6.2.77 E11023 Caffe_Model_Data_Error
+6.2.74 E11023 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Weight file contains [layers] structures, which have been deprecated in Caffe and unsupported by ATC.
+Weight file contains "layers" structures, which have been deprecated in Caffe and unsupported by ATC."
 
 Solution
 
-Replace [layers] with [layer].
+Replace layers with layer.
 
-6.2.78 E11024 Caffe_Model_Data_Error
+6.2.75 E11024 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
@@ -8394,47 +8542,47 @@ Invalid Caffe weight file.
 
 Possible Cause
 
-No [layer] structures are found in the Caffe weight file.
+No layer structures are found in the Caffe weight file.
 
 Solution
 
 Invalid Caffe weight file. Modify the Caffe weight file and add the layer field.
 
-6.2.79 E11027 Caffe_Model_Data_Error
+6.2.76 E11027 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Op [%s, optype [%s]] in the Caffe model has an input node with shape size 0.
+Op %s with optype %s in the Caffe model has an input node with shape size 0.
 
 Solution
 
 Invalid Caffe model. Modify the input shape of the node.
 
-6.2.80 E11029 Caffe_Model_Data_Error
+6.2.77 E11029 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Op [%s] exists in model file but not found in weight file.
+Op %s exists in model file but not found in weight file.
 
 Solution
 
 Try again with a valid Caffe model or weight file. Ensure that the two files match with each other.
 
-6.2.81 E11032 Caffe_File_Error
+6.2.78 E11032 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Failed to parse message [%s]. The error field is %s. Reason: %s.
+Failed to parse message %s. The error field is %s. Reason: %s.
 
 Solution
 
 Check whether the Caffe model supports the field.
 
-6.2.82 E11033 The_Caffe_weight_file_is_invalid
+6.2.79 E11033 Invalid_Argument_Caffe_Model_Weight
 
 Symptom
 
-Failed to convert the weight file. Blob [%s] of size [%s] is invalid. Reason: %s.
+Failed to convert the weight file. Blob %s of size %s is invalid. Reason: %s.
 
 Possible Cause
 
@@ -8444,51 +8592,51 @@ Solution
 
 Try again with a valid Caffe model or weight file. Ensure that the two files match with each other.
 
-6.2.83 E11035 Caffe_Model_Data_Error
+6.2.80 E11035 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-The top size of data node [%s] is not 1 but [%s].
+The top size of data node %s is not 1 but %s.
 
 Solution
 
 Invalid Caffe model. Change the number of outputs for the data node to 1.
 
-6.2.84 E11036 Caffe_Model_Data_Error
+6.2.81 E11036 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Data nodes have duplicate top blobs [%s].
+Data nodes have duplicate top blobs %s.
 
 Solution
 
 Invalid Caffe model. Make sure the data node has a unique output name.
 
-6.2.85 E11037 Caffe_Model_Data_Error
+6.2.82 E11037 Invalid_Argument_Caffe_Model_Data
 
 Symptom
 
-Op [%s] has zero outputs.
+Op %s has zero outputs.
 
 Solution
 
 Nodes in the Caffe model must have at least one output.
 
-6.2.86 E12004 Operator_Prototype_Registration_Error
+6.2.83 E12004 Invalid_Argument_Operator_Input_Index
 
 Symptom
 
-Failed to register the prototype of Op [%s]. If input index is less than 0, then input index [–%s] (absolute value) must be less than the input count [%s]
+Failed to register the prototype of Op %s. If input index is less than 0, then input index –%s (absolute value) must be less than the input count %s
 
 Solution
 
 When the Const input is converted to an attribute, check whether the input index is correctly set.
 
-6.2.87 E12009 TensorFlow_Model_Data_Error
+6.2.84 E12009 Invalid_Argument_TensorFlow_Model_Data
 
 Symptom
 
-Op [%s]'s input [%s] is not found in graph_def.
+Input %s for Op %s is not found in graph_def.
 
 Possible Cause
 
@@ -8498,19 +8646,19 @@ Solution
 
 Try again with a valid TensorFlow model.
 
-6.2.88 E12013 TensorFlow_Model_Data_Error
+6.2.85 E12013 Invalid_Argument_TensorFlow_Model_Data
 
 Symptom
 
-Failed to find a subgraph by the name [%s].
+Failed to find a subgraph by the name %s.
 
 Solution
 
-1. To use function subgraphs to convert a TensorFlow model, place the subgraph .proto description file in the same directory as the model file and name it [graph_def_library.pbtxt].
+1. To use function subgraphs to convert a TensorFlow model, place the subgraph .proto description file in the same directory as the model file and name it graph_def_library.pbtxt.
 
-2. Run the [func2graph.py] script in the ATC installation directory to save the subgraphs to [graph_def_library.pbtxt].
+2. Run the func2graph.py script in the ATC installation directory to save the subgraphs to graph_def_library.pbtxt.
 
-6.2.89 E12029 TensorFlow_Model_Data_Error
+6.2.86 E12029 Invalid_Argument_TensorFlow_Model_Data
 
 Symptom
 
@@ -8518,79 +8666,19 @@ Failed to find the subgraph library.
 
 Possible Cause
 
-The model to convert contains function subgraphs, but the [graph_def_library.pbtxt] file is not found.
+The model to convert contains function subgraphs, but the graph_def_library.pbtxt file is not found.
 
 Solution
 
-1. To use function subgraphs to convert a TensorFlow model, place the subgraph .proto description file in the same directory as the model file and name it [graph_def_library.pbtxt].
+1. To use function subgraphs to convert a TensorFlow model, place the subgraph .proto description file in the same directory as the model file and name it graph_def_library.pbtxt.
 
-2. Run the [func2graph.py] script in the ATC installation directory to save the subgraphs to [graph_def_library.pbtxt].
+2. Run the func2graph.py script in the ATC installation directory to save the subgraphs to graph_def_library.pbtxt.
 
-6.2.90 E14001 Invalid_Argument_for_Operator_Compilation
-
-Symptom
-
-Argument [%s] for Op [%s, optype [%s]], is invalid. Reason: %s.
-
-Solution
-
-Check whether the type, input, and output of the operator match the configured parameters.
-
-6.2.91 E14002 Failed_to_Obtain_Tensor_Attribute
+6.2.87 E13000 File_Operation_Error_Invalid_Path
 
 Symptom
 
-In the current process, obtaining the attribute of %s must be successful. Reason: %s.
-
-Solution
-
-The attribute in the error message must be set for the operator.
-
-6.2.92 E16001 ONNX_Model_Data_Error
-
-Symptom
-
-Model has no [%s] node.
-
-Solution
-
-Check whether the ONNX model contains the input node.
-
-6.2.93 E16002 ONNX_Model_Data_Error
-
-Symptom
-
-No ONNX parser is registered for optype [%s].
-
-Solution
-
-Check the version of the installation package and reinstall the package. For details, see the operator specifications.
-
-6.2.94 E16004 ONNX_Model_Data_Error
-
-Symptom
-
-ONNX model has no graph.
-
-Solution
-
-Invalid ONNX model. Modify the ONNX model and add the graph information.
-
-6.2.95 E16005 ONNX_Model_Data_Error
-
-Symptom
-
-The model has [%s] [--domain_version] fields, but only one is allowed.
-
-Solution
-
-Invalid ONNX model. Modify the ONNX model. If no domain is specified on the operator node, only one domain can be specified on the model.
-
-6.2.96 E19000 Invalid_Directory
-
-Symptom
-
-Path[%s] is empty. Reason: %s.
+Path %s is empty. Reason: %s.
 
 Possible Cause
 
@@ -8600,31 +8688,31 @@ Solution
 
 Try again with a valid directory.
 
-6.2.97 E19001 Failure_to_Open_File
+6.2.88 E13001 File_Operation_Error_Open
 
 Symptom
 
-Failed to open file[%s]. Reason: %s.
+Failed to open file %s. Reason: %s.
 
 Solution
 
 Fix the error according to the error message.
 
-6.2.98 E19002 Too_Long_File_Directory
+6.2.89 E13002 Directory_Operation_Error_Name_Too_Long
 
 Symptom
 
-Directory [%s] is too long. Keep the length within [%s] characters.
+Directory %s is too long. Keep the length within %s characters.
 
 Solution
 
 Try again with a valid file directory.
 
-6.2.99 E19003 Failure_to_Read_File
+6.2.90 E13003 File_Operation_Error_Read
 
 Symptom
 
-Failed to read file [%s]. Reason: %s.
+Failed to read file %s. Reason: %s.
 
 Possible Cause
 
@@ -8634,97 +8722,97 @@ Solution
 
 Fix the error according to the error message.
 
-6.2.100 E19004 Failure_to_Write_File
+6.2.91 E13004 File_Operation_Error_Write
 
 Symptom
 
-Failed to write file [%s]. Reason: %s.
+Failed to write file %s. Reason: %s.
 
 Solution
 
-Fix the error according to the error message.
+NA
 
-6.2.101 E19005 Failure_to_Parse_File
+6.2.92 E13005 File_Operation_Error_Parse
 
 Symptom
 
-Failed to parse file [%s].
+Failed to parse file %s.
 
 Solution
 
 Check that a matched Protobuf version is installed and try again with a valid file. For details, see section "--framework" in ATC Instructions.
 
-6.2.102 E19009 Operator_Name_Conflict
+6.2.93 E13006 File_Operation_Error_Parse
 
 Symptom
 
-Op [%s] has a name conflict in the graph.
+Type %s of file %s is incorrect. Expected type: %s.
+
+Solution
+
+NA
+
+6.2.94 E13009 Invalid_Argument_Operator_Name
+
+Symptom
+
+Operator %s already exists in the graph. Ensure that operator names are unique.
 
 Solution
 
 Ensure that the operators in the graph have unique names.
 
-6.2.103 E19010 Unsupported_Operator
+6.2.95 E13010 Not_Supported_Operator
 
 Symptom
 
-No parser is registered for Op [%s, optype [%s]].
+No operator plugin is registered for Op: %s, optype: %s.
 
 Solution
 
-Check the version of the installation package and reinstall the package. For details, see the operator specifications.
+1. If the operator is a custom operator, register related deliverables.
 
-6.2.104 E19014 Operator_Data_Verification_Failure
+2. If the operator is a built-in operator, install the package that supports this operator version.
+
+6.2.96 E13014 Invalid_Argument
 
 Symptom
 
-Value [%s] for Op [%s] is invalid. Reason: %s.
+Value %s of parameter %s for Op %s is invalid. Reason: %s.
 
 Solution
 
-Invalid operator information. Check the operator information in the error message.
+NA
 
-6.2.105 E19015 File_size_invalid
+6.2.97 E13015 File_Operation_Error_Invalid_File_Size
 
 Symptom
 
-File[%s] size %s is out of valid range[0, %s].
+File %s has a size of %s, which is out of valid range (0, %s].
 
 Solution
 
-The file size exceeds the range. It is not supported currently.
+NA
 
-6.2.106 E19018 Failure_to_Parse_File
+6.2.98 E13018 File_Operation_Error_Parse
 
 Symptom
 
-Failed to parse file [%s] through [google::protobuf::TextFormat::Parse].
+Failed to parse file %s through google::protobuf::TextFormat::Parse.
 
 Possible Cause
 
-The file may not be in valid protobuf format.
+The file may not be in valid Protobuf format.
 
 Solution
 
 Check whether the Protobuf file is valid.
 
-6.2.107 E19022 Insufficient_Memory
+6.2.99 E13023 Invalid_Argument_OM_Model_Size
 
 Symptom
 
-Model %s requires [%s] memory, which exceeds system limit [%s].
-
-Solution
-
-1. Reduce the batch size.
-
-2. If the error persists when the batch size is reduced to 1, modify the model structure to reduce the model size.
-
-6.2.108 E19023 Too_Large_OM_Model
-
-Symptom
-
-Model %s has size [%s], which exceeds system limit [%s].
+Model %s has a size of %s bytes, which exceeds system limit of %s bytes.
 
 Possible Cause
 
@@ -8734,17 +8822,17 @@ Solution
 
 Reduce the model size.
 
-6.2.109 E19024 Invalid_Environment_Variable
+6.2.100 E13024 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
-Value [%s] for environment variable [%s] is invalid when %s.
+Value %s for environment variable %s is invalid. Reason: %s.
 
 Solution
 
 Reset the environment variable by referring to the setup guide.
 
-6.2.110 E19025 Input_Tensor_Error
+6.2.101 E13025 Invalid_Argument
 
 Symptom
 
@@ -8752,67 +8840,139 @@ Input tensor is invalid. Reason: %s.
 
 Solution
 
-Invalid operator information. Check the operator information in the error message.
+NA
 
-6.2.111 E19026 Input_Path_Name_Error
+6.2.102 E13026 File_Operation_Error_Invalid_Path
 
 Symptom
 
-Input path [%s] is invalid. Reason: %s
+Input path %s is invalid. Reason: %s
 
 Solution
 
-Check whether the input file exists.
+NA
 
-6.2.112 E19027 Input_Config_Item_Error
+6.2.103 E13027 Invalid_Argument_Network_Connection
 
 Symptom
 
-Failed to connect to the peer address[%s].
+Failed to connect to the peer address %s.
 
 Possible Cause
 
-ipaddr, port or token is invalid.
+The ipaddr, port or token is invalid.
 
 Solution
 
 Check ipaddr, port or token in the configuration file, ensure that the configuration is correct.
 
-6.2.113 E19028 Custom_Fusion_Pass_Execution_Failure
+6.2.104 E13028 Compilation_Error_Execute_Custom_Fusion_Pass
 
 Symptom
 
-Failed to run custom fusion pass [%s]. Return code is [%s]. Reason: %s.
-
-Possible Cause
-
-Refer to the reason provided in the error message.
+Failed to run custom fusion pass %s. Return code: %s. Reason: %s.
 
 Solution
 
 Check the error log for details and verify whether the fusion logic is correct.
 
-6.2.114 E19029 Custom_Fusion_Pass_Load_Failure
+6.2.105 E13029 Compilation_Error_Load_Custom_Fusion_Pass
 
 Symptom
 
-Failed to load custom fusion pass lib [%s]. Reason: %s.
-
-Possible Cause
-
-Refer to the reason provided in the error message.
+Failed to load custom fusion pass lib %s. Reason: %s.
 
 Solution
 
 Analyze the failure reason mentioned above. Below are some typical solutions for common dlopen failures:
 
-1. Verify the library path is correct and the file exists.
+1. Verify that the library path is correct and the file exists.
 
 2. Ensure the library and its dependencies have the correct permissions.
 
 3. Check that all dependencies are available using the 'ldd' command.
 
-6.2.115 E19999 System_Terminated
+6.2.106 E13030 Initialization_Error_Register_Custom_Fusion_Pass
+
+Symptom
+
+Failed to get custom fusion pass func %s. Reason: %s.
+
+Solution
+
+Check that custom pass registration is valid.
+
+6.2.107 E13031 Invalid_Argument
+
+Symptom
+
+Output tensor is invalid. Reason: %s.
+
+Solution
+
+NA
+
+6.2.108 E14001 Invalid_Argument_Operator_Compilation_Parameter
+
+Symptom
+
+Argument %s for Op %s with optype %s is invalid. Reason: %s.
+
+Solution
+
+Check whether the type, input, and output of the operator match the configured parameters.
+
+6.2.109 E14002 Invalid_Argument_Tensor_Attribute
+
+Symptom
+
+In the current process, the attribute of %s must be obtained successfully. Reason: %s.
+
+Solution
+
+The attribute in the error message must be set for the operator.
+
+6.2.110 E16001 Invalid_Argument_ONNX_Model_Data
+
+Symptom
+
+The model has no %s node.
+
+Solution
+
+Check whether the ONNX model contains the input node.
+
+6.2.111 E16002 Invalid_Argument_ONNX_Model_Data
+
+Symptom
+
+No ONNX parser is registered for optype %s.
+
+Solution
+
+Check the version of the installation package and reinstall the package. For details, see the installation reference.
+
+6.2.112 E16004 Invalid_Argument_ONNX_Model_Data
+
+Symptom
+
+ONNX model has no graph.
+
+Solution
+
+Invalid ONNX model. Modify the ONNX model and add the graph information.
+
+6.2.113 E16005 Invalid_Argument_ONNX_Model_Data
+
+Symptom
+
+The model has %s --domain_version fields, but only one is allowed.
+
+Solution
+
+Invalid ONNX model. Modify the ONNX model. If no domain is specified on the operator node, only one domain can be specified on the model.
+
+6.2.114 E19999 Inner_Error
 
 Symptom
 
@@ -8824,13 +8984,13 @@ System terminated abnormally without valid error messages.
 
 Solution
 
-In this scenario, use SdkInfoCollector to collect the logs generated when the fault occurs and locate the fault based on the logs.
+In this scenario, collect the logs generated when the fault occurs and locate the fault based on the logs.
 
-6.2.116 W11001 Operator_Missing_High_Priority_Performance
+6.2.115 W11001 Performance_Not_Optimal_Operator
 
 Symptom
 
-Op [%s] does not hit the high-priority operator information library, which might result in compromised performance.
+Op %s does not hit the high-priority operator information library, which might result in compromised performance.
 
 Possible Cause
 
@@ -8838,23 +8998,23 @@ The operator does not hit the high-priority operator information library, which 
 
 Solution
 
-Submit an issue to request for support at https://gitee.com/ascend.
+Submit an issue to request for support at https://gitcode.com/cann.
 
-6.2.117 W11002 Invalid_Weight_Configuration
+6.2.116 W11002 Config_Error_Weight_Configuration
 
 Symptom
 
-In the compression weight configuration file [%s], some nodes do not exist in graph: %s.
+In the compression weight configuration file %s, some nodes do not exist in graph: %s.
 
 Solution
 
 Check whether the weight file matches the model file.
 
-6.2.118 W11003 Config_Error_Operator_Missing_Implementation
+6.2.117 W11003 Config_Error_Operator_Missing_Implementation
 
 Symptom
 
-Operator [%s] lacks required implementation [%s].
+Operator %s lacks required %s implementation.
 
 Possible Cause
 
@@ -8870,39 +9030,37 @@ Ensure all operator required implementations(e.g., tiling) are provided. See acl
 
 6.3 FE Errors
 
-6.3.1 E20001 Op_Compilation_Failure
+6.3.1 E20001 Compilation_Error
 
 Symptom
 
-Failed to compile Op [%s]. (optype: [%s])
+Operator %s compilation failed.Optype is %s.
 
 Possible Cause
 
-The operator has an invalid argument.
+1. The operator has an invalid argument.
+
+2. The operator implementation logic is abnormal.
 
 Solution
 
-For a custom operator, check the operator implementation and arguments based on the error log. For a Huawei built-in operator, submit an issue to request for support at https://gitee.com/ascend or contact Huawei technical support.
+For a custom operator, check the operator implementation and arguments based on the error log. For a Huawei built-in operator, obtain the host log and contact technical support at https://www.hiascend.com/support.
 
-6.3.2 E20002 Invalid_Environment_Variable
+6.3.2 E20002 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
-Value [%s] for environment variable [%s] is invalid when %s
-
-Possible Cause
-
-The current value of environment variable is not effective.
+Value %s for environment variable %s is invalid. Reason: %s.
 
 Solution
 
-Reset the environment variable by referring to the Installation guide.
+Reset the environment variable by referring to the Environment Variable Reference.
 
-6.3.3 E20003 Invalid_Content
+6.3.3 E20003 Config_Error
 
 Symptom
 
-Configuration file [%s] for parameter [%s] has invalid content. Reason: %s
+Configuration item %s in configuration file %s is invalid. Reason: %s.
 
 Possible Cause
 
@@ -8912,77 +9070,69 @@ Solution
 
 Modify the configuration file by referring to the specifications in the user guide.
 
-6.3.4 E20007 Fusion_Pass_Execution_Failure
+6.3.4 E20007 Compilation_Error_Execute_Fusion_Pass
 
 Symptom
 
-Failed to run graph fusion pass [%s]. The pass type is [%s]
+Graph fusion pass %s failed. The pass type is %s.
 
 Possible Cause
 
-The matched scenes exceed the processing range.
+The current scenario is beyond the processing scope of the pass.
 
 Solution
 
-1. If the pass code is custom, check the error log and the verification logic.
+1. If the pass code is custom, check the implementation logic of the pass.
 
-2. If the pass code is not custom, perform a complete or partial dump by using npucollect.sh and then send the dump to Huawei technical support for fault locating.
+2. If the pass code is not custom, obtain the host log and contact technical support at https://www.hiascend.com/support.
 
-6.3.5 E20101 Invalid_CANN_Initialization_Argument
+6.3.5 E20101 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [%s] is invalid. Reason: %s
-
-Possible Cause
-
-Parameter usage error.
+Value %s for parameter %s is invalid. Reason: %s.
 
 Solution
 
-Adjust the parameters according to the error message.
+Please adjust the parameter according to the documentation or contact Huawei technical support.
 
-6.3.6 E20103 Invalid_Platform_Initialization_Argument
+6.3.6 E20103 Invalid_Argument
 
 Symptom
 
-Value [%s] for parameter [%s] is invalid. The value must be in the range of (0, %s].
-
-Possible Cause
-
-Platform parameter usage error.
+Value %s for parameter %s is invalid. The value must be in the range of (0, %s].
 
 Solution
 
-Adjust the parameters to the specified range according to the error message.
+NA
 
-6.3.7 E21001 File_Opening_Failure
+6.3.7 E21001 File_Operation_Error_Open
 
 Symptom
 
-Failed to open file [%s].
+Failed to open file %s. Reason: %s.
 
 Possible Cause
 
-1. The configured file path does not exist.
+1. The file does not exist.
 
-2. The file permissions are insufficient.
+2. Insufficient file permissions.
 
-3. An error occurred when installing the system environment.
+3. Package installation error.
 
 Solution
 
 1. Configure the file path correctly.
 
-2. Configure user permissions correctly.
+2. Configure the file permissions correctly.
 
-3. Reinstall the system environment.
+3. Reinstall the package.
 
-6.3.8 E21002 File_Read_Failure
+6.3.8 E21002 File_Operation_Error_Parse
 
 Symptom
 
-Failed to read file [%s]. Reason: %s
+Failed to parse file %s. Reason: %s.
 
 Possible Cause
 
@@ -8992,15 +9142,15 @@ Solution
 
 Configure the file path correctly.
 
-6.3.9 E22001 Compile_result_is_not_found
+6.3.9 E22001 Compilation_Error
 
 Symptom
 
-Compile result is not found for Op [%s, %s].
+Compilation result for operator %s not found. Optype is %s.
 
 Possible Cause
 
-A segmentation error occurred in the compilation process or the main process.
+A segmentation fault occurred in the compilation thread or the main process.
 
 Solution
 
@@ -9012,7 +9162,7 @@ Check the process cause of the segmentation fault.
 
 6.4 AI CPU Errors
 
-6.4.1 E30003 NN_Process_Count_Limit_Exceeded
+6.4.1 E30003 Not_Supported_Specification
 
 Symptom
 
@@ -9020,45 +9170,45 @@ The number of started NN processes exceeds the limit.
 
 Possible Cause
 
-Something wrong with queue_schedule.
+The number of processes started in the scheduling queue exceeds the limit. For details about the restrictions, see Processes in https://hiascend.com/document/redirect/CannCommercialCppAppendix.
 
 Solution
 
-Wait for 10s after the last training process exited and try again.
+Try again 10 seconds after the last training job exits.
 
 6.4.2 E30004 NN_Process_Bin_Error
 
 Symptom
 
-The binary file of the NN process is damaged or the file permissions are incorrect.
+The binary file of the NN process is damaged.
 
 Possible Cause
 
-The driver package is incorrectly installed.
+An ECC memory error occurs on the device.
 
 Solution
 
-Reinstall the driver package.
+Obtain the device log, check whether ECC errors are reported, and contact technical support at https://www.hiascend.com/support.
 
 6.4.3 E30005 Device_Connection_Failure
 
 Symptom
 
-The device failed to be connected.
+Failed to connect the device.
 
 Possible Cause
 
-1. The device is broken.
+1. Heartbeats are missing on the device.
 
-2. The device failed to be started.
+2. The underlying channel is disconnected.
 
 Solution
 
-1. Restart the device.
+1. Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
-2. Submit an issue on Gitee at https://gitee.com/ascend.
+2. Restart the device.
 
-6.4.4 E30006 OPP_Verification_Failure
+6.4.4 E30006 Package_Error_Verify_OPP
 
 Symptom
 
@@ -9066,11 +9216,15 @@ Failed to verify the OPP.
 
 Possible Cause
 
-The OPP is incorrect.
+1. The AI CPU OPP on the host is tampered with.
+
+2. An ECC memory error occurs on the device.
 
 Solution
 
-Use a correct OPP.
+1. Install the correct OPP.
+
+2. Obtain the device log, check whether ECC errors are reported, and contact technical support at https://www.hiascend.com/support.
 
 6.4.5 E30007 Cgroup_Add_Failure
 
@@ -9080,33 +9234,33 @@ Failed to add the AI CPU scheduler to the Cgroup.
 
 Possible Cause
 
-1. The User have no sudo Permission.
-
-2. The Cgroup configuration is incorrect.
+The Cgroup configuration is incorrect.
 
 Solution
 
-1. Check whether the user have sudo Permission or not.
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
-2. Submit an issue on Gitee at https://gitee.com/ascend
-
-6.4.6 E30008 AI_CPU_Timeout
+6.4.6 E30008 Execution_Error_AICPU_Operator_Timeout
 
 Symptom
 
-AI CPU operator execution time out.
+AI CPU operator execution timed out.
 
 Possible Cause
 
-1. For the GetNext operator, its preprocessing duration may be too long.
+1. For a GetNext operator, its preprocessing time may be too long.
 
-2. For a custom operator, its logic may be improper.
+2. For a custom operator, it contains an ultra-large loop in the implementation logic or its input and output shapes are too large.
+
+3. The input and output shapes of a built-in operator are too large.
 
 Solution
 
-1. For the GetNext operator, check its preprocessing or set OpExecuteTimeOut to a larger value.
+1. For a GetNext operator, check its preprocessing or use the aclrtSetOpExecuteTimeOut interface to adjust the timeout.
 
-2. For a custom operator, make sure its logic is proper.
+2. For a custom operator, ensure that the logic design is proper or modify the shape.
+
+3. If the input and output shapes are too large, modify the shape or use the aclrtSetOpExecuteTimeOut interface to adjust the timeout.
 
 6.4.7 E39001 Invalid_Argument
 
@@ -9116,13 +9270,13 @@ The argument is invalid.
 
 Possible Cause
 
-The parameter value is null or the parameter length is invalid.
+The argument has an empty value or an invalid length.
 
 Solution
 
-See the host log for details, and then check the parameter where the error log is reported.
+View the host log and check the argument in the error log.
 
-6.4.8 E39002 Driver_Function_Call_Failure
+6.4.8 E39002 Inner_Error_Driver_API_Call_Failed
 
 Symptom
 
@@ -9130,41 +9284,41 @@ Failed to obtain the number of devices and the device list.
 
 Possible Cause
 
-Failed to obtain the device information from the driver.
+Failed to obtain device information from the device driver.
 
 Solution
 
-Check the device logs to see whether the device driver service is normal.
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
-6.4.9 E39004 AI_CPU_Scheduler_Initialization_Failure
+6.4.9 E39004 Inner_Error_AICPU_Scheduler_Init_Failed
 
 Symptom
 
-The AI CPU scheduler is abnormal.
+The AI CPU scheduler process initialization is abnormal.
 
 Possible Cause
 
-Something wrong with aicpu_scheduler
+The internal processing of the AI CPU scheduler process is abnormal.
 
 Solution
 
-Check the initialization information from device logs.
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
-6.4.10 E39005 TSDaemon_Process_Abnormal
+6.4.10 E39005 Inner_Error_TSDaemon_Process_Abnormal
 
 Symptom
 
-The TSDaemon process is abnormal.
+The TSDaemon process initialization is abnormal.
 
 Possible Cause
 
-The TSDaemon process failed to be started.
+The internal processing of the TSDaemon process is abnormal.
 
 Solution
 
-Check the device logs to see if TSDaemon is normal.
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
-6.4.11 E39006 Failed_to_Send_OPP_to_device
+6.4.11 E39006 Inner_Error_Failed_Send_OPP_To_Device
 
 Symptom
 
@@ -9172,15 +9326,15 @@ Failed to send the OPP to the device.
 
 Possible Cause
 
-1. The HDCD process is abnormal.
+1. The HDC link is faulty.
 
-2. The device failed to be connected.
+2. The device status is abnormal.
 
 Solution
 
-Check the host and device logs to see if HDC is normal.
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
-6.4.12 E39007 Device_Subprocess_Startup_Timeout
+6.4.12 E39007 Inner_Error_Device_Subprocess_Startup_Timeout
 
 Symptom
 
@@ -9188,15 +9342,59 @@ Starting a subprocess on the device timed out.
 
 Possible Cause
 
-1. The subprocess failed to be started.
+1. Failed to start the subprocess.
 
-2. HDC is abnormal.
+2. The HDC link is faulty.
 
 Solution
 
-1. Check the device logs to see if the subprocess is started is started successfully.
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
-2. Check the host and device logs to see if HDC is normal.
+6.4.13 E39008 Inner_Error_Verify_NN_Process_Binary
+
+Symptom
+
+The binary file of the NN process is damaged.
+
+Possible Cause
+
+An ECC memory error occurs on the device.
+
+Solution
+
+Obtain the device log, check whether ECC errors are reported, and contact technical support at https://www.hiascend.com/support.
+
+6.4.14 E39009 Inner_Error_Device_Status_Abnormal
+
+Symptom
+
+Failed to connect the device.
+
+Possible Cause
+
+1. Heartbeats are missing on the device.
+
+2. The underlying channel is disconnected.
+
+Solution
+
+1. Obtain the device log and contact technical support at https://www.hiascend.com/support.
+
+2. Restart the device.
+
+6.4.15 E39010 Inner_Error_Cgroup_Add_Failed
+
+Symptom
+
+Failed to add the AI CPU scheduler to the Cgroup.
+
+Possible Cause
+
+The Cgroup configuration is incorrect.
+
+Solution
+
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
 ---
 
@@ -9204,39 +9402,35 @@ Solution
 
 6.5 TEFusion Errors
 
-6.5.1 E40001 Invalid_Environment_Variable
+6.5.1 E40001 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
-Value [%s] for environment variable [%s] is invalid when %s.
-
-Possible Cause
-
-The current value of environment variable is not effective.
+Value %s for environment variable %s is invalid when %s. Reason: %s.
 
 Solution
 
 Reset the environment variable by referring to the installation guide.
 
-6.5.2 E40002 Invalid_Python_Version
+6.5.2 E40002 Environment_Error_Incorrect_Python_Version
 
 Symptom
 
-The current Python version is [%s]. The system supports only [%s] or later.
+Unsupported Python version: %s. Expected: %s or later.
 
 Possible Cause
 
-The current python version is too old for the system.
+The current Python version is too old for the system.
 
 Solution
 
-Update Python to the support version.
+Update Python to a supported version.
 
-6.5.3 E40003 Failed_to_Open_JSON File
+6.5.3 E40003 File_Operation_Error_Open
 
 Symptom
 
-Failed to open the JSON file: %s
+Failed to open the JSON file: %s.
 
 Possible Cause
 
@@ -9248,31 +9442,27 @@ Possible Cause
 
 Solution
 
-Run your program again in a single-user environment (to ensure that no other user accesses the file).
+Run your program again in a single-user environment, that is, ensure that no other user accesses the file.
 
-6.5.4 E40020 Failure_to_Import_Python_Module
+6.5.4 E40020 Environment_Error_Import_Python_Module_Failed
 
 Symptom
 
-Failed to import Python module [%s] and Reason is %s
+Failed to import Python module %s. Reason: %s.
 
 Possible Cause
 
-Some required python modules are not installed.
+Some required Python modules are not installed.
 
 Solution
 
-Check that all required components are properly installed and the specified Python path matches the Python installation directory. (If the path does not match the directory, run set_env.sh in the installation package.)
+Check that all required components are properly installed and the specified Python path matches the Python installation directory. If the path does not match the directory, run set_env.sh in the installation package.
 
-6.5.5 E40021 Failure_to_Compile_Op
+6.5.5 E40021 Compilation_Error
 
 Symptom
 
-Failed to compile Op [%s]. (oppath: [%s], optype: [%s])
-
-Possible Cause
-
-Failed to compile op for some reasons."
+Failed to compile Op %s. oppath is %s and optype is %s.
 
 Solution
 
@@ -9282,71 +9472,55 @@ See the host log for details, and then check the Python stack where the error lo
 
 Symptom
 
-Value [%s] for parameter [%s] is invalid. The value must be in the range of [%s].
-
-Possible Cause
-
-This parameter is not effective in the current value range.
+Value %s for parameter %s is invalid. The value must be in the range of %s.
 
 Solution
 
-Modify the parameter according to the effective value range.
+NA
 
-6.5.7 E40023 Invalid_Path
+6.5.7 E40023 File_Operation_Error_Invalid_Path
 
 Symptom
 
-Path [%s] for [%s] is invalid. Result: %s. Reason: %s
-
-Possible Cause
-
-The path does not exist.
+Path %s for %s is invalid. Result: %s. Reason: %s.
 
 Solution
 
-Change the path to the effective value.
+NA
 
-6.5.8 E40024 Call_Python_Func_or_Method_Exception
+6.5.8 E40024 Environment_Error_Call_Python_Function_Failed
 
 Symptom
 
-Failed call Python Func/Method [%s], Reason: %s
+Failed to call Python Method %s. Reason: %s.
 
 Possible Cause
 
-The Python Func/Method does not exist.
+The Python Method does not exist.
 
 Solution
 
-1. Check that the spelling of the invoked function is correct or the Python dependency library is installed.
+1. Check that the called function is correct or the Python dependency library is installed.
 
-2. Set CANN environment variables.
-
-Log in to the environment as the CANN running user and run the source ${install_path}/set_env.sh command to set environment variables.
-
-${install_path} indicates the CANN installation path, for example, /usr/local/Ascend/ascend-toolkit.
+2. Check the CANN environment variable settings.
 
 3. Reinstall the CANN package.
 
-6.5.9 W40010 Invalid_Path
+6.5.9 W40010 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
-Path [%s] for [%s] is invalid. Result: %s. Reason: %s
-
-Possible Cause
-
-The path is empty or does not exist.
+Value %s for environment variable %s is invalid. Result: %s. Reason: %s.
 
 Solution
 
-Try again with a valid path.
+NA
 
-6.5.10 W40011 Failure_to_Create_Disk_Cache_Directory
+6.5.10 W40011 Directory_Operation_Error_Create_Failed
 
 Symptom
 
-Failed to create disk cache directory [%s]. Result: %s. Reason: %s
+Failed to create disk cache directory %s. Result: %s. Reason: %s.
 
 Possible Cause
 
@@ -9360,7 +9534,7 @@ Modify the permission or directory name and try again.
 
 Symptom
 
-Value [%s] for parameter [%s] is invalid. The value must be in the range of [%s] and defaults to [%s].
+Value %s for parameter %s is invalid. The value must be in the range of %s and defaults to %s.
 
 Possible Cause
 
@@ -9408,11 +9582,11 @@ Try to reinstall the OPP package.
 
 ---
 
-## 6.8 TBE Pass Compilation Tool Errors (Back-End)
+## 6.8 TBE Pass Compiler Errors
 
-6.8 TBE Pass Compilation Tool Errors (Back-End)
+6.8 TBE Pass Compiler Errors
 
-6.8.1 EB0000 Invalid_IR
+6.8.1 EB0000 Compilation_Error
 
 Symptom
 
@@ -9426,7 +9600,7 @@ Solution
 
 Check that the Compute and Schedule APIs are used correctly. For details, see the TBE Custom Operator Developer Guide. If the error persists, contact Huawei technical support.
 
-6.8.2 EB1000 Primitives_Error
+6.8.2 EB1000 Compilation_Error_Invalid_Primitives
 
 Symptom
 
@@ -9444,7 +9618,7 @@ Solution
 
 Check the schedule and compute statements to ensure that the schedule is correct.
 
-6.8.3 EB3000 Memory_Error
+6.8.3 EB3000 Compilation_Error
 
 Symptom
 
@@ -9458,7 +9632,7 @@ Solution
 
 Check whether the size of the specified memory is incorrectly calculated.
 
-6.8.4 EB4000 Emit_Insn_Error
+6.8.4 EB4000 Compilation_Error_Invalid_Emit_Insn
 
 Symptom
 
@@ -9472,7 +9646,7 @@ Solution
 
 Check whether the offset address of the instruction map is aligned and whether the correct instruction is selected.
 
-6.8.5 EB9000 Common_Compilation_Optimization_Error
+6.8.5 EB9000 Compilation_Error
 
 Symptom
 
@@ -9486,7 +9660,7 @@ Solution
 
 N/A
 
-6.8.6 EB0500 Common_Compilation_Python_Error
+6.8.6 EB0500 Compilation_Error
 
 Symptom
 
@@ -9510,7 +9684,7 @@ Please modify the configuration according to the ErrMessage.
 
 Symptom
 
-Failed to connect the remote device [IP: %s, Port: %s].
+Failed to connect the remote device IP: %s, port: %s.
 
 Solution
 
@@ -9522,7 +9696,7 @@ Solution
 
 Symptom
 
-User [%s] failed to log in to the remote device.
+User %s failed to log in to the remote device.
 
 Solution
 
@@ -9532,7 +9706,7 @@ Check the username or password in the config.json file in the ${install_path}/py
 
 Symptom
 
-Remote mount path [%s] does not exist.
+Remote mount path %s does not exist.
 
 Solution
 
@@ -9542,7 +9716,7 @@ Try again with a valid NFS mount path.
 
 Symptom
 
-File [tss/bin/kernel_perf_comm] does not exist in remote mount path [%s].
+File tss/bin/kernel_perf_comm does not exist in remote mount path %s.
 
 Possible Cause
 
@@ -9556,7 +9730,7 @@ N/A
 
 Symptom
 
-The permissions for tss/bin or tss/bin/kernel_perf_comm in the remote mount path[%s] are insufficient.
+The permissions for tss/bin or tss/bin/kernel_perf_comm in the remote mount path %s are insufficient.
 
 Solution
 
@@ -9568,7 +9742,7 @@ Solution
 
 Symptom
 
-Value [%s] for parameter [--soc_version] is invalid or the config.json is not set correctly.
+Value for parameter --soc_version is invalid or the config.json is not set correctly.
 
 Possible Cause
 
@@ -9596,7 +9770,7 @@ N/A
 
 Symptom
 
-The environment variable argument is invalid. Value [%s] for environment variable [%s] must be less than [%s].
+The environment variable argument is invalid. Value %s for environment variable %s must be less than %s.
 
 Possible Cause
 
@@ -9610,7 +9784,7 @@ N/A
 
 Symptom
 
-Environment variable [%s] is not set. Use bash command [env] to check whether the environment variable is missing, and then use the [export] command to set it correctly.
+Environment variable %s is not set. Use bash command env to check whether the environment variable is missing, and then use the export command to set it correctly.
 
 Possible Cause
 
@@ -9624,7 +9798,7 @@ N/A
 
 Symptom
 
-Computing resources are insufficient. Reason: %s
+Computing resources are insufficient. Reason: %s.
 
 Possible Cause
 
@@ -9638,11 +9812,11 @@ Solution
 
 2. Check whether the file handle usage reaches the system limit.
 
-6.9.11 EC0010 Environment_Error_Failed_To_Import_Python_Module
+6.9.11 EC0010 Environment_Error_Import_Python_Module_Failed
 
 Symptom
 
-Failed to import Python module [%s].
+Failed to import Python module %s.
 
 Possible Cause
 
@@ -9652,11 +9826,11 @@ Solution
 
 Check that all required components are properly installed and the specified Python path matches the Python installation directory. If the path does not match the directory, run set_env.sh in the installation package.
 
-6.9.12 EC0011 Permission_Error_User_Permission_Denied
+6.9.12 EC0011 Permission_Error_User_Denied
 
 Symptom
 
-The permissions for current user in the custom strategy path[%s] are insufficient.
+The permissions for current user in the custom strategy path %s are insufficient.
 
 Possible Cause
 
@@ -9664,13 +9838,13 @@ N/A
 
 Solution
 
-Check that the current user has the \"rwx\" permissions in custom strategy file path or check that the current user is the root user.
+Check that the current user has the \"rwx\" permissions in the custom strategy file path or check that the current user is the root user.
 
 6.9.13 EC0012 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
-Value [%s] for environment variable [%s] is invalid.
+Value %s for environment variable %s is invalid.
 
 Possible Cause
 
@@ -9710,7 +9884,7 @@ Check that the device is operating normally.
 
 Symptom
 
-Value [%s] for parameter [--soc_version] is invalid. Reason: The SoC version does not match device [%s].
+Value %s for parameter --soc_version is invalid. Reason: The SoC version does not match device %s.
 
 Solution
 
@@ -9720,7 +9894,7 @@ N/A
 
 Symptom
 
-The environment variable argument is invalid. Value [%s] for environment variable [%s] must be less than [%s].
+The environment variable argument is invalid. Value %s for environment variable %s must be less than %s.
 
 Solution
 
@@ -9744,7 +9918,7 @@ Solution
 
 2. Check the function invocation relationship.
 
-6.11.2 EE1002 Stream_synchronize_timeout
+6.11.2 EE1002 Execution_Error_Stream_Synchronize_Timeout
 
 Symptom
 
@@ -9760,7 +9934,121 @@ Solution
 
 2. Check whether the network is normal.
 
-6.11.3 EE4001 Model_Binding_Errors
+6.11.3 EE1003 Invalid_Argument
+
+Symptom
+
+%s failed because value %s for parameter %s is invalid. Expected value: %s.
+
+Solution
+
+1. Check the input parameter range of the function.
+
+2. Check the function invocation relationship.
+
+6.11.4 EE1004 Invalid_Argument_Null_Pointer
+
+Symptom
+
+%s failed because %s cannot be a NULL pointer.
+
+Solution
+
+Try again with a correct pointer argument.
+
+6.11.5 EE1005 Not_Supported
+
+Symptom
+
+The current system or device does not support %s.
+
+Solution
+
+NA
+
+6.11.6 EE1006 Not_Supported
+
+Symptom
+
+%s execution failed because %s is not supported.
+
+Solution
+
+NA
+
+6.11.7 EE1007 Resource_Error_Bind_Stream
+
+Symptom
+
+Failed to bind stream with ID %s. Reason: %s.
+
+Solution
+
+Unbind the stream from the already bound model and then rebind it to the current model.
+
+6.11.8 EE1008 Execution_Error_Load_OP_Kernel
+
+Symptom
+
+OP kernel loading failed. Reason: %s.
+
+Solution
+
+NA
+
+6.11.9 EE1009 Execution_Error_Model
+
+Symptom
+
+Failed to execute model with ID %s. Reason: %s.
+
+Solution
+
+NA
+
+6.11.10 EE1010 Execution_Error_Invalid_Context
+
+Symptom
+
+%s execution failed because %s does not belong to the current context.
+
+Solution
+
+NA
+
+6.11.11 EE1011 Invalid_Argument
+
+Symptom
+
+%s failed. Value %s for parameter %s is invalid. Reason: %s.
+
+Solution
+
+1. Check the input parameter range of the function.
+
+2. Check the function invocation relationship.
+
+6.11.12 EE1015 Package_Error_Incorrect_Driver_Version
+
+Symptom
+
+%s failed. Reason: The driver version capacity is insufficient. %s
+
+Solution
+
+Upgrade the driver software version.
+
+6.11.13 EE2002 Config_Error_Invalid_Environment_Variable
+
+Symptom
+
+Value %s for environment variable %s is invalid. Expected value: %s.
+
+Solution
+
+NA
+
+6.11.14 EE4001 Model_Binding_Errors
 
 Symptom
 
@@ -9774,7 +10062,7 @@ Solution
 
 Remove the repeated binding operation on the stream from the code.
 
-6.11.4 EE4002 Model_Unbinding_Errors
+6.11.15 EE4002 Model_Unbinding_Errors
 
 Symptom
 
@@ -9792,7 +10080,7 @@ Solution
 
 2. Ensure that the model is not running.
 
-6.11.5 EE4004 Profiling_Enable_Errors
+6.11.16 EE4004 Profiling_Enable_Errors
 
 Symptom
 
@@ -9808,11 +10096,11 @@ Do not enable profiling repeatedly.
 
 6.12 LxFusion Errors
 
-6.12.1 EF0000 Directory_Operation_Error_Open_Failure
+6.12.1 EF0000 Directory_Operation_Error_Open_Failed
 
 Symptom
 
-Failed to open the directory where repository file [%s] is located with read, write and execute permissions.
+Failed to open the directory where repository file %s is located with read, write and execute permissions.
 
 Solution
 
@@ -9822,7 +10110,7 @@ Check the existence and permissions of the directory. If the directory does not 
 
 Symptom
 
-soc_version [%s] is invalid. AOE SGAT is not supported on current platform.
+soc_version %s is invalid. AOE SGAT is not supported on current platform.
 
 Solution
 
@@ -9832,7 +10120,7 @@ N/A
 
 Symptom
 
-The environment variable argument is invalid. Value [%s] for environment variable [%s] must be [%s]
+The environment variable argument is invalid. Value %s for environment variable %s must be %s.
 
 Solution
 
@@ -9842,7 +10130,7 @@ N/A
 
 Symptom
 
-Failed to open config file [%s]
+Failed to open config file [%s].
 
 Solution
 
@@ -9852,7 +10140,7 @@ Check whether the config file exists according to the file path, whether the fil
 
 Symptom
 
-Value [%s] for key [%s] is invalid. The value must be in the range of [%s]
+Value [%s] for key [%s] is invalid. The value must be in the range of [%s].
 
 Solution
 
@@ -9884,7 +10172,7 @@ Solution
 
 Run the aoe -h command to view the usage. For more details, refer to AOE Tool User Guide.
 
-6.13.2 EG0001 Invalid_Argument_Input_Configuration_Item
+6.13.2 EG0001 Config_Error
 
 Symptom
 
@@ -9904,17 +10192,7 @@ Solution
 
 N/A
 
-6.13.4 EG0003 Invalid_Argument
-
-Symptom
-
-The option argument is invalid. Reason: %s.
-
-Solution
-
-N/A
-
-6.13.5 EG0004 Invalid_Argument_Command
+6.13.4 EG0004 Invalid_Argument_Command
 
 Symptom
 
@@ -9922,9 +10200,9 @@ The command line argument is invalid. Reason: %s.
 
 Solution
 
-For more details, refer to AOE Tool User Guide.
+For more details, refer to "AOE Tool User Guide".
 
-6.13.6 EG0010 Directory_Operation_Error
+6.13.5 EG0010 Directory_Operation_Error
 
 Symptom
 
@@ -9934,7 +10212,7 @@ Solution
 
 N/A
 
-6.13.7 EG0011 File_Operation_Error
+6.13.6 EG0011 File_Operation_Error
 
 Symptom
 
@@ -9944,7 +10222,7 @@ Solution
 
 N/A
 
-6.13.8 EG0012 Environment_Error
+6.13.7 EG0012 Environment_Error
 
 Symptom
 
@@ -9954,7 +10232,7 @@ Solution
 
 N/A
 
-6.13.9 EG0013 Invalid_Argument_Device_Id
+6.13.8 EG0013 Invalid_Argument_Device_ID
 
 Symptom
 
@@ -9964,7 +10242,7 @@ Solution
 
 N/A
 
-6.13.10 EG10000 Communication_Error
+6.13.9 EG2000 Communication_Error
 
 Symptom
 
@@ -9974,7 +10252,7 @@ Solution
 
 N/A
 
-6.13.11 EG10001 Permission_Error_Private_Key/Certificate_Verification_Failure
+6.13.10 EG2001 Permission_Error_Private_Key_Certificate_Verify_Failed
 
 Symptom
 
@@ -9984,11 +10262,11 @@ Solution
 
 N/A
 
-6.13.12 WG0000 Resource_Error_Insufficient_Host_Memory
+6.13.11 WG0000 Resource_Error_Insufficient_Host_Memory
 
 Symptom
 
-Memory check failed. Reason: %s
+Memory check failed. Reason: %s.
 
 Solution
 
@@ -10010,7 +10288,7 @@ Solution
 
 N/A
 
-6.14.2 EH0002 Null_Pointer
+6.14.2 EH0002 Invalid_Argument_Null_Pointer
 
 Symptom
 
@@ -10020,7 +10298,7 @@ Solution
 
 Try again with a correct pointer argument.
 
-6.14.3 EH0003 Invalid_Path
+6.14.3 EH0003 File_Operation_Error_Invalid_Path
 
 Symptom
 
@@ -10030,7 +10308,7 @@ Solution
 
 N/A
 
-6.14.4 EH0004 Invalid_File
+6.14.4 EH0004 File_Operation_Error
 
 Symptom
 
@@ -10040,7 +10318,7 @@ Solution
 
 N/A
 
-6.14.5 EH0005 Invalid_AIPP_Argument
+6.14.5 EH0005 Invalid_Argument
 
 Symptom
 
@@ -10050,7 +10328,7 @@ Solution
 
 N/A
 
-6.14.6 EH0006 Unsupported_Feature
+6.14.6 EH0006 Not_Supported
 
 Symptom
 
@@ -10066,7 +10344,7 @@ N/A
 
 6.15 HCCL Errors
 
-6.15.1 EI0001 Invalid_Environment_Variable_Configuration
+6.15.1 EI0001 Config_Error_Invalid_Environment_Variable
 
 Symptom
 
@@ -10080,7 +10358,7 @@ Solution
 
 Try again with valid environment variable configuration.
 
-6.15.2 EI0002 Communication_Operation_Timeout
+6.15.2 EI0002 Communication_Error_Timeout
 
 Symptom
 
@@ -10106,7 +10384,7 @@ Solution
 
 4. Ensure that the number of training samples of each NPU is consistent.
 
-6.15.3 EI0003 Invalid_Collective_Communication_Op_Argument
+6.15.3 EI0003 Invalid_Argument_Collective_Communication_Operator
 
 Symptom
 
@@ -10116,7 +10394,7 @@ Solution
 
 Try again with a valid argument.
 
-6.15.4 EI0004 Invalid_Ranktable_Configuration
+6.15.4 EI0004 Config_Error_Ranktable_Configuration
 
 Symptom
 
@@ -10136,7 +10414,7 @@ Solution
 
 Check whether the training script and ranktable of each NPU are consistent.
 
-6.15.6 EI0006 Get_Socket_Timeout
+6.15.6 EI0006 Communication_Error_Get_Socket
 
 Symptom
 
@@ -10150,7 +10428,7 @@ Solution
 
 3. Check the connectivity of the communication link between nodes. (For example, run the 'hccn_tool -i $devid -tls -g' command to check the TLS status of each NPU).
 
-6.15.7 EI0007 Allocation_Failure
+6.15.7 EI0007 Resource_Error
 
 Symptom
 
@@ -10164,27 +10442,17 @@ Solution
 
 N/A
 
-6.15.8 EI0008 Inconsistent_CANN_Versions
+6.15.8 EI0008 Package_Error_Incorrect_HCCL_Version
 
 Symptom
 
-The CANN versions are inconsistent: tag [%s], local_version [%s], remote_version [%s]
+The HCCL versions are inconsistent: tag [%s], local_version [%s], remote_version [%s]
 
 Solution
 
-Install the same CANN version.
+Install the same HCCL version.
 
-6.15.9 EI0009 Transport_Init_Error
-
-Symptom
-
-Transport init error. Reason: %s
-
-Solution
-
-Check other NPUs that are not reporting errors, or check if there are any abnormalities on the other end's NPU.
-
-6.15.10 EI0010 P2P_Communication_Failed
+6.15.9 EI0010 Communication_Error_P2P
 
 Symptom
 
@@ -10193,6 +10461,110 @@ P2P communication failed. Reason: %s
 Solution
 
 Ensure that the NPU card is normal and entering environment variables 'export HCCL_INTRA_ROCE_ENABLE=1'.
+
+6.15.10 EI0011 Resource_Error_Insufficient_Device_Memory
+
+Symptom
+
+Failed to allocate [%s] bytes of NPU memory.
+
+Possible Cause
+
+Allocation failure due to insufficient NPU memory.
+
+Solution
+
+Stop unnecessary processes and ensure the required memory is available.
+
+6.15.11 EI0012 Execution_Error_SDMA
+
+Symptom
+
+SDMA memory copy task exception occurred. Remote rank: [%s]. Base information: [%s]. Task information: [%s]. Communicator information: [%s].
+
+Possible Cause
+
+1. Network connection exception occurred during the SDMA task execution.
+
+2. The peer process exits abnormally.
+
+3. The input or output memory address is not allocated, the actual allocated size is smaller than the input data size, or the memory is freed before the operator execution is complete.
+
+Solution
+
+1. Check whether the network link is abnormal during the execution.
+
+2. Check whether a process in the cluster exits before an error is reported. If yes, locate the cause of the process exit.
+
+3. Check whether the size of the input/output memory passed to the communication operator meets the expectation, and whether the input/output memory or communicator is freed or destroyed before the operator execution is complete.
+
+6.15.12 EI0013 Execution_Error_ROCE_CQE
+
+Symptom
+
+An error CQE occurred during operator execution. Local information: server %s, device ID %s, device IP %s. Peer information: server %s, device ID %s, device IP %s.
+
+Possible Cause
+
+1. The network between two devices is abnormal. For example, the network port is intermittently disconnected.
+
+2. The peer process exits abnormally in advance. As a result, the local end cannot receive the response from the peer end.
+
+Solution
+
+1. Check whether the network devices between the two ends are abnormal.
+
+2. Check whether the peer process exits first. If yes, check the cause of the process exit.
+
+6.15.13 EI0014 Ranktable_Check_Failed
+
+Symptom
+
+The ranktable information check failed, Reason:[%s].
+
+Possible Cause
+
+Failed to verify the content of the ranktable file, possibly due to inconsistency between the file content and the actual device information.
+
+Solution
+
+Try again with a valid cluster configuration in the ranktable file. Ensure that the configuration matches the operating environment.
+
+6.15.14 EI0015 Ranktable_Detect_Failed
+
+Symptom
+
+Failed to collect cluster information of the communicator based on rootInfo detection. Reason: %s.
+
+Solution
+
+1. Check whether all ranks in the communicator have delivered the communicator creation interface.
+
+2. Check the connectivity between the host networks of all nodes and the server node.
+
+3. Check whether the HCCL_SOCKET_IFNAME environment variable of all nodes is correctly configured.
+
+4. Increase the timeout by configuring the HCCL_CONNECT_TIMEOUT environment variable.
+
+6.15.15 EI0016 Config_Error
+
+Symptom
+
+Value %s for config %s is invalid. Expected value: %s.
+
+Solution
+
+NA
+
+6.15.16 EI0017 Config_Error_Ranktable
+
+Symptom
+
+Config %s is missing in the ranktable file.
+
+Solution
+
+NA
 
 ---
 
@@ -10220,7 +10592,7 @@ Solution
 
 N/A
 
-6.16.3 EJ0003 Bind_Failed
+6.16.3 EJ0003 Communication_Error_Bind_IP_Port
 
 Symptom
 
@@ -10230,7 +10602,7 @@ Solution
 
 N/A
 
-6.16.4 EJ0004 Check_Ip_Failed
+6.16.4 EJ0004 Invalid_Argument_IP_Address
 
 Symptom
 
@@ -10250,43 +10622,63 @@ N/A
 
 Symptom
 
-Value [%s] for [%s] is invalid. Reason: %s.
+Value %s for parameter %s is invalid. Reason: %s.
 
 Solution
 
 N/A
 
-6.17.2 EK0002 Interface_Call_Sequence_Error
+6.17.2 EK0002 Invalid_Argument_API_Call_Sequence
 
 Symptom
 
-Failed to call %s before calling %s.
+Call the following APIs in order: %s and %s.
 
 Solution
 
 N/A
 
-6.17.3 EK0003 Profiling_Config_Setting_Error
+6.17.3 EK0003 Config_Error
 
 Symptom
 
-Failed to set the %s to [%s]. Reason: %s.
+Value %s for %s is invalid. Reason: %s.
 
 Solution
 
 N/A
 
-6.17.4 EK0004 API_Support_Error
+6.17.4 EK0004 Not_Supported_API
 
 Symptom
 
-[%s] is not supported in %s.
+The current system or device does not support %s.
 
 Solution
 
 N/A
 
-6.17.5 EK0201 Memory_Allocation_Error
+6.17.5 EK0005 Not_Supported
+
+Symptom
+
+Parameter %s is not supported.
+
+Solution
+
+N/A
+
+6.17.6 EK0006 Invalid_Argument_Null_Pointer
+
+Symptom
+
+%s failed because parameter %s cannot be a null pointer.
+
+Solution
+
+N/A
+
+6.17.7 EK0201 Resource_Error_Insufficient_Host_Memory
 
 Symptom
 
@@ -10294,13 +10686,13 @@ Failed to allocate host memory for Profiling: %s.
 
 Possible Cause
 
-Available memory is insufficient.
+Allocation failed due to insufficient host memory.
 
 Solution
 
-Close unused applications.
+Stop unnecessary processes and ensure that the required memory is available.
 
-6.17.6 EK9999 System_Terminated
+6.17.8 EK9999 System_Terminated
 
 Symptom
 
@@ -10354,7 +10746,7 @@ Try again with a valid argument.
 
 Symptom
 
-Failed to allocate memory.
+Failed to allocate memory requested by %s module.
 
 Possible Cause
 
@@ -10514,25 +10906,33 @@ Solution
 
 6.19 Queue Schedule Errors
 
-6.19.1 EM9001 Group_Attaching_Failure
+6.19.1 EM9001 Inner_Error_Group_Attach_Failed
 
 Symptom
 
-Failed to attach the queue_schedule process to the group.
+Failed to attach the queue_schedule process to the shared memory group.
+
+Possible Cause
+
+The queue_schedule process is not added to the shared memory group.
 
 Solution
 
-Submit an issue to request for support at https://gitee.com/ascend or contact Huawei technical support.
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
-6.19.2 EM9002 Queue_Schedule_Initialization_Failure
+6.19.2 EM9002 Inner_Error_Queue_Scheduler_Init_Failed
 
 Symptom
 
 Failed to initialize the queue_schedule process.
 
+Possible Cause
+
+The internal processing of the queue_schedule process is abnormal.
+
 Solution
 
-Submit an issue to request for support at https://gitee.com/ascend or contact Huawei technical support.
+Obtain the device log and contact technical support at https://www.hiascend.com/support.
 
 ---
 
@@ -10550,17 +10950,17 @@ Solution
 
 N/A
 
-6.20.2 EN0002 Some_Argument_Invalid
+6.20.2 EN0002 Invalid_Argument
 
 Symptom
 
-Some argument is invalid. See the %s API description in AscendCL API Reference.
+Some argument is invalid. See the %s API description in acl API Reference, the slog of device will display detailed errors.
 
 Solution
 
 N/A
 
-6.20.3 EN0003 Null_Pointer
+6.20.3 EN0003 Invalid_Argument_Null_Pointer
 
 Symptom
 
@@ -10570,7 +10970,7 @@ Solution
 
 Try again with a correct pointer argument.
 
-6.20.4 EN0004 Unsupported_Feature
+6.20.4 EN0004 Not_Supported
 
 Symptom
 
@@ -10580,7 +10980,7 @@ Solution
 
 N/A
 
-6.20.5 EN0005 Channel_Resource_Error
+6.20.5 EN0005 Invalid_Argument_Channel_ID
 
 Symptom
 
@@ -10590,7 +10990,7 @@ Solution
 
 Check the input channel ID or the number of created channels.
 
-6.20.6 EN0006 Memory_Address_Error
+6.20.6 EN0006 Invalid_Argument_Memory_Address
 
 Symptom
 
@@ -10600,7 +11000,7 @@ Solution
 
 Use the hi_mpi_dvpp_malloc API to allocate memory.
 
-6.20.7 EN0007 Operation_Timeout
+6.20.7 EN0007 Execution_Error_DVPP_Operator_Timeout
 
 Symptom
 
@@ -10616,7 +11016,7 @@ Solution
 
 Set the timeout interval to a proper value.
 
-6.20.8 EN0008 Unsupported_JPEG_File
+6.20.8 EN0008 Not_Supported_File_Type
 
 Symptom
 
@@ -10626,7 +11026,7 @@ Solution
 
 N/A
 
-6.20.9 EN0009 Unsupported_PNG_File
+6.20.9 EN0009 Not_Supported_File_Type
 
 Symptom
 
@@ -10642,7 +11042,7 @@ N/A
 
 6.21 AMCT Errors
 
-6.21.1 EO0001 Invalid_compression_optimize_conf_Value
+6.21.1 EO0001 Config_Error
 
 Symptom
 
@@ -10652,7 +11052,7 @@ Solution
 
 N/A
 
-6.21.2 EO0002 Invalid_compression_optimize_conf_Path
+6.21.2 EO0002 Invalid_Argument
 
 Symptom
 
@@ -10662,7 +11062,7 @@ Solution
 
 N/A
 
-6.21.3 EO0003 Invalid_Model
+6.21.3 EO0003 Invalid_Argument_Model
 
 Symptom
 
@@ -10672,7 +11072,7 @@ Solution
 
 N/A
 
-6.21.4 EO0004 Command_Error
+6.21.4 EO0004 Invalid_Argument_Command
 
 Symptom
 
@@ -10682,7 +11082,7 @@ Solution
 
 N/A
 
-6.21.5 EO9999 System_Terminated
+6.21.5 EO9999 Inner_Error
 
 Symptom
 
