@@ -1,4 +1,4 @@
-# MindCluster 7.2.RC1 Release Notes (ZH)
+# MindCluster 7.3.0 Release Notes (ZH)
 
 1 版本配套说明
 
@@ -12,9 +12,9 @@
 
 | 产品名称 | MindCluster |
 | --- | --- |
-| 产品版本 | 7.2.RC1 |
-| 版本类型 | 候选版本 |
-| 维护周期 | 3个月 |
+| 产品版本 | 7.3.0 |
+| 版本类型 | 正式版本 |
+| 维护周期 | 1年 |
 
 说明
 
@@ -24,12 +24,12 @@ MindCluster 7.0版本规划：MindCluster 7.0.RC1（候选版本）、MindCluste
 
 | 产品名称 | 版本 |
 | --- | --- |
-| Ascend HDK | 25.3.RC1 |
-| CANN | 8.3.RC1 |
+| Ascend HDK | 25.5.0 |
+| CANN | 8.5.0 |
 
 1.3 病毒扫描结果
 
-请参见MindX 7.2.RC1 virus scan report.docx。
+病毒扫描通过，详细请参见MindCluster 7.3.0 virus scan report.docx。
 
 2 版本兼容性说明
 
@@ -39,13 +39,13 @@ MindCluster各组件需要配套使用，请勿跨版本混用各组件。
 
 | MindCluster软件版本 | MindCluster待升级版本 | CANN版本兼容性 | Ascend HDK版本兼容性 |
 | --- | --- | --- | --- |
-| MindCluster 7.2.RC1 | • MindCluster 6.0.RC3及补丁版本; • MindCluster 6.0.0及补丁版本; • MindCluster 7.0.RC1及补丁版本; • MindCluster 7.1.RC1及补丁版本 | • CANN 8.0.0及补丁版本; • CANN 8.1.RC1 及补丁版本; • CANN 8.2.RC1 及补丁版本; • CANN 8.3.RC1 及补丁版本 | • Ascend HDK 24.1.0及补丁版本; • Ascend HDK 25.0.RC1及补丁版本; • Ascend HDK 25.2.0及补丁版本; • Ascend HDK 25.3.RC1及补丁版本 |
+| MindCluster 7.3.0 | • MindCluster 6.0.0及补丁版本; • MindCluster 7.0.RC1及补丁版本; • MindCluster 7.1.RC1及补丁版本; • MindCluster 7.2.RC1及补丁版本; • MindCluster 7.3.0及补丁版本 | • CANN 8.1.RC1 及补丁版本; • CANN 8.2.RC1 及补丁版本; • CANN 8.3.RC1 及补丁版本; • CANN 8.5.0及补丁版本 | • Ascend HDK 25.0.RC1及补丁版本; • Ascend HDK 25.2.0及补丁版本; • Ascend HDK 25.3.RC1及补丁版本; • Ascend HDK 25.5.0及补丁版本 |
 
 3 版本使用注意事项
 
 无。
 
-4 7.2.RC1 更新说明
+4 7.3.0 更新说明
 
 4.1 新增特性
 
@@ -61,32 +61,32 @@ MindCluster各组件需要配套使用，请勿跨版本混用各组件。
 
 | 特性名称 | 特性描述 |
 | --- | --- |
-| MindIO ACP | MindIO ACP支撑MindSpeed-LLM的版本升级。 |
-| MindIO TFT | • MindIO TFT支撑MindSpeed-LLM的版本升级。; • MindIO TFT配套MindCluster支持亚健康故障迁移热切换。; • MindIO TFT配套MindCluster支持AIC在线压测。; • MindIO TFT配套MindCluster支持DP弹性降级训练。 |
-| MindClusterToolBox | 眼图诊断支持指定诊断类型。 |
-| MindClusterAscend FaultDiag | • 清洗SDK接口支持输入DL/OS/DEVICE/AMCT/LCNE/BMC 故障事件。; • 清洗支持自定义日志类型。 |
-| MindClusterAscend Deployer | • 支持大EP MindIE推理服务一键式部署。; • 支持DeepSeek一体机推理服务一键式部署。; • 支持多实例并行部署。 |
-| MindCluster基础组件 | • 支持压测故障断点续训。; • 支持亚健康故障热迁移。; • 支持10W卡5分钟调度。; • 支持DP弹性扩缩容训练。; • 支持强化学习断点续训。; • 支持通算故障重调度。; • 支持推理场景下的NPU热复位。; • 支持容器内挂载DVPP。; • 支持推理业务可自愈故障上报与处理。; • 适配新版本MindSpeed-LLM。; • 片上内存故障注入不依赖debug CANN和驱动。; • 支持慢节点、慢网络检测。 |
+| MindIO ACP | MindIO ACP蓝区开源。 |
+| MindIO TFT | • MindIO TFT支持MindSpore场景亚健康热切。; • MindIO TFT蓝区开源。 |
+| MindClusterToolBox | • 新增A3 A+X PCIe全眼图测试、HBM压测耗时和算法优化。; • 新增310P功耗压力。; • 新增DSA随机数算子压测。 |
+| MindClusterAscend FaultDiag | 新增A3 AI服务器故障事件。 |
+| MindClusterAscend Deployer | 无 |
+
+| 特性名称 | 特性描述 |
+| --- | --- |
+| MindCluster基础组件 | • 关闭算子重执行下支持灵衢L1-L2链路故障的进程级在线恢复。; • 支持基于AIBrix vLLM部署NPU的故障实例流量隔离。; • NPU Exporter支持输出SN序列号。; • 支持基于AIBrix vLLM服务化实例级重调度。; • 基于AIBrix社区CRD定义，支持一键式脚本生成对应 YAML，支持一键式配置和下发。; • 基于社区原生CRD定义，支持一键式脚本生成对应YAML， 支持一键式配置和下发。; • 支持SGLang OME部署与实例级重调度。; • 支持灵衢故障上报可靠性增强。; • Volcano新增适配层，隔离不同任务控制器的差异，支持所有满足格式要求的podGroup下的亲和性调度。; • 调度资源占用优化，未完成调度时，任务经过一定时间后重新入队。; • 公共故障支持预隔离处理级别。; • NPU Exporter支持自定义指标。; • 支持A3推理多实例任务调度。; • 支持A3兼容A2 accelerator-type资源类型。; • 生态组件兼容验证。; • 新增推理任务守护进程参考设计。; • 支持一体机NPU故障检测与恢复。; • Volcano调度支持StatefulSet。; • 支持MindSpore框架下的亚健康热切。; • 训练快恢易用性增强。 |
 
 4.2 关键特性变更
 
-MindCluster ToolBox：片上内存高危地址压测：6.6.x高版本内核，hbmtester可识别的扫描地址范围从14G增大到约30G。ascend-dmi -dg -i hbm --qs 0 -s命令执行全量地址压测，耗时会增加。对正常使用（--qs指定非0参数）无影响。
+-  MindCluster ToolBox：新增A3 A+X PCIE全眼图测试；新增DSA随机数算子压测。
 
-MindCluster基础组件：MindSpeed-LLM适配v0.12.1版本Megatron。
+-  MindCluster基础组件：支持SGLang和vLLM的推理框架部署与重调度，一键式的任务下发；支持一体机NPU故障检测与恢复。
 
 4.3 业务接口变更
 
 | 特性名称 | 接口变更 |
 | --- | --- |
-| MindIO ACP | 删除rename接口。 |
-
-| 特性名称 | 接口变更 |
-| --- | --- |
-| MindIO TFT | • 修改 – tft_init_controller：增加ZIT特性相关的enable_zit参数。 – tft_init_processor：增加ZIT特性相关的enable_zit参数。 – tft_notify_controller_change_strategy：增加strategy 取值，增加降级训练参数params。 – ReportState：增加训练状态枚举值 RS_UCE_CORRUPTED、RS_INIT_FINISH和 RS_STEP_FINISH。; • 新增 – tft_register_zit_upgrade_rollback_handler：训练框架向Processor注册升级回滚回调函数。 – tft_register_zit_upgrade_repair_handler：训练框架向 Processor注册升级修复回调函数。 – tft_register_zit_upgrade_rebuild_handler：训练框架向Processor注册升级重建组回调函数。 – tft_register_zit_downgrade_rebuild_handler：训练框架向Processor注册降级重建修复回调函数。 – tft_set_dp_group_info：训练框架向Processor注册dp 组信息。 – tft_notify_controller_prepare_action：提供给 MindCluster调用，通知MindIO TFT要执行的修复策略。 |
-| MindClusterToolBox | ascend-dmi --dg -i signalQuality命令新增--link-type，指定测试链路类型。 |
-| MindCluster Ascend FaultDiag | • ascend-fd parse命令新增--custom_log参数，指定自定义日志类型目录，新增--bmc_log指定bmc日志目录，新增--lcne_log指定lcne日志目录。; • 新增ascend-fd config命令，配置自定义日志类型。 |
-| MindCluster Ascend Deployer | • bash install.sh --install=<安装包选项>新增 deepseek_pd、deepseek_cntr选项，支持安装MindIE大 EP推理服务、MindIE一体机推理服务。; • 新增多实例并行部署bash large_scale_install.sh --install=<安装包选项>。 |
-| MindCluster基础组件 | • 故障订阅接口支持订阅所有任务故障。; • 故障订阅接口支持上报推理可自愈故障。 |
+| MindIO ACP | 无 |
+| MindIO TFT | • 删除 tft_register_set_stream_handler接口。; • 新增 – tft_get_reboot_type接口：提供给MindSpore调用， 在故障重新拉起节点后，训练框架从mindio_ttp获取节点重启场景类型，进程启动后仅支持调用一次。 – tft_report_load_ckpt_step接口：使用周期Checkpoint 修复时，上报从Checkpoint加载的步数。 – tft_register_decrypt_handler接口：用户如果开启TLS 加密，使用该接口注册私钥口令解密函数。 |
+| MindClusterToolBox | 新增DSA压测接口ascend-dmi -dg -i random -q。 |
+| MindCluster Ascend FaultDiag | 无 |
+| MindCluster Ascend Deployer | 无 |
+| MindCluster基础组件 | 新增一体机NPU故障检测与恢复操作相关参数，ranktable相关的键值定位遵循HCCL的定义。 |
 
 4.4 已解决的问题
 
@@ -110,14 +110,14 @@ MindCluster基础组件：MindSpeed-LLM适配v0.12.1版本Megatron。
 
 无。
 
-6 7.2.RC1 版本配套文档
+6 7.3.0 版本配套文档
 
 | 文档名称 | 内容简介 | 更新说明 |
 | --- | --- | --- |
-| 《MindCluster 集群调度用户指南》 | 提供集群调度组件说明、特性原理和使用参考，包括各组件的安装部署、集成适配示例和API参考，以及部分调度方案的原理介绍参考。 | 新增了强化学习断点续训、亚健康热切、任务压测等章节，其余变更详见 《MindCluster 集群调度用户指南》。 |
-| 《MindCluster ToolBox用户指南》 | 提供带宽测试、算力测试、功耗测试、 日志收集和软件包签名校验等功能的使用指导。 | 新增CPU HCCS眼图诊断、mpirun命令启动超节点P2P 带宽测试，其余变更详见 《MindCluster ToolBox用户指南》。 |
-| 《MindCluster 故障诊断用户指南》 | 提供日志采集、日志清洗与转储、故障诊断等功能的使用指导。 | 新增LCN、BMC日志清洗分析、推理模型/实例级分析、 清洗/诊断SDK接口等，其余变更详见 《MindCluster 故障诊断用户指南》。 |
+| 《MindCluster 集群调度用户指南》 | 提供集群调度组件说明、特性原理和使用参考，包括各组件的安装部署、集成适配示例和API参考，以及部分调度方案的原理介绍参考。 | • 新增SGLang推理任务最佳实践、vLLM推理任务最佳实践、 一体机特性指南等章节。; • 删除“使用 > 断点续训特性指南 > 通过平台使用”章节。 其他变更详见 《MindCluster 集群调度用户指南》。 |
+| 《MindCluster ToolBox用户指南》 | 提供带宽测试、算力测试、功耗测试、 日志收集和软件包签名校验等功能的使用指导。 | 新增DSA压测命令，其他变更详见 《MindCluster ToolBox用户指南》。 |
+| 《MindCluster 故障诊断用户指南》 | 提供日志采集、日志清洗与转储、故障诊断等功能的使用指导。 | 新增LCN、BMC日志清洗分析、推理模型/实例级分析、 清洗/诊断SDK接口等，其他变更详见 《MindCluster 故障诊断用户指南》。 |
 
 7 漏洞修补列表
 
-请参见MindX 7.2.RC1 漏洞修补列表.xlsx。
+请参见MindCluster 7.3.0 漏洞修补列表.xlsx。
