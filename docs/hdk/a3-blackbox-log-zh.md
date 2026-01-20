@@ -1,6 +1,6 @@
-# HDK 25.3.RC1 Atlas A3 Blackbox Log Reference (ZH)
+# HDK 25.5.x Atlas A3 Blackbox Log Reference (ZH)
 
-> Version: `HDK 25.3.RC1` | Sections: 3 | Source: HDK 25.3.RC1 Atlas A3 Blackbox Log Reference (ZH) (HDK 25.3.RC1, official PDF)
+> Version: `HDK 25.5.x` | Sections: 3 | Source: HDK 25.5.x Atlas A3 Blackbox Log Reference (ZH) (HDK 25.5.x, official PDF)
 
 ## Table of Contents
 
@@ -57,7 +57,7 @@ ExceptionReason [DEVICE_HBL_EXCEPTION],  TimeStamp  [20250630162359-263763000].
 
 说明
 
--  history.log到达30000条时会启动日志老化，删除最早的20000条信息，及对应的文件夹。
+-  history.log到达30000条时会启动日志老化，删除最早的20000条信息，已及对应的文件夹。
 
 -  Ascend EP场景下，对于ModuleName [AP]，ExceptionReason [OS_OOM]异常， history.log中TimeStamp记录的是运行导出工具时获取到的时间戳，实际异常上报的时间戳需要在步骤3中的bbox/bbox_info.txt内查看。
 
@@ -65,7 +65,7 @@ ExceptionReason [DEVICE_HBL_EXCEPTION],  TimeStamp  [20250630162359-263763000].
 
 根据异常上报时间戳信息（如TimeStamp[20250630162359-263763000]）打开日志目录，目录名称即为时间戳（20250630162359-263763000），模块的具体异常信息保存在该目录下。文件说明如下所示。
 
-表1-2 日志文件路径及内容说明（AI 处理器）
+表1-2 日志文件路径及内容说明（昇腾AI 处理器）
 
 | 文件相对路径 | 文件内容 |
 | --- | --- |
@@ -108,7 +108,7 @@ ExceptionReason [DEVICE_HBL_EXCEPTION],  TimeStamp  [20250630162359-263763000].
 
 - Device侧
 
--  当黑匣子日志落盘过程中出现log-daemon进程异常时，日志内容不可控，存在丢失风险。
+-  当黑匣子日志落盘过程中出现log-daemon进程异常时，日志内容是不可控的，存在丢失风险。
 
 -  当黑匣子日志存放路径（/var/log/npu/hisi_logs目录）所在磁盘空间不足时， 无法生成黑匣子日志。
 
@@ -181,13 +181,13 @@ reset count                     : 0x97
 
 | 字段 | 含义 |
 | --- | --- |
-| magic | 用来识别快照功能的魔数字，固定值为：0xeaea2020。 |
-| version | 版本号。例如当前为1.0。 |
+| magic | 用来识别快照功能的魔数字，固定值为0xeaea2020。 |
+| version | 版本号，例如当前版本号为1.0。 |
 | reset count | 当前环境热复位计数。 |
 
 2.1.2 快照启动区和运行区内容
 
-启动区和运行区结构相同，分为控制信息与数据两部分。
+启动区和运行区结构相同，它们都分为控制信息与数据两部分。
 
 2.1.2.1 控制信息
 
@@ -249,9 +249,9 @@ error area count                : 0x0
 | --- | --- | --- |
 | boot region | region offset | 当前区域相对于快照区起始地址的偏移。 |
 |  | region size | 当前数据区大小。 |
-| region config | total area | 可以储存数据的区域总数。 |
-|  | history area | 用于储存历史数据的区域数。 |
-|  | error area | 用于储存异常数据的区域数。 |
+| region config | total area | 可以存储数据的区域总数。 |
+|  | history area | 用于存储历史数据的区域数。 |
+|  | error area | 用于存储异常数据的区域数。 |
 |  | used module count | 每个区域中包含的模块数。 |
 |  | module config | 每个模块对应的偏移和大小。偏移值相对于所在区域的起始地址。 |
 | region control | area index | 用于记录本次热复位数据的区域编号。 |
@@ -262,15 +262,15 @@ error area count                : 0x0
 
 说明
 
--  7个area N control info信息块被分为两个队列。0~4用于历史队列，5、6用于异常队列。
+-  7个area N control info信息块被划分为两个队列。0~4用于历史队列，5、6用于异常队列。
 
 -  历史队列遵循循环覆盖原则，覆盖使用当前的队列。
 
 -  异常队列遵循读清原则，只有将内容读取后，才会将队列清空重新使用。
 
--  快照只有在区域的error area count非零时才会被黑匣子导出。导出后，本区域对应的error area count会被清零。再次热复位后，如果无新的异常记录，则不会导出快照。
+-  快照只有在区域的error area count非零时才会由黑匣子导出。导出后，本区域对应的error area count会被清零。再次热复位后，如果无新的异常记录，则不会导出快照。
 
--  启动区异常，需要关注三个数据： module id、exception type、exception id。运行区只需关注exception type。
+-  启动区异常，需要关注三个数据：module id、exception type、exception id。运行区只需关注exception type。
 
 -  异常码为0xA8**EFFF的STARTUP_EXCEPTION或RUN_EXCEPTION记录，为模块默认快照异常码，代表该模块不支持快照，但BIOS启动时检测到了该模块出现过异常。更多异常类型介绍请参考3.2 异常类型说明。
 
@@ -292,11 +292,11 @@ error area count                : 0x0
 
 说明
 
-控制信息区中[area N control info]中记录的reset number与area N的数据区中模块记录的hot reset index值必定相等。不相等代表模块写数据的区域有误。
+控制信息区中[area N control info]中记录的reset number与area N的数据区中模块记录的hot reset index值必定相等。不相等表示模块写数据的区域有误。
 
 2.2 快照打点内容
 
-快照打点的内容可以分为头部信息区（head info）、打点区（即area 0~area 4）。格式顺序为：
+快照打点的内容可以分为头部信息区（head info）、打点区（area 0~area 4）。格式顺序为：
 
 ```
 head info
@@ -322,8 +322,8 @@ version                         : 0x100
 
 | 字段 | 含义 |
 | --- | --- |
-| magic | 用来识别快照功能的魔数字，固定值为：0x48445253。 |
-| version | 版本号。例如当前为1.0。 |
+| magic | 用来识别快照功能的魔数字，固定值为0x48445253。 |
+| version | 版本号。例如当前版本号为1.0。 |
 
 配置信息内容：
 
@@ -343,8 +343,8 @@ block used num                  : 0x44
 | --- | --- |
 | region offset | 当前区域相对于快照区起始地址的偏移。 |
 | region size | 当前数据区大小。 |
-| area total num | 可以储存数据的区域总数。当前最大是10。 |
-| area used num | 用于储存历史数据的区域数。 |
+| area total num | 可以存储数据的区域总数。当前最大是10。 |
+| area used num | 用于存储历史数据的区域数。 |
 | block total num | 数据区域内总分块数。当前最大是128。 |
 | block used num | 数据区域内使用到的分块数，从0开始连续使用。 |
 
@@ -404,7 +404,7 @@ arg2                            : 0xc
 | --- | --- |
 | magic | 识别用魔数字。模块自己定义。 |
 | block id | 模块对应的块号。 |
-| exception id | 模块异常码。进入异常场景前预写入，用于异常场景的识别。 具体异常码信息请参见对应的《黑匣子错误码信息列表》。 |
+| exception id | 模块异常码。进入异常场景前预写入，用于异常场景的识别。具体异常码信息请参见对应的《黑匣子错误码信息列表》。 |
 | expect status | 期望的最终打点值。 |
 | current status | 当前打点值。 |
 | arg1 | 辅助参数1。模块可自由定义使用。 |
@@ -412,9 +412,9 @@ arg2                            : 0xc
 
 说明
 
--  当current status != expect status时，即判定为存在异常，详细信息可通过查找异常码表来识别异常场景。
+-  当current status不等于expect status时，即判定为存在异常，详细信息可通过查找异常码表来识别异常场景。
 
--  因为本功能用于多核多系统异常识别，所以一个area区中可能存在多个block块存在异常，需要对每个异常进行分析，每个异常点都有对应的异常码，详细信息可通过查找异常码表来识别异常场景。
+-  因为本功能用于多核多系统异常识别，所以一个area中可能存在多个block异常，需要对每个异常进行分析，每个异常点都有对应的异常码，详细信息可通过查找异常码表来识别异常场景。
 
 2.3 快照导出
 
@@ -426,21 +426,21 @@ Ascend EP 场景
 
 – msnpureport工具检测到Device设备启动异常后，导出快照。
 
-标志为：导出路径+/hisi_logs/device-x/history.log中记录有设备丢失异常 （DEVICE_LTO_EXCEPTION）。
+标志为：导出路径/hisi_logs/device-x/history.log中记录有设备丢失异常 （DEVICE_LTO_EXCEPTION）。
 
 – msnpureport工具检测到Device设备心跳丢失异常后，导出快照。
 
-标志为：导出路径+/hisi_logs/device-x/history.log中记录有设备心跳异常 （DEVICE_HBL_EXCEPTION）。
+标志为：导出路径/hisi_logs/device-x/history.log中记录有设备心跳异常 （DEVICE_HBL_EXCEPTION）。
 
 -  主动导出
 
 设备热复位时，若快照数据中有异常信息，Device侧黑匣子会上报快照数据至用户态进程，用户态进程会解析数据成明文并落盘成文件。在Host侧执行 msnpureport工具，导出快照。
 
-标志为：导出路径+/hisi_logs/device-x/history.log中记录有启动异常 （STARTUP_EXCEPTION）或运行异常（RUN_EXCEPTION）。
+标志为：导出路径/hisi_logs/device-x/history.log中记录有启动异常 （STARTUP_EXCEPTION）或运行异常（RUN_EXCEPTION）。
 
 说明
 
--  设备启动异常和心跳异常，为被动导出，不会存在实时的控制数据，需要热复位后填写。
+-  设备启动异常和心跳异常，为被动导出，不会存在实时的控制数据，需要热复位后生成。
 
 -  快照导出的判定条件为：
 
@@ -452,9 +452,9 @@ Ascend EP 场景
 
 -  Ascend EP场景下，日志记录在<msnpureport导出路径>/hisi_logs/device-x/<时间戳目录>/snapshot/hdr.log。
 
--  快照日志内容记录在：导出路径+/hisi_logs/device-x/<时间戳目录>/snapshot/hdr.log。
+-  快照日志内容记录在：导出路径/hisi_logs/device-x/<时间戳目录>/snapshot/hdr.log。
 
--  快照打点内容记录在：导出路径+/hisi_logs/device-x/<时间戳目录>/snapshot/hdr_status.txt。
+-  快照打点内容记录在：导出路径/hisi_logs/device-x/<时间戳目录>/snapshot/hdr_status.txt。
 
 2.4 快照异常判定
 
@@ -512,17 +512,17 @@ Ascend EP 场景
 
 现象故障
 
-解析kernel log时存在错误打印，时间戳目录下未生成log/kernel.log文件。
+解析kernel log时存在错误打印；时间戳目录下未生成log/kernel.log文件。
 
 图3-1 解析kernel log 时的错误打印信息
 
 原因分析
 
-当系统中存在模块频繁刷dmesg日志时，会出现存储kernel log的内存与cache中数据不一致的情况，此时通过黑匣子导出的内存存在未及时刷新的错误数据，导致解析失败。出现此问题的典型场景之一即为OOM异常导出场景（存在频繁刷日志的情况，并且会在此时导出kernel log数据）。
+当系统中存在模块频繁写入dmesg日志时，会出现存储kernel log的内存与cache中数据不一致的情况，因此通过黑匣子导出的内存存在未及时刷新的错误数据，导致解析失败。出现此问题的典型场景之一即为OOM异常导出场景（存在频繁刷日志的情况， 并且会在此时导出kernel log数据）。
 
 解决方案
 
-通过msnpureport尝试多次导出，通过kbox.txt文件中的内容查看OOM信息。
+通过msnpureport尝试多次导出；通过kbox.txt文件中的内容查看OOM信息。
 
 3.2 异常类型说明
 
@@ -534,8 +534,8 @@ Ascend EP 场景
 
 | 异常类型 | 异常类型值 | 异常描述 |
 | --- | --- | --- |
-| DEVICE_COLDBOOT | 0x0 | 冷启动，无异常启动。 |
-| BIOS_EXCEPTION | 0x1 | BIOS启动异常，前一次启动BIOS异常。 |
+| DEVICE_COLDBOOT | 0x0 | 冷启动、无异常启动。 |
+| BIOS_EXCEPTION | 0x1 | BIOS启动异常、前一次启动BIOS异常。 |
 | DEVICE_HOTBOOT | 0x2 | 按键热复位。 |
 | ABNORMAL_EXCEPTION | 0x10 | 未感知到的硬件异常，如DDR总线异常。 |
 | TSENSOR_EXCEPTION | 0x1f | SOC温保复位。 |
@@ -548,10 +548,10 @@ Ascend EP 场景
 | STARTUP_EXCEPTION | 0x2c | 模块启动异常。 |
 | HEARTBEAT_EXCEPTION | 0x2d | 模块心跳异常。 |
 | RUN_EXCEPTION | 0x2e | 模块运行异常。 |
-| HDR_EXCEPTION | 0x2f | 模块快照异常 |
+| HDR_EXCEPTION | 0x2f | 模块快照异常。 |
 | LPM_EXCEPTION | 0x32 | LPM异常。 |
 | TS_EXCEPTION | 0x33 | TS异常。 |
-| MICROWATT_EXCEPTION | 0x34 | MICROWAIT异常。 |
+| MICROWATT_EXCEPTION | 0x34 | MICROWATT异常。 |
 | DVPP_EXCEPTION | 0x35 | DVPP异常。 |
 | DRIVER_EXCEPTION | 0x36 | DRIVER异常。 |
 | TEE_EXCEPTION | 0x38 | TEEOS异常。 |

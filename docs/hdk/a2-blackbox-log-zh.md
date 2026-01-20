@@ -1,6 +1,6 @@
-# HDK 25.3.RC1 Atlas A2 Blackbox Log Reference (ZH)
+# HDK 25.5.x Atlas A2 Blackbox Log Reference (ZH)
 
-> Version: `HDK 25.3.RC1` | Sections: 3 | Source: HDK 25.3.RC1 Atlas A2 Blackbox Log Reference (ZH) (HDK 25.3.RC1, official PDF)
+> Version: `HDK 25.5.x` | Sections: 3 | Source: HDK 25.5.x Atlas A2 Blackbox Log Reference (ZH) (HDK 25.5.x, official PDF)
 
 ## Table of Contents
 

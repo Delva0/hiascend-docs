@@ -1,4 +1,4 @@
-# HDK 25.3.RC1 Atlas A3 Blackbox Error Code Dictionary (ZH)
+# HDK 25.5.x Atlas A3 Blackbox Error Code Dictionary (ZH)
 
 ## 错误码描述表
 
@@ -24,7 +24,7 @@
 | 0xA606009D | RAS DE异常 | Task Scheduler | TS | Device异常 | 重要 | 在线上报 | TS无法正常运行 | ras DE类错误 | 上报异常到故障管理 | 重启Host，恢复系统 若重启Host后仍报错，返回厂家检修 | 1.~/history.log 记录实际异常原因及异常时间戳 2.~/时间戳目录/bbox/ts.txt 记录模块异常信息 | RAS DE error |
 | 0xA606000C | TS0 hwts ecc error | Task Scheduler | HWTS | Device异常 | 重要 | 在线上报 | TS无法正常运行 | 从ECC保护的SRAM中读数据 | 不涉及 | 重启Host，恢复系统 若重启Host后仍报错，返回厂家检修 | 1.~/history.log 记录实际异常原因及异常时间戳 2.~/时间戳目录/bbox/ts.txt 记录模块异常信息 | hwts ecc error |
 | 0xA606000A | TS0 hwts bus error | Task Scheduler | HWTS | Device异常 | 重要 | 在线上报 | TS无法正常运行 | 总线异常 | 不涉及 | 重启Host，恢复系统 若重启Host后仍报错，返回厂家检修 | 1.~/history.log 记录实际异常原因及异常时间戳 2.~/时间戳目录/bbox/ts.txt 记录模块异常信息 | hwts bus error |
-| 0xA6060005 | TS0 unknow exception | Task Scheduler | TS | Device异常 | 重要 | 在线上报 | TS无法正常运行 | 1.器件初始化失败 2.地址越界 | 不涉及 | 重启Host，恢复系统 若重启Host后仍报错，返回厂家检修 | 1.~/history.log 记录实际异常原因及异常时间戳 2.~/时间戳目录/bbox/ts.txt 记录模块异常信息 | unknow exception |
+| 0xA6060005 | TS0 unknown exception | Task Scheduler | TS | Device异常 | 重要 | 在线上报 | TS无法正常运行 | 1.器件初始化失败 2.地址越界 | 不涉及 | 重启Host，恢复系统 若重启Host后仍报错，返回厂家检修 | 1.~/history.log 记录实际异常原因及异常时间戳 2.~/时间戳目录/bbox/ts.txt 记录模块异常信息 | unknown exception |
 | 0xA6060004 | TS0 infinite loop | Task Scheduler | TS | Device异常 | 重要 | 在线上报 | TS无法正常运行 | 1.器件初始化失败 2.地址越界 | 不涉及 | 重启Host，恢复系统 若重启Host后仍报错，返回厂家检修 | 1.~/history.log 记录实际异常原因及异常时间戳 2.~/时间戳目录/bbox/ts.txt 记录模块异常信息 | infinite loop |
 | 0xA6060003 | TS0 sp align fault | Task Scheduler | TS | Device异常 | 重要 | 在线上报 | TS无法正常运行 | 1.器件初始化失败 2.地址越界 | 不涉及 | 重启Host，恢复系统 若重启Host后仍报错，返回厂家检修 | 1.~/history.log 记录实际异常原因及异常时间戳 2.~/时间戳目录/bbox/ts.txt 记录模块异常信息 | sp align fault |
 | 0xA6060002 | TS0 pc align fault | Task Scheduler | TS | Device异常 | 重要 | 在线上报 | TS无法正常运行 | 1.器件初始化失败 2.地址越界 | 不涉及 | 重启Host，恢复系统 若重启Host后仍报错，返回厂家检修 | 1.~/history.log 记录实际异常原因及异常时间戳 2.~/时间戳目录/bbox/ts.txt 记录模块异常信息 | pc align fault |
@@ -95,5 +95,3 @@
 | 0xA8302001 | 网口驱动唤醒失败。 | Network | RoCE | Device异常 | 紧急 | 在线上报 | 网口模块驱动唤醒失败。 | 模块唤醒失败，可能会导致系统异常。 | 网口模块异常，记录打点信息到快照。 | 1.~/history.log记录BOOT_DOT_INFO日志及时间戳。 2.~/时间戳目录/snapshot/hdr_status.txt 快照打点信息。 | 1.不进入智能驾驶模式。 2.尝试热启动恢复故障。 3.热启动无法恢复，尝试下电冷启动恢复。 | N/A |
 | 0xA8302000 | 网口驱动休眠失败。 | Network | RoCE | Device异常 | 紧急 | 在线上报 | 网口模块驱动休眠失败。 | 模块休眠失败，可能会导致系统异常。 | 网口模块异常，记录打点信息到快照。 | 1.~/history.log记录BOOT_DOT_INFO日志及时间戳。 2.~/时间戳目录/snapshot/hdr_status.txt 快照打点信息。 | 1.不进入智能驾驶模式。 2.尝试热启动恢复故障。 3.热启动无法恢复，尝试下电冷启动恢复。 | N/A |
 | 0x721E0001 | 工具导出kdump文件 | ToolChain | msnpureport | Host已恢复 | 提示 | 检查上报 | 用户人为触发。 | 占用PCIE通道。 | 工具导出设备kdump 文件 | 1.~/history.log 记录实际异常原因及异常时间戳。 2.~/时间戳目录 2.1 bin/vmcore 2.1 bin/vmcore_stat.bin | 无需修复。 | N/A |
-| 0xA2024036 | tsdrv软件静默故障 | Device Driver | Driver | Device异常 | 提示 | 在线上报 | 软件失败。 | tsdrv软件静默故障，业务无法正常运行。 | tsdrv软件静默故障，业务无法正常运行，记录打点信息到快照。 | 1.~/history.log记录日志及时间戳。 2.~/时间戳目录/bbox/driver.txt 信息。 | 1.尝试热启动恢复故障。 2.热启动无法恢复，尝试下电冷启动恢复。 | N/A |
-| 0xA202E036 | svm软件静默故障 | Device Driver | Driver | Device异常 | 提示 | 在线上报 | 软件失败。 | svm软件静默故障，业务无法正常运行。 | svm软件静默故障，业务无法正常运行，记录打点信息到快照。 | 1.~/history.log记录日志及时间戳。 2.~/时间戳目录/bbox/driver.txt 信息。 | 1.尝试热启动恢复故障。 2.热启动无法恢复，尝试下电冷启动恢复。 | N/A |

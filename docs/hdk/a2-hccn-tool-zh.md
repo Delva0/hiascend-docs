@@ -1,6 +1,6 @@
-# HDK 25.3.RC1 Atlas A2 HCCN Tool Interface Reference (ZH)
+# HDK 25.5.x Atlas A2 HCCN Tool Interface Reference (ZH)
 
-> Version: `HDK 25.3.RC1` | Sections: 157 | Source: HDK 25.3.RC1 Atlas A2 HCCN Tool Interface Reference (ZH) (HDK 25.3.RC1, official PDF)
+> Version: `HDK 25.5.x` | Sections: 160 | Source: HDK 25.5.x Atlas A2 HCCN Tool Interface Reference (ZH) (HDK 25.5.x, official PDF)
 
 ## Table of Contents
 
@@ -14,7 +14,7 @@
 8. 2.6 获取LLDP接口
 9. 2.7 查询配置恢复状态
 10. 2.8 查询网口link状态
-11. 2.9 查看网口实时带宽
+11. 2.9 查看网口实时带宽收发速率
 12. 2.10 查询网口速率
 13. 2.11 获取双工模式
 14. 2.12 获取RoCE网卡MTU
@@ -82,85 +82,88 @@
 76. 2.74 获取CDR交换板的ESD检测结果
 77. 2.75 获取诊断模式的状态
 78. 2.76 查询TC服务质量
-79. 3.1 配置RoCE网卡IP地址和子网掩码
-80. 3.2 配置RoCE网卡默认网关接口
-81. 3.3 配置网络检测对象IP
-82. 3.4 配置恢复功能接口
-83. 3.5 Shut down网口
-84. 3.6 设置RoCE网卡MTU
-85. 3.7 设置RoCE网卡MAC地址
-86. 3.8 设置DSCP与TC的映射关系
-87. 3.9 配置网口队列优先级与TC的映射
-88. 3.10 配置使能PFC优先级队列
-89. 3.11 配置网卡TC Buffer和PFC上水线
-90. 3.12 设置免费ARP报文发送功能
-91. 3.13 设置免费ARP报文发送周期
-92. 3.14 设置RoCE网卡限速
-93. 3.15 恢复所有RoCE网卡配置功能
-94. 3.16 配置FEC模式
-95. 3.17 替换证书套件
-96. 3.18 使能或关闭TLS
-97. 3.19 配置TLS证书过期告警阈值
-98. 3.20 配置RoCE的UDP源端口号为固定模式
-99. 3.21 配置RoCE的UDP源端口号为自动模式
-100. 3.22 网口切速
-101. 3.23 网口自适应切速
-102. 3.24 使用udhcpc获取IP
-103. 3.25 使用udhcpc释放IP
-104. 3.26 配置光模块环回
-105. 3.27 使能或关闭DCQCN
-106. 3.28 配置DCQCN的cnp_dscp信息
-107. 3.29 配置DCQCN信息
-108. 3.30 配置和查询CDR相关信息
-109. 3.31 配置光模块复位信息
-110. 3.32 Link up网口
-111. 3.33 配置本端LLDP信息中Port ID类型
-112. 3.34 配置降lane信息
-113. 3.35 配置BAD_THD阈值
-114. 3.36 配置PFC风暴检测watchdog信息
-115. 3.37 配置导入CA证书
-116. 3.38 配置光模块硬复位
-117. 3.39 配置光模块软复位
-118. 3.40 配置光模块关光
-119. 3.41 配置光模块开光
-120. 3.42 配置光模块高功耗
-121. 3.43 配置光模块低功耗
-122. 3.44 配置网口down滤抖时间
-123. 3.45 配置CDR重传检测滤抖时间
-124. 3.46 配置CRL文件
-125. 3.47 配置RoCE的UDP源端口号为code模式
-126. 3.48 配置诊断模式
-127. 3.49 配置I2C进行写操作
-128. 3.50 配置I2C进行读操作
-129. 3.51 配置TC服务质量
-130. 4.1 添加邻接表
-131. 4.2 添加路由表项
-132. 4.3 添加ARP表项
-133. 4.4 添加IP rule规则
-134. 4.5 添加IP route表项
-135. 5.1 删除邻接表
-136. 5.2 删除ARP表项
-137. 5.3 删除路由表项
-138. 5.4 删除TLS证书信息
-139. 5.5 删除IP rule规则
-140. 5.6 删除IP route表项
-141. 5.7 删除基于IP对配置的RoCE UDP源端口号
-142. 5.8 删除CA证书
-143. 5.9 删除CRL文件
-144. 6.1 清除路由表
-145. 6.2 清零网口link历史状态信息
-146. 6.3 清零网卡报文统计信息
-147. 6.4 清除基于IP对配置的RoCE UDP源端口号
-148. 6.5 清零网口扩展统计信息
-149. 6.6 清零PFC反压持续累计时间以及检测计数
-150. 6.7 清零TC统计信息
-151. 7.1 如何查看日志记录
-152. 7.2 使用NPU打流工具打流之后hccn_tool工具查询NPU网口建链状态为down
-153. 7.3 RoCE带宽测试结果说明
-154. 7.4 如何区分光模块环回模式
-155. 7.5 执行配置网口队列优先级与TC的映射命令出现“Get invalid parameters, please check tc_qos config.”的报错
-156. 7.6 执行配置TC服务质量命令出现“Get invalid parameters, please check prio_tc config.”的报错
-157. A 缩略语
+79. 2.77 查询光模块SNR相关信息
+80. 3.1 配置RoCE网卡IP地址和子网掩码
+81. 3.2 配置RoCE网卡默认网关接口
+82. 3.3 配置网络检测对象IP
+83. 3.4 配置恢复功能接口
+84. 3.5 Shut down网口
+85. 3.6 设置RoCE网卡MTU
+86. 3.7 设置RoCE网卡MAC地址
+87. 3.8 设置DSCP与TC的映射关系
+88. 3.9 配置网口队列优先级与TC的映射
+89. 3.10 配置使能PFC优先级队列
+90. 3.11 配置网卡TC Buffer和PFC上水线
+91. 3.12 设置免费ARP报文发送功能
+92. 3.13 设置免费ARP报文发送周期
+93. 3.14 设置RoCE网卡限速
+94. 3.15 恢复所有RoCE网卡配置功能
+95. 3.16 配置FEC模式
+96. 3.17 替换证书套件
+97. 3.18 使能或关闭TLS
+98. 3.19 配置TLS证书过期告警阈值
+99. 3.20 配置RoCE的UDP源端口号为固定模式
+100. 3.21 配置RoCE的UDP源端口号为自动模式
+101. 3.22 网口切速
+102. 3.23 网口自适应切速
+103. 3.24 使用udhcpc获取IP
+104. 3.25 使用udhcpc释放IP
+105. 3.26 配置光模块环回
+106. 3.27 使能或关闭DCQCN
+107. 3.28 配置DCQCN的cnp_dscp信息
+108. 3.29 配置DCQCN信息
+109. 3.30 配置和查询CDR相关信息
+110. 3.31 配置光模块复位信息
+111. 3.32 Link up网口
+112. 3.33 配置本端LLDP信息中Port ID类型
+113. 3.34 配置降lane信息
+114. 3.35 配置BAD_THD阈值
+115. 3.36 配置PFC风暴检测watchdog信息
+116. 3.37 配置导入CA证书
+117. 3.38 配置光模块硬复位
+118. 3.39 配置光模块软复位
+119. 3.40 配置光模块关光
+120. 3.41 配置光模块开光
+121. 3.42 配置光模块高功耗
+122. 3.43 配置光模块低功耗
+123. 3.44 配置网口down滤抖时间
+124. 3.45 配置CDR重传检测滤抖时间
+125. 3.46 配置CRL文件
+126. 3.47 配置RoCE的UDP源端口号为code模式
+127. 3.48 配置RoCE的UDP源端口号为多QP模式
+128. 3.49 配置诊断模式
+129. 3.50 配置I2C进行写操作
+130. 3.51 配置I2C进行读操作
+131. 3.52 配置TC服务质量
+132. 3.53 配置光模块SNR查询开关
+133. 4.1 添加邻接表
+134. 4.2 添加路由表项
+135. 4.3 添加ARP表项
+136. 4.4 添加IP rule规则
+137. 4.5 添加IP route表项
+138. 5.1 删除邻接表
+139. 5.2 删除ARP表项
+140. 5.3 删除路由表项
+141. 5.4 删除TLS证书信息
+142. 5.5 删除IP rule规则
+143. 5.6 删除IP route表项
+144. 5.7 删除基于IP对配置的RoCE UDP源端口号
+145. 5.8 删除CA证书
+146. 5.9 删除CRL文件
+147. 6.1 清除路由表
+148. 6.2 清零网口link历史状态信息
+149. 6.3 清零网卡报文统计信息
+150. 6.4 清除基于IP对配置的RoCE UDP源端口号
+151. 6.5 清零网口扩展统计信息
+152. 6.6 清零PFC反压持续累计时间以及检测计数
+153. 6.7 清零TC统计信息
+154. 7.1 如何查看日志记录
+155. 7.2 使用NPU打流工具打流之后hccn_tool工具查询NPU网口建链状态为down
+156. 7.3 RoCE带宽测试结果说明
+157. 7.4 如何区分光模块环回模式
+158. 7.5 执行配置网口队列优先级与TC的映射命令出现“Get invalid parameters, please check tc_qos config.”的报错
+159. 7.6 执行配置TC服务质量命令出现“Get invalid parameters, please check prio_tc config.”的报错
+160. A 缩略语
 
 ---
 
@@ -200,7 +203,7 @@
 |  | 物理机+虚拟机AVI场景 | 在物理机上通过npu-smi工具或DCMI API接口对 NPU硬件资源根据用户指定的需求划分出vNPU， 将创建的vNPU分配给虚拟机使用。单个vNPU只能给单个虚拟机使用，但是单个虚拟机可以挂载多个 vNPU。 |
 |  | 虚拟机+容器 AVI场景 | 在物理机上通过npu-smi或者DCMI API接口对NPU 硬件资源根据用户指定的需求划分出vNPU，通过虚拟机挂载指定的vNPU资源，然后在虚拟机内部进一步将创建的vNPU挂载到容器中使用。 |
 |  | 直通虚拟机 +容器AVI场景 | 将单个物理NPU设备的资源全部分配给虚拟机后， 先在虚拟机上通过npu-smi或者DCMI API接口对 NPU资源根据用户指定的需求划分出vNPU，再映射到容器中使用。 |
-| a：指在物理机环境中操作NPU资源的场景，包括物理机和物理机+容器。 b：指在虚拟机环境中操作NPU资源的场景，包括直通虚拟机和直通虚拟机+容器。 c：指通过资源虚拟化技术将1个NPU切分成若干个vNPU（虚拟NPU）实例挂载到虚拟机或容器中使用，使得1个NPU同时支持多个计算调度任务。AVI通过算力资源切分的方式，实现了资源虚拟化复用并保证了资源的安全隔离，大大降低了用户使用 NPU算力的门槛和成本，并且支持多租户按需进行资源申请或回收管理。 |  |  |
+| a：指在物理机环境中操作NPU资源的场景，包括物理机和物理机+容器。 b：指在虚拟机环境中操作NPU资源的场景，包括直通虚拟机和直通虚拟机+容器。 c：指通过资源虚拟化技术将1个NPU切分成若干个vNPU（虚拟NPU）实例挂载到虚拟机或容器中使用，使得1个NPU同时支持多个计算调度任务。AVI通过算力资源切分的方式，实现了资源虚拟化复用并保证了资源的安全隔离，显著降低了用户使用 NPU算力的门槛和成本，并且支持多租户按需进行资源申请或回收管理。 |  |  |
 
 ---
 
@@ -208,11 +211,11 @@
 
 1.2 hccn_tool 工具使用导读
 
--  使用本工具前需已完成驱动安装，驱动安装过程中会默认安装hccn_tool工具。待安装完成后，hccn_tool放置在软连接“/usr/bin/”下，实际路径为“/usr/local/Ascend/driver/tools”。
+-  使用本工具前需已完成驱动安装，驱动安装过程中会默认安装hccn_tool工具。待安装完成后，hccn_tool放置在软链接“/usr/bin/”下，实际路径为“/usr/local/Ascend/driver/tools”。
 
--  若需在容器中使用hccn_tool工具，需将宿主机hccn_tool工具“/usr/bin/hccn_tool”挂载到容器中，具体操作可参考对应版本的《Atlas A2 中心推理和训练硬件 25.3.RC1 NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节。
+-  若需在容器中使用hccn_tool工具，需将宿主机hccn_tool工具“/usr/bin/hccn_tool”挂载到容器中，具体操作可参考对应版本的《Atlas A2 中心推理和训练硬件 25.5.x NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节。
 
--  本文档中hccn_tool接口命令中的参数i取值均对应实际的NPU设备ID（即NPU模组的AI芯片物理Die ID，简称设备ID），该字段可使用npu-smi info命令查询获取，详见《Atlas A2 中心推理和训练硬件 25.3.RC1 npu-smi 命令参考》中的“查询基本信息”章节，如图1-1所示。
+-  本文档中hccn_tool接口命令中的参数i取值均对应实际的NPU设备ID（即NPU模组的AI芯片物理Die ID，简称设备ID），该字段可使用npu-smi info命令查询获取，详见《Atlas A2 中心推理和训练硬件 25.5.x npu-smi 命令参考》中的“查询基本信息”章节，如图1-1所示。
 
 图1-1 通过npu-smi info 命令查询Phy-ID
 
@@ -227,6 +230,8 @@
 -  NPU启动后初次使用hccn_tool配置命令前，建议使用2.7 查询配置恢复状态 （hccn_tool [-i %d] -cfg status）命令查询状态是否为“SUCCESS”，待状态为“SUCCESS”后再执行hccn_tool配置命令。
 
 -  执行hccn_tool命令触发网口状态由“UP”变为“DOWN”，iBMC网管会上报网口闪断相关告警，网口状态恢复为“UP”后告警消除，属于正常现象。
+
+-  若-i参数处未说明产品取值情况，表示当前产品不支持该命令功能。
 
 -  仅Ascend HDK 23.0.RC3及以上版本支持Atlas 900 A2 PoDc 集群基础单元。由于 Atlas 900 A2 PoDc 集群基础单元与Atlas 900 A2 PoD 集群基础单元使用的 Ascend HDK软件相同，因此本文以Atlas 900 A2 PoD 集群基础单元统称。对于部分命令功能，存在Atlas 900 A2 PoDc 集群基础单元支持，Atlas 900 A2 PoD 集群基础单元不支持的情况，具体请参见命令使用指南中的说明。
 
@@ -754,9 +759,9 @@ link status: DOWN
 
 ---
 
-## 2.9 查看网口实时带宽
+## 2.9 查看网口实时带宽收发速率
 
-2.9 查看网口实时带宽
+2.9 查看网口实时带宽收发速率
 
 命令格式
 
@@ -764,7 +769,7 @@ hccn_tool [-i %d] -bandwidth -g [time %d]
 
 功能说明
 
-获取网口实时带宽，单位：MB/sec。
+获取网口实时带宽收发速率，单位：MB/sec。
 
 参数说明
 
@@ -773,11 +778,11 @@ hccn_tool [-i %d] -bandwidth -g [time %d]
 | -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
 | -bandwidth | 指定bandwidth属性。 |
 | -g | 获取属性。 |
-| time | 指定测量具体时间段内的带宽，取值范围： 100~10000，单位：ms。不指定time时，默认查询1000ms（1s）内的带宽值。 |
+| time | 指定测量具体时间段内的带宽收发速率，取值范围：100~10000，单位：ms。未指定time时，默认查询1000ms（1s）内的带宽值。 |
 
 使用指南
 
-命令查询出来的结果是指定时间段内的实时带宽，若网口流量没有达到最大值，查询出的Bandwidth会比理论值小。
+命令查询出来的结果是指定时间段内的实时带宽收发速率，若网口流量没有达到最大值，查询出的bandwidth会比理论值小。
 
 表2-16 不同部署场景下的支持情况
 
@@ -791,7 +796,7 @@ hccn_tool [-i %d] -bandwidth -g [time %d]
 
 hccn_tool -i 0 -bandwidth -g time 10000
 
-获取设备0的网口实时带宽。
+获取设备0的网口实时带宽收发速率。
 
 ```
 Bandwidth TX:   213.28 MB/sec
@@ -804,7 +809,7 @@ Bandwidth RX: 11405.93 MB/sec
 
 | 字段 | 说明 |
 | --- | --- |
-| Bandwidth TX | 带宽传输速率。 |
+| Bandwidth TX | 带宽发送速率。 |
 | Bandwidth RX | 带宽接收速率。 |
 
 ---
@@ -1060,7 +1065,7 @@ hccn_tool [-i %d] -ping -g [address %s] [pkt %d]
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34请替换为实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为实际的IPv6地址。
 
 hccn_tool -i 0 -ping -inet6 -g ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 pkt 128
 
@@ -1432,7 +1437,7 @@ gratuitous arp period: 60
 | --- | --- |
 | The setting of the gratuitous arp | 免费ARP报文设置。 |
 | current enable status | 当前使能状态。 |
-| gratuitous arp period | 发送无条件ARP应答的时间间隔。 |
+| gratuitous arp period | 发送免费ARP应答的时间间隔。 |
 
 ---
 
@@ -1912,13 +1917,15 @@ hccn_tool [-i %d] -optical -g
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  铜缆场景下不支持温度和功率。
 
 -  该命令支持情况以实际光模块为准。
 
 -  执行光模块复位命令后，光模块会进行初始化，初始化过程中不支持获取光模块信息。
+
+-  当使用该命令查询到host侧和media侧的字段都为“not supported”时，存在该光模块不在兼容性列表中的情况，可使用2.77 查询光模块SNR相关信息命令查看 host侧和media侧具体支持情况。host侧或media侧支持，且“Query switch ” 为“disable”时，可使用3.53 配置光模块SNR查询开关命令打开光模块SNR查询开关，再使用获取光模块信息命令获取光模块SNR值。
 
 表2-53 不同部署场景下的支持情况
 
@@ -2483,7 +2490,6 @@ hccn_tool [-i %d] -fec -g
 | --- | --- | --- | --- | --- | --- | --- |
 | root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | N | N | N | N | N | N | N |
-| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
 
 使用示例
@@ -2531,7 +2537,7 @@ hccn_tool [-i %d] -tls -g [host]
 
 -  建议用户主动管理证书过期信息，并及时更换有效证书。用户可通过产品文档 《DCMI API参考》的dcmi_get_fault_event设备管理接口，订阅证书过期告警事件。
 
--  用户可根据证书或者吊销列表即将过期或者已过期的屏显提醒，主动管理证书过期信息。
+-  用户可根据证书或者吊销列表即将过期或者已过期的显示提醒，主动管理证书过期信息。
 
 -  不支持回退，若当前版本已使用3.17 替换证书套件命令替换过证书套件，当回退到24.1.0之前版本，使用当前命令查询TLS证书信息会失败，需使用3.17 替换证书套件命令重新替换证书套件。
 
@@ -2562,7 +2568,7 @@ dev_id:0, [ca1 cert] info:
       subject[/C=CN/O=Huawei/CN=Huawei Equipment CA]
       issuer[/C=CN/O=Huawei/CN=Huawei Equipment CA]
       start_time[Tue Dec  6 07:34:23 2011 GMT]
-end_time[Thu Nov 28 07:34:23 2041 GMT]
+      end_time[Thu Nov 28 07:34:23 2041 GMT]
       tls expiration status[0](0:normal, 1:near expiration, 2:has expired)
 dev_id:0, [ca2 cert] info:
       subject[/C=CN/O=Huawei/CN=Huawei IT Product CA]
@@ -2601,13 +2607,11 @@ dev_id:0, [ca2 cert] info:
 
 -  IPv6命令如下：
 
-hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l %d] [-m %d] [-ib %d] [-p %d] [-q %d] [-Q %d] [-t %d] [-u %d] [-V] [-x %d][-n %d] [-tclass %d] [address %s] [-tcp] [-report_gbits] [-S] [-bind_source_ip %s]
+hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l %d] [-m %d] [-ib %d] [-p %d] [-q %d] [-Q %d] [-t %d] [-u %d] [-V] [-x %d] [-n %d] [-tclass %d] [address %s] [-tcp] [-report_gbits] [-S] [-bind_source_ip %s]
 
 -  IPv4命令如下：
 
-hccn_tool [-i %d] [-roce_test %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l %d] [-m %d] [-ib %d] [-p %d] [-q %d] [-Q %d] [-t %d] [-u %d]
-
-[-V] [-x %d][-n %d] [-tclass %d] [address %s] [-tcp] [-report_gbits] [-S] [-bind_source_ip %s]
+hccn_tool [-i %d] [-roce_test %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l %d] [-m %d] [-ib %d] [-p %d] [-q %d] [-Q %d] [-t %d] [-u %d] [-V] [-x %d] [-n %d] [-tclass %d] [address %s] [-tcp] [-report_gbits] [-S] [-bind_source_ip %s]
 
 功能说明
 
@@ -2631,14 +2635,14 @@ hccn_tool [-i %d] [-roce_test %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l 
 | -f（可选） | 指定测试结果的精度。默认为2，取值范围： (0~D/2-1)s，单位：s。 |
 | -ib（可选） | 使用指定的IB设备端口号，取值：1。 |
 | -l（可选） | 使用指定大小的WQE（Work Queue Element）列表进行测试。默认值为1，取值范围：1~1024。该参数为非默认值时仅支持与-roce_test参数取 ib_read_bw/ib_send_bw/ib_write_bw同时使用。; • 当同时设置-n、-l时，-n值需设置为-l值的整倍数。; • 当同时设置-t和-l时，-t取值需大于等于-l值。 |
-| -m（可选） | 指定MTU大小，可取256、512、1024、2048、 4096。 |
+| -m（可选） | 指定MTU大小，可取256、512、1024、2048、 4096。 实际打流MTU有效值与m参数设置值和当前MTU 设置值（可通过2.12 获取RoCE网卡MTU命令查询获取当前MTU设置值）有关。; • 当设置m值小于等于当前MTU设置值，则实际打流MTU有效值等于当前m设置值。; • 当设置m值大于当前MTU设置值，实际打流 MTU值将从[256,512,1024,2048,4096]数组中选取小于且最接近于当前MTU设置值的数字作为有效值。如：当前MTU设置值为3000，打流时参数m设置为4096，则实际打流MTU有效值为2048。; • 当不设置m参数，且使用3.6 设置RoCE网卡 MTU命令设置的MTU值大于4096时，m值默认为4096。建议打流时无需设置m参数。 |
 | -p（可选） | 指定UDP端口号，默认为18515，端口号范围为 0~65535。建议取值范围4097~65535，0~1023通常作为系统端口使用，若取值小于1024，可能和系统端口冲突，导致打流失败。 |
 | -q（可选） | 指定QP（Queue Pair）数量。默认为1，取值范围：1~100。该参数仅支持与-roce_test参数取 ib_read_bw/ib_send_bw/ib_write_bw同时使用。 |
 | -Q（可选） | 指定每隔多少次完成一个CQE（Completion Queue Entry）。默认值为100，取值范围： 1~1024。; • 当-l取2~1024值时，-Q取-l的值。; • 当-l取值为1时： – 配置-a时，-Q取默认值100。 – 不配置-a和-Q时，-Q取1。 – 配置-Q时，取-Q、-n、-t三个参数中的最小值。 |
 | -t（可选） | 指定发送队列的大小。取值范围：1~15000。; • 当设置-t和-l时，-t取值应大于等于-l值。当-t参数取值小于-l参数取值时，不支持打流测试。; • 当-roce_test参数取ib_read_bw/ib_write_bw/ib_send_bw，默认为128。; • 当-roce_test参数取ib_read_lat/ib_write_lat/ib_send_lat，默认为1。 |
 | -u（可选） | 指定QP超时时间，数值计算方式为4*2u。默认为 14，u取值范围：0~255，单位：usec。; • 指定QP超时时间大于等于总的超时时间，即 4*2u ≥ 3.8*m*q/带宽值。 – m为指定MTU大小。 – q为指定QP数量。 – 带宽为200G时，带宽值取200；带宽为 100G时，带宽值取100。 |
 | -V（可选） | 显示版本号（当指定参数V时，其它可选参数无效）。 |
-| -x（可选） | 指定使用的GID（Global IDentifeir）索引，取值范围：0~5。; • 该参数选值已在hccn_tool工具中适配，建议不配置此参数。; • 若配置此参数后，执行命令后回显提示 “Found Incompatibility issue with GID types.”，请尝试配置范围内的其它取值。 |
+| -x（可选） | 指定使用的GID（Global IDentifier）索引，取值范围：0~5。; • 该参数选值已在hccn_tool工具中适配，建议不配置此参数。; • 若配置此参数后，执行命令后回显提示 “Found Incompatibility issue with GID types.”，请尝试配置范围内的其它取值。 |
 | -tcp | 指定建链方式为TCP建链。 |
 | -report_gbits（可选） | 将BW peak带宽峰值和BW average带宽平均值的单位MB/sec转化为Gb/sec。 |
 | -S（可选） | • 指定报文发送时的优先级priority。取值范围： 0~7，默认值为0。该优先级用于网卡发送时映射到不同的TC Buffer物理缓冲区、收到PFC反压后暂停对应priority优先级的报文发送做流控，防止对端丢包。; • 通过配置参数-S，设置roce_test打流发送RoCE 报文的priority优先级，且设置的priority优先级对应的tc需和对端设置的priority优先级对应的 tc值相同。可使用2.16 获取网口队列优先级与 TC的映射（hccn_tool [-i %d] -prio_tc -g） 命令获取priority与tc的对应关系，使用3.9 配置网口队列优先级与TC的映射（hccn_tool [-i %d] -prio_tc -s [map %s]）命令设置priority 与tc的对应关系。 |
@@ -2662,9 +2666,7 @@ hccn_tool [-i %d] [-roce_test %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l 
 
 -  在RoCE网卡设置IPv4和IPv6的地址时，GID index生成方式按照RoCE V1占用0、 2、4，RoCE V2占用1、3、5，本地链路地址优先占用0和1。打流使用RoCE V2版本，根据IPv4和IPv6地址配置顺序，GID index占用3和5。
 
--  由于roce_test带宽测试指令时首先会进行tcp通信，该tcp报文使用DSCP 0优先级，不受参数tclass控制，因此需保证使用3.8 设置DSCP与TC的映射关系 （hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置参数tc值小
-
-于或等于使用3.9 配置网口队列优先级与TC的映射（hccn_tool [-i %d] -prio_tc -s [map %s]）命令所使能的参数map最大值。
+-  由于roce_test带宽测试指令时首先会进行tcp通信，该tcp报文使用DSCP 0优先级，不受参数tclass控制，因此需保证使用3.8 设置DSCP与TC的映射关系 （hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置参数tc值小于或等于使用3.9 配置网口队列优先级与TC的映射（hccn_tool [-i %d] -prio_tc -s [map %s]）命令所使能的参数map最大值。
 
 -  除参数roce_test取reset时日志记录在“hccn_config.log”日志文件中外，其余的日志都记录在“hccn.log”日志文件中。
 
@@ -2682,12 +2684,13 @@ hccn_tool [-i %d] [-roce_test %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %d] [-l 
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34请替换为接收端实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为接收端实际的IPv6地址。
 
 ```
 a.
-在接收端执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s 1048576 -n
-1000 -tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
+在服务端（server端）执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s
+1048576 -n 1000 -tclass 132 -tcp命令，进入等待连接状态。部分回显如
+下。
 ...
 ---------------------------------------------------------------------------------------
                     Send BW Test
@@ -2712,14 +2715,14 @@ a.
  1048576      1000             23265.74               23256.69            0.023257
 ---------------------------------------------------------------------------------------
 b.
-在发送端执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s 1048576 -n
-1000 -tclass 132 address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 -tcp
-命令。部分回显如下。
+在客户端（client端）执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s
+1048576 -n 1000 -tclass 132 address
+20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 -tcp命令。部分回显如下。
 ...
 ---------------------------------------------------------------------------------------
                     Send BW Test
  Dual-port       : OFF          Device         : hns_0
-Number of qps   : 1            Transport type : IB
+ Number of qps   : 1            Transport type : IB
  Connection type : RC           Using SRQ      : OFF
  TX depth        : 128
  CQ Moderation   : 100
@@ -2752,12 +2755,12 @@ hccn_tool -i 0 -roce_test reset
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34请替换为接收端实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为接收端实际的IPv6地址。
 
 ```
 a.
-在接收端执行hccn_tool -i 0 -roce_test -inet6 ib_send_lat -s 2 -n 1000 -
-tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
+在服务端（server端）执行hccn_tool -i 0 -roce_test -inet6 ib_send_lat -s
+2 -n 1000 -tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
 ...
 ---------------------------------------------------------------------------------------
                     Send Latency Test
@@ -2783,16 +2786,16 @@ tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
 6.40                    47.03
 ---------------------------------------------------------------------------------------
 b.
-在发送端执行hccn_tool -i 0 -roce_test -inet6 ib_send_lat -s 2 -n 1000 -
-tclass 132 address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 -tcp命令。
-部分回显如下。
+在客户端（client端）执行hccn_tool -i 0 -roce_test -inet6 ib_send_lat -s
+2 -n 1000 -tclass 132 address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
+-tcp命令。部分回显如下。
 ...
 ---------------------------------------------------------------------------------------
                     Send Latency Test
  Dual-port       : OFF          Device         : hns_0
  Number of qps   : 1            Transport type : IB
  Connection type : RC           Using SRQ      : OFF
-TX depth        : 1
+ TX depth        : 1
  Mtu             : 4096[B]
  Link type       : Ethernet
  GID index       : 5
@@ -2840,12 +2843,13 @@ Version: 5.60
 
 说明
 
-xxx.xxx.xxx.xxx请替换为接收端实际的IP地址。
+xxx.xxx.xxx.xxx需替换为接收端实际的IP地址。
 
 ```
 a.
-在接收端执行hccn_tool -i 0 -roce_test ib_send_bw -s 1048576 -n 1000 -
-tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
+在服务端（server端）执行hccn_tool -i 0 -roce_test ib_send_bw -s
+1048576 -n 1000 -tclass 132 -tcp命令，进入等待连接状态。部分回显如
+下。
 ...
 ---------------------------------------------------------------------------------------
                     Send BW Test
@@ -2867,11 +2871,12 @@ tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
  GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
 ---------------------------------------------------------------------------------------
  #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
-1048576      1000             23265.74               23256.69            0.023257
+ 1048576      1000             23265.74               23256.69            0.023257
 ---------------------------------------------------------------------------------------
 b.
-在发送端执行hccn_tool -i 0 -roce_test ib_send_bw -s 1048576 -n 1000 -
-tclass 132 address xxx.xxx.xxx.xxx -tcp命令。部分回显如下。
+在客户端（client端）执行hccn_tool -i 0 -roce_test ib_send_bw -s
+1048576 -n 1000 -tclass 132 address xxx.xxx.xxx.xxx -tcp命令。部分回
+显如下。
 ---------------------------------------------------------------------------------------
                     Send BW Test
  Dual-port       : OFF          Device         : hns_0
@@ -2916,9 +2921,6 @@ hccn_tool -i 0 -roce_test reset
 | Transport type | 传输类型。 |
 | Connection type | 连接类型。 |
 | Using SRQ | 使用SRQ。 |
-
-| 字段 | 说明 |
-| --- | --- |
 | TX depth | 发送队列中可以同时处理的未完成发送操作的数量。; • 当-roce_test参数取ib_read_bw/ib_write_bw/ib_send_bw，“TX depth”字段值为128；当-roce_test参数取ib_read_lat/ib_write_lat/ib_send_lat，“TX depth”字段值为 1。; • 当-t参数取值小于或等于-n参数的值时，“TX depth”字段值为-t的取值；-t参数取值大于-n参数值时， “TX depth”字段值为-n的取值。 |
 | RX depth | 接收队列中可以同时处理的未完成接收操作的数量。仅当-roce_test参数取 ib_send_bw/ib_send_lat，有“RX depth”字段，“RX depth”字段值默认为512，若-n参数取值小于512时，“RX depth”字段值为-n参数的取值。 |
 | Post List | WQE列表个数。 |
@@ -3000,7 +3002,7 @@ Netdev status:Settings for eth0:
                                     10000baseCR/Full
                                     10000baseSR/Full
                                     10000baseLR/Full
-200000baseSR4/Full
+                                    200000baseSR4/Full
                                     200000baseLR4_ER4_FR4/Full
                                     200000baseCR4/Full
         Supported pause frame use: Symmetric
@@ -3030,7 +3032,7 @@ Netdev status:Settings for eth0:
 | 字段 | 说明 |
 | --- | --- |
 | Supported ports | 支持的端口。 |
-| Supported link modes | 支持的链接模式。 |
+| Supported link modes | 支持的链路模式。 |
 | Supported pause frame use | 支持暂停帧，支持在网络中暂时停止数据传输。 |
 | Supports auto-negotiation | 支持自协商。 |
 | Supported FEC modes | 支持FEC模式。 |
@@ -3187,27 +3189,16 @@ hccn_tool [-i %d] -udp -g [sip %s] [dip %s]
 
 使用示例
 
-hccn_tool -i 0 -udp -g
+-  hccn_tool -i 0 -udp -g
 
--  获取设备0的固定模式下的UDP源端口号信息。 udp_port: 4791 status: custom
-
--  获取设备0的自动模式下的UDP源端口号信息。 udp_port: 4791 status: auto
-
--  获取设备0的已配置过基于IP对的UDP源端口号信息。 udp_port: 4791 status: custom
+获取设备0的UDP源端口号信息。
 
 ```
-UDP port list(based on IP pair):
-index   src_ip                                  dst_ip                                  udp_port
-0       172.16.0.1                             172.16.0.2                             4567
-1       172.16.0.1                             172.16.0.3                             4568
-●
-获取设备0的code模式下nslb_dp类型的UDP源端口号信息。
-udp_port:calculated by the NSLB-DP algorithm
-status:code(nslb_dp)
-listen_port:16668
+udp_port: 4791
+status: custom
 ```
 
-hccn_tool -i 0 -udp -g sip 172.16.0.1 dip 172.16.0.2
+-  hccn_tool -i 0 -udp -g sip 172.16.0.1 dip 172.16.0.2
 
 获取设备0某个IP对（源IP：172.16.0.1；目的IP：172.16.0.2）配置的UDP源端口号信息。
 
@@ -3225,13 +3216,14 @@ index   src_ip                                  dst_ip                          
 
 | 字段 | 说明 |
 | --- | --- |
-| udp_port | • 对于custom模式，udp_port为该模式下配置的UDP源端口号值。; • 对于auto模式，udp_port在 4097~65535之间随机取值。若设备刚启动未进行过UDP报文发送操作，此时不会获取到上次使用的UDP端口信息，会出现Unknown。; • 对于code模式，udp_port仅说明当前 UDP源端口号为NSLB-DP算法计算得出，不显示实际生效的端口号。 |
-| status | 配置UDP源端口号模式，有custom、 auto、code(nslb_dp)模式，默认为 custom模式。; • custom：UDP源端口号配置模式为固定模式，由用户指定UDP源端口号。; • auto：UDP源端口号配置模式为自动模式，UDP源端口号会在4097~65535 之间随机取值。; • code(nslb_dp)：UDP源端口号配置模式为code模式，由业务面指定UDP源端口号。 |
+| udp_port | • 对于custom模式，udp_port为该模式下配置的UDP源端口号值。; • 对于auto模式，udp_port在 4097~65535之间随机取值。若设备刚启动未进行过UDP报文发送操作，此时不会获取到上次使用的UDP端口信息，会出现Unknown。; • 对于code模式，udp_port仅说明当前 UDP源端口号为NSLB-DP算法计算得出，不显示实际生效的端口号。; • 对于多QP模式，udp_port为基于QP配置的UDP源端口号列表。 |
+| status | 配置UDP源端口号模式，有custom、 auto、code(nslb_dp)、multi_qp模式， 默认为custom模式。; • custom：UDP源端口号配置模式为固定模式，由用户指定UDP源端口号。; • auto：UDP源端口号配置模式为自动模式，UDP源端口号会在4097~65535 之间随机取值。; • code(nslb_dp)：UDP源端口号配置模式为code模式，由业务面指定UDP源端口号。; • multi_qp：UDP源端口号配置模式为多QP模式，由业务面在配置的可选范围内指定UDP源端口号。 |
 | UDP port list(based on IP pair) | UDP源端口号列表（基于IP对）。 |
 | index | 基于IP对的UDP端口列表成员索引，为 [0,127]范围内的值。 |
 | src_ip | 源IP地址。 |
 | dst_ip | 目的IP地址。 |
 | listen_port | 侦听端口号，为[10000,57999]范围内的值。 |
+| qp_count | QP数。 |
 
 ---
 
@@ -3263,7 +3255,6 @@ hccn_tool [-i %d] -ip_rule -g
 | --- | --- | --- | --- | --- | --- | --- |
 | root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Y | N | Y | N | Y | Y | N |
-| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
 
 使用示例
@@ -3381,6 +3372,14 @@ hccn_tool [-i %d] -eth_test -g offline
 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
 
+表2-85 不同部署场景下的支持情况
+
+| 物理机场景（裸机） |  |
+| --- | --- |
+| root用户 | 运行用户组（非root用户） |
+| Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |
+
 使用示例
 
 hccn_tool -i 0 -eth_test -g offline
@@ -3401,7 +3400,7 @@ Serdes   parallel Loopback test    0
 
 输出说明
 
-表2-85 打印信息说明
+表2-86 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3434,7 +3433,7 @@ hccn_tool [-i %d] -link_stat -g
 
 使用指南
 
-表2-86 不同部署场景下的支持情况
+表2-87 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3460,7 +3459,7 @@ hccn_tool -i 0 -link_stat -g
 
 输出说明
 
-表2-87 打印信息说明
+表2-88 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3491,12 +3490,12 @@ hccn_tool [-i %d] -hw_stats -g
 | 参数 | 说明 |
 | --- | --- |
 | -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
-| -hw_stats | 使用资源使用情况统计属性。 |
+| -hw_stats | 资源使用情况统计属性。 |
 | -g | 获取属性。 |
 
 使用指南
 
-表2-88 不同部署场景下的支持情况
+表2-89 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3529,7 +3528,7 @@ hccn_tool -i 0 -hw_stats -g
 
 输出说明
 
-表2-89 打印信息说明
+表2-90 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3573,7 +3572,7 @@ hccn_tool [-i %d] -dcqcn -g status
 
 使用指南
 
-表2-90 不同部署场景下的支持情况
+表2-91 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3594,7 +3593,7 @@ dcqcn enable alg mode: 0
 
 输出说明
 
-表2-91 打印信息说明
+表2-92 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3627,7 +3626,7 @@ hccn_tool [-i %d] -dcqcn -g param [alg_mode %d]
 
 使用指南
 
-表2-92 不同部署场景下的支持情况
+表2-93 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3658,14 +3657,14 @@ max_des_shift  : 7
 
 输出说明
 
-表2-93 打印信息说明
+表2-94 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | f | Fast Recover迭代计数。 |
 | g_shift | 用来更新α的参数g的偏移。 |
 | alpha_min | 由命令字al配置，α的最小值。 |
-| tkp_shift | 由命令字tkp配置，token桶更新周期的偏移，如配置为8，则为2的8次方。 |
+| tkp_shift | 由命令字tkp配置，token桶更新周期的偏移，例如配置为8，则为2的8次方。 |
 | max_speed | DCQCN目标速率的上限值（和实际发送最大速率有一定比例关系）。 |
 | ai | 目标速率的固定步长。 |
 | tmp_shift | 由命令字tmp配置，升速周期的偏移。 |
@@ -3673,7 +3672,7 @@ max_des_shift  : 7
 | cnp_time | CNP过滤周期。 |
 | alpha_shift | 由命令字alp_shift配置，α初始值的偏移。 |
 | alg_mode | 算法模式。0或1。 0：DCQCN；1：预留。 |
-| max_des_shift | 每次降速可以达到的最大比例为 1-(2max_des_shift/1024)，如配置为9，则对应的最大降速比例为1/2。 |
+| max_des_shift | 每次降速可以达到的最大比例为 1-(2max_des_shift/1024)，例如配置为9， 则对应的最大降速比例为1/2。 |
 
 ---
 
@@ -3700,7 +3699,7 @@ hccn_tool [-i %d] -dcqcn -g cnp_dscp
 
 使用指南
 
-表2-94 不同部署场景下的支持情况
+表2-95 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3718,7 +3717,7 @@ cnp_dscp : 20
 
 输出说明
 
-表2-95 打印信息说明
+表2-96 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3750,7 +3749,7 @@ hccn_tool [-i %d] -down_data -g
 
 网口历史link down信息最多记录5次，对应[time 0]~[time 4]，[time 0]为最近一次网口down时刻DFX信息。仅有网口从up变为down的操作后才会有down_data记录。
 
-表2-96 不同部署场景下的支持情况
+表2-97 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3782,7 +3781,7 @@ hccn_tool -i 0 -down_data -g
 
 输出说明
 
-表2-97 打印信息说明
+表2-98 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3841,7 +3840,7 @@ hccn_tool [-i %d] -traceroute [reset] -g [-m %d] [-t %d] [-sport %d] [-w %d] [-d
 
 -  Traceroute指令结束后，建议使用reset指令结束device侧相关进程，防止进程持续运行影响NPU性能。
 
-表2-98 不同部署场景下的支持情况
+表2-99 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3855,7 +3854,7 @@ hccn_tool [-i %d] -traceroute [reset] -g [-m %d] [-t %d] [-sport %d] [-w %d] [-d
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34请替换为实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为实际的IPv6地址。
 
 hccn_tool -i 3 -traceroute -inet6 -g -m 255 -t 1 -sport 3000 -w 1 -dport
 30000 -d 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
@@ -3885,7 +3884,7 @@ hccn_tool [-i %d] -traceroute reset
 
 输出说明
 
-表2-99 打印信息说明
+表2-100 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3921,7 +3920,7 @@ hccn_tool [-i %d] -stat_extra -g
 
 使用指南
 
-表2-100 不同部署场景下的支持情况
+表2-101 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3953,7 +3952,7 @@ correcting_bit_rate    : 0
 
 输出说明
 
-表2-101 打印信息说明
+表2-102 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3968,7 +3967,7 @@ correcting_bit_rate    : 0
 | pcs_err_cnt | PCS层错误块计数。 |
 | rx_send_app_good_pkts | 发送到APP侧的好帧总数，不包括fc-consumed-error帧。fc-consumed-error：MAC发送标记了 abort的流控帧。 |
 | rx_send_app_bad_pkts | 发送到APP侧的坏帧或fc-consumed-error帧总数。 |
-| correcting_bit_rate | 可纠比特率。 |
+| correcting_bit_rate | 可纠比特率。correcting_bit_rate = cw_total_correct_bit / trans_total_bit，码字可纠的总bit数占传输的总bit数的比例。 |
 
 ---
 
@@ -3994,7 +3993,7 @@ hccn_tool [-i %d] -xsfp_reset -g
 
 使用指南
 
-表2-102 不同部署场景下的支持情况
+表2-103 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4017,7 +4016,7 @@ wait times(*1.5S): 7 (10.5S)
 
 输出说明
 
-表2-103 打印信息说明
+表2-104 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4050,7 +4049,7 @@ hccn_tool [-i %d] -scdr -g
 
 使用指南
 
-表2-104 不同部署场景下的支持情况
+表2-105 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4062,7 +4061,7 @@ hccn_tool [-i %d] -scdr -g
 
 hccn_tool -i 0 -scdr -g
 
-获取设备0的CDR厂家、型号、固件版本号及其它信息。（以Huawei CDR芯片厂家为例。）
+获取设备0的CDR厂家、型号、固件版本号及其它信息。例如，以Huawei CDR芯片厂家为例。
 
 ```
 CDR info:
@@ -4074,7 +4073,7 @@ Reset Switch: enable
 
 输出说明
 
-表2-105 打印信息说明
+表2-106 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4111,7 +4110,7 @@ hccn_tool [-i %d] -local_lldp -g
 当网口link状态为down时不支持查询，如3.9 配置网口队列优先级与TC的映射命令或
 3.10 配置使能PFC优先级队列命令配置未生效等。
 
-表2-106 不同部署场景下的支持情况
+表2-107 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4164,7 +4163,7 @@ End of LLDPDU TLV
 
 输出说明
 
-表2-107 打印信息说明
+表2-108 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4223,7 +4222,7 @@ hccn_tool [-i %d] -fec_err -g
 
 -  当光模块不在位或网口down时，FEC错误直方图统计信息值不会增加。
 
-表2-108 不同部署场景下的支持情况
+表2-109 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4264,11 +4263,11 @@ cw15_sym_err_cnt: 0
 
 输出说明
 
-表2-109 打印信息说明
+表2-110 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
-| cw_dec_all_cnt | 码字总数。包含正确和错误码字数。 |
+| cw_dec_all_cnt | 码字总数，包含正确和错误码字数。 |
 | cw_fail_err_cnt | 不可纠错误码字数。 |
 | cw1_sym_err_cnt~cw15_sym_err_cnt | 可纠1~15个字符错误码字数。 |
 
@@ -4296,7 +4295,7 @@ hccn_tool [-i %d] -auto_downgrade -g
 
 使用指南
 
-表2-110 不同部署场景下的支持情况
+表2-111 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4319,7 +4318,7 @@ downgrade status : not downgrade
 
 输出说明
 
-表2-111 打印信息说明
+表2-112 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4352,7 +4351,7 @@ hccn_tool [-i %d] -pfc_stat -g
 
 使用指南
 
-表2-112 不同部署场景下的支持情况
+表2-113 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4403,7 +4402,7 @@ tx_pfc7_duration_err_cnt: 0
 
 输出说明
 
-表2-113 打印信息说明
+表2-114 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4438,7 +4437,7 @@ hccn_tool [-i %d] -tc_stat -g
 
 执行重启、复位等操作，NPU已有的TC统计信息会清零。
 
-表2-114 不同部署场景下的支持情况
+表2-115 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4474,7 +4473,7 @@ tc_rx_pkt_num[7]:0
 
 输出说明
 
-表2-115 打印信息说明
+表2-116 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4505,7 +4504,7 @@ hccn_tool [-i %d] -qp_info -g
 
 使用指南
 
-表2-116 不同部署场景下的支持情况
+表2-117 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4527,7 +4526,7 @@ total_qp_count: 1
 
 输出说明
 
-表2-117 打印信息说明
+表2-118 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4565,7 +4564,7 @@ hccn_tool [-i %d] -hilink_info [-t %d]
 
 使用指南
 
-表2-118 不同部署场景下的支持情况
+表2-119 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4678,7 +4677,7 @@ hccn_tool [-i %d] -bad_thd -g
 
 使用指南
 
-表2-119 不同部署场景下的支持情况
+表2-120 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4696,7 +4695,7 @@ cw_bad_cnt_thd: 3
 
 输出说明
 
-表2-120 打印信息说明
+表2-121 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4726,7 +4725,7 @@ hccn_tool [-i %d] -pfc_storm -g
 
 使用指南
 
-表2-121 不同部署场景下的支持情况
+表2-122 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4751,11 +4750,11 @@ err_threshold: 90%
 
 输出说明
 
-表2-122 打印信息说明
+表2-123 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
-| mode | PFC风暴watchdog工作模式。mode 0、 1、2的回显如下： mode: 0 [Disable PFC storm detection] mode: 1 [Only warn and err counts are counted, and no closing action is performed] mode: 2 [Enable PFC storm detection] |
+| mode | PFC风暴watchdog工作模式。mode 0、 1、2的回显如下：; • mode: 0 [Disable PFC storm detection]; • mode: 1 [Only warn and err countsare counted, and no closing actionis performed]; • mode: 2 [Enable PFC storm detection] |
 | close_time | PFC自动关闭时间。 |
 | detect_period | 风暴检测周期。 |
 | warn_threshold | 告警门限。 |
@@ -4787,7 +4786,7 @@ hccn_tool -i %d -tlsca -showcert { alias %s | all }
 
 使用指南
 
-表2-123 不同部署场景下的支持情况
+表2-124 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4848,7 +4847,7 @@ dev_id:0, alias:2099_CA2, info:
 
 输出说明
 
-表2-124 打印信息说明
+表2-125 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4886,13 +4885,11 @@ hccn_tool -i %d -scdr -reg_read address %s [nums %s]
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框支持该命令功能。执行该命令后若提示“The command is not supported on this product.”，表示当前产品不支持使用该命令功能。
-
 -  使用2.56 获取CDR厂家、型号、固件版本号及其它信息命令查看回显 “Manufacturer”字段值为“HUYANG024”，支持使用该命令功能。
 
 -  对于Atlas 200T A2 Box16 异构子框，执行该命令后若提示“I2c is busy. Please try again.”，表示资源抢占失败，需继续执行几次方可成功。
 
-表2-125 不同部署场景下的支持情况
+表2-126 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4927,7 +4924,7 @@ The valid result of the reg read address from 0x8090288  to 0x80902c8  is as fol
 
 输出说明
 
-表2-126 打印信息说明
+表2-127 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4961,7 +4958,7 @@ Dump光模块的寄存器信息到日志。
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  支持在光模块、铜缆、AOC线缆场景下Dump寄存器信息到日志。
 
@@ -4969,7 +4966,7 @@ Dump光模块的寄存器信息到日志。
 
 -  执行该命令后提示“Cmd executed successfully!”，表示命令执行成功。需执行 msnpureport -f搜集NPU侧日志，会在当前路径下生成一个以时间命名的日志文件夹，在该日志文件夹的路径/slog/device-X/debug/device-X的NPU-IMP日志里查看目标寄存器信息。
 
-表2-127 不同部署场景下的支持情况
+表2-128 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5014,15 +5011,15 @@ hccn_tool -i %d -optical -dump page %x
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
--  支持在AOC线缆场景下获取指定page页的寄存器信息。铜缆场景下，仅支持获取 page 00h页寄存器信息。
+-  支持在AOC线缆场景下获取指定page页的寄存器信息。铜缆场景下，仅支持获取 page 00h寄存器信息。
 
 -  page 00h包含Low Memory和High Memory，其它页仅有High Memory。
 
 -  对于Atlas 200T A2 Box16 异构子框，执行该命令后若提示“I2c is busy. Please try again.”，表示资源抢占失败，需继续执行几次方可成功。
 
-表2-128 不同部署场景下的支持情况
+表2-129 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5077,7 +5074,7 @@ Page 01h : 128 - 255
 
 输出说明
 
-表2-129 打印信息说明
+表2-130 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -5108,13 +5105,13 @@ hccn_tool -i %d -optical -g dfx_cfg
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  对于Atlas 200T A2 Box16 异构子框，执行该命令后若提示“I2c is busy. Please try again.”，表示资源抢占失败，需继续执行几次方可成功。
 
 -  执行光模块复位命令后，光模块会进行初始化，初始化过程中不支持获取光模块 DFX配置信息。
 
-表2-130 不同部署场景下的支持情况
+表2-131 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5135,7 +5132,7 @@ tx disable status : 0xff
 
 输出说明
 
-表2-131 打印信息说明
+表2-132 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -5167,11 +5164,13 @@ hccn_tool -i %d -optical -g v2
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  执行光模块复位命令后，光模块会进行初始化，初始化过程中不支持获取光模块 v2信息。
 
-表2-132 不同部署场景下的支持情况
+-  当使用该命令查询到host侧和media侧的字段都为“-”时，存在该光模块不在兼容性列表中的情况，可使用2.77 查询光模块SNR相关信息命令查看host侧和 media侧具体支持情况。host侧或media侧支持，且“Query switch ”为 “disable”时，可使用3.53 配置光模块SNR查询开关命令打开光模块SNR查询开关，再使用获取光模块信息命令获取光模块SNR值。
+
+表2-133 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5230,7 +5229,7 @@ HostSNR Lane3(dB)   -           -           -           -           -           
 
 输出说明
 
-表2-133 打印信息说明
+表2-134 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -5246,7 +5245,7 @@ HostSNR Lane3(dB)   -           -           -           -           -           
 | Voltage(V) | 光模块电源电压。 |
 | Bias lane0(mA) | 偏置电流。 |
 | RxPower Lane0(dBm) | 光模块接收功率。 |
-| TxPower Lane0(dBm) | 光模块发送功能。 |
+| TxPower Lane0(dBm) | 光模块发送功率。 |
 | MediaSNR Lane0(dB) | media侧（光侧）信噪比。 |
 | HostSNR Lane0(dB) | host侧（电侧）信噪比。 |
 
@@ -5275,7 +5274,7 @@ hccn_tool -i %d -link -g down_fault_time
 
 使用指南
 
-表2-134 不同部署场景下的支持情况
+表2-135 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5293,11 +5292,11 @@ down_fault_time: 1s
 
 输出说明
 
-表2-135 打印信息说明
+表2-136 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
-| down_fault_time | 网口down告警的滤抖时间，持续时间小于该值的网口down事件会被视为正常的网口抖动被过滤，不会在npu-smi和BMC 页面上产生告警，但2.47 获取网口link 历史状态命令仍会记录所有网口状态变化。 |
+| down_fault_time | 网口down告警的滤抖时间，持续时间小于该值的网口down事件会被视为正常的网口抖动被过滤，不会在npu-smi和BMC 页面上触发告警，但2.47 获取网口link 历史状态命令仍会记录所有网口状态变化。 |
 
 ---
 
@@ -5323,7 +5322,9 @@ hccn_tool -i %d -scdr_reset -g
 
 使用指南
 
-表2-136 不同部署场景下的支持情况
+当使用2.56 获取CDR厂家、型号、固件版本号及其它信息命令查询出的 “Manufacturer”字段为“HUYANG024”时，支持使用该命令功能。
+
+表2-137 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5341,7 +5342,7 @@ delay_time(s): 10s
 
 输出说明
 
-表2-137 打印信息说明
+表2-138 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -5371,7 +5372,7 @@ hccn_tool -i %d -esd -g
 
 使用指南
 
-表2-138 不同部署场景下的支持情况
+表2-139 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5415,9 +5416,9 @@ hccn_tool -i %d -diagnostic -g
 
 使用指南
 
-Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能， Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
-表2-139 不同部署场景下的支持情况
+表2-140 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5429,7 +5430,7 @@ Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Bo
 
 hccn_tool -i 0 -diagnostic -g
 
-获取设备0的获取诊断模式的状态。
+获取设备0的诊断模式的状态。
 
 ```
 Diagnostic mode: off
@@ -5439,7 +5440,7 @@ Remaining time: 0 minutes 0 seconds
 
 输出说明
 
-表2-140 打印信息说明
+表2-141 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -5473,7 +5474,7 @@ hccn_tool -i %d -tc_qos -g
 
 当网口link状态为down时，不支持查询。
 
-表2-141 不同部署场景下的支持情况
+表2-142 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5494,12 +5495,68 @@ TSA_MAP: 0:strict 1:ets 2:ets 3:ets 4:strict 5:strict 6:strict 7:strict
 
 输出说明
 
-表2-142 打印信息说明
+表2-143 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | TC Bandwidth | TC的带宽分配。 |
 | TSA_MAP | TC的调度算法。 |
+
+---
+
+## 2.77 查询光模块SNR相关信息
+
+2.77 查询光模块SNR 相关信息
+
+命令格式
+
+hccn_tool -i %d -optical_snr -g
+
+功能说明
+
+查询光模块SNR相关信息。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
+| -optical_snr | 指定optical_snr属性。 |
+| -g | 获取属性。 |
+
+使用指南
+
+Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
+
+表2-144 不同部署场景下的支持情况
+
+| 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- |
+| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Y | Y | Y | Y | Y | Y | Y |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
+
+使用示例
+
+hccn_tool -i 0 -optical_snr -g
+
+查询光模块SNR相关信息。
+
+```
+Query switch        : disable
+Host side ability   : not support
+Media side ability  : support
+```
+
+输出说明
+
+表2-145 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Query switch | 光模块SNR查询使能开关状态。 |
+| Host side ability | 光模块host侧输入SNR检测支持情况。若光模块不在位或光模块处于初始化过程中时，该字段回显为NA。 |
+| Media side ability | 光模块media侧输入SNR检测支持情况。 若光模块不在位或光模块处于初始化过程中时，该字段回显为NA。 |
 
 ---
 
@@ -5562,7 +5619,7 @@ hccn_tool [-i %d] -ip -s [address %s] [netmask %s]
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34请替换为实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为实际的IPv6地址。
 
 hccn_tool -i 0 -ip -inet6 -s ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 prefix_length 64
 
@@ -5620,7 +5677,7 @@ hccn_tool [-i %d] -gateway -s [gateway %s]
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxff请替换为实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxff需替换为实际的IPv6地址。
 
 hccn_tool -i 0 -gateway -inet6 -s ipv6_gateway 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxff
 
@@ -5682,7 +5739,7 @@ hccn_tool [-i %d] -netdetect -s [address %s]
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34请替换为实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为实际的IPv6地址。
 
 hccn_tool -i 0 -netdetect -inet6 -s ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
 
@@ -5810,11 +5867,13 @@ hccn_tool [-i %d] -mtu -s [size %d]
 
 使用指南
 
--  执行该命令会触发网口link状态闪断，网口link会跳变为link down后自动恢复为 link up，该过程等待时间建议为5s以上。等待过程中可使用2.8 查询网口link状态命令查询网口link状态，待网口link状态恢复为link up后，该配置方可生效。
+-  执行该命令会触发网口link状态闪断，网口link会跳变为link down后自动恢复为 link up，该过程等待时间建议为5秒以上。等待过程中可使用2.8 查询网口link状态命令查询网口link状态，待网口link状态恢复为link up后，该配置方可生效。
 
 -  因IPv6协议中MTU的最小限制为1280Byte，若配置MTU值小于1280Byte，则当前系统的IPv6地址会丢失，配置文件中的IPv6地址会自动删除，且无法配置IPv6地址和使用IPv6协议。
 
 -  RDMA用例：MTU建议配置成1120及以上，否则PMTU会校验失败，导致RoCE通信失败。
+
+-  使用2.39 RoCE带宽时延测试命令打流时建议使用该命令设置MTU大小为4200及以上数值。
 
 表3-6 不同部署场景下的支持情况
 
@@ -5871,7 +5930,7 @@ Cmd executed successfully!
 
 说明
 
-xx:xx:xx:xx:xx:xx请替换为实际的MAC地址。
+xx:xx:xx:xx:xx:xx需替换为实际的MAC地址。
 
 ---
 
@@ -5938,9 +5997,9 @@ hccn_tool [-i %d] -prio_tc -s [map %s]
 
 使用指南
 
--  执行该命令会触发网口link状态闪断，网口link会跳变为link down后自动恢复为 link up，该过程等待时间建议为5s以上。等待过程中可使用2.8 查询网口link状态命令查询网口link状态，待网口link状态恢复为link up后，该配置方可生效。
+-  执行该命令会触发网口link状态闪断，网口link会跳变为link down后自动恢复为 link up，该过程等待时间建议为5秒以上。等待过程中可使用2.8 查询网口link状态命令查询网口link状态，待网口link状态恢复为link up后，该配置方可生效。
 
--  使用该命令前若已使用3.51 配置TC服务质量命令设置过TC调度算法类型和带宽分配，执行该命令设置队列优先级与TC的映射中使用的TC数量如果小于3.51 配置 TC服务质量命令设置的TC调度算法类型为ets的数量，会有报错提示“Get invalid parameters, please check tc_qos config.”，可参见7.5 执行配置网口队列优先级与TC的映射命令出现“Get invalid parameters, please check tc_qos config.”的报错解决报错问题。
+-  使用该命令前若已使用3.52 配置TC服务质量命令设置过TC调度算法类型和带宽分配，执行该命令设置队列优先级与TC的映射中使用的TC数量如果小于3.52 配置 TC服务质量命令设置的TC调度算法类型为ets的数量，会有报错提示“Get invalid parameters, please check tc_qos config.”，可参见7.5 执行配置网口队列优先级与TC的映射命令出现“Get invalid parameters, please check tc_qos config.”的报错解决报错问题。
 
 -  使用该命令配置网口队列优先级与TC的映射后，可能会因为DSCP与TC的映射关系冲突影响链路连通性状态导致部分查询命令执行异常（如2.6 获取LLDP接口返回空值、2.13 获取网络健康状态返回“Receive timeout”、2.14 获取指定设备到目的地址的ping结果返回失败、2.39 RoCE带宽时延测试测试失败等）。此时用户可执行3.8 设置DSCP与TC的映射关系（hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置TC值（要求小于或等于hccn_tool [-i %d] -prio_tc -s [map %s]命令所使能的参数map最大值）排除异常。
 
@@ -5984,7 +6043,7 @@ hccn_tool [-i %d] -pfc -s [bitmap %s]
 
 使用指南
 
--  执行该命令会触发网口link状态闪断，网口link会跳变为link down后自动恢复为 link up，该过程等待时间建议为5s以上。等待过程中可使用2.8 查询网口link状态命令查询网口link状态，待网口link状态恢复为link up后，该配置方可生效。
+-  执行该命令会触发网口link状态闪断，网口link会跳变为link down后自动恢复为 link up，该过程等待时间建议为5秒以上。等待过程中可使用2.8 查询网口link状态命令查询网口link状态，待网口link状态恢复为link up后，该配置方可生效。
 
 -  当同时配置使能PFC优先级队列超过4位时，会提示“The number of pfc priority queues exceeds the maximum value(4).”。
 
@@ -6024,7 +6083,7 @@ hccn_tool [-i %d] -tc_cfg -s [size %s] [waterline %s]
 | -tc_cfg | 指定TC的配置。 |
 | -s | 设置属性。 |
 | size | 要配置的TC缓冲区大小，所有TC缓冲区总和不能超过 1797120。共有8个TC缓冲区，每一个TC缓冲区非0时值必须不小于6272。TC缓冲区取值范围： 0~1797120，单位：B。 |
-| waterline | TC达到发送PFC帧的上水线，PFC上水线取值要不大于TC size，单位：B。 |
+| waterline | TC达到发送PFC帧的上水线，PFC上水线取值须小于等于TC size，单位：B。 |
 
 使用指南
 
@@ -6141,11 +6200,13 @@ hccn_tool [-i %d] -shaping -s [bw_limit %d]
 | -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
 | -shaping | 指定限速属性。 |
 | -s | 设置属性。 |
-| bw_limit | 带宽值，取值范围：10000~200000，单位： Mb/s。 |
+| bw_limit | 带宽值，取值范围：10000~200000，单位： Mbps。 |
 
 使用指南
 
-执行命令后若提示“The value of bw limit you input is out of the valid range!”， 表示配置文件中设置的限速速率超过了光模块或铜缆器件的最大限速速率，需使用该命令将限速速率重新配置在合理范围内。
+-  执行该命令设置网卡限速，仅当NPU网卡作为发送端时生效配置。
+
+-  执行命令后若提示“The value of bw limit you input is out of the valid range!”，表示配置文件中设置的限速速率超过了光模块或铜缆器件的最大限速速率，需使用该命令将限速速率重新配置在合理范围内。
 
 表3-14 不同部署场景下的支持情况
 
@@ -6153,6 +6214,7 @@ hccn_tool [-i %d] -shaping -s [bw_limit %d]
 | --- | --- | --- | --- | --- | --- | --- |
 | root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Y | N | Y | N | Y | Y | N |
+| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
 
 使用示例
@@ -6238,7 +6300,6 @@ hccn_tool [-i %d] -fec -s [encoding %s]
 | --- | --- | --- | --- | --- | --- | --- |
 | root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | N | N | N | N | N | N | N |
-| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
 
 使用示例
@@ -6259,7 +6320,7 @@ This device does not support switching fec mode.
 
 - 对于将华为初始证书作为业务证书使用而导致的安全风险和安全事件，由用户自行处置并承担后果。
 
-- 华为初始证书有效期自生产制造之日起计算，因设备生产批次不同，有效期固定为 15年或截止到2041年10月。
+- 华为初始证书有效期自生产制造之日起计算，因设备生产批次不同，有效期固定为 15年或截止于2041年10月。
 
 - 建议用户通过部署PKI系统对现网设备、软件签发证书并做好证书的生命周期管理 （为保证安全性推荐使用短有效期的证书）。
 
@@ -6301,7 +6362,6 @@ hccn_tool [-i %d] -tls -s [path %s] [pri %s] [pub %s] [ca1 %s] [ca2 %s] ... [ca1
 -  证书：Device侧最大3072Byte，Host侧最大2048Byte。
 
 -  私钥：最大4096Byte。
-
 -  吊销列表：最大20480Byte。
 
 – 证书签发者名称：最大长度为64Byte。
@@ -6344,7 +6404,11 @@ hccn_tool [-i %d] -tls -s [path %s] [pri %s] [pub %s] [ca1 %s] [ca2 %s] ... [ca1
 
 -  不支持回退，若当前版本已使用该命令功能替换过证书套件，当回退到25.0.RC1 之前版本，需使用该功能重新替换证书套件。
 
--  设备默认信任华为CA证书，证书共6个，可使用2.66 查询CA证书信息命令查看到设备CA证书库中的CA证书，别名分别为2041_CA1、2041_CA2、2071_CA1、 2071_CA2、2099_CA1、2099_CA2，若更换用户证书后，可使用5.8 删除CA证书命令删除CA证书库中的CA证书，删除的CA证书不再用于验证实体证书。
+-  在25.0.RC1之前版本已使用该命令功能替换过证书套件，当升级到25.0.RC1及之后版本时，如果使用2.38 获取TLS证书信息命令出现查询失败的情况，需使用该命令功能重新替换证书套件。
+
+-  设备默认信任华为CA证书，证书共6个，可使用2.66 查询CA证书信息命令查看到设备CA证书库中的CA证书，别名分别为2041_CA1、2041_CA2、2071_CA1、
+
+2071_CA2、2099_CA1、2099_CA2，若更换用户证书后，可使用5.8 删除CA证书命令删除CA证书库中的CA证书，删除的CA证书不再用于验证实体证书。
 
 表3-17 不同部署场景下的支持情况
 
@@ -6523,7 +6587,6 @@ hccn_tool [-i %d] -udp -s [port %d] [sip %s] [dip %s]
 | --- | --- | --- | --- | --- | --- | --- |
 | root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Y | N | Y | N | Y | Y | N |
-| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
 
 使用示例
@@ -6720,7 +6783,7 @@ hccn_tool [-i %d] -udhcpc -a [timeout %d] [quit]
 
 -  udhcpc工具首次会配置从IPv6地址池中获取到的IPv6地址，收到RA通告后才会配置新的IPv6地址，因此IPv6地址的变化与RA通告的发送时间间隔强相关。
 
--  执行该命令会清除已有的IP地址、路由、网关、ARP表项、IP ruleIP rule和IP route配置。
+-  执行该命令会清除已有的IP地址、路由、网关、ARP表项、IP rule和IP route配置。
 
 -  使用该命令后，后续配置IP、路由、网关、ARP表项、IP rule和IP route时，不支持持久化。
 
@@ -6887,7 +6950,7 @@ hccn_tool [-i %d] -optical [-t %d]
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  铜缆条件下，不支持该命令功能。
 
@@ -7036,20 +7099,20 @@ hccn_tool [-i %d] -dcqcn -s [alg_mode %d] [f %d] [g_shift %d] [al %d] [tkp %d] [
 | -s | 设置属性。 |
 | alg_mode | 算法模式。默认值为0，取值0、1。必选项且为配置参数第一项。 0：DCQCN；1：预留。 |
 | f | Faster Recovery迭代计数，升速时Faster Recovery进行f次之后进入Additive Increase升速。默认值为5，取值范围：0~255。 |
-| g_shift | 更新α的参数g的偏移。默认值为7，取值范围： 0~15。 g_shift越大，升速过程α降的越快，降速过程α增长的越慢，降速比例减小。 一般取值为g_shift < alp_shift。 |
+| g_shift | 更新α的参数g的偏移。默认值为7，取值范围： 0~15。 g_shift越大，升速过程α降得越快，降速过程α增长得越慢，降速比例减小。 一般取值为g_shift < alp_shift。 |
 | al | alpha_min，α的最小值。默认值为64，取值范围：0~255。 该值用来配置α的最小值，可控制降速开始时的降速比例不会太小。 |
-| tkp | tkp_shift，token桶更新周期的偏移。默认值为 3，取值范围：0~15，单位：us。如配置为8，则为2的8次方。 该参数影响速率控制粒度。tkp值越小，速率调控的精准度越高。一般在2~8之间调整即可。 需保证2tkp同时小于cnp_time、alp和2tmp。 |
+| tkp | tkp_shift，token桶更新周期的偏移。默认值为 3，取值范围：0~15，单位：us。例如配置为8， 则为2的8次方。 该参数影响速率控制粒度。tkp值越小，速率调控的精准度越高。一般在2~8之间调整即可。 需保证2tkp同时小于cnp_time、alp和2tmp。 |
 | max_speed | DCQCN目标速率的上限值（和实际发送最大速率有一定比例关系），默认值为200000，取值为 100000、200000，单位：Mbps。100000： 100G；200000：200G。 该参数限制单QP的目标速率上限值，与端口速率保持一致。 |
 | ai | 目标速率的固定步长。默认值为100，取值范围： 0~65535，单位：Mbps。 |
 | tmp | tmp_shift，升速周期的偏移。默认值为6，取值范围：0~15，单位：us。 |
 | alp | α更新周期。默认值为32，取值范围：0~65535， 单位：us。 |
 | cnp_time | CNP过滤周期。默认值为10，取值范围：0~255， 单位：us。 |
 | alp_shift | alpha_shift，α初始值的偏移。默认值为10，取值范围：0~15。 |
-| max_des_shift | 最大降速比例，默认值为7，取值范围：0~9。 控制每次降速可以达到的最大比例为 1-(2max_des_shift/1024)，如配置为9，则对应的最大降速比例为1/2。 max_des_shift减小需要对应减小al值，需保证al < 2max_des_shift，该值不易过小，推荐配置值大于4。 |
+| max_des_shift | 最大降速比例，默认值为7，取值范围：0~9。 控制每次降速可以达到的最大比例为 1-(2max_des_shift/1024)，例如配置为9，则对应的最大降速比例为1/2。 max_des_shift减小需要对应减小al值，需保证al < 2max_des_shift，该值不易过小，推荐配置值大于4。 |
 
 使用指南
 
--  配置其算法参数时，第一次需将参数全部配齐。
+-  配置其算法参数时，第一次需将参数全部配置。
 
 -  DCQCN具有记忆功能，可使用3.4 配置恢复功能接口恢复，可恢复的参数为最后一次记忆在配置文件中的参数。不支持同时恢复两套算法参数。
 
@@ -7096,8 +7159,6 @@ hccn_tool [-i %d] -scdr [-t %s]
   -f命令搜集NPU侧日志，会在当前路径下生成一个以时间命名的日志文件夹，在路径/slog/device-X/debug/device-X的NPU-IMP日志里查看目标寄存器信息。; • 5：获取CDR SNR和历史SNR信息; • 6：使能CDR复位自恢复（当CDR在启动阶段出现异常或故障时，能够通过复位操作使CDR自动恢复到正常工作状态。）; • 7：去使能CDR复位自恢复当使能或去使能CDR复位自恢复（参数t取值6 或7），会影响共享该CDR的其它NPU设备。 • 8：获取HUYANG CDR的告警信息（暂不支持）
 
 使用指南
-
--  Atlas 200T A2 Box16 异构子框、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件支持该命令功能。
 
 -  配置CDR环回需光模块在位，可使用2.30 获取光模块信息命令查看光模块在位情况。
 
@@ -7181,9 +7242,6 @@ Cdr His Media SNR Lane4    : not supported
 | --- | --- |
 | Cdr Host SNR Lane | CDR Host侧（电侧）每个采样周期（1s）内的平均信噪比，回显中的无单位数值为非分贝值。 |
 | Cdr Media SNR Lane | CDR Media侧（光侧）每个采样周期（1s）内的平均信噪比，回显中的无单位数值为非分贝值。 |
-
-| 字段 | 说明 |
-| --- | --- |
 | Cdr His Host SNR Lane | CDR Host侧（电侧）每个采样周期（1s）内的最小信噪比，非分贝值。 当CDR生产厂家为“HUYANG024”时，获取CDR SNR和历史SNR信息命令hccn_tool -i d% -scdr -t 5不支持获取“Cdr His Host SNR Lane”和 “Cdr His Media SNR Lane”信息。可使用2.56 获取CDR厂家、型号、固件版本号及其它信息命令获取当前CDR厂家信息。 |
 | Cdr His Media SNR Lane | CDR Media侧（光侧）每个采样周期（1s）内的最小信噪比，非分贝值。 当CDR生产厂家为“HUYANG024”时，获取CDR SNR和历史SNR信息命令hccn_tool -i d% -scdr -t 5不支持获取“Cdr His Host SNR Lane”和 “Cdr His Media SNR Lane”信息。可使用2.56 获取CDR厂家、型号、固件版本号及其它信息命令获取当前CDR厂家信息。 |
 
@@ -7335,7 +7393,7 @@ hccn_tool [-i %d] -auto_downgrade -s [enable %d] [filter_time %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定设备ID。Atlas 800T A2 训练服务器和Atlas 800I A2 推理服务器取值范围：0~7。 |
+| -i | 指定设备ID。对于Atlas 800T A2 训练服务器、 Atlas 800I A2 推理服务器、A200I A2 Box 异构组件，取值范围：0~7。 |
 | -auto_downgrade | 指定降lane属性。 |
 | -s | 设置属性。 |
 | enable（可选） | 开关状态。0：关闭；1：开启。本端与对端设备需配置为同一状态。未配置时，默认为关闭。; • 如果本端与对端设备状态不一致，可能导致一端降lane成功，另一端无法降lane的异常。; • 如果本端与对端设备均为开启状态，则要求通过2.59 获取降lane开关与实际状态命令查询两端光模块的ability支持能力，均为support状态。否则可能导致一端降lane成功，另一端无法降lane的异常。 |
@@ -7394,7 +7452,7 @@ hccn_tool [-i %d] -bad_thd -s [high_limit %d]
 
 使用指南
 
--  执行该命令会触发网口link状态闪断，网口link会跳变为link down后自动恢复为 link up，该过程等待时间建议为5s以上。等待过程中可使用2.8 查询网口link状态命令查询网口link状态，待网口link状态恢复为link up后，该配置方可生效。
+-  执行该命令会触发网口link状态闪断，网口link会跳变为link down后自动恢复为 link up，该过程等待时间建议为5秒以上。等待过程中可使用2.8 查询网口link状态命令查询网口link状态，待网口link状态恢复为link up后，该配置方可生效。
 
 -  该配置仅在NPU接收侧有效，建议本端和对端配置的参数high_limit值相同。
 
@@ -7441,7 +7499,7 @@ hccn_tool [-i %d] -pfc_storm -s [mode %d] [close_time %d] [detect_period %d] [wa
 | -pfc_storm | 指定pfc_storm信息。 |
 | -s | 设置属性。 |
 | mode（可选） | PFC风暴检测工作模式，默认值为0，取值0、1、2。; • 0：关闭PFC风暴检测。; • 1：开启PFC风暴检测，仅统计告警和差错的计数， 不关闭PFC。; • 2：开启PFC风暴检测，两次检测TX方向PFC反压累计时间差与检测间隔的比达到差错门限时，关闭PFC （仅关闭出现差错的PFC优先级队列的TX方向的PFC 使能，不可通过hccn_tool [-i %d] -pfc -g命令查询关闭情况）。 |
-| close_time（可选） | PFC使能关闭时间。在mode 2模式时，若某一队列反压累计时间百分比到达差错门限，该队列TX方向的PFC使能被暂时关闭的时间。 默认值为1，取值范围：0~100，单位：100ms，。参数值配置时应满足：close_time ≤ detect_period。 |
+| close_time（可选） | PFC使能关闭时间。在mode 2模式时，若某一队列反压累计时间百分比到达差错门限，该队列TX方向的PFC使能被暂时关闭的时间。 默认值为1，取值范围：0~100，单位：100ms。参数值配置时应满足：close_time ≤ detect_period。 |
 | detect_period（可选） | 风暴检测周期。默认值为20，取值范围：10~100，单位：100ms。参数值配置时应满足：close_time ≤ detect_period。 |
 | warn_thrd（可选） | 告警门限，warn级别反压累计时间百分比。默认值为 50，取值范围：40~80，单位：%。参数值配置时应满足：warn_thrd < err_thrd。 |
 | err_thrd（可选） | 差错门限，error级别反压累计时间百分比。默认值为 90，取值范围：60~100，单位：%。参数值配置时应满足：warn_thrd < err_thrd。 |
@@ -7508,7 +7566,7 @@ hccn_tool -i %d -tlsca -importcert alias %s path %s
 | -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
 | -tlsca | 指定CA证书库功能。 |
 | -importcert | 指定将CA证书导入CA证书库功能。 |
-| alias | 指定CA证书库中CA证书别名，长度为1~63，可在大写字母、小写字母、数字、中划线、下划线格式中任选一种或几种或全部，例如2041_CA1。 |
+| alias | 指定CA证书库中CA证书别名，长度为1~63，可在大写字母、小写字母、数字、中划线、下划线字符类型中任选一种或几种或全部，例如 2041_CA1。 |
 | path | 指定CA证书库中的CA证书的存放路径。建议存放在执行该命令的用户的家目录下，避免文件被非法用户篡改或删除，建议使用绝对路径。 |
 
 使用指南
@@ -7558,11 +7616,11 @@ hccn_tool -i %d -optical -s hard_reset
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  铜缆条件下，不支持该命令功能。
 
--  该命令需用户二次确认后才能执行成功，执行该命令后会触发网口link状态由up 变为down，进行光模块硬复位，需最多等待60s后网口link状态由down恢复为 up。
+-  该命令需用户二次确认后才能执行成功，执行该命令后会触发网口link状态由up 变为down，进行光模块硬复位，需最多等待60秒后网口link状态由down恢复为 up。
 
 -  对于Atlas 200T A2 Box16 异构子框，两个NPU设备共用一个光模块，一个NPU 设备配置光模块硬复位，另一个NPU设备也同步被配置。
 
@@ -7595,10 +7653,9 @@ y
 Cmd executed successfully!
 ```
 
--  对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元，回显如下： [WARNING]Running this command may cause errors to other programs that are using the network port. Please ensure that all other programs are stopped before proceeding with this command.
+-  对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元，回显如下： [WARNING]Running this command may cause errors to other programs that are using the network port. Please ensure that all other programs are stopped before proceeding with this command. Are you sure you want to continue?(y/n)
 
 ```
-Are you sure you want to continue?(y/n)
 y
 Cmd executed successfully!
 ```
@@ -7628,11 +7685,11 @@ hccn_tool -i %d -optical -s soft_reset
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  铜缆条件下，不支持该命令功能。
 
--  该命令需用户二次确认后才能执行成功，执行该命令后会触发网口link状态由up 变为down，进行光模块软复位，需最多等待60s后网口link状态由down恢复为 up。
+-  该命令需用户二次确认后才能执行成功，执行该命令后会触发网口link状态由up 变为down，进行光模块软复位，需最多等待60秒后网口link状态由down恢复为 up。
 
 -  对于Atlas 200T A2 Box16 异构子框，两个NPU设备共用一个光模块，一个NPU 设备配置光模块软复位，另一个NPU设备也同步被配置。
 
@@ -7695,7 +7752,7 @@ hccn_tool -i %d -optical -s tx_disable all
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  铜缆条件下，不支持该命令功能。
 
@@ -7707,7 +7764,7 @@ hccn_tool -i %d -optical -s tx_disable all
 
 -  对于Atlas 200T A2 Box16 异构子框，执行该命令后若提示“I2c is busy. Please try again.”，表示资源抢占失败，需继续执行几次方可成功。
 
--  对于Atlas 200T A2 Box16 异构子框，两个NPU设备共用一个光模块，一个NPU 设备配置光模块开光，另一个NPU设备也同步被配置。
+-  对于Atlas 200T A2 Box16 异构子框，两个NPU设备共用一个光模块，一个NPU 设备配置光模块关光，另一个NPU设备也同步被配置。
 
 -  该命令需和3.41 配置光模块开光命令间隔5s执行。
 
@@ -7717,6 +7774,7 @@ hccn_tool -i %d -optical -s tx_disable all
 | --- | --- | --- | --- | --- | --- | --- |
 | root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Y | N | Y | N | Y | Y | N |
+| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
 
 使用示例
@@ -7768,7 +7826,7 @@ hccn_tool -i %d -optical -s tx_enable all
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  铜缆条件下，不支持该命令功能。
 
@@ -7780,7 +7838,7 @@ hccn_tool -i %d -optical -s tx_enable all
 
 -  执行该命令若提示“The system is in optical module initializing, please try again later.”，表示当前光模块初始化未完成，不允许配置。
 
--  需和3.40 配置光模块关光命令间隔5s执行，执行该命令后，需最多等待60s，可以将3.40 配置光模块关光命令触发的网口link状态down恢复为up。
+-  需和3.40 配置光模块关光命令间隔5秒执行，执行该命令后，需最多等待60秒， 可以将3.40 配置光模块关光命令触发的网口link状态down恢复为up。
 
 表3-46 不同部署场景下的支持情况
 
@@ -7794,9 +7852,9 @@ hccn_tool -i %d -optical -s tx_enable all
 
 hccn_tool -i 0 -optical -s tx_enable all
 
+-  对于Atlas 200T A2 Box16 异构子框，回显如下：
+
 ```
-●
-对于Atlas 200T A2 Box16 异构子框，回显如下：
 [WARNING] This optical module set mode will influence co-groups.
 Are you sure you want to continue?(y/n)
 y
@@ -7830,7 +7888,7 @@ hccn_tool -i %d -optical -s high_power
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  铜缆条件下，不支持该命令功能。
 
@@ -7838,7 +7896,7 @@ hccn_tool -i %d -optical -s high_power
 
 -  对于Atlas 200T A2 Box16 异构子框，执行该命令后若提示“I2c is busy. Please try again.”，表示资源抢占失败，需继续执行几次方可成功。
 
--  该命令执行后，需最多等待60s，可以将3.43 配置光模块低功耗命令触发的网口 link状态down恢复为up。
+-  该命令执行后，需最多等待60秒，可以将3.43 配置光模块低功耗命令触发的网口 link状态down恢复为up。
 
 -  执行该命令若提示“The system is in optical module initializing, please try again later.”，表示当前光模块初始化未完成，不允许配置。
 
@@ -7890,7 +7948,7 @@ hccn_tool -i %d -optical -s low_power
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  铜缆条件下，不支持该命令功能。
 
@@ -7956,7 +8014,7 @@ hccn_tool -i %d -link -s down_fault_time %d
 | -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
 | -link | 指定网口link状态。 |
 | -s | 设置属性。 |
-| down_fault_time | 网口down告警的滤抖时间。; • 持续时间小于该值的网口down事件会被视为正常的网口抖动被过滤，不会在npu-smi和BMC 页面上产生告警，但2.47 获取网口link历史状态命令仍会记录所有网口状态变化。; • 未配置时down_fault_time默认为0，0表示任何网口down事件都会上报不会过滤。取值范围：0~3，单位：s。; • 建议配置down_fault_time值为1。 |
+| down_fault_time | 网口down告警的滤抖时间。; • 持续时间小于该值的网口down事件会被视为正常的网口抖动被过滤，不会在npu-smi和BMC 页面上触发告警，但2.47 获取网口link历史状态命令仍会记录所有网口状态变化。; • 未配置时down_fault_time默认为0，0表示任何网口down事件都会上报不会过滤。取值范围：0~3，单位：s。; • 建议配置down_fault_time值为1。 |
 
 使用指南
 
@@ -8050,7 +8108,7 @@ hccn_tool -i %d -tls -s path %s crl %s
 
 -  吊销列表文件大小：最大20480Byte。
 
--  仅支持crl类型的吊销列表。
+-  仅支持CRL类型的吊销列表。
 
 -  支持配置TLS证书最后一级生成的CRL文件。
 
@@ -8058,7 +8116,7 @@ hccn_tool -i %d -tls -s path %s crl %s
 
 -  用户需确保私钥、证书、吊销列表的配套，否则可能导致替换失败。
 
--  使用该命令配置CRL文件之前需已存在TLS证书，可使用2.38 获取TLS证书信息命令查询是否已配置TLS证书，若未配置，可使用3.17 替换证书套件配置TLS证书。
+-  使用该命令配置CRL文件之前需已存在TLS证书，可使用2.38 获取TLS证书信息命令查询是否已配置TLS证书。若未配置，可使用3.17 替换证书套件配置TLS证书。
 
 表3-51 不同部署场景下的支持情况
 
@@ -8131,9 +8189,60 @@ Cmd executed successfully!
 
 ---
 
-## 3.48 配置诊断模式
+## 3.48 配置RoCE的UDP源端口号为多QP模式
 
-3.48 配置诊断模式
+3.48 配置RoCE 的UDP 源端口号为多QP 模式
+
+命令格式
+
+hccn_tool -i %d -udp -s multi_qp count %d port %s
+
+功能说明
+
+配置RoCE的UDP源端口号为多QP模式。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
+| -udp | 指定UDP。 |
+| -s | 设置属性。 |
+| multi_qp | 配置UDP源端口号模式为多QP模式，由业务面指定源端口号。 |
+| count | 端口数，取值范围：2~32。 |
+| port | 端口号，取值范围：4097~65535。 设置格式为port1,port2,...,portn或port1-port2两种方式。 |
+
+使用指南
+
+-  可通过2.43 获取RoCE的UDP源端口号命令查询，若status为“multi_qp”，即为多QP模式。
+
+-  执行该命令配置RoCE的UDP源端口号为多QP模式与3.20 配置RoCE的UDP源端口号为固定模式、3.21 配置RoCE的UDP源端口号为自动模式、3.47 配置RoCE的 UDP源端口号为code模式互斥，执行该命令后会删除之前的UDP源端口号的配置模式。
+
+-  业务运行场景下不建议修改UDP源端口号的配置模式。
+
+表3-53 不同部署场景下的支持情况
+
+| 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- |
+| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Y | N | Y | N | Y | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
+
+使用示例
+
+hccn_tool -i 0 -udp -s multi_qp count 3 port 4097,4098,4099
+
+Cmd executed successfully!
+
+hccn_tool -i 0 -udp -s multi_qp count 6 port 4097-4102
+
+Cmd executed successfully!
+
+---
+
+## 3.49 配置诊断模式
+
+3.49 配置诊断模式
 
 命令格式
 
@@ -8155,11 +8264,11 @@ hccn_tool -i %d -diagnostic -s enable on/off duration <time>
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  进入诊断模式后，原始光模块自愈功能（自动恢复能力，能够在特定故障条件下自动检测并尝试恢复通信连接）不生效。
 
-表3-53 不同部署场景下的支持情况
+表3-54 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -8181,9 +8290,9 @@ Cmd executed successfully!
 
 ---
 
-## 3.49 配置I2C进行写操作
+## 3.50 配置I2C进行写操作
 
-3.49 配置I2C 进行写操作
+3.50 配置I2C 进行写操作
 
 命令格式
 
@@ -8210,11 +8319,11 @@ hccn_tool -i %d -diagnostic -s i2c_mode write object <name> page <index> offset 
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  对于Atlas 200T A2 Box16 异构子框，执行该命令后若提示“I2c is busy. Please try again.”，表示资源抢占失败，需继续执行几次方可成功。
 
--  当参数object指定从设备对象为xsfp，不支持铜缆。
+-  当参数object指定从设备对象为xsfp时，不支持铜缆。
 
 -  使用该命令前需使用配置诊断模式命令使能诊断模式且光模块需在位。
 
@@ -8226,13 +8335,13 @@ hccn_tool -i %d -diagnostic -s i2c_mode write object <name> page <index> offset 
 
 -  因为实际进行写操作的寄存器为offset~offset+size-1，所以参数offset和size之间取值需满足如下约束条件：
 
-– page0：offset + size - 1 ＜ 118且offset + size - 1 ＞ 125且offset + size - 1 ≤ 255
+– page0：offset + size - 1 < 118或offset + size - 1 > 125且offset + size - 1 ≤ 255
 
 – 其他支持的page：offset + size - 1 ≤ 255
 
 -  操作寄存器可能会导致网络基本功能失效，操作光模块寄存器后需手动复位光模块，可使用3.38 配置光模块硬复位或3.39 配置光模块软复位命令复位光模块。
 
-表3-54 不同部署场景下的支持情况
+表3-55 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -8248,9 +8357,9 @@ Cmd executed successfully!
 
 ---
 
-## 3.50 配置I2C进行读操作
+## 3.51 配置I2C进行读操作
 
-3.50 配置I2C 进行读操作
+3.51 配置I2C 进行读操作
 
 命令格式
 
@@ -8276,7 +8385,7 @@ hccn_tool -i %d -diagnostic -s i2c_mode read object <name> page <index> offset <
 
 使用指南
 
--  Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、A200I A2 Box 异构组件和Atlas 900 A2 PoDc 集群基础单元支持该命令功能，Atlas 900 A2 PoD 集群基础单元不支持该命令功能。
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
 
 -  对于Atlas 200T A2 Box16 异构子框，执行该命令后若提示“I2c is busy. Please try again.”，表示资源抢占失败，需继续执行几次方可成功。
 
@@ -8284,7 +8393,7 @@ hccn_tool -i %d -diagnostic -s i2c_mode read object <name> page <index> offset <
 
 -  使用该命令前需使用配置诊断模式命令使能诊断模式且光模块需在位。
 
--  该命令功能为I2C通用的读能力操作，当前支持的从设备为xsfp，兼容情况以实际为准。
+-  该命令功能为I2C通用的读操作能力，当前支持的从设备为xsfp，兼容情况以实际为准。
 
 -  光模块支持的读寄存器页数和每一页具体的寄存器以实际兼容的为准。
 
@@ -8292,7 +8401,7 @@ hccn_tool -i %d -diagnostic -s i2c_mode read object <name> page <index> offset <
 
 -  因为实际进行读操作的寄存器为offset~offset+size-1，所以参数offset和size之间取值需满足约束条件：offset + size - 1 ≤ 255
 
-表3-55 不同部署场景下的支持情况
+表3-56 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -8312,9 +8421,9 @@ Cmd executed successfully!
 
 ---
 
-## 3.51 配置TC服务质量
+## 3.52 配置TC服务质量
 
-3.51 配置TC 服务质量
+3.52 配置TC 服务质量
 
 命令格式
 
@@ -8338,6 +8447,8 @@ hccn_tool -i %d -tc_qos -s tsa <params> tcbw <params>
 
 -  当网口link状态为down时，不支持配置。
 
+-  执行该命令配置TC服务质量，仅当NPU网卡作为发送端时生效配置。
+
 -  当NPU网口link状态为down且无法通过执行3.32 Link up网口命令或3.4 配置恢复功能接口命令恢复NPU网口link状态为up时，3.32 Link up网口命令或3.4 配置恢复功能接口命令执行后提示恢复失败，查询hccn_config.log日志存在提示信息 “Failed to restore the tc_qos configuration.”，属于正常现象，需根据实际情况恢复网口link状态为up，待网口link状态持续稳定为up后，可手动执行3.4 配置恢复功能接口命令恢复配置或再次执行当前命令重新配置TC服务质量。
 
 -  当TC的调度算法（参数tsa）由ets修改为strict时，对应的TC带宽分配（参数 tcbw）修改为0；当TC的调度算法由strict修改为ets时，对应的TC带宽分配值相加等于100。
@@ -8353,7 +8464,7 @@ hccn_tool -i %d -tc_qos -s tsa <params> tcbw <params>
 
 -  网口link状态多次闪断（网口link跳变为link down后自动恢复为link up）期间， 若出现偶发的持久化配置恢复失败或手动配置TC服务质量失败，待网口link状态持续稳定为up后，可手动执行3.4 配置恢复功能接口命令恢复配置或再次执行当前命令重新配置TC服务质量。
 
-表3-56 不同部署场景下的支持情况
+表3-57 不同部署场景下的支持情况
 
 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -8364,6 +8475,53 @@ hccn_tool -i %d -tc_qos -s tsa <params> tcbw <params>
 使用示例
 
 hccn_tool -i 0 -tc_qos -s tsa 0:strict,1:ets,2:ets,3:ets tcbw 0:0,1:30,2:30,3:40
+
+Cmd executed successfully!
+
+---
+
+## 3.53 配置光模块SNR查询开关
+
+3.53 配置光模块SNR 查询开关
+
+命令格式
+
+hccn_tool -i %d -optical_snr -s status enable/disable
+
+功能说明
+
+配置光模块SNR查询开关。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
+| -optical_snr | 指定optical_snr属性。 |
+| -s | 设置属性。 |
+| status | 光模块SNR查询开关状态，取值为enable或 disable，默认为disable。; • enable：开启非兼容性光模块SNR查询开关。; • disable：关闭非兼容性光模块SNR查询开关。 |
+
+使用指南
+
+-  Atlas 900 A2 PoDc 集群基础单元支持使用该命令功能，Atlas 900 A2 PoD 集群基础单元不支持使用该命令功能。
+
+-  不在兼容性列表内的光模块使用该功能开启光模块SNR查询开关，2.30 获取光模块信息命令或2.71 获取光模块v2信息命令查询SNR不进行白名单校验拦截，可对应2.77 查询光模块SNR相关信息查询到的光模块实际的SNR支持检测情况获取光模块SNR结果。
+
+-  若光模块自身在兼容性列表内，则即使关闭该功能后也可以通过2.30 获取光模块信息命令或2.71 获取光模块v2信息命令获取到光模块SNR结果。
+
+-  若光模块自身不支持SNR查询功能，则即使开启该功能后也无法通过2.30 获取光模块信息命令或2.71 获取光模块v2信息命令获取到光模块SNR结果。
+
+表3-58 不同部署场景下的支持情况
+
+| 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- |
+| root用户 | 运行用户组（非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Y | N | Y | N | Y | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |
+
+使用示例
+
+hccn_tool -i 0 -optical_snr -s status enable
 
 Cmd executed successfully!
 
@@ -8407,9 +8565,9 @@ hccn_tool [-i %d] -neigh -inet6 -a [dev %s] [ipv6_address %s] [mac %s]
 
 说明
 
--  命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34请替换为实际的IPv6地址。
+-  命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为实际的IPv6地址。
 
--  xx:xx:xx:xx:xx:xx请替换为实际的MAC地址。
+-  xx:xx:xx:xx:xx:xx需替换为实际的MAC地址。
 
 hccn_tool -i 0 -neigh -inet6 -a dev eth0 ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 mac xx:xx:xx:xx:xx:xx
 
@@ -8471,7 +8629,7 @@ hccn_tool [-i %d] -route -a [address %s] [netmask %s] [gateway %s]
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx35请替换为实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx35需替换为实际的IPv6地址。
 
 hccn_tool -i 0 -route -inet6 -a ipv6_address fexx:xxxx:: prefix_length 64 next_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx35
 
@@ -8526,7 +8684,7 @@ Cmd executed successfully!
 
 说明
 
-xx:xx:xx:xx:xx:xx请替换为实际的MAC地址。
+xx:xx:xx:xx:xx:xx需替换为实际的MAC地址。
 
 ---
 
@@ -8651,7 +8809,7 @@ hccn_tool [-i %d] -neigh -inet6 -d [dev %s] [ipv6_address %s]
 
 说明
 
-命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34请替换为实际的IPv6地址。
+命令中的20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为实际的IPv6地址。
 
 hccn_tool -i 0 -neigh -inet6 -d dev eth0 ipv6_address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
 
@@ -8745,7 +8903,7 @@ hccn_tool [-i %d] -route -d [address %s] [netmask %s]
 
 说明
 
-命令中的fexx:xxxx::请替换为实际的IPv6地址。
+命令中的fexx:xxxx::需替换为实际的IPv6地址。
 
 hccn_tool -i 0 -route -inet6 -d ipv6_address fexx:xxxx:: prefix_length 64
 
@@ -8776,7 +8934,7 @@ hccn_tool [-i %d] -tls -c [host]
 | 参数 | 说明 |
 | --- | --- |
 | -i | 指定设备ID。; • 对于Atlas 200T A2 Box16 异构子框，取值范围：0~15。; • 对于Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件和 Atlas 900 A2 PoD 集群基础单元，取值范围： 0~7。 |
-| -tls | 指定tls相关命令。 |
+| -tls | 指定TLS相关命令。 |
 | -c | 清理证书、私钥信息。 |
 | host | 清理host侧的TLS证书信息的标志，命令不带 “host”时，清理Device侧的TLS证书信息。 |
 
@@ -9306,7 +9464,7 @@ hccn_tool接口命令分为配置类和查询类，日志分别记录在不同�
 
 -  对于root用户，若执行命令出现提示“[WARNING] "/var/log/hccn_tool" is not a directory, hccn_tool logs may be lost.”，请检查日志路径的有效性，即“/var/log/hccn_tool”目录下是否存在hccn_config.log文件或hccn.log文件。
 
--  对于非root用户，若执行命令出现提示“[WARNING] "/home/用户名" is not a directory, hccn_tool logs may be lost.”，请检查日志路径的有效性，即“/home/用户名”目录下是否存在hccn.log文件。“/home/用户名：例如使用用户名“HwHiAiUser”登录，路径为“/home/HwHiAiUser”。
+-  对于非root用户，若执行命令出现提示“[WARNING] "/home/用户名" is not a directory, hccn_tool logs may be lost.”，请检查日志路径的有效性，即“/home/用户名”目录下是否存在hccn.log文件。“/home/用户名”：例如使用用户名“HwHiAiUser”登录，路径为 “/home/HwHiAiUser”。
 
 ---
 
@@ -9330,7 +9488,7 @@ NPU打流会在打流之前关闭NPU及CDR自适应，随后PRBS码流会导致�
 
 Id，直接跳转步骤步骤3），执行如下命令，查询执行过打流的记录，如图7-2所示。
 
-cat /var/log/ nputools_LOG_OP.log
+cat /var/log/nputools_LOG_OP.log
 
 图7-2 日志记录
 
@@ -9400,7 +9558,8 @@ RoCE带宽测试结果是Payload传输速率（单位：MB/s）。由于完整�
 
 7.4 如何区分光模块环回模式
 
-在3.26 配置光模块环回章节中可配置如下4种环回模式，光模块内部具体存在差异， 如图7-6。
+3.26 配置光模块环回章节中可配置如下4种环回模式，光模块内部体现存在差异，如
+图7-6。
 
 -  设置host侧电信号input环回。
 
@@ -9426,7 +9585,7 @@ RoCE带宽测试结果是Payload传输速率（单位：MB/s）。由于完整�
 
 原因分析
 
-使用3.9 配置网口队列优先级与TC的映射命令设置的队列优先级和TC的映射中使用的 TC数量不能小于3.51 配置TC服务质量命令设置的TC调度算法类型为ets的数量。
+使用3.9 配置网口队列优先级与TC的映射命令设置的队列优先级和TC的映射中使用的 TC数量不能小于3.52 配置TC服务质量命令设置的TC调度算法类型为ets的数量。
 
 解决措施
 
@@ -9464,13 +9623,13 @@ hccn_tool -i 0 -prio_tc -s map 0,0,0,2,2,1,0,0
 
 问题现象描述
 
-执行hccn_tool工具的3.51 配置TC服务质量命令出现“Get invalid parameters, please check prio_tc config.”的报错，报错如下。
+执行hccn_tool工具的3.52 配置TC服务质量命令出现“Get invalid parameters, please check prio_tc config.”的报错，报错如下。
 
 图7-8 报错信息
 
 原因分析
 
-使用3.51 配置TC服务质量设置的TC调度算法类型为ets的数量超过了3.9 配置网口队列优先级与TC的映射设置的队列优先级和TC的映射中使用的TC数量。
+使用3.52 配置TC服务质量设置的TC调度算法类型为ets的数量超过了3.9 配置网口队列优先级与TC的映射设置的队列优先级和TC的映射中使用的TC数量。
 
 解决措施
 
@@ -9523,6 +9682,7 @@ A 缩略语
 | QoS | Quality of Service | 服务质量 |
 | QP | Queue Pair | 队列对 |
 | QPC | Queue Pair Context | QP上下文 |
+| RA | Router Advertisement | 路由器通告 |
 | RoCE | Remote Direct Memory Access over Converged Ethernet | 基于融合以太的远程内存直接访问协议 |
 | TC | Traffic Class | 流量类别 |
 | TLS | Transport Layer Security | 传输层安全协议 |

@@ -1,6 +1,6 @@
-# HDK 25.3.RC1 Atlas A3 npu-smi Command Reference (ZH)
+# HDK 25.5.x Atlas A3 npu-smi Command Reference (ZH)
 
-> Version: `HDK 25.3.RC1` | Sections: 146 | Source: HDK 25.3.RC1 Atlas A3 npu-smi Command Reference (ZH) (HDK 25.3.RC1, official PDF)
+> Version: `HDK 25.5.x` | Sections: 154 | Source: HDK 25.5.x Atlas A3 npu-smi Command Reference (ZH) (HDK 25.5.x, official PDF)
 
 ## Table of Contents
 
@@ -52,104 +52,112 @@
 46. 4.42 查询指定芯片的PCIe误码计数
 47. 4.43 查询所有芯片的容器共享模式
 48. 4.44 查询指定芯片的容器共享模式
-49. 4.45 查询指定芯片的算力等级
-50. 4.46 查询指定芯片的AI CPU和control CPU的数量
-51. 4.47 查询所有芯片的AI CPU、control CPU和data CPU数量
-52. 4.48 查询指定芯片的AI CPU、control CPU和data CPU数量
-53. 4.49 查询KMSAgent进程的服务状态
-54. 4.50 查询NPU设备首次上电的时间
-55. 4.51 查询所有芯片的进程占用内存
-56. 4.52 查询指定芯片的进程占用内存
-57. 4.53 查询指定芯片异步拷贝的业务数据长度
-58. 4.54 根据芯片的物理ID查询对应的Logic ID、NPU ID和Chip ID信息
-59. 4.55 查询PKCS使能状态
-60. 4.56 查询所有芯片BAR空间拷贝使能状态
-61. 4.57 查询指定芯片BAR空间拷贝使能状态
-62. 4.58 查询风扇模式
-63. 4.59 查询风扇调速比
-64. 4.60 查询指定芯片MAC地址
-65. 4.61 查询所有芯片MAC地址
-66. 4.62 查询NPU工作模式
-67. 4.63 查询启动介质
-68. 4.64 查询多NPU的拓扑结构
-69. 4.65 查询指定芯片超节点信息
-70. 4.66 查询指定芯片die间SIO状态
-71. 4.67 查询NPU指定芯片的HCCS链路信息
-72. 4.68 查询NPU指定芯片端口的HCCS链路信息
-73. 4.69 查询NPU指定芯片的HCCS链路拓扑信息
-74. 4.70 查询NPU指定芯片端口的HCCS链路拓扑信息
-75. 4.71 查询指定芯片的HCCS链路带宽
-76. 4.72 查询CPU频率信息
-77. 4.73 查询所有芯片的HCCS可用信用证数量
-78. 4.74 查询指定芯片的HCCS可用信用证数量
-79. 4.75 查询日志落盘持久化配置信息
-80. 4.76 查询AI CPU算子用户自定义验签能力使能状态
-81. 4.77 查询AI CPU算子验签模式
-82. 5.1 配置功能帮助
-83. 5.2 收集日志
-84. 5.3 复位标卡
-85. 5.4 复位NPU
-86. 5.5 设置MCU监测状态
-87. 5.6 设置boot区
-88. 5.7 设置机械硬盘上下电
-89. 5.8 配置所有芯片的SSH使能状态
-90. 5.9 配置指定芯片的SSH使能状态
-91. 5.10 配置ECC使能状态
-92. 5.11 配置用户证书
-93. 5.12 配置用户自定义信息
-94. 5.13 设置AI芯片的IP信息
-95. 5.14 清除所有芯片的PCIe误码计数
-96. 5.15 清除指定芯片的PCIe误码计数
-97. 5.16 清除所有芯片ECC错误计数
-98. 5.17 清除指定芯片ECC错误计数
-99. 5.18 设置指定设备的所有芯片的容器共享模式
-100. 5.19 设置指定设备的指定芯片的容器共享模式
-101. 5.20 设置指定芯片的算力等级
-102. 5.21 设置指定芯片的AI CPU数量
-103. 5.22 设置所有芯片的AI CPU、control CPU和data CPU数量
-104. 5.23 设置指定芯片的AI CPU、control CPU和data CPU数量
-105. 5.24 密钥吊销
-106. 5.25 设置KMSAgent进程的服务状态
-107. 5.26 设置指定芯片异步拷贝的业务数据长度
-108. 5.27 设置PKCS的使能状态
-109. 5.28 设置所有芯片BAR空间拷贝使能状态
-110. 5.29 设置指定芯片BAR空间拷贝使能状态
-111. 5.30 设置风扇模式
-112. 5.31 设置风扇调速比
-113. 5.32 设置指定芯片MAC地址
-114. 5.33 设置指定芯片的休眠时间
-115. 5.34 设置启动介质
-116. 5.35 设置CPU频率
-117. 5.36 设置日志落盘持久化功能开关模式
-118. 5.37 设置持续收集所有设备的日志
-119. 5.38 设置结束日志进程并清除配置
-120. 5.39 设置AI CPU算子用户自定义验签能力使能状态
-121. 5.40 设置AI CPU算子验签模式
-122. 6.1 升级功能帮助
-123. 6.2 查询固件升级状态
-124. 6.3 查询固件版本信息
-125. 6.4 升级固件
-126. 6.5 生效固件
-127. 7.1 清除功能帮助
-128. 7.2 清除所有芯片ECC错误计数
-129. 7.3 清除指定芯片ECC错误计数
-130. 8.1 查询昇腾虚拟化实例（AVI）模式
-131. 8.2 昇腾虚拟化实例（AVI）模板信息
-132. 8.3 查询指定设备的昇腾虚拟化实例（AVI）模板信息
-133. 8.4 查询指定芯片的vNPU
-134. 8.5 查询vNPU的配置恢复使能状态
-135. 8.6 设置昇腾虚拟化实例（AVI）模式
-136. 8.7 创建指定芯片的vNPU
-137. 8.8 销毁指定芯片的vNPU
-138. 8.9 设置vNPU的配置恢复使能状态
-139. 8.10 复位vNPU
-140. 9.1 获取CSR
-141. 9.2 预置/更新TLS证书
-142. 9.3 查看证书信息
-143. 9.4 设置证书过期阈值
-144. 9.5 读取证书过期阈值
-145. 9.6 恢复证书默认过期阈值
-146. 9.7 查询是否烧录rootkey根证书
+49. 4.45 查询容器共享持久化使能状态
+50. 4.46 查询指定芯片的算力等级
+51. 4.47 查询指定芯片的AI CPU和control CPU的数量
+52. 4.48 查询所有芯片的AI CPU、control CPU和data CPU数量
+53. 4.49 查询指定芯片的AI CPU、control CPU和data CPU数量
+54. 4.50 查询KMSAgent进程的服务状态
+55. 4.51 查询NPU设备首次上电的时间
+56. 4.52 查询所有芯片的进程占用内存
+57. 4.53 查询指定芯片的进程占用内存
+58. 4.54 查询指定芯片异步拷贝的业务数据长度
+59. 4.55 根据芯片的物理ID查询对应的Logic ID、NPU ID和Chip ID信息
+60. 4.56 查询PKCS使能状态
+61. 4.57 查询所有芯片BAR空间拷贝使能状态
+62. 4.58 查询指定芯片BAR空间拷贝使能状态
+63. 4.59 查询风扇模式
+64. 4.60 查询风扇调速比
+65. 4.61 查询指定芯片MAC地址
+66. 4.62 查询所有芯片MAC地址
+67. 4.63 查询NPU工作模式
+68. 4.64 查询启动介质
+69. 4.65 查询多NPU的拓扑结构
+70. 4.66 查询指定芯片超节点信息
+71. 4.67 查询指定芯片die间SIO状态
+72. 4.68 查询NPU指定芯片的HCCS链路信息
+73. 4.69 查询NPU指定芯片端口的HCCS链路信息
+74. 4.70 查询NPU指定芯片的HCCS链路拓扑信息
+75. 4.71 查询NPU指定芯片端口的HCCS链路拓扑信息
+76. 4.72 查询指定芯片的HCCS链路带宽
+77. 4.73 查询CPU频率信息
+78. 4.74 查询所有芯片的HCCS可用信用证数量
+79. 4.75 查询指定芯片的HCCS可用信用证数量
+80. 4.76 查询日志落盘持久化配置信息
+81. 4.77 查询AI CPU算子用户自定义验签能力使能状态
+82. 4.78 查询AI CPU算子验签模式
+83. 4.79 查询AI CPU算子超时时间刻度
+84. 4.80 查询所有芯片AI CPU算子验签导入的证书信息
+85. 5.1 配置功能帮助
+86. 5.2 收集日志
+87. 5.3 复位标卡
+88. 5.4 复位NPU
+89. 5.5 设置MCU监测状态
+90. 5.6 设置boot区
+91. 5.7 设置机械硬盘上下电
+92. 5.8 配置所有芯片的SSH使能状态
+93. 5.9 配置指定芯片的SSH使能状态
+94. 5.10 配置ECC使能状态
+95. 5.11 配置用户证书
+96. 5.12 配置用户自定义信息
+97. 5.13 设置AI芯片的IP信息
+98. 5.14 清除所有芯片的PCIe误码计数
+99. 5.15 清除指定芯片的PCIe误码计数
+100. 5.16 清除所有芯片ECC错误计数
+101. 5.17 清除指定芯片ECC错误计数
+102. 5.18 设置指定设备的所有芯片的容器共享模式
+103. 5.19 设置指定设备的指定芯片的容器共享模式
+104. 5.20 设置容器共享持久化使能状态
+105. 5.21 设置指定芯片的算力等级
+106. 5.22 设置指定芯片的AI CPU数量
+107. 5.23 设置所有芯片的AI CPU、control CPU和data CPU数量
+108. 5.24 设置指定芯片的AI CPU、control CPU和data CPU数量
+109. 5.25 密钥吊销
+110. 5.26 设置KMSAgent进程的服务状态
+111. 5.27 设置指定芯片异步拷贝的业务数据长度
+112. 5.28 设置PKCS的使能状态
+113. 5.29 设置所有芯片BAR空间拷贝使能状态
+114. 5.30 设置指定芯片BAR空间拷贝使能状态
+115. 5.31 设置风扇模式
+116. 5.32 设置风扇调速比
+117. 5.33 设置指定芯片MAC地址
+118. 5.34 设置指定芯片的休眠时间
+119. 5.35 设置启动介质
+120. 5.36 设置CPU频率
+121. 5.37 设置日志落盘持久化功能开关模式
+122. 5.38 设置持续收集所有设备的日志
+123. 5.39 设置结束日志进程并清除配置
+124. 5.40 设置AI CPU算子用户自定义验签能力使能状态
+125. 5.41 设置AI CPU算子验签模式
+126. 5.42 设置AI CPU算子超时时间刻度
+127. 5.43 设置所有芯片AI CPU算子验签导入的证书信息
+128. 5.44 设置指定芯片的QoS
+129. 6.1 升级功能帮助
+130. 6.2 查询固件升级状态
+131. 6.3 查询固件版本信息
+132. 6.4 升级固件
+133. 6.5 生效固件
+134. 7.1 清除功能帮助
+135. 7.2 清除所有芯片ECC错误计数
+136. 7.3 清除指定芯片ECC错误计数
+137. 8.1 查询昇腾虚拟化实例（AVI）模式
+138. 8.2 昇腾虚拟化实例（AVI）模板信息
+139. 8.3 查询指定设备的昇腾虚拟化实例（AVI）模板信息
+140. 8.4 查询指定芯片的vNPU
+141. 8.5 查询vNPU的配置恢复使能状态
+142. 8.6 设置昇腾虚拟化实例（AVI）模式
+143. 8.7 创建指定芯片的vNPU
+144. 8.8 销毁指定芯片的vNPU
+145. 8.9 设置vNPU的配置恢复使能状态
+146. 8.10 复位vNPU
+147. 9.1 获取CSR
+148. 9.2 预置/更新TLS证书
+149. 9.3 查看证书信息
+150. 9.4 设置证书过期阈值
+151. 9.5 读取证书过期阈值
+152. 9.6 恢复证书默认过期阈值
+153. 9.7 查询是否烧录rootkey根证书
+154. 10 返回码
 
 ---
 
@@ -233,7 +241,7 @@ npu-smi --help
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -296,7 +304,7 @@ npu-smi -v
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -306,7 +314,7 @@ npu-smi -v
 
 npu-smi -v
 
-npu-smi version: 25.3.rc1
+npu-smi version: 25.5.0
 
 输出说明
 
@@ -346,7 +354,7 @@ npu-smi info --help
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -354,9 +362,9 @@ npu-smi info --help
 
 显示信息查询命令的帮助信息。
 
-npu-smi info -h Usage: npu-smi info <watch|proc|-h|-m|-l|-t type> [Options...]
-
 ```
+npu-smi info -h
+   Usage: npu-smi info <watch|proc|-h|-m|-l|-t type> [Options...]
 Commands:
        watch          Show all device's status in scrolling format
        proc           Show device's matrix process status in scrolling format
@@ -366,14 +374,15 @@ Commands:
        -t type        Show information for type
                       type: board, flash, memory, usages, sensors, temp, power, volt, mac-addr,
                             common, health, product, ecc, ip, sys-time, i2c_check, work-mode,
-                            ecc-enable, p2p-enable, ssh-enable, license, customized-info,
-                            device-share, nve-level, aicpu-config, pcie-err, mcu-monitor,
+ecc-enable, p2p-enable, ssh-enable, license, customized-info, device-share,
+                            device-share-cfg-recover, nve-level, aicpu-config, pcie-err, mcu-monitor,
                             err-count, boot-area, vnpu-mode, info-vnpu, vnpu-svm, cpu-num-cfg,
                             first-power-on-date, proc-mem, phyid-remap, vnpu-cfg-recover, key-manage,
                             template-info, pkcs-enable, p2p-mem-cfg, pwm-mode, pwm-duty-ratio,
                             boot-select, topo, hccs, sio-info, spod-info, tls-csr-get, tls-cert,
-tls-cert-period, rootkey, hccs-bw, cpu-freq-up, sys-log-info, hccs-credit,
-                            custom-op-secverify-enable, custom-op-secverify-mode.
+                            tls-cert-period, rootkey, hccs-bw, cpu-freq-up, sys-log-info, hccs-credit,
+                            custom-op-secverify-enable, custom-op-secverify-mode, op-timeout,
+                            custom-op-secverify-cert.
 Options:
        -i %d          Card ID
        -c %d          Chip ID
@@ -434,7 +443,7 @@ npu-smi info
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPo D超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3 超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -446,7 +455,7 @@ npu-smi info
 
 ```
 +------------------------------------------------------------------------------------------------+
-| npu-smi 25.3.rc1                       Version: 25.3.rc1                                       |
+| npu-smi 25.5.0                           Version: 25.5.0                                       |
 +---------------------------+---------------+----------------------------------------------------+
 | NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
 | Chip  Phy-ID              | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
@@ -498,6 +507,9 @@ npu-smi info
 | Version | 驱动版本。 |
 | NPU | 设备ID。 |
 | Name | 芯片名称。 |
+
+| 字段 | 说明 |
+| --- | --- |
 | Health | 芯片的健康状态。 有如下五种状态：OK、Warning、 Alarm、Critical或UNKNOWN; • OK：正常; • Warning：一般告警; • Alarm：重要告警; • Critical：紧急告警; • UNKNOWN：该设备不存在或未启动 |
 | Power(W) | 芯片功率。 说明当Chip id为0时，Power(W)显示的功率为 NPU的总功率；当Chip id为1时，功耗显示为; - 。 |
 | Temp(C) | 芯片温度（单位：°C）。 说明由于芯片本体、TIM材料形变、结构公差、上层应用等差异，芯片间会呈现温度差异，无过温告警则不影响功能和性能。 |
@@ -550,7 +562,7 @@ npu-smi info -t board -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -563,10 +575,10 @@ npu-smi info -t board -i 0
 ```
 NPU ID                         : 0
     Product Name                   : NA
-Model                          : NA
+    Model                          : NA
     Manufacturer                   : Huawei
     Serial Number                  : NA
-    Software Version               : 25.3.rc1
+    Software Version               : 25.5.0
     Firmware Version               : 7.2.11.0.218
     Compatibility                  : OK
     Board ID                       : 0x70
@@ -643,7 +655,7 @@ npu-smi info -t board -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -655,7 +667,7 @@ npu-smi info -t board -i 0 -c 0
 
 ```
 NPU ID                         : 0
-        NPU Name                       : 9392
+        NPU Name                       : 93xx
         Chip ID                        : 0
         Chip Name                      : xxx
         Chip Version                   : V1
@@ -727,7 +739,7 @@ npu-smi info watch -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -738,38 +750,38 @@ npu-smi info watch -i id
 查询所有设备上所有芯片的监测数据。
 npu-smi info watch
 NpuID(Idx)  ChipId(Idx) Pwr(W)      Temp(C)     AI Core(%)  AI Cpu(%)   Ctrl Cpu(%) Memory(%)
-Memory BW(%) NPU Util(%)
-0           0           185.4       48          0           0           0           0           0            0
-0           1           -           48          0           0           1           0           0            0
-1           0           184.4       48          0           0           0           0           0            0
-1           1           -           48          0           0           0           0           0            0
-3           0           189.4       49          0           0           0           0           0            0
-3           1           -           49          0           0           0           0           0            0
-0           0           185.4       48          0           0           0           0           0            0
-0           1           -           48          0           0           0           0           0            0
-1           0           183.5       48          0           0           1           0           0            0
-1           1           -           48          0           0           0           0           0            0
-3           0           189.6       49          0           0           0           0           0            0
-3           1           -           49          0           0           2           0           0            0
-0           0           184.1       48          0           0           0           0           0            0
-0           1           -           48          0           0           0           0           0            0
-1           0           183.8       48          0           0           1           0           0            0
-1           1           -           48          0           0           2           0           0            0
-3           0           188.2       49          0           0           0           0           0            0
-3           1           -           49          0           0           2           0           0            0
+Memory BW(%) NPU Util(%)   AI Cube(%)
+0           0           185.4       48          0           0           0           0           0            0              0
+0           1           -           48          0           0           1           0           0            0              0
+1           0           184.4       48          0           0           0           0           0            0              0
+1           1           -           48          0           0           0           0           0            0              0
+3           0           189.4       49          0           0           0           0           0            0              0
+3           1           -           49          0           0           0           0           0            0              0
+0           0           185.4       48          0           0           0           0           0            0              0
+0           1           -           48          0           0           0           0           0            0              0
+1           0           183.5       48          0           0           1           0           0            0              0
+1           1           -           48          0           0           0           0           0            0              0
+3           0           189.6       49          0           0           0           0           0            0              0
+3           1           -           49          0           0           2           0           0            0              0
+0           0           184.1       48          0           0           0           0           0            0              0
+0           1           -           48          0           0           0           0           0            0              0
+1           0           183.8       48          0           0           1           0           0            0              0
+1           1           -           48          0           0           2           0           0            0              0
+3           0           188.2       49          0           0           0           0           0            0              0
+3           1           -           49          0           0           2           0           0            0              0
 ●
 查询指定设备上所有芯片的监测数据。
 npu-smi info watch -i 0
 NpuID(Idx)  ChipId(Idx) Pwr(W)      Temp(C)     AI Core(%)  AI Cpu(%)   Ctrl Cpu(%) Memory(%)
-Memory BW(%) NPU Util(%)
-0           0           185.0       48          0           0           3           0           0            0
-0           1           -           48          0           0           1           0           0            0
-0           0           183.4       48          0           0           0           0           0            0
-0           1           -           48          0           0           0           0           0            0
-0           0           185.1       48          0           0           2           0           0            0
-0           1           -           48          0           0           1           0           0            0
-0           0           184.4       48          0           0           0           0           0            0
-0           1           -           48          0           0           0           0           0            0
+Memory BW(%) NPU Util(%)   AI Cube(%)
+0           0           185.0       48          0           0           3           0           0            0             0
+0           1           -           48          0           0           1           0           0            0             0
+0           0           183.4       48          0           0           0           0           0            0             0
+0           1           -           48          0           0           0           0           0            0             0
+0           0           185.1       48          0           0           2           0           0            0             0
+0           1           -           48          0           0           1           0           0            0             0
+0           0           184.4       48          0           0           0           0           0            0             0
+0           1           -           48          0           0           0           0           0            0             0
 ```
 
 输出说明
@@ -788,6 +800,7 @@ Memory BW(%) NPU Util(%)
 | Memory(%) | 片上内存占用率。 |
 | Memory BW(%) | 片上内存带宽占用率。 |
 | NPU Util(%) | NPU综合利用率。 |
+| AI Cube(%) | AI Cube占用率。 |
 
 ---
 
@@ -810,7 +823,7 @@ npu-smi info watch -i id -c chip_id -d delay_seconds -s watch_type
 | id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备 ID。 |
 | chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片 ID。 该命令不支持指定MCU的Chip ID。 |
 | delay_seconds | 每轮查询延迟时长，单位为秒。取值范围为1~100，默认为1 秒。 |
-| watch_type | 监测类型。可以多个参数同时使用。; • p代表功率; • t代表温度; • a代表AI Core占用率; • i代表AI Cpu占用率; • c代表Ctrl Cpu占用率; • m代表内存占用率; • b代表内存带宽占用率; • n代表NPU综合利用率 |
+| watch_type | 监测类型。可以多个参数同时使用。; • p代表功率; • t代表温度; • a代表AI Core占用率; • i代表AI Cpu占用率; • c代表Ctrl Cpu占用率; • m代表内存占用率; • b代表内存带宽占用率; • n代表NPU综合利用率; • u代表AI Cube占用率 |
 
 使用指南
 
@@ -822,9 +835,9 @@ npu-smi info watch -i id -c chip_id -d delay_seconds -s watch_type
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -832,17 +845,16 @@ npu-smi info watch -i id -c chip_id -d delay_seconds -s watch_type
 
 查询设备0编号为0的芯片的监测数据。
 
-npu-smi info watch -i 0 -c 0 -d 5 -s ptaicmb
-
 ```
+npu-smi info watch -i 0 -c 0 -d 5 -s ptaicmbn
 NpuID(Idx)  ChipId(Idx) Pwr(W)      Temp(C)     AI Core(%)  AI Cpu(%)   Ctrl Cpu(%) Memory(%)
-Memory BW(%) NPU Util(%)
-0           0           185.7       48          0           0           0           0           0            0
-0           0           183.8       48          0           0           0           0           0            0
-0           0           184.9       48          0           0           0           0           0            0
-0           0           184.1       48          0           0           0           0           0            0
-0           0           183.9       48          0           0           0           0           0            0
-0           0           184.1       48          0           0           0           0           0            0
+Memory BW(%) NPU Util(%)   AI Cube(%)
+0           0           185.7       48          0           0           0           0           0            0             0
+0           0           183.8       48          0           0           0           0           0            0             0
+0           0           184.9       48          0           0           0           0           0            0             0
+0           0           184.1       48          0           0           0           0           0            0             0
+0           0           183.9       48          0           0           0           0           0            0             0
+0           0           184.1       48          0           0           0           0           0            0             0
 ```
 
 输出说明
@@ -861,6 +873,7 @@ Memory BW(%) NPU Util(%)
 | Memory(%) | 片上内存占用率。 |
 | Memory BW(%) | 片上内存带宽占用率。 |
 | NPU Util(%) | NPU综合利用率。 |
+| AI Cube(%) | AI Cube占用率。 |
 
 ---
 
@@ -889,8 +902,8 @@ npu-smi info -l
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
-| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -942,9 +955,9 @@ npu-smi info -m
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1009,8 +1022,8 @@ npu-smi info -t common -i id
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
-| Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1035,7 +1048,7 @@ Chip ID                        : 1
         Memory Usage Rate(%)           : 0
         HBM Usage Rate(%)              : 4
         Aicore Usage Rate(%)           : 0
-Aicore Freq(MHZ)               : 1850
+        Aicore Freq(MHZ)               : 1850
         Aicore curFreq(MHZ)            : 800
         Aicore Count                   : 25
         Temperature(C)                 : 21
@@ -1093,7 +1106,7 @@ npu-smi info -t flash -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1113,8 +1126,8 @@ Flash ID                       : 1730504
         Chip ID                        : 0
 Flash Count                    : 1
 Flash ID                       : 1730504
-Manufacturer ID                : 0xC8
-        Capacity(MB)                   : 64
+        Manufacturer ID                : 0xC8
+Capacity(MB)                   : 64
         Chip ID                        : 1
 ```
 
@@ -1163,7 +1176,7 @@ npu-smi info -t flash -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1221,7 +1234,7 @@ npu-smi info -t memory -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1297,7 +1310,7 @@ npu-smi info -t memory -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1361,7 +1374,7 @@ npu-smi info -t usages -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1387,9 +1400,10 @@ DDR Capacity(MB)               : 0
         DDR Bandwidth Usage Rate(%)    : 0
         HBM Bandwidth Usage Rate(%)    : 0
         NPU Utilization(%)             : 0
+        Aicube Usage Rate(%)           : 0
         Chip ID                        : 0
 DDR Capacity(MB)               : 0
-DDR Usage Rate(%)              : 0
+        DDR Usage Rate(%)              : 0
         DDR Hugepages Total(page)      : 0
         DDR Hugepages Usage Rate(%)    : 0
         HBM Capacity(MB)               : 65536
@@ -1401,6 +1415,7 @@ DDR Usage Rate(%)              : 0
         DDR Bandwidth Usage Rate(%)    : 0
         HBM Bandwidth Usage Rate(%)    : 0
         NPU Utilization(%)             : 0
+        Aicube Usage Rate(%)           : 0
         Chip ID                        : 1
 ```
 
@@ -1425,6 +1440,7 @@ DDR Usage Rate(%)              : 0
 | DDR Bandwidth Usage Rate(%) | DDR带宽占用率。 |
 | HBM Bandwidth Usage Rate(%) | 片上内存带宽占用率。 |
 | NPU Utilization(%) | NPU综合利用率。 |
+| Aicube Usage Rate(%) | Aicube占用率。 |
 | Chip ID | 芯片ID。 |
 
 ---
@@ -1460,7 +1476,7 @@ npu-smi info -t usages -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1484,6 +1500,7 @@ DDR Capacity(MB)               : 0
         DDR Bandwidth Usage Rate(%)    : 0
         HBM Bandwidth Usage Rate(%)    : 0
         NPU Utilization(%)             : 0
+        Aicube Usage Rate(%)           : 0
 ```
 
 输出说明
@@ -1505,6 +1522,7 @@ DDR Capacity(MB)               : 0
 | DDR Bandwidth Usage Rate(%) | DDR带宽占用率。 |
 | HBM Bandwidth Usage Rate(%) | 片上内存带宽占用率。 |
 | NPU Utilization(%) | NPU综合利用率。 |
+| Aicube Usage Rate(%) | Aicube占用率。 |
 
 ---
 
@@ -1536,7 +1554,7 @@ npu-smi info -t temp -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1603,7 +1621,7 @@ npu-smi info -t temp -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1653,7 +1671,7 @@ npu-smi info -t power -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1714,7 +1732,7 @@ npu-smi info -t power -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1766,7 +1784,7 @@ npu-smi info -t volt -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1829,7 +1847,7 @@ npu-smi info -t volt -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1879,7 +1897,7 @@ npu-smi info -t health -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1943,7 +1961,7 @@ npu-smi info -t health -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -1999,7 +2017,7 @@ npu-smi info -t mcu-monitor -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2041,7 +2059,7 @@ npu-smi info -t ssh-enable -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2049,9 +2067,7 @@ npu-smi info -t ssh-enable -i id
 
 查询设备0所有芯片的SSH使能状态。
 
-npu-smi info -t ssh-enable -i 0
-
-This device does not support querying ssh-enable.
+npu-smi info -t ssh-enable -i 0 This device does not support querying ssh-enable.
 
 输出说明
 
@@ -2088,7 +2104,7 @@ npu-smi info -t ssh-enable -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2134,7 +2150,7 @@ npu-smi info -t ecc -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2157,9 +2173,9 @@ npu-smi info -t ecc -i 0
         Chip ID                                  : 0
         HBM Single Bit Error Count               : 0
         HBM Double Bit Error Count               : 0
-        HBM Single Bit Aggregate Total Err Cnt   : 0
+HBM Single Bit Aggregate Total Err Cnt   : 0
         HBM Double Bit Aggregate Total Err Cnt   : 0
-HBM Single Bit Isolated Pages Count      : 0
+        HBM Single Bit Isolated Pages Count      : 0
         HBM Double Bit Isolated Pages Count      : 0
         HBM Single Bit Next-Isolated Pages Count : 0
         HBM Double Bit Next-Isolated Pages Count : 0
@@ -2221,7 +2237,7 @@ npu-smi info -t ecc -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2290,7 +2306,7 @@ npu-smi info -t ecc-enable -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2337,10 +2353,10 @@ npu-smi info -t p2p-enable -i id
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2385,7 +2401,7 @@ npu-smi info -t boot-area -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2393,7 +2409,9 @@ npu-smi info -t boot-area -i id -c chip_id
 
 查询设备0中编号为0的boot区。
 
-npu-smi info -t boot-area -i 0 -c 0 This device does not support querying boot-area.
+npu-smi info -t boot-area -i 0 -c 0
+
+This device does not support querying boot-area.
 
 输出说明
 
@@ -2428,9 +2446,9 @@ npu-smi info -t sensors -i id -c chip_id
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2488,8 +2506,8 @@ npu-smi info -t sys-time -i id -c chip_id
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
-| Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2539,8 +2557,8 @@ npu-smi info -t i2c_check -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
-| A200T A3 Box8 超节点服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2582,8 +2600,8 @@ npu-smi info -t product -i id
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2628,7 +2646,7 @@ npu-smi info -t product -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2673,8 +2691,8 @@ npu-smi info proc -i id -c chip_id -d delay_seconds
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2718,7 +2736,7 @@ npu-smi info -t license -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2726,9 +2744,7 @@ npu-smi info -t license -i id
 
 获取设备0的证书。
 
-npu-smi info -t license -i 0
-
-This device does not support querying license.
+npu-smi info -t license -i 0 This device does not support querying license.
 
 输出说明
 
@@ -2763,8 +2779,8 @@ npu-smi info -t customized-info -i id
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2807,9 +2823,9 @@ npu-smi info -t ip -i id -c chip_id
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2859,7 +2875,7 @@ npu-smi info -t err-count -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2875,7 +2891,7 @@ npu-smi info -t pcie-err -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2896,11 +2912,11 @@ npu-smi info -t pcie-err -i 2
         NPU ID                         : 2
         Chip Count                     : 2
         TX Error Count                 : 0
-RX Error Count                 : 0
+        RX Error Count                 : 0
         Lcrc Error Count               : 6
         Ecrc Error Count               : 0
         Retry Count                    : 4
-        Chip ID                        : 0
+Chip ID                        : 0
         TX Error Count                 : 0
         RX Error Count                 : 0
         Lcrc Error Count               : 4
@@ -2961,7 +2977,7 @@ npu-smi info -t err-count -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -2977,7 +2993,7 @@ npu-smi info -t pcie-err -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3036,27 +3052,48 @@ npu-smi info -t device-share -i id
 
 使用指南
 
+-  虚拟机场景不支持容器共享功能，该命令查询结果无实际意义。
+
+-  设置容器共享模式后，重启系统后容器使能状态默认为禁用。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
 表4-75 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 查询设备0所有芯片的容器共享模式。
 
-npu-smi info -t device-share -i 0 This device does not support querying device-share.
+```
+npu-smi info -t device-share -i 0
+        NPU ID                         : 0
+        Chip Count                     : 2
+Device-share Status            : True
+        Chip ID                        : 0
+Device-share Status            : True
+        Chip ID                        : 1
+```
 
 输出说明
 
-无
+表4-76 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| NPU ID | 设备ID。 |
+| Chip Count | 芯片个数。 |
+| Device-share Status | 设备共享状态。 有如下两种状态：False、True。 |
+| Chip ID | 芯片ID。 |
 
 ---
 
@@ -3081,33 +3118,98 @@ npu-smi info -t device-share -i id -c chip_id
 
 使用指南
 
-表4-76 不同部署场景下的支持情况
+-  虚拟机场景不支持容器共享功能，该命令查询结果无实际意义。
+
+-  设置容器共享模式后，重启系统后容器使能状态默认为禁用。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
+表4-77 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 查询设备0中编号为0的芯片的容器共享模式。
 
-npu-smi info -t device-share -i 0 -c 0 This device does not support querying device-share.
+```
+npu-smi info -t device-share -i 0 -c 0
+        Device-share Status            : True
+        Chip ID                        : 0
+```
 
 输出说明
 
-无
+表4-78 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Device-share Status | 设备共享状态。 有如下两种状态：False、True。 |
+| Chip ID | 芯片ID。 |
 
 ---
 
-## 4.45 查询指定芯片的算力等级
+## 4.45 查询容器共享持久化使能状态
 
-4.45 查询指定芯片的算力等级
+4.45 查询容器共享持久化使能状态
+
+功能说明
+
+npu-smi info -t device-share-cfg-recover用于查询容器共享持久化使能状态。
+
+命令格式
+
+npu-smi info -t device-share-cfg-recover
+
+参数说明
+
+无
+
+使用指南
+
+-  设置容器共享模式后，若持久化功能为开启状态，则重启系统后容器使能状态与重启前保持一致。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
+表4-79 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
+| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+查询当前环境的容器共享持久化使能状态。 npu-smi info -t device-share-cfg-recover
+
+Device-share config recover mode : Enable
+
+输出说明
+
+表4-80 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Device-share config recover mode | 命令执行的结果，有如下两种状态：; • mode = 1（Enable）; • mode = 0（Disable） |
+
+---
+
+## 4.46 查询指定芯片的算力等级
+
+4.46 查询指定芯片的算力等级
 
 功能说明
 
@@ -3126,15 +3228,15 @@ npu-smi info -t nve-level -i id -c chip_id
 
 使用指南
 
-表4-77 不同部署场景下的支持情况
+表4-81 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3150,9 +3252,9 @@ npu-smi info -t nve-level -i 0 -c 0 This device does not support querying nve-le
 
 ---
 
-## 4.46 查询指定芯片的AI CPU和control CPU的数量
+## 4.47 查询指定芯片的AI CPU和control CPU的数量
 
-4.46 查询指定芯片的AI CPU 和control CPU 的数量
+4.47 查询指定芯片的AI CPU 和control CPU 的数量
 
 功能说明
 
@@ -3171,15 +3273,15 @@ npu-smi info -t aicpu-config -i id -c chip_id
 
 使用指南
 
-表4-78 不同部署场景下的支持情况
+表4-82 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3195,9 +3297,9 @@ npu-smi info -t aicpu-config -i 0 -c 0 This device does not support querying aic
 
 ---
 
-## 4.47 查询所有芯片的AI CPU、control CPU和data CPU数量
+## 4.48 查询所有芯片的AI CPU、control CPU和data CPU数量
 
-4.47 查询所有芯片的AI CPU、control CPU 和data CPU 数量
+4.48 查询所有芯片的AI CPU、control CPU 和data CPU 数量
 
 功能说明
 
@@ -3215,15 +3317,15 @@ npu-smi info -t cpu-num-cfg -i id
 
 使用指南
 
-表4-79 不同部署场景下的支持情况
+表4-83 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3239,9 +3341,9 @@ npu-smi info -t cpu-num-cfg -i 0 This device does not support querying cpu-num-c
 
 ---
 
-## 4.48 查询指定芯片的AI CPU、control CPU和data CPU数量
+## 4.49 查询指定芯片的AI CPU、control CPU和data CPU数量
 
-4.48 查询指定芯片的AI CPU、control CPU 和data CPU 数量
+4.49 查询指定芯片的AI CPU、control CPU 和data CPU 数量
 
 功能说明
 
@@ -3260,15 +3362,15 @@ npu-smi info -t cpu-num-cfg -i id -c chip_id
 
 使用指南
 
-表4-80 不同部署场景下的支持情况
+表4-84 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3284,9 +3386,9 @@ npu-smi info -t cpu-num-cfg -i 0 -c 0 This device does not support querying cpu-
 
 ---
 
-## 4.49 查询KMSAgent进程的服务状态
+## 4.50 查询KMSAgent进程的服务状态
 
-4.49 查询KMSAgent 进程的服务状态
+4.50 查询KMSAgent 进程的服务状态
 
 功能说明
 
@@ -3302,7 +3404,7 @@ npu-smi info -t key-manage
 
 使用指南
 
-表4-81 不同部署场景下的支持情况
+表4-85 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3310,7 +3412,7 @@ npu-smi info -t key-manage
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3320,7 +3422,7 @@ npu-smi info -t key-manage
 
 输出说明
 
-表4-82 打印信息说明
+表4-86 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3329,9 +3431,9 @@ npu-smi info -t key-manage
 
 ---
 
-## 4.50 查询NPU设备首次上电的时间
+## 4.51 查询NPU设备首次上电的时间
 
-4.50 查询NPU 设备首次上电的时间
+4.51 查询NPU 设备首次上电的时间
 
 功能说明
 
@@ -3351,7 +3453,7 @@ npu-smi info -t first-power-on-date -i id
 
 若NPU设备首次上电时间未记录时，请24小时之后再执行此命令。
 
-表4-83 不同部署场景下的支持情况
+表4-87 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3359,7 +3461,7 @@ npu-smi info -t first-power-on-date -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3373,9 +3475,9 @@ npu-smi info -t first-power-on-date -i id
 
 ---
 
-## 4.51 查询所有芯片的进程占用内存
+## 4.52 查询所有芯片的进程占用内存
 
-4.51 查询所有芯片的进程占用内存
+4.52 查询所有芯片的进程占用内存
 
 功能说明
 
@@ -3393,7 +3495,7 @@ npu-smi info -t proc-mem -i id
 
 使用指南
 
-表4-84 不同部署场景下的支持情况
+表4-88 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3401,7 +3503,7 @@ npu-smi info -t proc-mem -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3416,13 +3518,13 @@ NPU ID                         : 0
         Chip Count                     : 2
         Process id:395864  Process name:power_test        Process memory(MB):5118
         Chip ID                        : 0
-Process id:395864  Process name:power_test        Process memory(MB):5118
+        Process id:395864  Process name:power_test        Process memory(MB):5118
         Chip ID                        : 1
 ```
 
 输出说明
 
-表4-85 打印信息说明
+表4-89 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3435,9 +3537,9 @@ Process id:395864  Process name:power_test        Process memory(MB):5118
 
 ---
 
-## 4.52 查询指定芯片的进程占用内存
+## 4.53 查询指定芯片的进程占用内存
 
-4.52 查询指定芯片的进程占用内存
+4.53 查询指定芯片的进程占用内存
 
 功能说明
 
@@ -3458,7 +3560,7 @@ npu-smi info -t proc-mem -i id -c chip_id
 
 在宿主机和特权容器场景下执行该命令时可查询到宿主机、普通容器、特权容器中运行的所有进程，在普通容器场景下执行该命令时仅能查询到普通容器中运行的所有进程。
 
-表4-86 不同部署场景下的支持情况
+表4-90 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3466,7 +3568,7 @@ npu-smi info -t proc-mem -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3483,7 +3585,7 @@ Process id:38329   Process name:hlt_host_devmm_   Process memory(MB):96
 
 输出说明
 
-表4-87 打印信息说明
+表4-91 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3493,9 +3595,9 @@ Process id:38329   Process name:hlt_host_devmm_   Process memory(MB):96
 
 ---
 
-## 4.53 查询指定芯片异步拷贝的业务数据长度
+## 4.54 查询指定芯片异步拷贝的业务数据长度
 
-4.53 查询指定芯片异步拷贝的业务数据长度
+4.54 查询指定芯片异步拷贝的业务数据长度
 
 功能说明
 
@@ -3514,7 +3616,7 @@ npu-smi info -t vnpu-svm -i id -c chip_id
 
 使用指南
 
-表4-88 不同部署场景下的支持情况
+表4-92 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3522,7 +3624,7 @@ npu-smi info -t vnpu-svm -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3538,9 +3640,9 @@ npu-smi info -t vnpu-svm -i 0 -c 0 This device does not support querying vnpu-sv
 
 ---
 
-## 4.54 根据芯片的物理ID查询对应的Logic ID、NPU ID和Chip ID信息
+## 4.55 根据芯片的物理ID查询对应的Logic ID、NPU ID和Chip ID信息
 
-4.54 根据芯片的物理ID 查询对应的Logic ID、NPU ID 和 Chip ID 信息
+4.55 根据芯片的物理ID 查询对应的Logic ID、NPU ID 和 Chip ID 信息
 
 功能说明
 
@@ -3552,7 +3654,7 @@ npu-smi info -t phyid-remap -p phy_id
 
 参数说明
 
-表4-89 参数说明
+表4-93 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -3560,15 +3662,15 @@ npu-smi info -t phyid-remap -p phy_id
 
 使用指南
 
-表4-90 不同部署场景下的支持情况
+表4-94 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
-| Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3586,7 +3688,7 @@ npu-smi info -t phyid-remap -p 0
 
 输出说明
 
-表4-91 打印信息说明
+表4-95 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3597,9 +3699,9 @@ npu-smi info -t phyid-remap -p 0
 
 ---
 
-## 4.55 查询PKCS使能状态
+## 4.56 查询PKCS使能状态
 
-4.55 查询PKCS 使能状态
+4.56 查询PKCS 使能状态
 
 功能说明
 
@@ -3615,7 +3717,7 @@ npu-smi info -t pkcs-enable
 
 使用指南
 
-表4-92 不同部署场景下的支持情况
+表4-96 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3623,7 +3725,7 @@ npu-smi info -t pkcs-enable
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3639,9 +3741,9 @@ npu-smi info -t pkcs-enable This device does not support querying pkcs-enable.
 
 ---
 
-## 4.56 查询所有芯片BAR空间拷贝使能状态
+## 4.57 查询所有芯片BAR空间拷贝使能状态
 
-4.56 查询所有芯片BAR 空间拷贝使能状态
+4.57 查询所有芯片BAR 空间拷贝使能状态
 
 功能说明
 
@@ -3659,7 +3761,7 @@ npu-smi info -t p2p-mem-cfg -i id
 
 使用指南
 
-表4-93 不同部署场景下的支持情况
+表4-97 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3667,7 +3769,7 @@ npu-smi info -t p2p-mem-cfg -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3683,9 +3785,9 @@ npu-smi info -t p2p-mem-cfg -i 0 This device does not support querying p2p-mem-c
 
 ---
 
-## 4.57 查询指定芯片BAR空间拷贝使能状态
+## 4.58 查询指定芯片BAR空间拷贝使能状态
 
-4.57 查询指定芯片BAR 空间拷贝使能状态
+4.58 查询指定芯片BAR 空间拷贝使能状态
 
 功能说明
 
@@ -3704,7 +3806,7 @@ npu-smi info -t p2p-mem-cfg -i id -c chip_id
 
 使用指南
 
-表4-94 不同部署场景下的支持情况
+表4-98 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3712,7 +3814,7 @@ npu-smi info -t p2p-mem-cfg -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3728,9 +3830,9 @@ npu-smi info -t p2p-mem-cfg -i 0 -c 0 This device does not support querying p2p-
 
 ---
 
-## 4.58 查询风扇模式
+## 4.59 查询风扇模式
 
-4.58 查询风扇模式
+4.59 查询风扇模式
 
 功能说明
 
@@ -3746,15 +3848,15 @@ npu-smi info -t pwm-mode
 
 使用指南
 
-表4-95 不同部署场景下的支持情况
+表4-99 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3770,9 +3872,9 @@ npu-smi info -t pwm-mode This device does not support querying pwm-mode.
 
 ---
 
-## 4.59 查询风扇调速比
+## 4.60 查询风扇调速比
 
-4.59 查询风扇调速比
+4.60 查询风扇调速比
 
 功能说明
 
@@ -3788,7 +3890,7 @@ npu-smi info -t pwm-duty-ratio
 
 使用指南
 
-表4-96 不同部署场景下的支持情况
+表4-100 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3796,8 +3898,8 @@ npu-smi info -t pwm-duty-ratio
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3812,9 +3914,9 @@ npu-smi info -t pwm-duty-ratio This device does not support querying pwm-duty-ra
 
 ---
 
-## 4.60 查询指定芯片MAC地址
+## 4.61 查询指定芯片MAC地址
 
-4.60 查询指定芯片MAC 地址
+4.61 查询指定芯片MAC 地址
 
 功能说明
 
@@ -3833,7 +3935,7 @@ npu-smi info -t mac-addr -i id -c chip_id
 
 使用指南
 
-表4-97 不同部署场景下的支持情况
+表4-101 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3841,7 +3943,7 @@ npu-smi info -t mac-addr -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3857,9 +3959,9 @@ npu-smi info -t mac-addr -i 0 -c 0 This device does not support querying mac-add
 
 ---
 
-## 4.61 查询所有芯片MAC地址
+## 4.62 查询所有芯片MAC地址
 
-4.61 查询所有芯片MAC 地址
+4.62 查询所有芯片MAC 地址
 
 功能说明
 
@@ -3877,15 +3979,15 @@ npu-smi info -t mac-addr -i id
 
 使用指南
 
-表4-98 不同部署场景下的支持情况
+表4-102 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3901,9 +4003,9 @@ npu-smi info -t mac-addr -i 0 This device does not support querying mac-addr.
 
 ---
 
-## 4.62 查询NPU工作模式
+## 4.63 查询NPU工作模式
 
-4.62 查询NPU 工作模式
+4.63 查询NPU 工作模式
 
 功能说明
 
@@ -3921,15 +4023,15 @@ npu-smi info -t work-mode -i id
 
 使用指南
 
-表4-99 不同部署场景下的支持情况
+表4-103 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3945,9 +4047,9 @@ npu-smi info -t work-mode -i 0 This device does not support querying work-mode.
 
 ---
 
-## 4.63 查询启动介质
+## 4.64 查询启动介质
 
-4.63 查询启动介质
+4.64 查询启动介质
 
 功能说明
 
@@ -3966,7 +4068,7 @@ npu-smi info -t boot-select -i id -c chip_id
 
 使用指南
 
-表4-100 不同部署场景下的支持情况
+表4-104 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3974,7 +4076,7 @@ npu-smi info -t boot-select -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -3990,9 +4092,9 @@ npu-smi info -t boot-select -i 0 -c 1 This device does not support querying boot
 
 ---
 
-## 4.64 查询多NPU的拓扑结构
+## 4.65 查询多NPU的拓扑结构
 
-4.64 查询多NPU 的拓扑结构
+4.65 查询多NPU 的拓扑结构
 
 功能说明
 
@@ -4010,23 +4112,23 @@ npu-smi info -t topo
 
 对于A200T A3 Box8 超节点服务器，该命令支持在物理机+特权容器场景下使用。
 
-表4-101 不同部署场景下的支持情况
+表4-105 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | N |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | N root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 查询设备CPU和NPU的亲和性关系、多NPU之间的拓扑结构。
 
-Atlas 9000 A3 SuperPoD 集群算力系统和Atlas 900 A3 SuperPoD超节点、Atlas 800T A3超节点、Atlas 800I A3超节点的同一个NPU与所有CPU的亲和性相同，不体现亲和性关系。回显如下：
+Atlas 9000 A3 SuperPoD 集群算力系统和Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品的同一个NPU与所有CPU的亲和性相同，不体现亲和性关系。回显如下：
 
 npu-smi info -t topo
 
@@ -4120,7 +4222,7 @@ Legend:
 
 输出说明
 
-表4-102 打印信息说明
+表4-106 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4138,9 +4240,9 @@ Legend:
 
 ---
 
-## 4.65 查询指定芯片超节点信息
+## 4.66 查询指定芯片超节点信息
 
-4.65 查询指定芯片超节点信息
+4.66 查询指定芯片超节点信息
 
 功能说明
 
@@ -4159,7 +4261,7 @@ npu-smi info -t spod-info -i id -c chip_id
 
 使用指南
 
-表4-103 不同部署场景下的支持情况
+表4-107 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4167,7 +4269,7 @@ npu-smi info -t spod-info -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4185,7 +4287,7 @@ npu-smi info -t spod-info -i 0 -c 0
 
 输出说明
 
-表4-104 打印信息说明
+表4-108 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4196,9 +4298,9 @@ npu-smi info -t spod-info -i 0 -c 0
 
 ---
 
-## 4.66 查询指定芯片die间SIO状态
+## 4.67 查询指定芯片die间SIO状态
 
-4.66 查询指定芯片die 间SIO 状态
+4.67 查询指定芯片die 间SIO 状态
 
 功能说明
 
@@ -4217,7 +4319,7 @@ npu-smi info -t sio-info -i id -c chip_id
 
 使用指南
 
-表4-105 不同部署场景下的支持情况
+表4-109 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4225,7 +4327,7 @@ npu-smi info -t sio-info -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4242,7 +4344,7 @@ RX Error Count : 0
 
 输出说明
 
-表4-106 打印信息说明
+表4-110 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4251,9 +4353,9 @@ RX Error Count : 0
 
 ---
 
-## 4.67 查询NPU指定芯片的HCCS链路信息
+## 4.68 查询NPU指定芯片的HCCS链路信息
 
-4.67 查询NPU 指定芯片的HCCS 链路信息
+4.68 查询NPU 指定芯片的HCCS 链路信息
 
 功能说明
 
@@ -4274,7 +4376,7 @@ npu-smi info -t hccs -i id -c chip_id
 
 该命令支持在物理机+特权容器场景下使用。
 
-表4-107 不同部署场景下的支持情况
+表4-111 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4282,7 +4384,7 @@ npu-smi info -t hccs -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4294,25 +4396,23 @@ npu-smi info -t hccs -i 0 -c 0
 
 ```
 hccs health status             : OK
-        hccs lane mode                 : [4            4            4            4            4            4            ]
-        hccs link lane list            : [1111         1111         1111         1111         1111         1111         ]
-        hccs link speed                : [224          224          224          224          224          224          ]
-        hccs tx packets                : [193561328    734957       43492530     3239483      3254548
-3237991      ]
-        hccs tx bytes                  : [3871226560   14699140     869850600    64789660     65090960
-64759820     ]
-        hccs rx packets                : [232512148    1373562      9893890      1668860      1671521
-1666574      ]
-        hccs rx bytes                  : [4650242960   27471240     197877800    33377200     33430420
-33331480     ]
-        hccs retry count               : [1            2            1            1            1            1            ]
-        hccs error count               : [0            0            0            0            0            0            ]
+        hccs lane mode                 : [4            4            4            4             4            4              4           ]
+        hccs link lane list            : [1111         1111         1111         1111          1111         1111
+1111        ]
+        hccs link speed                : [224          224          224          224           224          224
+224         ]
+        hccs tx packets                : [0            0            0            0             0            6898581360     0           ]
+        hccs tx bytes                  : [0            0            0            0             0            137971627200   0           ]
+        hccs rx packets                : [0            0            0            0             0            3743416320     0           ]
+        hccs rx bytes                  : [0            0            0            0             0            74868326400    0           ]
+        hccs retry count               : [0            0            0            0             0            0              0           ]
+        hccs error count               : [0            0            0            0             0            0              0           ]
         hccs first error lane          : NA
 ```
 
 输出说明
 
-表4-108 打印信息说明
+表4-112 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4320,19 +4420,19 @@ hccs health status             : OK
 | hccs lane mode | HCCS当前建链lane模式。 |
 | hccs link lane list | HCCS当前建链lane ID。 |
 | hccs link speed | 表示链路的标准速率，范围：0~224，单位Gb/s。 |
-| hccs tx packets | 表示累积发包数量，范围： 0~4,294,967,295。 20*tx packets=tx bytes |
-| hccs tx bytes | 表示累积发出字节数量，范围： 0~85,899,345,900。 |
-| hccs rx packets | 表示累积收包数量，范围： 0~4,294,967,295。 20*rx packets=rx bytes |
-| hccs rx bytes | 表示累积收到字节数量，范围： 0~85,899,345,900。 |
-| hccs retry count | 表示数据包的重传次数，范围： 0~4,294,967,295。 0：表示无重传其他：表示重传的次数 |
-| hccs error count | 表示误码数量，范围： 0~4,294,967,295。 |
+| hccs tx packets | 表示累积发包数量，范围： 0~18,446,744,073,709,551,615。 20*tx packets=tx bytes |
+| hccs tx bytes | 表示累积发出字节数量，范围： 0~18,446,744,073,709,551,615。 |
+| hccs rx packets | 表示累积收包数量，范围： 0~18,446,744,073,709,551,615。 20*rx packets=rx bytes |
+| hccs rx bytes | 表示累积收到字节数量，范围： 0~18,446,744,073,709,551,615。 |
+| hccs retry count | 表示数据包的重传次数，范围： 0~18,446,744,073,709,551,615。 0：表示无重传其他：表示重传的次数 |
+| hccs error count | 表示误码数量，范围： 0~18,446,744,073,709,551,615。 |
 | hccs first error lane | HCCS当前最小异常的lane ID。 说明当HCCS健康状态为OK时，此字段显示为 NA。 |
 
 ---
 
-## 4.68 查询NPU指定芯片端口的HCCS链路信息
+## 4.69 查询NPU指定芯片端口的HCCS链路信息
 
-4.68 查询NPU 指定芯片端口的HCCS 链路信息
+4.69 查询NPU 指定芯片端口的HCCS 链路信息
 
 功能说明
 
@@ -4348,13 +4448,13 @@ npu-smi info -t hccs -i id -c chip_id -lane lane_id
 | --- | --- |
 | id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
 | chip_id | 芯片ID。通过npu-smi info -m命令查出的 Chip ID即为芯片ID。 |
-| lane_id | NPU HCCS链路编号范围：2~7（Atlas 9000 A3 SuperPoD 集群算力系统），1~7（Atlas 900 A3 SuperPoD超节点、Atlas 800T A3超节点、Atlas 800I A3超节点、A200T A3 Box8 超节点服务器）。 |
+| lane_id | NPU HCCS链路编号范围：2~7（Atlas 9000 A3 SuperPoD 集群算力系统），1~7（Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器）。 |
 
 使用指南
 
 该命令支持在物理机+特权容器场景下使用。
 
-表4-109 不同部署场景下的支持情况
+表4-113 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4362,7 +4462,7 @@ npu-smi info -t hccs -i id -c chip_id -lane lane_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4374,21 +4474,21 @@ npu-smi info -t hccs -i 0 -c 0 -lane 2
 
 ```
 hccs health status             : OK
-    hccs lane mode                 : [4           ]
-    hccs link lane list            : [1111        ]
-    hccs link speed                : [224         ]
-    hccs tx packets                : [201901      ]
-    hccs tx bytes                  : [4038020     ]
-    hccs rx packets                : [955021      ]
-    hccs rx bytes                  : [19100420    ]
-    hccs retry count               : [2           ]
-    hccs error count               : [0           ]
-    hccs first error lane          : NA
+        hccs lane mode                 : [4                   ]
+        hccs link lane list            : [1111                ]
+        hccs link speed                : [224                 ]
+        hccs tx packets                : [6898581360          ]
+        hccs tx bytes                  : [137971627200        ]
+        hccs rx packets                : [3743416320          ]
+        hccs rx bytes                  : [74868326400         ]
+        hccs retry count               : [0                   ]
+        hccs error count               : [0                   ]
+        hccs first error lane          : NA
 ```
 
 输出说明
 
-表4-110 打印信息说明
+表4-114 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4396,19 +4496,19 @@ hccs health status             : OK
 | hccs lane mode | HCCS当前建链lane模式。 |
 | hccs link lane list | HCCS当前建链lane ID。 |
 | hccs link speed | 表示链路的标准速率，范围：0~224，单位Gb/s。 |
-| hccs tx packets | 表示累积发包数量，范围： 0~4,294,967,295。 20*tx packets=tx bytes |
-| hccs tx bytes | 表示累积发出字节数量，范围： 0~85,899,345,900。 |
-| hccs rx packets | 表示累积收包数量，范围： 0~4,294,967,295。 20*rx packets=rx bytes |
-| hccs rx bytes | 表示累积收到字节数量，范围： 0~85,899,345,900。 |
-| hccs retry count | 表示数据包的重传次数，范围： 0~4,294,967,295。 0：表示无重传其他：表示重传的次数 |
-| hccs error count | 表示误码数量，范围： 0~4,294,967,295。 |
+| hccs tx packets | 表示累积发包数量，范围： 0~18,446,744,073,709,551,615。 20*tx packets=tx bytes |
+| hccs tx bytes | 表示累积发出字节数量，范围： 0~18,446,744,073,709,551,615。 |
+| hccs rx packets | 表示累积收包数量，范围： 0~18,446,744,073,709,551,615。 20*rx packets=rx bytes |
+| hccs rx bytes | 表示累积收到字节数量，范围： 0~18,446,744,073,709,551,615。 |
+| hccs retry count | 表示数据包的重传次数，范围： 0~18,446,744,073,709,551,615。 0：表示无重传其他：表示重传的次数 |
+| hccs error count | 表示误码数量，范围： 0~18,446,744,073,709,551,615。 |
 | hccs first error lane | HCCS当前最小异常的lane ID。 说明当HCCS健康状态为OK时，此字段显示为 NA。 |
 
 ---
 
-## 4.69 查询NPU指定芯片的HCCS链路拓扑信息
+## 4.70 查询NPU指定芯片的HCCS链路拓扑信息
 
-4.69 查询NPU 指定芯片的HCCS 链路拓扑信息
+4.70 查询NPU 指定芯片的HCCS 链路拓扑信息
 
 功能说明
 
@@ -4427,7 +4527,7 @@ npu-smi info -t hccs -i id -c chip_id -R
 
 使用指南
 
-表4-111 不同部署场景下的支持情况
+表4-115 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4435,7 +4535,7 @@ npu-smi info -t hccs -i id -c chip_id -R
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4443,8 +4543,9 @@ npu-smi info -t hccs -i id -c chip_id -R
 
 查询设备0中编号为0的芯片的HCCS链路拓扑信息。
 
-```
 npu-smi info -t hccs -i 0 -c 0 -R
+
+```
 NPU_PORT    HCCS_REMOTE_CHIP     HCCS_REMOTE_PORT
 M2           2                   M10
 M3           2                   M10
@@ -4456,7 +4557,7 @@ M7           1                   M21
 
 输出说明
 
-表4-112 打印信息说明
+表4-116 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4466,9 +4567,9 @@ M7           1                   M21
 
 ---
 
-## 4.70 查询NPU指定芯片端口的HCCS链路拓扑信息
+## 4.71 查询NPU指定芯片端口的HCCS链路拓扑信息
 
-4.70 查询NPU 指定芯片端口的HCCS 链路拓扑信息
+4.71 查询NPU 指定芯片端口的HCCS 链路拓扑信息
 
 功能说明
 
@@ -4484,11 +4585,11 @@ npu-smi info -t hccs -i id -c chip_id -lane lane_id -R
 | --- | --- |
 | id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
 | chip_id | 芯片ID。通过npu-smi info -m命令查出的 Chip ID即为芯片ID。 |
-| lane_id | NPU的指定端口编号范围：2~7（Atlas 9000 A3 SuperPoD 集群算力系统），1~7（Atlas 900 A3 SuperPoD超节点、Atlas 800T A3超节点、Atlas 800I A3超节点、A200T A3 Box8 超节点服务器）。 |
+| lane_id | NPU的指定端口编号范围：2~7（Atlas 9000 A3 SuperPoD 集群算力系统），1~7（Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器）。 |
 
 使用指南
 
-表4-113 不同部署场景下的支持情况
+表4-117 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4496,7 +4597,7 @@ npu-smi info -t hccs -i id -c chip_id -lane lane_id -R
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4512,7 +4613,7 @@ M3          2                    M10
 
 输出说明
 
-表4-114 打印信息说明
+表4-118 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4522,9 +4623,9 @@ M3          2                    M10
 
 ---
 
-## 4.71 查询指定芯片的HCCS链路带宽
+## 4.72 查询指定芯片的HCCS链路带宽
 
-4.71 查询指定芯片的HCCS 链路带宽
+4.72 查询指定芯片的HCCS 链路带宽
 
 功能说明
 
@@ -4548,7 +4649,7 @@ npu-smi info -t hccs-bw -i id -c chip_id -time profiling_time
 
 执行此命令前，请确保HCCS链路正常。
 
-表4-115 不同部署场景下的支持情况
+表4-119 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4556,7 +4657,7 @@ npu-smi info -t hccs-bw -i id -c chip_id -time profiling_time
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4578,20 +4679,20 @@ total                               117.440284                     117.441354
 
 输出说明
 
-表4-116 打印信息说明
+表4-120 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
-| hccs link | 链路编号（Atlas 900 A3 SuperPoD超节点、Atlas 800T A3超节点、Atlas 800I A3超节点、A200T A3 Box8 超节点服务器：1~7， Atlas 9000 A3 SuperPoD 集群算力系统：2~7） |
+| hccs link | 链路编号（Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器：1~7， Atlas 9000 A3 SuperPoD 集群算力系统：2~7） |
 | tx_bandwidth(GB/S) | 链路发送带宽，单位GB/S。 |
 | rx_bandwidth(GB/S) | 链路接收带宽，单位GB/S。 |
 | total | 总带宽。 |
 
 ---
 
-## 4.72 查询CPU频率信息
+## 4.73 查询CPU频率信息
 
-4.72 查询CPU 频率信息
+4.73 查询CPU 频率信息
 
 功能说明
 
@@ -4609,7 +4710,7 @@ npu-smi info -t cpu-freq-up -i id
 
 使用指南
 
-表4-117 不同部署场景下的支持情况
+表4-121 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4617,7 +4718,7 @@ npu-smi info -t cpu-freq-up -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4633,9 +4734,9 @@ npu-smi info -t cpu-freq-up -i 1 This device does not support querying cpu-freq-
 
 ---
 
-## 4.73 查询所有芯片的HCCS可用信用证数量
+## 4.74 查询所有芯片的HCCS可用信用证数量
 
-4.73 查询所有芯片的HCCS 可用信用证数量
+4.74 查询所有芯片的HCCS 可用信用证数量
 
 功能说明
 
@@ -4647,7 +4748,7 @@ npu-smi info -t hccs-credit -i id
 
 参数说明
 
-表4-118 参数说明
+表4-122 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -4657,7 +4758,7 @@ npu-smi info -t hccs-credit -i id
 
 该命令支持在物理机+特权容器场景使用。
 
-表4-119 不同部署场景下的支持情况
+表4-123 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4665,7 +4766,7 @@ npu-smi info -t hccs-credit -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4697,20 +4798,20 @@ Chip ID                        : 1
 
 输出说明
 
-表4-120 打印信息说明
+表4-124 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | NPU ID | 设备ID。 |
 | Chip Count | 芯片个数。 |
-| HCCS Avail Credit Count Mx | 第x个macro口的可用信用证数量。 说明 Atlas 9000 A3 SuperPoD 集群算力系统的第 2~7个macro口用于HCCS，支持查询可用信用证数量；Atlas 900 A3 SuperPoD超节点、 Atlas 800I A3超节点、Atlas 800T A3超节点、A200T A3 Box8 超节点服务器的第1~7个 macro口用于HCCS，支持查询可用信用证数量。 |
+| HCCS Avail Credit Count Mx | 第x个macro口的可用信用证数量。 说明 Atlas 9000 A3 SuperPoD 集群算力系统的第 2~7个macro口用于HCCS，支持查询可用信用证数量；Atlas 900 A3 SuperPoD超节点、 Atlas 800I A3 系列硬件产品、Atlas 800T A3 超节点、A200T A3 Box8 超节点服务器的第 1~7个macro口用于HCCS，支持查询可用信用证数量。 |
 | Chip ID | 芯片ID。 |
 
 ---
 
-## 4.74 查询指定芯片的HCCS可用信用证数量
+## 4.75 查询指定芯片的HCCS可用信用证数量
 
-4.74 查询指定芯片的HCCS 可用信用证数量
+4.75 查询指定芯片的HCCS 可用信用证数量
 
 功能说明
 
@@ -4722,7 +4823,7 @@ npu-smi info -t hccs-credit -i id -c chip_id
 
 参数说明
 
-表4-121 参数说明
+表4-125 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -4733,7 +4834,7 @@ npu-smi info -t hccs-credit -i id -c chip_id
 
 该命令支持在物理机+特权容器场景使用。
 
-表4-122 不同部署场景下的支持情况
+表4-126 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4741,7 +4842,7 @@ npu-smi info -t hccs-credit -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4761,17 +4862,17 @@ HCCS Avail Credit Count M7     : 298
 
 输出说明
 
-表4-123 打印信息说明
+表4-127 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
-| HCCS Avail Credit Count Mx | 第x个macro口的可用信用证数量。 说明 Atlas 9000 A3 SuperPoD 集群算力系统的第 2~7个macro口用于HCCS，支持查询可用信用证数量；Atlas 900 A3 SuperPoD超节点、 Atlas 800I A3超节点、Atlas 800T A3超节点、A200T A3 Box8 超节点服务器的第1~7个 macro口用于HCCS，支持查询可用信用证数量。 |
+| HCCS Avail Credit Count Mx | 第x个macro口的可用信用证数量。 说明 Atlas 9000 A3 SuperPoD 集群算力系统的第 2~7个macro口用于HCCS，支持查询可用信用证数量；Atlas 900 A3 SuperPoD超节点、 Atlas 800I A3 系列硬件产品、Atlas 800T A3 超节点、A200T A3 Box8 超节点服务器的第 1~7个macro口用于HCCS，支持查询可用信用证数量。 |
 
 ---
 
-## 4.75 查询日志落盘持久化配置信息
+## 4.76 查询日志落盘持久化配置信息
 
-4.75 查询日志落盘持久化配置信息
+4.76 查询日志落盘持久化配置信息
 
 功能说明
 
@@ -4789,7 +4890,7 @@ npu-smi info -t sys-log-info
 
 如果日志落盘持久化配置信息查询失败，返回“ERROR: The configuration file has been maliciously modified, please clear configuration and stop syslog collecting process first. Failed to query "sys-log-info" info.”，则用户需要先执行npu-smi set -t clear-syslog-cfg命令将配置文件恢复为默认配置且结束日志落盘相关进程，再查询日志落盘持久化配置信息。
 
-表4-124 不同部署场景下的支持情况
+表4-128 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4797,7 +4898,7 @@ npu-smi info -t sys-log-info
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4818,20 +4919,20 @@ npu-smi info -t sys-log-info
 
 输出说明
 
-表4-125 打印信息说明
+表4-129 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | Current syslog dump confgi recover mode | 日志落盘配置持久化开关模式，有disable和 enable两种状态。 |
 | Current syslog dump confgi gear | 日志容量档位。 |
-| Current syslog dump confgi path | 日志存放路径。 |
+| Current syslog dump config path | 日志存放路径。 |
 | NPU X syslog collecting process is existed | 持续收集设备日志的进程。 |
 
 ---
 
-## 4.76 查询AI CPU算子用户自定义验签能力使能状态
+## 4.77 查询AI CPU算子用户自定义验签能力使能状态
 
-4.76 查询AI CPU 算子用户自定义验签能力使能状态
+4.77 查询AI CPU 算子用户自定义验签能力使能状态
 
 功能说明
 
@@ -4849,15 +4950,19 @@ npu-smi info -t custom-op-secverify-enable -i id
 
 使用指南
 
-表4-126 不同部署场景下的支持情况
+-  重启系统后AI CPU算子用户自定义验签能力使能状态与重启前保持一致。
+
+-  该命令支持root用户在物理机+特权容器场景和虚拟机+特权容器场景使用（仅 root用户）。
+
+表4-130 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4877,7 +4982,7 @@ Custom-op-secverify-enable     : False
 
 输出说明
 
-表4-127 打印信息说明
+表4-131 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4888,9 +4993,9 @@ Custom-op-secverify-enable     : False
 
 ---
 
-## 4.77 查询AI CPU算子验签模式
+## 4.78 查询AI CPU算子验签模式
 
-4.77 查询AI CPU 算子验签模式
+4.78 查询AI CPU 算子验签模式
 
 功能说明
 
@@ -4908,16 +5013,20 @@ npu-smi info -t custom-op-secverify-mode -i id
 
 使用指南
 
-表4-128 不同部署场景下的支持情况
+-  重启系统后AI CPU算子验签模式与重启前保持一致。
+
+-  该命令支持在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表4-132 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
-| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4936,13 +5045,152 @@ Custom-op-secverify-mode       : 1
 
 输出说明
 
-表4-129 打印信息说明
+表4-133 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | NPU ID | 设备ID。 |
 | Chip Count | 芯片个数。 |
-| Custom-op-secverify-mode | AI CPU算子验签模式，默认为1。; • 0：关闭验证，不验签; • 1：华为证书，使用华为证书验签 |
+| Custom-op-secverify-mode | AI CPU算子验签模式，默认为5。; • 0：关闭验证，不验签; • 1：华为证书，使用华为证书验签; • 2：客户证书，使用客户证书验签; • 3：华为证书验签或客户证书验签; • 4：社区证书，使用社区证书验签; • 5：华为证书验签或社区证书验签; • 6：客户证书验签或社区证书验签; • 7：华为证书验签、客户证书验签或社区证书验签 |
+| Chip ID | 芯片ID。 |
+
+---
+
+## 4.79 查询AI CPU算子超时时间刻度
+
+4.79 查询AI CPU 算子超时时间刻度
+
+功能说明
+
+npu-smi info -t op-timeout -i id -c chip_id用于查询指定芯片的AI CPU算子超时时间刻度。
+
+命令格式
+
+npu-smi info -t op-timeout -i id -c chip_id
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+| chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片ID。 该命令不支持指定MCU的Chip ID。 |
+
+使用指南
+
+该命令支持root用户在物理机+特权容器场景使用和虚拟机+特权容器场景使用。
+
+表4-134 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+查询设备0中编号为0的芯片的AI CPU算子超时时间刻度。
+
+```
+npu-smi info -t op-timeout -i 0 -c 0
+    Timeout Exponent : 32
+    Timeout Duration : 4295ms
+```
+
+输出说明
+
+表4-135 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Timeout Exponent | 超时时间刻度值，默认32，取值范围为 [20，32]。 |
+| Timeout Duration | 超时时间，单位ms。 说明; • 超时时间的计算公式： Timeout Duration=2^Timeout Exponent/1000,000,000*1000。; • 1000,000,000等于1 GHz。 |
+
+---
+
+## 4.80 查询所有芯片AI CPU算子验签导入的证书信息
+
+4.80 查询所有芯片AI CPU 算子验签导入的证书信息
+
+功能说明
+
+npu-smi info -t custom-op-secverify-cert -i id用于查询所有芯片AI CPU算子验签导入的证书信息。
+
+命令格式
+
+npu-smi info -t custom-op-secverify-cert -i id
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+
+使用指南
+
+该命令支持root用户在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表4-136 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
+| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+查询设备0所有芯片的AI CPU算子验签导入的证书信息。
+
+```
+npu-smi info -t custom-op-secverify-cert -i 0
+        NPU ID                         : 0
+        Chip Count                     : 2
+        custom_op_secverify_cert1 info
+        Subject                        : /C=CN/O=xxx/CN=Test RSA CA
+        Issuer                         : /C=CN/O=xxx/CN=Test RSA CA
+        Start time                     : Apr  5 07:26:13 2025 GMT
+        End time                       : Apr  8 07:26:13 2055 GMT
+        custom_op_secverify_cert2 info
+        Subject                        : /C=CN/O=xxx/CN=111.test.xxx.com
+        Issuer                         : /C=CN/O=xxx/CN=Test RSA PSS Sub CA
+        Start time                     : Apr  5 07:27:32 2025 GMT
+        End time                       : Aug 21 07:27:32 2052 GMT
+        Chip ID                        : 0
+custom_op_secverify_cert1 info
+        Subject                        : /C=CN/O=xxx/CN=Test RSA CA
+        Issuer                         : /C=CN/O=xxx/CN=Test RSA CA
+        Start time                     : Apr  5 07:26:13 2025 GMT
+        End time                       : Apr  8 07:26:13 2055 GMT
+custom_op_secverify_cert2 info
+        Subject                        : /C=CN/O=xxx/CN=111.test.xxx.com
+        Issuer                         : /C=CN/O=xxx/CN=Test RSA PSS Sub CA
+        Start time                     : Apr  5 07:27:32 2025 GMT
+        End time                       : Aug 21 07:27:32 2052 GMT
+        Chip ID                        : 1
+```
+
+输出说明
+
+表4-137 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| NPU ID | 设备ID。 |
+| Chip Count | 芯片个数。 |
+| custom_op_secverify_certX info | 证书对象。 X表示该芯片的证书编号。 |
+| Subject | 证书持有者的身份信息。 |
+| Issuer | 证书颁发机构。 |
+| Start time | 证书生效时间。 |
+| End time | 证书失效时间。 |
 | Chip ID | 芯片ID。 |
 
 ---
@@ -4975,7 +5223,7 @@ npu-smi set --help
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -4996,8 +5244,9 @@ Commands:
                             vnpu-mode, create-vnpu, destroy-vnpu, vnpu-svm, cpu-num-cfg, vnpu-cfg-recover,
                             key-manage, pkcs-enable, p2p-mem-cfg, pwm-mode, pwm-duty-ratio, power-state,
                             boot-select, reset-vnpu, tls-cert, tls-cert-period, cpu-freq-up,
-                            sys-log-dump, clear-syslog-cfg, sys-log-enable, custom-op-secverify-enable,
-                            custom-op-secverify-mode.
+                            sys-log-dump, clear-syslog-cfg, sys-log-enable, device-share-cfg-recover,
+                            custom-op-secverify-enable, custom-op-secverify-mode, op-timeout-cfg,
+                            custom-op-secverify-cert, qos-master-config.
 Options:
        -i %d          Card ID
 -c %d          Chip ID
@@ -5046,7 +5295,9 @@ npu-smi set -t collect-log -i id
 
 使用指南
 
-系统不会自动删除日志文件，为避免日志文件占用磁盘空间，建议用户在下载后手动删除。
+-  系统不会自动删除日志文件，为避免日志文件占用磁盘空间，建议用户在下载后手动删除。
+
+-  为避免收集MCU日志失败，不支持npu-smi set -t collect-log -i id命令和iBMC 同时进行收集MCU日志。
 
 表5-3 不同部署场景下的支持情况
 
@@ -5056,7 +5307,7 @@ npu-smi set -t collect-log -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5096,11 +5347,11 @@ Collect log success,(2).
 
 2. 加载驱动：
 
-modprobe ipmi_si
+modprobe ipmi_msghandler
 
 modprobe ipmi_devintf
 
-modprobe ipmi_msghandler
+modprobe ipmi_si
 
 3. 执行lsmod | grep ipmi命令查看驱动是否加载成功。如果没有加载成功，执行2 重新加载驱动。
 
@@ -5142,7 +5393,7 @@ npu-smi set -t reset -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5165,7 +5416,7 @@ Commands:
                             key-manage, pkcs-enable, p2p-mem-cfg, pwm-mode, pwm-duty-ratio, power-state,
                             boot-select, reset-vnpu.
 Options:
-       -i %d          Card ID
+-i %d          Card ID
        -c %d          Chip ID
        -d %d          Config value
        -s             String format configuration
@@ -5237,7 +5488,7 @@ npu-smi set -t reset -i id -c chip_id [-m 1]
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5302,7 +5553,7 @@ npu-smi set -t mcu-monitor -i id -c chip_id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5347,7 +5598,7 @@ npu-smi set -t boot-area -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5393,7 +5644,7 @@ npu-smi set -t disk-power -i id -c chip_id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5438,7 +5689,7 @@ npu-smi set -t ssh-enable -i id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5484,7 +5735,7 @@ npu-smi set -t ssh-enable -i id -c chip_id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5529,7 +5780,7 @@ npu-smi set -t ecc-enable -i id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5574,7 +5825,7 @@ npu-smi set -t license -i id -f "license"
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5617,9 +5868,9 @@ npu-smi set -t customized-info -i id -f customized info
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5667,7 +5918,7 @@ npu-smi set -t ip -i id -c chip_id -s ipstring
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5714,10 +5965,10 @@ npu-smi set -t errcount-clear -i id
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5730,8 +5981,8 @@ npu-smi set -t clear-pcie-err -i id
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5782,7 +6033,7 @@ npu-smi set -t errcount-clear -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5796,7 +6047,7 @@ npu-smi set -t clear-pcie-err -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5846,7 +6097,7 @@ npu-smi set -t clear-ecc-info -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5906,7 +6157,7 @@ npu-smi set -t clear-ecc-info -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -5952,27 +6203,45 @@ npu-smi set -t device-share -i id -d value
 
 使用指南
 
+-  设置容器共享模式后，重启系统后容器使能状态默认为禁用。
+
+-  若物理机的NPU设备映射进普通容器且在该容器内对NPU执行过任意操作，则不支持修改容器共享模式。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
 表5-25 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
+| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 设置设备0所有芯片的容器共享模式为使能。
 
-npu-smi set -t device-share -i 0 -d 1 This device does not support setting device-share.
+```
+npu-smi set -t device-share -i 0 -d 1
+There are security risks when opening device sharing, Please ensure that only a single user uses the chip.
+Are you sure you want to continue setting?(Y/N)
+y
+        Status                         : OK
+        Message                        : The device-share is set successfully.
+```
 
 输出说明
 
-无
+表5-26 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果。 有如下两种状态：OK，Fail。 |
+| Message | 命令执行后的提示信息。 |
 
 ---
 
@@ -5998,33 +6267,117 @@ npu-smi set -t device-share -i id -c chip_id -d value
 
 使用指南
 
-表5-26 不同部署场景下的支持情况
+-  设置容器共享模式后，重启系统后容器使能状态默认为禁用。
+
+-  若物理机的NPU设备映射进普通容器且在该容器内对NPU执行过任意操作，则不支持修改容器共享模式。
+
+-  chip_id设置为0或1时，会同时设置设备的两个芯片的容器共享模式。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
+表5-27 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
-| A200T A3 Box8 超节点服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
+| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 设置设备0中编号为0的芯片的容器共享模式为使能。
 
-npu-smi set -t device-share -i 0 -c 0 -d 1 This device does not support setting device-share.
+```
+npu-smi set -t device-share -i 0 -c 0 -d 1
+Setting device sharing for single chip is not allowed for this product, all chips belong to the npu card will
+keep same device-share status!
+There are security risks when enabling or disabling the device sharing, Please ensure that only a single user
+operating the card at the same time.
+Are you sure you want to continue setting?(Y/N)
+y
+    Status                         : OK
+    Message                        : Set chip device-share successfully
+```
 
 输出说明
 
-无
+表5-28 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果。 有如下两种状态：OK，Fail。 |
+| Message | 命令执行后的提示信息。 |
 
 ---
 
-## 5.20 设置指定芯片的算力等级
+## 5.20 设置容器共享持久化使能状态
 
-5.20 设置指定芯片的算力等级
+5.20 设置容器共享持久化使能状态
+
+功能说明
+
+npu-smi set -t device-share-cfg-recover -d value用于设置容器共享持久化使能状态。
+
+命令格式
+
+npu-smi set -t device-share-cfg-recover -d value
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| value | 容器共享持久化的使能状态。取值为0或1，默认是0。; • 1：使能; • 0：禁用 |
+
+使用指南
+
+-  设置容器共享模式后，若持久化功能为开启状态，则重启系统后容器使能状态与重启前保持一致。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
+表5-29 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
+| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+设置当前环境的容器共享持久化使能状态为使能。
+
+```
+npu-smi set -t device-share-cfg-recover -d 1
+Device share config recover will be allowed when opening device share enable, Please ensure that the
+custom code is secure and trustworthy.
+Are you sure you want to continue setting?(Y/N)
+y
+    Status                         : OK
+    Message                        : The device-share config recover mode Enable is set successfully.
+```
+
+输出说明
+
+表5-30 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果，有OK，Fail两种状态。 |
+| Message | 使能提示信息。 |
+
+---
+
+## 5.21 设置指定芯片的算力等级
+
+5.21 设置指定芯片的算力等级
 
 功能说明
 
@@ -6044,15 +6397,15 @@ npu-smi set -t nve-level -i id -c chip_id -d value
 
 使用指南
 
-表5-27 不同部署场景下的支持情况
+表5-31 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6068,9 +6421,9 @@ npu-smi set -t nve-level -i 0 -c 0 -d 3 This device does not support setting nve
 
 ---
 
-## 5.21 设置指定芯片的AI CPU数量
+## 5.22 设置指定芯片的AI CPU数量
 
-5.21 设置指定芯片的AI CPU 数量
+5.22 设置指定芯片的AI CPU 数量
 
 功能说明
 
@@ -6090,7 +6443,7 @@ npu-smi set -t aicpu-config -i id -c chip_id -d value
 
 使用指南
 
-表5-28 不同部署场景下的支持情况
+表5-32 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6098,7 +6451,7 @@ npu-smi set -t aicpu-config -i id -c chip_id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6114,9 +6467,9 @@ npu-smi set -t aicpu-config -i 0 -c 0 -d 4 This device does not support setting 
 
 ---
 
-## 5.22 设置所有芯片的AI CPU、control CPU和data CPU数量
+## 5.23 设置所有芯片的AI CPU、control CPU和data CPU数量
 
-5.22 设置所有芯片的AI CPU、control CPU 和data CPU 数量
+5.23 设置所有芯片的AI CPU、control CPU 和data CPU 数量
 
 功能说明
 
@@ -6135,7 +6488,7 @@ npu-smi set -t cpu-num-cfg -i id -v ai_cpu_num:ctrl_cpu_num:data_cpu_num
 
 使用指南
 
-表5-29 不同部署场景下的支持情况
+表5-33 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6143,7 +6496,7 @@ npu-smi set -t cpu-num-cfg -i id -v ai_cpu_num:ctrl_cpu_num:data_cpu_num
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6159,9 +6512,9 @@ npu-smi set -t cpu-num-cfg -i 0 -v 7:1:0 This device does not support setting cp
 
 ---
 
-## 5.23 设置指定芯片的AI CPU、control CPU和data CPU数量
+## 5.24 设置指定芯片的AI CPU、control CPU和data CPU数量
 
-5.23 设置指定芯片的AI CPU、control CPU 和data CPU 数量
+5.24 设置指定芯片的AI CPU、control CPU 和data CPU 数量
 
 功能说明
 
@@ -6183,7 +6536,7 @@ npu-smi set -t cpu-num-cfg -i id -c chip_id -v ai_cpu_num:ctrl_cpu_num:data_cpu_
 
 设置CPU数量后，需要复位芯片生效。
 
-表5-30 不同部署场景下的支持情况
+表5-34 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6191,7 +6544,7 @@ npu-smi set -t cpu-num-cfg -i id -c chip_id -v ai_cpu_num:ctrl_cpu_num:data_cpu_
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6207,9 +6560,9 @@ npu-smi set -t cpu-num-cfg -i 0 -c 0 -v 7:1:0 This device does not support setti
 
 ---
 
-## 5.24 密钥吊销
+## 5.25 密钥吊销
 
-5.24 密钥吊销
+5.25 密钥吊销
 
 功能说明
 
@@ -6239,7 +6592,7 @@ npu-smi set -t revocate -i id -c chip_id -f file_path
 
 -  执行吊销操作成功后，设备将不可用。
 
-表5-31 不同部署场景下的支持情况
+表5-35 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6247,7 +6600,7 @@ npu-smi set -t revocate -i id -c chip_id -f file_path
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6267,7 +6620,7 @@ npu-smi set -t revocate -i 0 -c 0 -f ***_CERT.data
 
 输出说明
 
-表5-32 打印信息说明
+表5-36 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -6276,9 +6629,9 @@ npu-smi set -t revocate -i 0 -c 0 -f ***_CERT.data
 
 ---
 
-## 5.25 设置KMSAgent进程的服务状态
+## 5.26 设置KMSAgent进程的服务状态
 
-5.25 设置KMSAgent 进程的服务状态
+5.26 设置KMSAgent 进程的服务状态
 
 功能说明
 
@@ -6298,15 +6651,15 @@ npu-smi set -t key-manage -s value
 
 OpenSSL版本需在3.0.0及以上，若版本不满足要求，请升级OpenSSL版本，建议安装最新且无漏洞版本。
 
-表5-33 不同部署场景下的支持情况
+表5-37 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6316,7 +6669,7 @@ OpenSSL版本需在3.0.0及以上，若版本不满足要求，请升级OpenSSL�
 
 输出说明
 
-表5-34 打印信息说明
+表5-38 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -6325,9 +6678,9 @@ OpenSSL版本需在3.0.0及以上，若版本不满足要求，请升级OpenSSL�
 
 ---
 
-## 5.26 设置指定芯片异步拷贝的业务数据长度
+## 5.27 设置指定芯片异步拷贝的业务数据长度
 
-5.26 设置指定芯片异步拷贝的业务数据长度
+5.27 设置指定芯片异步拷贝的业务数据长度
 
 功能说明
 
@@ -6347,15 +6700,15 @@ npu-smi set -t vnpu-svm -i id -c chip_id -v length
 
 使用指南
 
-表5-35 不同部署场景下的支持情况
+表5-39 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6371,9 +6724,9 @@ npu-smi set -t vnpu-svm -i 0 -c 0 -v 100 This device does not support setting vn
 
 ---
 
-## 5.27 设置PKCS的使能状态
+## 5.28 设置PKCS的使能状态
 
-5.27 设置PKCS 的使能状态
+5.28 设置PKCS 的使能状态
 
 功能说明
 
@@ -6385,7 +6738,7 @@ npu-smi set -t pkcs-enable -d value
 
 参数说明
 
-表5-36 参数说明
+表5-40 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6393,7 +6746,7 @@ npu-smi set -t pkcs-enable -d value
 
 使用指南
 
-表5-37 不同部署场景下的支持情况
+表5-41 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6401,7 +6754,7 @@ npu-smi set -t pkcs-enable -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6417,9 +6770,9 @@ npu-smi set -t pkcs-enable -d 0 This device does not support setting pkcs-enable
 
 ---
 
-## 5.28 设置所有芯片BAR空间拷贝使能状态
+## 5.29 设置所有芯片BAR空间拷贝使能状态
 
-5.28 设置所有芯片BAR 空间拷贝使能状态
+5.29 设置所有芯片BAR 空间拷贝使能状态
 
 功能说明
 
@@ -6431,7 +6784,7 @@ npu-smi set -t p2p-mem-cfg -i id -d value
 
 参数说明
 
-表5-38 参数说明
+表5-42 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6440,7 +6793,7 @@ npu-smi set -t p2p-mem-cfg -i id -d value
 
 使用指南
 
-表5-39 不同部署场景下的支持情况
+表5-43 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6448,8 +6801,8 @@ npu-smi set -t p2p-mem-cfg -i id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
-| A200T A3 Box8 超节点服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6464,9 +6817,9 @@ npu-smi set -t p2p-mem-cfg -i 0 -d 1 This device does not support setting p2p-me
 
 ---
 
-## 5.29 设置指定芯片BAR空间拷贝使能状态
+## 5.30 设置指定芯片BAR空间拷贝使能状态
 
-5.29 设置指定芯片BAR 空间拷贝使能状态
+5.30 设置指定芯片BAR 空间拷贝使能状态
 
 功能说明
 
@@ -6478,7 +6831,7 @@ npu-smi set -t p2p-mem-cfg -i id -c chip_id -d value
 
 参数说明
 
-表5-40 参数说明
+表5-44 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6488,15 +6841,15 @@ npu-smi set -t p2p-mem-cfg -i id -c chip_id -d value
 
 使用指南
 
-表5-41 不同部署场景下的支持情况
+表5-45 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6512,9 +6865,9 @@ npu-smi set -t p2p-mem-cfg -i 0 -c 0 -d 1 This device does not support setting p
 
 ---
 
-## 5.30 设置风扇模式
+## 5.31 设置风扇模式
 
-5.30 设置风扇模式
+5.31 设置风扇模式
 
 功能说明
 
@@ -6526,7 +6879,7 @@ npu-smi set -t pwm-mode -d value
 
 参数说明
 
-表5-42 参数说明
+表5-46 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6534,7 +6887,7 @@ npu-smi set -t pwm-mode -d value
 
 使用指南
 
-表5-43 不同部署场景下的支持情况
+表5-47 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6542,7 +6895,7 @@ npu-smi set -t pwm-mode -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6558,9 +6911,9 @@ npu-smi set -t pwm-mode -d 0 This device does not support setting pwm-mode.
 
 ---
 
-## 5.31 设置风扇调速比
+## 5.32 设置风扇调速比
 
-5.31 设置风扇调速比
+5.32 设置风扇调速比
 
 功能说明
 
@@ -6572,7 +6925,7 @@ npu-smi set -t pwm-duty-ratio -d value
 
 参数说明
 
-表5-44 参数说明
+表5-48 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6580,7 +6933,7 @@ npu-smi set -t pwm-duty-ratio -d value
 
 使用指南
 
-表5-45 不同部署场景下的支持情况
+表5-49 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6588,7 +6941,7 @@ npu-smi set -t pwm-duty-ratio -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6604,9 +6957,9 @@ npu-smi set -t pwm-duty-ratio -d 40 This device does not support setting pwm-dut
 
 ---
 
-## 5.32 设置指定芯片MAC地址
+## 5.33 设置指定芯片MAC地址
 
-5.32 设置指定芯片MAC 地址
+5.33 设置指定芯片MAC 地址
 
 功能说明
 
@@ -6618,7 +6971,7 @@ npu-smi set -t mac-addr -i id -c chip_id -d mac_id -s mac_string
 
 参数说明
 
-表5-46 参数说明
+表5-50 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6629,7 +6982,7 @@ npu-smi set -t mac-addr -i id -c chip_id -d mac_id -s mac_string
 
 使用指南
 
-表5-47 不同部署场景下的支持情况
+表5-51 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6637,7 +6990,7 @@ npu-smi set -t mac-addr -i id -c chip_id -d mac_id -s mac_string
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6653,13 +7006,13 @@ npu-smi set -t mac-addr -i 0 -c 0 -d 0 -s 00:05:xx:xx:55:07 This device does not
 
 ---
 
-## 5.33 设置指定芯片的休眠时间
+## 5.34 设置指定芯片的休眠时间
 
-5.33 设置指定芯片的休眠时间
+5.34 设置指定芯片的休眠时间
 
 功能说明
 
-npu-smi set -t power-state -i id -c chip_id -d value用于设置指定芯片的休眠状态。
+npu-smi set -t power-state -i id -c chip_id -d value用于设置指定芯片的休眠时间。
 
 命令格式
 
@@ -6667,7 +7020,7 @@ npu-smi set -t power-state -i id -c chip_id -d value
 
 参数说明
 
-表5-48 参数说明
+表5-52 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6679,7 +7032,7 @@ npu-smi set -t power-state -i id -c chip_id -d value
 
 命令执行后设备立即进入休眠状态，休眠时间结束后自动唤醒。
 
-表5-49 不同部署场景下的支持情况
+表5-53 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6687,7 +7040,7 @@ npu-smi set -t power-state -i id -c chip_id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6703,9 +7056,9 @@ npu-smi set -t power-state -i 0 -c 0 -d 200 This device does not support setting
 
 ---
 
-## 5.34 设置启动介质
+## 5.35 设置启动介质
 
-5.34 设置启动介质
+5.35 设置启动介质
 
 功能说明
 
@@ -6717,7 +7070,7 @@ npu-smi set -t boot-select -i id -c chip_id -d value
 
 参数说明
 
-表5-50 参数说明
+表5-54 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6727,7 +7080,7 @@ npu-smi set -t boot-select -i id -c chip_id -d value
 
 使用指南
 
-表5-51 不同部署场景下的支持情况
+表5-55 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6735,7 +7088,7 @@ npu-smi set -t boot-select -i id -c chip_id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6751,9 +7104,9 @@ npu-smi set -t boot-select -i 0 -c 0 -d 3 This device does not support setting b
 
 ---
 
-## 5.35 设置CPU频率
+## 5.36 设置CPU频率
 
-5.35 设置CPU 频率
+5.36 设置CPU 频率
 
 功能说明
 
@@ -6765,7 +7118,7 @@ npu-smi set -t cpu-freq-up -i id -d value
 
 参数说明
 
-表5-52 参数说明
+表5-56 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6774,7 +7127,7 @@ npu-smi set -t cpu-freq-up -i id -d value
 
 使用指南
 
-表5-53 不同部署场景下的支持情况
+表5-57 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6782,7 +7135,7 @@ npu-smi set -t cpu-freq-up -i id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6798,9 +7151,9 @@ npu-smi set -t cpu-freq-up -i 0 -d 1 This device does not support setting cpu-fr
 
 ---
 
-## 5.36 设置日志落盘持久化功能开关模式
+## 5.37 设置日志落盘持久化功能开关模式
 
-5.36 设置日志落盘持久化功能开关模式
+5.37 设置日志落盘持久化功能开关模式
 
 功能说明
 
@@ -6812,7 +7165,7 @@ npu-smi set -t sys-log-enable -d mode
 
 参数说明
 
-表5-54 参数说明
+表5-58 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6824,7 +7177,7 @@ npu-smi set -t sys-log-enable -d mode
 
 -  如果日志落盘配置持久化开关模式设置失败，返回“ERROR: The configuration file has been maliciously modified, please clear configuration and stop syslog collecting process first.”，则用户需要先执行npu-smi set -t clear-syslog-cfg 命令将配置文件恢复为默认配置且结束日志落盘相关进程，再设置日志落盘持久化功能开关模式。
 
-表5-55 不同部署场景下的支持情况
+表5-59 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6832,7 +7185,7 @@ npu-smi set -t sys-log-enable -d mode
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6844,7 +7197,7 @@ npu-smi set -t sys-log-enable -d 1 Set syslog mode success, mode = 1
 
 输出说明
 
-表5-56 打印信息说明
+表5-60 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -6853,9 +7206,9 @@ npu-smi set -t sys-log-enable -d 1 Set syslog mode success, mode = 1
 
 ---
 
-## 5.37 设置持续收集所有设备的日志
+## 5.38 设置持续收集所有设备的日志
 
-5.37 设置持续收集所有设备的日志
+5.38 设置持续收集所有设备的日志
 
 功能说明
 
@@ -6867,7 +7220,7 @@ npu-smi set -t sys-log-dump -s level -f path
 
 参数说明
 
-表5-57 参数说明
+表5-61 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6876,7 +7229,7 @@ npu-smi set -t sys-log-dump -s level -f path
 
 使用指南
 
--  若开启日志落盘持久化功能和设置持续收集所有设备的日志，则重启系统后会自动持续收集所有设备的日志。开启日志落盘持久化功能操作，详细参见5.36 设置日志落盘持久化功能开关模式。
+-  若开启日志落盘持久化功能和设置持续收集所有设备的日志，则重启系统后会自动持续收集所有设备的日志。开启日志落盘持久化功能操作，详细参见5.37 设置日志落盘持久化功能开关模式。
 
 -  日志存放路径中，每个设备下都有一个时间戳文件用来保存持续收集的日志，该日志文件为当前时间戳文件。当前时间戳文件的日志容量或日志数量达到最大限制后，新日志将覆盖最早的日志。档位为1对应单个NPU设备当前时间戳文件存储日志最大容量约为100MB，每增加1档对应单个NPU设备的当前时间戳文件存储日志最大容量增加约100MB。
 
@@ -6886,7 +7239,7 @@ npu-smi set -t sys-log-dump -s level -f path
 
 -  如果设置持续收集所有设备的日志，升级（或覆盖安装）驱动时会先关闭日志收集任务，升级（或覆盖安装）完成后，会自动重新开启日志收集任务。
 
-表5-58 不同部署场景下的支持情况
+表5-62 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6894,7 +7247,7 @@ npu-smi set -t sys-log-dump -s level -f path
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6922,9 +7275,9 @@ y
 
 ---
 
-## 5.38 设置结束日志进程并清除配置
+## 5.39 设置结束日志进程并清除配置
 
-5.38 设置结束日志进程并清除配置
+5.39 设置结束日志进程并清除配置
 
 功能说明
 
@@ -6940,7 +7293,7 @@ npu-smi set -t clear-syslog-cfg
 
 使用指南
 
-表5-59 不同部署场景下的支持情况
+表5-63 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6948,7 +7301,7 @@ npu-smi set -t clear-syslog-cfg
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -6964,9 +7317,9 @@ npu-smi set -t clear-syslog-cfg Clear syslog config success.
 
 ---
 
-## 5.39 设置AI CPU算子用户自定义验签能力使能状态
+## 5.40 设置AI CPU算子用户自定义验签能力使能状态
 
-5.39 设置AI CPU 算子用户自定义验签能力使能状态
+5.40 设置AI CPU 算子用户自定义验签能力使能状态
 
 功能说明
 
@@ -6985,9 +7338,11 @@ npu-smi set -t custom-op-secverify-enable -i id -d value
 
 使用指南
 
-关闭或开启AI CPU算子用户自定义验签能力，不会影响AI CPU算子验签模式。
+-  重启系统后AI CPU算子用户自定义验签能力使能状态与重启前保持一致。
 
-表5-60 不同部署场景下的支持情况
+-  关闭或开启AI CPU算子用户自定义验签能力，不会影响AI CPU算子验签模式。
+
+表5-64 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6995,7 +7350,7 @@ npu-smi set -t custom-op-secverify-enable -i id -d value
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7015,7 +7370,7 @@ y
 
 输出说明
 
-表5-61 打印信息说明
+表5-65 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -7024,9 +7379,9 @@ y
 
 ---
 
-## 5.40 设置AI CPU算子验签模式
+## 5.41 设置AI CPU算子验签模式
 
-5.40 设置AI CPU 算子验签模式
+5.41 设置AI CPU 算子验签模式
 
 功能说明
 
@@ -7041,21 +7396,27 @@ npu-smi set -t custom-op-secverify-mode -i id -d value
 | 类型 | 描述 |
 | --- | --- |
 | id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
-| value | AI CPU算子验签模式，默认为1。; • 0：关闭验证，不验签; • 1：华为证书，使用华为证书验签 |
+| value | AI CPU算子验签模式，默认为5。; • 0：关闭验证，不验签; • 1：华为证书，使用华为证书验签; • 2：客户证书，使用客户证书验签; • 3：华为证书验签或客户证书验签; • 4：社区证书，使用社区证书验签; • 5：华为证书验签或社区证书验签; • 6：客户证书验签或社区证书验签; • 7：华为证书验签、客户证书验签或社区证书验签 |
 
 使用指南
 
-AI CPU算子用户自定义验签能力使能状态默认为False，设置AI CPU算子验签模式前， 需要确保AI CPU算子用户自定义验签能力使能状态为True。查询AI CPU算子用户自定义验签能力使能状态请参考4.76 查询AI CPU算子用户自定义验签能力使能状态章节和设置AI CPU算子用户自定义验签能力使能状态请参考5.39 设置AI CPU算子用户自定义验签能力使能状态章节。
+-  AI CPU算子用户自定义验签能力使能状态默认为False，设置AI CPU算子验签模式前，需要确保AI CPU算子用户自定义验签能力使能状态为True。查询AI CPU算子用户自定义验签能力使能状态请参考4.77 查询AI CPU算子用户自定义验签能力使能状态章节和设置AI CPU算子用户自定义验签能力使能状态请参考5.40 设置AI CPU算子用户自定义验签能力使能状态章节。
 
-表5-62 不同部署场景下的支持情况
+-  重启系统后AI CPU算子验签模式与重启前保持一致。
+
+-  若在容器中设置AI CPU算子验签模式，需要将宿主机AI CPU算子验签模式持久化文件目录“/var/asdrv”挂载到容器中。具体操作可参考《Atlas A3 中心推理和训练硬件 25.5.x NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节内容。
+
+-  该命令支持root用户在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表5-66 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7071,12 +7432,195 @@ npu-smi set -t custom-op-secverify-mode -i 0 -d 1
 
 输出说明
 
-表5-63 打印信息说明
+表5-67 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | Status | 命令执行结果，有OK，Fail两种状态。 |
 | Message | 模式提示信息。 |
+
+---
+
+## 5.42 设置AI CPU算子超时时间刻度
+
+5.42 设置AI CPU 算子超时时间刻度
+
+功能说明
+
+npu-smi set -t op-timeout-cfg -i id -c chip_id -d value用于设置指定芯片的AI CPU 算子超时时间刻度。
+
+命令格式
+
+npu-smi set -t op-timeout-cfg -i id -c chip_id -d value
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+| chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片ID。 该命令不支持指定MCU的Chip ID。 |
+| value | 超时时间刻度值，取值范围为[20，32]。 |
+
+使用指南
+
+该命令支持root用户在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表5-68 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
+| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+设置设备0中编号为0的芯片的AI CPU算子超时时间刻度。
+
+```
+npu-smi set -t op-timeout-cfg -i 0 -c 0 -d 20
+Configuring the timeout value will enable customizable operations, Please ensure that any custom code is
+secure and trustworthy.
+Are you sure you want to continue setting?(Y/N)
+y
+    Status                         : OK
+    Message                        : Set chip op-timeout-cfg successfully
+```
+
+输出说明
+
+表5-69 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果，有OK，Fail两种状态。 |
+| Message | 命令执行后的提示信息。 |
+
+---
+
+## 5.43 设置所有芯片AI CPU算子验签导入的证书信息
+
+5.43 设置所有芯片AI CPU 算子验签导入的证书信息
+
+功能说明
+
+npu-smi set -t custom-op-secverify-cert -i id -f “证书路径”用于设置所有芯片AI CPU算子验签导入的证书信息。
+
+命令格式
+
+npu-smi set -t custom-op-secverify-cert -i id -f "证书路径"
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+| “证书路径” | 可以同时输入多个证书路径，证书路径之间用空格隔开。; • 全部证书内容总长度不超过8192个Byte。; • “证书路径”总长度不超过256个Byte。 |
+
+使用指南
+
+-  若在容器中设置AI CPU算子验签导入的证书信息，需要将宿主机AI CPU算子验签导入的证书持久化文件目录“/var/asdrv”挂载到容器中。具体操作可参考 《Atlas A3 中心推理和训练硬件 25.5.x NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节内容。
+
+-  该命令支持root用户在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表5-70 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | Y | N |
+| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 超节点服务器 | Y | N | N | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+设置设备0所有芯片的AI CPU算子验签导入的证书信息。
+
+```
+npu-smi set -t custom-op-secverify-cert -i 0 -f "client_rsa-pss.pem"
+        Status                         : OK
+        Message                        : The custom-op-secverify-cert of the chip0 is set successfully.
+        Status                         : OK
+        Message                        : The custom-op-secverify-cert of the chip1 is set successfully.
+```
+
+输出说明
+
+表5-71 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果。 有如下两种状态：OK，Fail。 |
+| Message | 命令执行后的提示信息。 |
+
+---
+
+## 5.44 设置指定芯片的QoS
+
+5.44 设置指定芯片的QoS
+
+功能说明
+
+npu-smi set -t qos-master-config -i id -c chip_id -s master_id mpamid qos bitmap[0] bitmap[1] bitmap[2] bitmap[3] mode用于设置指定芯片的QoS。
+
+命令格式
+
+npu-smi set -t qos-master-config -i id -c chip_id -s master_id mpamid qos bitmap[0] bitmap[1] bitmap[2] bitmap[3] mode
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+| chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片ID。 |
+| master_id | master ID，表示芯片加速器的枚举值。 支持项： vdec=1,vpc=2,jpge=3,jpgd=4,roce=5,nic=6,pcie=7,aic_ins =10,aiv_ins=12,sdma=13 说明; • master_id取值为vdec、vpc、jpge、jpgd时，对应设备ID生效。; • master_id取值为roce、nic、pcie、aic_ins、aiv_ins、sdma 时，对应芯片ID生效。 |
+| mpamid | 识别芯片加速器数据流的标签，取值范围为[0,127]。 说明当master_id取值为pcie时，对应mpamid的取值范围为[0,31]。 |
+| qos | 带宽调度优先级，取值范围为[0,7]。 |
+| bitmap[0]、 bitmap[1]、 bitmap[2]、bitmap[3] | 预留字段。输入十六进制数，建议设置为 0xFFFFFFFFFFFFFFFF，不建议修改。 |
+| mode | 设置mpamid的生效位置（建议设置为0，不建议修改）。; • 0：芯片加速器中的mpamid生效。; • 2：SQE中的mpamid生效，透传过芯片加速器、 SMMU。 说明; • master_id取值为vdec、vpc、jpge、jpgd、pcie时，mode仅支持设置为0；mode设置为2时，mode参数不生效，其余参数设置生效。; • master_id取值为roce、nic时，mode仅支持设置为0；mode 设置为2时，返回失败信息。; • master_id取值为sdma，且mode设置为2时，仅mode参数设置生效，其余参数设置不生效。 |
+
+使用指南
+
+-  若在容器中设置指定芯片的QoS，需要将宿主机qos_master.cfg配置文件“/etc/qos_master.cfg”挂载到容器中。具体操作可参考《Atlas A3 中心推理和训练硬件 25.5.x NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节内容。
+
+-  该命令支持root用户在物理机+特权容器场景使用。
+
+表5-72 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
+| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
+| A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+设置设备0编号0芯片的QoS。
+
+```
+npu-smi set -t qos-master-config -i 0 -c 0 -s 1 127 7 0xFFFFFFFFFFFFFFFF
+0xFFFFFFFFFFFFFFFF 0xFFFFFFFFFFFFFFFF 0xFFFFFFFFFFFFFFFF 0
+QoS master info will be configured, Please ensure that the custom code is secure and trustworthy.
+Are you sure you want to continue setting?(Y/N)
+y
+    Status                         : OK
+    Message                        : Set chip qos-master-config successfully
+```
+
+输出说明
+
+无
 
 ---
 
@@ -7108,7 +7652,7 @@ npu-smi upgrade --help
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7177,7 +7721,7 @@ npu-smi upgrade -q item -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7239,7 +7783,7 @@ npu-smi upgrade -b item -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7261,7 +7805,7 @@ VRD Name                       : DIE0_AIC
 VRD Name                       : DIE1_AIC
         Current Version                : 5
         Target Version                 : 5
-        Remaining Upgrade Count        : 255
+Remaining Upgrade Count        : 255
 VRD Name                       : DIE0_BUS
         Current Version                : 5
         Target Version                 : 5
@@ -7316,7 +7860,11 @@ npu-smi upgrade -t item -i id -f file_path
 
 使用指南
 
-该命令不支持并发升级MCU固件。
+-  该命令不支持多NPU并发升级MCU固件。
+
+-  MCU固件升级过程中，不支持执行MCU相关的其他操作，否则其他操作会返回超时，并在/var/log/nputools_LOG_ERR.log日志文件中打印“call mcu_get_lock failed. ret is -8005.”相关记录，但不会影响当前MCU固件升级操作执行。
+
+-  如果MCU升级被强制终止，则建议用户等待10分钟以上再升级MCU。
 
 表6-8 不同部署场景下的支持情况
 
@@ -7326,7 +7874,7 @@ npu-smi upgrade -t item -i id -f file_path
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7393,8 +7941,8 @@ npu-smi upgrade -a item -i id
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
-| Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7402,10 +7950,9 @@ npu-smi upgrade -a item -i id
 
 生效设备0中MCU的新版本固件。
 
-npu-smi upgrade -a mcu -i 0
-
 ```
-Status                         : OK
+npu-smi upgrade -a mcu -i 0
+      Status                         : OK
       Message                        : The upgrade has taken effect after performed reboot successfully.
 ```
 
@@ -7450,7 +7997,7 @@ npu-smi clear --help
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7518,7 +8065,7 @@ npu-smi clear -t ecc-info -i id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7578,7 +8125,7 @@ npu-smi clear -t ecc-info -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7629,7 +8176,7 @@ npu-smi info -t vnpu-mode
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7671,7 +8218,7 @@ npu-smi info -t template-info
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7716,8 +8263,8 @@ npu-smi info -t template-info -i id
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7764,7 +8311,7 @@ npu-smi info -t info-vnpu -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7808,7 +8355,7 @@ npu-smi info -t vnpu-cfg-recover
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7851,10 +8398,10 @@ npu-smi set -t vnpu-mode -d mode
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7900,10 +8447,10 @@ npu-smi set -t create-vnpu -i id -c chip_id -f vnpu_config [-v vnpu_id]
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
-| Atlas 800T A3 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800T A3 超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7953,7 +8500,7 @@ npu-smi set -t destroy-vnpu -i id -c chip_id -v vnpu_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -7996,10 +8543,10 @@ npu-smi set -t vnpu-cfg-recover -d mode
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8045,7 +8592,7 @@ npu-smi set -t reset-vnpu -i vnpu_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8090,7 +8637,7 @@ npu-smi info -t tls-csr-get -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8161,7 +8708,7 @@ npu-smi set -t tls-cert -i id -c chip_id -f "TLS证书 CA根证书 二级CA证�
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8215,7 +8762,7 @@ npu-smi info -t tls-cert -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8274,7 +8821,7 @@ npu-smi set -t tls-cert-period -i id -c chip_id -s period
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8328,7 +8875,7 @@ npu-smi info -t tls-cert-period -i id -c chip_id
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | NA | NA |
-| Atlas 800I A3超节点 | Y | Y | Y | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8336,9 +8883,7 @@ npu-smi info -t tls-cert-period -i id -c chip_id
 
 读取设备0中编号为0的芯片配置的TLS过期告警阈值。
 
-npu-smi info -t tls-cert-period -i 0 -c 0
-
-Certificate validity period    : 90 days
+npu-smi info -t tls-cert-period -i 0 -c 0 Certificate validity period    : 90 days
 
 输出说明
 
@@ -8376,10 +8921,10 @@ npu-smi clear -t tls-cert-period -i id -c chip_id
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | NA root用户 | NA root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | N | NA | NA |
 | Atlas 900 A3 SuperPoD 超节点 | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | N | NA | NA |
-| Atlas 800I A3超节点 | Y | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8431,9 +8976,9 @@ npu-smi info -t rootkey -i id -c chip_id
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | NA | NA |
-| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A3 超节点 | N | N | N | NA | NA |
-| Atlas 800I A3超节点 | N | N | N | NA | NA |
+| Atlas 800I A3 系列硬件产品 | N | N | N | NA | NA |
 | A200T A3 Box8 超节点服务器 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
@@ -8448,3 +8993,22 @@ This device does not support querying rootkey.
 输出说明
 
 无
+
+---
+
+## 10 返回码
+
+10 返回码
+
+| 返回码类别 | NPU返回码 | 值 | 含义 | 处理建议 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| 执行成功 | NPU_OK | 0 | 执行成功。 | N/A | N/A |
+| 入参非法、 设备状态或环境异常 | NPU_ERR_CODE_INVALID_PARAMETER | -9001 | 输入参数错误。 | 请检查传入参数的合法性。 | 若按建议处理后仍无法处理，请联系工程师。 |
+|  | NPU_ERR_CODE_MEM_OPERATE_FAIL | -9003 | 内存接口操作失败。 | 请检查用户空间内存是否充足。 |  |
+|  | NPU_ERR_CODE_INVALID_DEVICE_ID | -9007 | 无效的 device ID。 | 请检查传入的 device ID是否有效。 |  |
+|  | NPU_ERR_CODE_DEVICE_NOT_EXIST | -9008 | 设备不存在。 | 请检查设备是否正常运行或是否存在该设备。 |  |
+|  | NPU_ERR_CODE_FILE_OPERATE_FAIL | -9014 | 文件操作失败。 | 请先检查文件是否存在，再检查文件权限是否满足要求，最后检查文件是否损坏。 |  |
+| 权限或功能不支持 | NPU_ERR_CODE_OPER_NOT_PERMITTED | -9002 | 权限错误。 | 请检查用户权限及当前场景是否符合接口权限要求。 |  |
+|  | NPU_ERR_CODE_NOT_SUPPORT_IN_CONTAINER NPU_ERR_CODE_NOT_SUPPORT | -9013 -9255 | 在容器中不支持该命令。 设备ID/功能不支持。 | 容器中不支持的命令。 该设备不支持该功能。 |  |
+| 超时重试 | NPU_ERR_CODE_TIME_OUT NPU_ERR_CODE_NOT_REDAY NPU_ERR_CODE_IS_UPGRADING NPU_ERR_CODE_RESOURCE_OCCUPIED | -9006 -9012 -9021 -9020 | 响应超时。 尚未就绪，请重试。 正在升级中。 设备资源被占用。 | 响应超时，请稍后重试 设备尚未就绪， 请稍后重试。 设备正在升级中，请稍后再试。 设备资源已被占用，请排查设备是否被其他容器、进程等占用后再重试。 |  |
+| 内部执行异常 | NPU_ERR_CODE_SECURE_FUN_FAIL NPU_ERR_CODE_INNER_ERR NPU_ERR_CODE_IOCTL_FAIL NPU_ERR_CODE_SEND_MSG_FAIL NPU_ERR_CODE_RECV_MSG_FAIL NPU_ERR_CODE_RESET_FAIL NPU_ERR_CODE_ABORT_OPERATE | -9004 -9005 -9009 -9010 -9011 -9015 -9016 | 安全函数执行失败。 内部错误。 ioctl返回失败。 消息发送失败。 消息接收失败。 复位失败。 复位取消。 | 请提供日志联系工程师处理。 | N/A |

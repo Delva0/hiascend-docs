@@ -1,4 +1,4 @@
-# HDK 25.3.RC1 Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)
+# HDK 25.5.x Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)
 
 ## 故障描述表
 

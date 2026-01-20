@@ -1,6 +1,6 @@
-# HDK 25.3.RC1 Atlas A2 npu-smi Command Reference (ZH)
+# HDK 25.5.x Atlas A2 npu-smi Command Reference (ZH)
 
-> Version: `HDK 25.3.RC1` | Sections: 140 | Source: HDK 25.3.RC1 Atlas A2 npu-smi Command Reference (ZH) (HDK 25.3.RC1, official PDF)
+> Version: `HDK 25.5.x` | Sections: 148 | Source: HDK 25.5.x Atlas A2 npu-smi Command Reference (ZH) (HDK 25.5.x, official PDF)
 
 ## Table of Contents
 
@@ -52,98 +52,106 @@
 46. 4.42 查询指定芯片的PCIe误码计数
 47. 4.43 查询所有芯片的容器共享模式
 48. 4.44 查询指定芯片的容器共享模式
-49. 4.45 查询指定芯片的算力等级
-50. 4.46 查询指定芯片的AI CPU和control CPU的数量
-51. 4.47 查询所有芯片的AI CPU、control CPU和data CPU数量
-52. 4.48 查询指定芯片的AI CPU、control CPU和data CPU数量
-53. 4.49 查询KMSAgent进程的服务状态
-54. 4.50 查询NPU设备首次上电的时间
-55. 4.51 查询所有芯片的进程占用内存
-56. 4.52 查询指定芯片的进程占用内存
-57. 4.53 查询指定芯片异步拷贝的业务数据长度
-58. 4.54 根据芯片的物理ID查询对应的Logic ID、NPU ID和Chip ID信息
-59. 4.55 查询PKCS使能状态
-60. 4.56 查询所有芯片BAR空间拷贝使能状态
-61. 4.57 查询指定芯片BAR空间拷贝使能状态
-62. 4.58 查询风扇模式
-63. 4.59 查询风扇调速比
-64. 4.60 查询指定芯片MAC地址
-65. 4.61 查询所有芯片MAC地址
-66. 4.62 查询NPU工作模式
-67. 4.63 查询启动介质
-68. 4.64 查询多NPU的拓扑结构
-69. 4.65 查询指定芯片超节点信息
-70. 4.66 查询指定芯片die间SIO状态
-71. 4.67 查询NPU指定芯片的HCCS链路信息
-72. 4.68 查询NPU指定芯片端口的HCCS链路信息
-73. 4.69 查询NPU指定芯片的HCCS链路拓扑信息
-74. 4.70 查询NPU指定芯片端口的HCCS链路拓扑信息
-75. 4.71 查询指定芯片的HCCS链路带宽
-76. 4.72 查询CPU频率信息
-77. 4.73 查询所有芯片的HCCS可用信用证数量
-78. 4.74 查询指定芯片的HCCS可用信用证数量
-79. 4.75 查询日志落盘持久化配置信息
-80. 4.76 查询AI CPU算子用户自定义验签能力使能状态
-81. 4.77 查询AI CPU算子验签模式
-82. 5.1 配置功能帮助
-83. 5.2 收集日志
-84. 5.3 复位标卡
-85. 5.4 复位NPU
-86. 5.5 设置MCU监测状态
-87. 5.6 设置boot区
-88. 5.7 设置机械硬盘上下电
-89. 5.8 配置所有芯片的SSH使能状态
-90. 5.9 配置指定芯片的SSH使能状态
-91. 5.10 配置ECC使能状态
-92. 5.11 配置用户证书
-93. 5.12 配置用户自定义信息
-94. 5.13 设置AI芯片的IP信息
-95. 5.14 清除所有芯片的PCIe误码计数
-96. 5.15 清除指定芯片的PCIe误码计数
-97. 5.16 清除所有芯片ECC错误计数
-98. 5.17 清除指定芯片ECC错误计数
-99. 5.18 设置指定设备的所有芯片的容器共享模式
-100. 5.19 设置指定设备的指定芯片的容器共享模式
-101. 5.20 设置指定芯片的算力等级
-102. 5.21 设置指定芯片的AI CPU数量
-103. 5.22 设置所有芯片的AI CPU、control CPU和data CPU数量
-104. 5.23 设置指定芯片的AI CPU、control CPU和data CPU数量
-105. 5.24 密钥吊销
-106. 5.25 设置KMSAgent进程的服务状态
-107. 5.26 设置指定芯片异步拷贝的业务数据长度
-108. 5.27 设置PKCS的使能状态
-109. 5.28 设置所有芯片BAR空间拷贝使能状态
-110. 5.29 设置指定芯片BAR空间拷贝使能状态
-111. 5.30 设置风扇模式
-112. 5.31 设置风扇调速比
-113. 5.32 设置指定芯片MAC地址
-114. 5.33 设置指定芯片的休眠时间
-115. 5.34 设置启动介质
-116. 5.35 设置CPU频率
-117. 5.36 设置日志落盘持久化功能开关模式
-118. 5.37 设置持续收集所有设备的日志
-119. 5.38 设置结束日志进程并清除配置
-120. 5.39 设置AI CPU算子用户自定义验签能力使能状态
-121. 5.40 设置AI CPU算子验签模式
-122. 6.1 升级功能帮助
-123. 6.2 查询固件升级状态
-124. 6.3 查询固件版本信息
-125. 6.4 升级固件
-126. 6.5 生效固件
-127. 7.1 清除功能帮助
-128. 7.2 清除所有芯片ECC错误计数
-129. 7.3 清除指定芯片ECC错误计数
-130. 8.1 获取CSR
-131. 8.2 预置/更新TLS证书
-132. 8.3 查看证书信息
-133. 8.4 设置证书过期阈值
-134. 8.5 读取证书过期阈值
-135. 8.6 恢复证书默认过期阈值
-136. 8.7 查询是否烧录rootkey根证书
-137. 9.1 查询指定NPU是否为降P启动
-138. 9.2 对指定NPU进行降P启动
-139. 9.3 npu-smi命令查询虚拟设备显示容器ID为ffffffffffff
-140. 9.4 使用dmidecode查询标卡槽位号信息
+49. 4.45 查询容器共享持久化使能状态
+50. 4.46 查询指定芯片的算力等级
+51. 4.47 查询指定芯片的AI CPU和control CPU的数量
+52. 4.48 查询所有芯片的AI CPU、control CPU和data CPU数量
+53. 4.49 查询指定芯片的AI CPU、control CPU和data CPU数量
+54. 4.50 查询KMSAgent进程的服务状态
+55. 4.51 查询NPU设备首次上电的时间
+56. 4.52 查询所有芯片的进程占用内存
+57. 4.53 查询指定芯片的进程占用内存
+58. 4.54 查询指定芯片异步拷贝的业务数据长度
+59. 4.55 根据芯片的物理ID查询对应的Logic ID、NPU ID和Chip ID信息
+60. 4.56 查询PKCS使能状态
+61. 4.57 查询所有芯片BAR空间拷贝使能状态
+62. 4.58 查询指定芯片BAR空间拷贝使能状态
+63. 4.59 查询风扇模式
+64. 4.60 查询风扇调速比
+65. 4.61 查询指定芯片MAC地址
+66. 4.62 查询所有芯片MAC地址
+67. 4.63 查询NPU工作模式
+68. 4.64 查询启动介质
+69. 4.65 查询多NPU的拓扑结构
+70. 4.66 查询指定芯片超节点信息
+71. 4.67 查询指定芯片die间SIO状态
+72. 4.68 查询NPU指定芯片的HCCS链路信息
+73. 4.69 查询NPU指定芯片端口的HCCS链路信息
+74. 4.70 查询NPU指定芯片的HCCS链路拓扑信息
+75. 4.71 查询NPU指定芯片端口的HCCS链路拓扑信息
+76. 4.72 查询指定芯片的HCCS链路带宽
+77. 4.73 查询CPU频率信息
+78. 4.74 查询所有芯片的HCCS可用信用证数量
+79. 4.75 查询指定芯片的HCCS可用信用证数量
+80. 4.76 查询日志落盘持久化配置信息
+81. 4.77 查询AI CPU算子用户自定义验签能力使能状态
+82. 4.78 查询AI CPU算子验签模式
+83. 4.79 查询AI CPU算子超时时间刻度
+84. 4.80 查询所有芯片AI CPU算子验签导入的证书信息
+85. 5.1 配置功能帮助
+86. 5.2 收集日志
+87. 5.3 复位标卡
+88. 5.4 复位NPU
+89. 5.5 设置MCU监测状态
+90. 5.6 设置boot区
+91. 5.7 设置机械硬盘上下电
+92. 5.8 配置所有芯片的SSH使能状态
+93. 5.9 配置指定芯片的SSH使能状态
+94. 5.10 配置ECC使能状态
+95. 5.11 配置用户证书
+96. 5.12 配置用户自定义信息
+97. 5.13 设置AI芯片的IP信息
+98. 5.14 清除所有芯片的PCIe误码计数
+99. 5.15 清除指定芯片的PCIe误码计数
+100. 5.16 清除所有芯片ECC错误计数
+101. 5.17 清除指定芯片ECC错误计数
+102. 5.18 设置指定设备的所有芯片的容器共享模式
+103. 5.19 设置指定设备的指定芯片的容器共享模式
+104. 5.20 设置容器共享持久化使能状态
+105. 5.21 设置指定芯片的算力等级
+106. 5.22 设置指定芯片的AI CPU数量
+107. 5.23 设置所有芯片的AI CPU、control CPU和data CPU数量
+108. 5.24 设置指定芯片的AI CPU、control CPU和data CPU数量
+109. 5.25 密钥吊销
+110. 5.26 设置KMSAgent进程的服务状态
+111. 5.27 设置指定芯片异步拷贝的业务数据长度
+112. 5.28 设置PKCS的使能状态
+113. 5.29 设置所有芯片BAR空间拷贝使能状态
+114. 5.30 设置指定芯片BAR空间拷贝使能状态
+115. 5.31 设置风扇模式
+116. 5.32 设置风扇调速比
+117. 5.33 设置指定芯片MAC地址
+118. 5.34 设置指定芯片的休眠时间
+119. 5.35 设置启动介质
+120. 5.36 设置CPU频率
+121. 5.37 设置日志落盘持久化功能开关模式
+122. 5.38 设置持续收集所有设备的日志
+123. 5.39 设置结束日志进程并清除配置
+124. 5.40 设置AI CPU算子用户自定义验签能力使能状态
+125. 5.41 设置AI CPU算子验签模式
+126. 5.42 设置AI CPU算子超时时间刻度
+127. 5.43 设置所有芯片AI CPU算子验签导入的证书信息
+128. 5.44 设置指定芯片的QoS
+129. 6.1 升级功能帮助
+130. 6.2 查询固件升级状态
+131. 6.3 查询固件版本信息
+132. 6.4 升级固件
+133. 6.5 生效固件
+134. 7.1 清除功能帮助
+135. 7.2 清除所有芯片ECC错误计数
+136. 7.3 清除指定芯片ECC错误计数
+137. 8.1 获取CSR
+138. 8.2 预置/更新TLS证书
+139. 8.3 查看证书信息
+140. 8.4 设置证书过期阈值
+141. 8.5 读取证书过期阈值
+142. 8.6 恢复证书默认过期阈值
+143. 8.7 查询是否烧录rootkey根证书
+144. 9.1 查询指定NPU是否为降P启动
+145. 9.2 对指定NPU进行降P启动
+146. 9.3 npu-smi命令查询虚拟设备显示容器ID为ffffffffffff
+147. 9.4 使用dmidecode查询标卡槽位号信息
+148. 10 返回码
 
 ---
 
@@ -151,13 +159,13 @@
 
 1.1 Ascend HDK 接口和命令工具简介
 
-本章节介绍了npu-smi工具、DCMI接口和hccn_tool工具的定义、功能及使用场景等描述。
+本章节介绍了npu-smi工具、DCMI接口和hccn_tool工具的定义、功能及使用场景。
 
 -  npu-smi（NPU System Management Interface）是NPU的设备管理工具，在驱动安装完成后，可以使用该工具查询NPU设备的信息和使用情况，便于用户了解当前NPU的状态，并提供命令用于对NPU进行固件升级、清除设备信息、配置参数和资源复位等操作。驱动安装过程中会默认安装npu-smi工具至“/usr/local/sbin/”和“/usr/local/bin/”路径下。
 
 -  DCMI（DaVinci Card Management Interface）是NPU的设备管理API接口，在驱动安装完成后，可以使用该接口查询NPU设备的信息和使用情况，便于用户了解当前NPU的状态，并提供接口用于对NPU进行固件升级、清除设备信息、配置参数和资源复位等操作。用户可以根据业务需要，调用DCMI接口完成第三方系统二次集成开发。
 
--  hccn_tool（Huawei Collective Communications Network Tool）是NPU的集群网络管理工具，可以使用该工具设置和获取NPU设备上网口的信息，并持久化 NPU设备网口的配置信息，便于用户进行网络初始化、配置优化以及故障排查等工作。驱动安装过程中会默认安装hccn_tool工具，在驱动安装完成后，hccn_tool 放置在软链接“/usr/bin/”下，实际路径为“/usr/local/Ascend/driver/tools”。
+-  hccn_tool（Collective Communications Network Tool）是NPU的集群网络管理工具，可以使用该工具设置和获取NPU设备上的端口信息，并持久化NPU设备端口的配置信息，便于用户进行网络初始化、配置优化以及故障排查等工作。驱动安装过程中会默认安装hccn_tool工具，在驱动安装完成后，hccn_tool的软链接位于“/usr/bin/”下，实际路径为“/usr/local/Ascend/driver/tools”。
 
 -  msnpureport工具是NPU的设备导出工具，在驱动安装完成后，可以使用该工具导出Device侧产生的系统类日志和文件，查询和设置Device侧的维测信息，便于用户进行后续的日志分析和问题定位等工作。
 
@@ -231,7 +239,7 @@ npu-smi --help
 | Atlas 800I A2 推理服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -295,14 +303,14 @@ npu-smi -v
 | Atlas 800I A2 推理服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 查询npu-smi的版本信息。
 
-npu-smi -v npu-smi version: 25.3.rc1
+npu-smi -v npu-smi version: 25.5.0
 
 输出说明
 
@@ -344,16 +352,16 @@ npu-smi info --help
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 显示信息查询命令的帮助信息。
 
-npu-smi info -h Usage: npu-smi info <watch|proc|-h|-m|-l|-t type> [Options...]
-
 ```
+npu-smi info -h
+   Usage: npu-smi info <watch|proc|-h|-m|-l|-t type> [Options...]
 Commands:
        watch          Show all device's status in scrolling format
        proc           Show device's matrix process status in scrolling format
@@ -363,14 +371,15 @@ Commands:
        -t type        Show information for type
                       type: board, flash, memory, usages, sensors, temp, power, volt, mac-addr,
                             common, health, product, ecc, ip, sys-time, i2c_check, work-mode,
-                            ecc-enable, p2p-enable, ssh-enable, license, customized-info,
-                            device-share, nve-level, aicpu-config, pcie-err, mcu-monitor,
+                            ecc-enable, p2p-enable, ssh-enable, license, customized-info, device-share,
+device-share-cfg-recover, nve-level, aicpu-config, pcie-err, mcu-monitor,
                             err-count, boot-area, vnpu-mode, info-vnpu, vnpu-svm, cpu-num-cfg,
                             first-power-on-date, proc-mem, phyid-remap, vnpu-cfg-recover, key-manage,
                             template-info, pkcs-enable, p2p-mem-cfg, pwm-mode, pwm-duty-ratio,
-boot-select, topo, hccs, sio-info, spod-info, tls-csr-get, tls-cert,
+                            boot-select, topo, hccs, sio-info, spod-info, tls-csr-get, tls-cert,
                             tls-cert-period, rootkey, hccs-bw, cpu-freq-up, sys-log-info, hccs-credit,
-                            custom-op-secverify-enable, custom-op-secverify-mode.
+                            custom-op-secverify-enable, custom-op-secverify-mode, op-timeout,
+                            custom-op-secverify-cert.
 Options:
        -i %d          Card ID
        -c %d          Chip ID
@@ -436,7 +445,7 @@ npu-smi info
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -446,7 +455,7 @@ npu-smi info
 ```
 npu-smi info
 +-------------------------------------------------------------------------------------------+
-| npu-smi 25.3.rc1                      Version: 25.3.rc1                                   |
+| npu-smi 25.5.0                          Version: 25.5.0                                   |
 +----------------------+---------------+----------------------------------------------------+
 | NPU   Name           | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
 | Chip                 | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
@@ -531,7 +540,7 @@ npu-smi info -t board -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -545,7 +554,7 @@ npu-smi info -t board -i 0
     Model                          : NA
     Manufacturer                   : Huawei
     Serial Number                  : NA
-    Software Version               : 25.3.rc1
+    Software Version               : 25.5.0
     Firmware Version               : 7.1.0.4.218
         Compatibility                  : OK
     Board ID                       : 0x61
@@ -579,14 +588,14 @@ npu-smi info -t board -i 0
 | PCB ID | PCB版本编号 |
 | BOM ID | BOM版本编号 |
 | PCIe Bus Info | PCIe总线信息 |
-| Slot ID | 槽位号信息对于Atlas 300I A2 推理卡 ，若Host物理机不支持dmidecode或者dmidecode里查不到NPU相关的槽位号信息，则Slot ID不是物理槽位号信息，具体操作请参见9.4 使用dmidecode查询标卡槽位号信息。 |
+| Slot ID | 槽位号信息对于A300I A2 推理卡，若Host物理机不支持dmidecode或者dmidecode里查不到 NPU相关的槽位号信息，则Slot ID不是物理槽位号信息，具体操作请参见9.4 使用 dmidecode查询标卡槽位号信息。 |
 | Class ID | 类型ID |
 | PCI Vendor ID | PCI制造商ID |
 | PCI Device ID | PCI设备ID |
 | Subsystem Vendor ID | 子系统制造商ID |
 | Subsystem Device ID | 子系统设备ID |
 | Chip Count | 芯片个数 |
-| Chip Fault | 有故障的芯片个数说明仅Atlas 300I A2 推理卡输出信息中包含该字段。 |
+| Chip Fault | 有故障的芯片个数说明仅A300I A2 推理卡输出信息中包含该字段。 |
 
 ---
 
@@ -623,7 +632,7 @@ npu-smi info -t board -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -707,7 +716,7 @@ npu-smi info watch -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -717,57 +726,58 @@ npu-smi info watch -i id
 查询所有设备上所有芯片的监测数据。
 npu-smi info watch
 NpuID(Idx)  ChipId(Idx) Pwr(W)      Temp(C)     AI Core(%)  AI Cpu(%)   Ctrl Cpu(%) Memory(%)
-Memory BW(%) NPU Util(%)
-0           0           80.1        44          0           0           0           8           0            0
-1           0           82.0        48          0           0           0           8           0            0
-2           0           82.8        44          0           0           0           8           0            0
-3           0           83.2        42          0           0           0           8           0            0
-4           0           86.5        47          0           0           2           8           0            0
-5           0           86.5        45          0           0           1           8           0            0
-6           0           87.9        48          0           0           2           8           0            0
-7           0           82.6        50          0           0           0           8           0            0
-0           0           80.2        43          0           0           4           8           0            0
-1           0           82.1        48          0           0           1           8           0            0
-2           0           82.8        44          0           0           1           8           0            0
-3           0           83.3        42          0           0           1           8           0            0
-4           0           86.4        47          0           0           0           8           0            0
-5           0           86.6        45          0           0           0           8           0            0
-6           0           87.7        48          0           0           0           8           0            0
-7           0           82.6        50          0           0           1           8           0            0
-0           0           79.9        44          0           0           4           8           0            0
-1           0           82.3        48          0           0           3           8           0            0
-2           0           82.7        44          0           0           0           8           0            0
-3           0           83.3        42          0           0           1           8           0            0
-4           0           86.6        47          0           0           0           8           0            0
-5           0           86.8        45          0           0           1           8           0            0
-6           0           88.0        48          0           0           0           8           0            0
-7           0           82.6        50          0           0           0           8           0            0
-0           0           80.2        45          0           0           0           8           0            0
-1           0           82.2        48          0           0           4           8           0            0
-2           0           82.6        44          0           0           0           8           0            0
-3           0           83.3        42          0           0           2           8           0            0
-4           0           86.7        48          0           0           1           8           0            0
-5           0           86.5        45          0           0           0           8           0            0
-6           0           87.8        48          0           0           0           8           0            0
-7           0           82.6        50          0           0           4           8           0            0
+Memory BW(%)   NPU Util(%)    AI Cube(%)
+0           0           80.1        44          0           0           0           8           0              0              0
+1           0           82.0        48          0           0           0           8           0              0              0
+2           0           82.8        44          0           0           0           8           0              0
+0
+3           0           83.2        42          0           0           0           8           0              0              0
+4           0           86.5        47          0           0           2           8           0              0              0
+5           0           86.5        45          0           0           1           8           0              0              0
+6           0           87.9        48          0           0           2           8           0              0              0
+7           0           82.6        50          0           0           0           8           0              0              0
+0           0           80.2        43          0           0           4           8           0              0              0
+1           0           82.1        48          0           0           1           8           0              0              0
+2           0           82.8        44          0           0           1           8           0              0              0
+3           0           83.3        42          0           0           1           8           0              0              0
+4           0           86.4        47          0           0           0           8           0              0              0
+5           0           86.6        45          0           0           0           8           0              0              0
+6           0           87.7        48          0           0           0           8           0              0              0
+7           0           82.6        50          0           0           1           8           0              0              0
+0           0           79.9        44          0           0           4           8           0              0              0
+1           0           82.3        48          0           0           3           8           0              0              0
+2           0           82.7        44          0           0           0           8           0              0              0
+3           0           83.3        42          0           0           1           8           0              0              0
+4           0           86.6        47          0           0           0           8           0              0              0
+5           0           86.8        45          0           0           1           8           0              0              0
+6           0           88.0        48          0           0           0           8           0              0              0
+7           0           82.6        50          0           0           0           8           0              0              0
+0           0           80.2        45          0           0           0           8           0              0              0
+1           0           82.2        48          0           0           4           8           0              0              0
+2           0           82.6        44          0           0           0           8           0              0              0
+3           0           83.3        42          0           0           2           8           0              0              0
+4           0           86.7        48          0           0           1           8           0              0              0
+5           0           86.5        45          0           0           0           8           0              0              0
+6           0           87.8        48          0           0           0           8           0              0              0
+7           0           82.6        50          0           0           4           8           0              0              0
 ●
 查询指定设备上所有芯片的监测数据。
 npu-smi info watch -i 0
 NpuID(Idx)  ChipId(Idx) Pwr(W)      Temp(C)     AI Core(%)  AI Cpu(%)   Ctrl Cpu(%) Memory(%)
-Memory BW(%) NPU Util(%)
-0           0           100.3       57          0           0           3           6           0            0
-0           0           99.3        57          0           0           8           6           0            0
-0           0           99.2        57          0           0           2           6           0            0
-0           0           99.9        57          0           0           2           6           0            0
-0           0           99.7        57          0           0           2           6           0            0
-0           0           100.1       58          0           0           2           6           0            0
-0           0           99.4        57          0           0           1           6           0            0
-0           0           99.3        57          0           0           1           6           0            0
-0           0           99.9        58          0           0           1           6           0            0
-0           0           100.1       57          0           0           1           6           0            0
-0           0           99.4        57          0           0           2           6           0            0
-0           0           99.8        58          0           0           1           6           0            0
-0           0           99.6        57          0           0           3           6           0            0
+Memory BW(%) NPU Util(%)    AI Cube(%)
+0           0           100.3       57          0           0           3           6           0            0              0
+0           0           99.3        57          0           0           8           6           0            0              0
+0           0           99.2        57          0           0           2           6           0            0              0
+0           0           99.9        57          0           0           2           6           0            0              0
+0           0           99.7        57          0           0           2           6           0            0              0
+0           0           100.1       58          0           0           2           6           0            0              0
+0           0           99.4        57          0           0           1           6           0            0              0
+0           0           99.3        57          0           0           1           6           0            0              0
+0           0           99.9        58          0           0           1           6           0            0              0
+0           0           100.1       57          0           0           1           6           0            0              0
+0           0           99.4        57          0           0           2           6           0            0              0
+0           0           99.8        58          0           0           1           6           0            0              0
+0           0           99.6        57          0           0           3           6           0            0              0
 ```
 
 输出说明
@@ -786,6 +796,7 @@ Memory BW(%) NPU Util(%)
 | Memory(%) | 片上内存占用率 |
 | Memory BW(%) | 片上内存带宽占用率 |
 | NPU Util(%) | NPU综合利用率 |
+| AI Cube(%) | AI Cube占用率。 |
 
 ---
 
@@ -808,7 +819,7 @@ npu-smi info watch -i id -c chip_id -d delay_seconds -s watch_type
 | id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备 ID。 |
 | chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片 ID。 该命令不支持指定MCU的Chip ID。 |
 | delay_seconds | 每轮查询延迟时长，单位为秒。取值范围为1~100，默认为1 秒。 |
-| watch_type | 监测类型。可以多个参数同时使用。; • p代表功率; • t代表温度; • a代表AI Core占用率; • i代表AI Cpu占用率; • c代表Ctrl Cpu占用率; • m代表内存占用率; • b代表内存带宽占用率; • n代表NPU综合利用率 |
+| watch_type | 监测类型。可以多个参数同时使用。; • p代表功率; • t代表温度; • a代表AI Core占用率; • i代表AI Cpu占用率; • c代表Ctrl Cpu占用率; • m代表内存占用率; • b代表内存带宽占用率; • n代表NPU综合利用率; • u代表AI Cube占用率 |
 
 使用指南
 
@@ -824,7 +835,7 @@ npu-smi info watch -i id -c chip_id -d delay_seconds -s watch_type
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -832,16 +843,16 @@ npu-smi info watch -i id -c chip_id -d delay_seconds -s watch_type
 查询设备0编号为0的芯片的监测数据。
 
 ```
-npu-smi info watch -i 0 -c 0 -d 5 -s ptaicmbn
+npu-smi info watch -i 0 -c 0 -d 5 -s ptaicmbnu
 NpuID(Idx)  ChipId(Idx) Pwr(W)      Temp(C)     AI Core(%)  AI Cpu(%)   Ctrl Cpu(%) Memory(%)
-Memory BW(%) NPU Util(%)
-0           0           79.9        44          0           0           1           8           0            0
-0           0           80.1        44          0           0           4           8           0            0
-0           0           80.0        44          0           0           0           8           0            0
-0           0           80.0        44          0           0           0           8           0            0
-0           0           79.9        44          0           0           0           8           0            0
-0           0           80.3        44          0           0           0           8           0            0
-0           0           79.9        44          0           0           3           8           0            0
+Memory BW(%) NPU Util(%)    AI Cube(%)
+0           0           79.9        44          0           0           1           8           0            0              0
+0           0           80.1        44          0           0           4           8           0            0              0
+0           0           80.0        44          0           0           0           8           0            0              0
+0           0           80.0        44          0           0           0           8           0            0              0
+0           0           79.9        44          0           0           0           8           0            0              0
+0           0           80.3        44          0           0           0           8           0            0              0
+0           0           79.9        44          0           0           3           8           0            0              0
 ```
 
 输出说明
@@ -860,6 +871,7 @@ Memory BW(%) NPU Util(%)
 | Memory(%) | 片上内存占用率 |
 | Memory BW(%) | 片上内存带宽占用率 |
 | NPU Util(%) | NPU综合利用率 |
+| AI Cube(%) | AI Cube占用率。 |
 
 ---
 
@@ -891,7 +903,7 @@ npu-smi info -l
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -915,8 +927,8 @@ NPU ID                         : 6
 | --- | --- |
 | Total Count | 总个数 |
 | NPU ID | 设备ID |
-| Product Name | 产品名称说明仅Atlas 300I A2 推理卡输出信息中包含该字段。 |
-| Serial Number | 产品序列号说明仅Atlas 300I A2 推理卡输出信息中包含该字段。 |
+| Product Name | 产品名称说明仅A300I A2 推理卡输出信息中包含该字段。 |
+| Serial Number | 产品序列号说明仅A300I A2 推理卡输出信息中包含该字段。 |
 | Chip Count | 芯片个数 |
 
 ---
@@ -949,7 +961,7 @@ npu-smi info -m
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -970,7 +982,7 @@ npu-smi info -m
 
 | 字段 | 说明 |
 | --- | --- |
-| NPU ID | 设备ID 说明 NPU ID回显为–1时，表示此NPU不可用，显示的芯片映射关系信息无效。 |
+| NPU ID | 设备ID 说明 NPU ID回显为-1时，表示此NPU不可用，显示的芯片映射关系信息无效。 |
 | Chip ID | 芯片ID |
 | Chip Logic ID | 芯片逻辑ID |
 | Chip Name | 芯片名称 |
@@ -1007,7 +1019,7 @@ npu-smi info -t common -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1082,7 +1094,7 @@ npu-smi info -t flash -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1147,7 +1159,7 @@ npu-smi info -t flash -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1205,7 +1217,7 @@ npu-smi info -t memory -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1235,7 +1247,7 @@ DDR Capacity(MB)               : 0
 | Chip Count | 芯片个数 |
 | DDR Capacity(MB) | DDR容量（单位：MB） |
 | DDR Clock Speed(MHz) | DDR时钟频率（单位：MHz） |
-| HBM Capacity(MB) | 片上内存容量（单位：MB） 说明 Atlas 300I A2 推理卡、Atlas 800I A2 推理服务器、Atlas 900 A2 PoD 集群基础单元、 A200I A2 Box 异构组件的片上内存为32G， 无业务时系统占用3G；Atlas 200T A2 Box16 异构子框、Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件的片上内存为64G，无业务时系统占用4G。 |
+| HBM Capacity(MB) | 片上内存容量（单位：MB） 说明; • A300I A2 推理卡的片上内存为32G，无业务时系统占用3G。; • Atlas 800T A2 训练服务器、Atlas 200T A2 Box16 异构子框的片上内存为64G，无业务时系统占用4G。; • Atlas 900 A2 PoD 集群基础单元、A200I A2 Box 异构组件、Atlas 800I A2 推理服务器的片上内存为32G或64G，无业务时系统占用3G或4G。 |
 | HBM Clock Speed(MHz) | 当前片上内存时钟频率（单位：MHz） |
 | HBM Temperature(C) | 片上内存温度（单位：°C） |
 | HBM Manufacturer ID | 片上内存制造商ID |
@@ -1269,12 +1281,12 @@ npu-smi info -t memory -i id -c chip_id
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | Y | Y | Y | Y | Y |
-| Atlas 800T A2 训练服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1299,10 +1311,7 @@ npu-smi info -t memory -i 0 -c 0
 | --- | --- |
 | DDR Capacity(MB) | DDR容量（单位：MB） |
 | DDR Clock Speed(MHz) | DDR时钟频率（单位：MHz） |
-
-| 字段 | 说明 |
-| --- | --- |
-| HBM Capacity(MB) | 片上内存容量（单位：MB） 说明 Atlas 300I A2 推理卡、Atlas 800I A2 推理服务器、Atlas 900 A2 PoD 集群基础单元、 A200I A2 Box 异构组件的片上内存为32G， 无业务时系统占用3G；Atlas 200T A2 Box16 异构子框、Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件的片上内存为64G，无业务时系统占用4G。 |
+| HBM Capacity(MB) | 片上内存容量（单位：MB） 说明; • A300I A2 推理卡的片上内存为32G，无业务时系统占用3G。; • Atlas 800T A2 训练服务器、Atlas 200T A2 Box16 异构子框的片上内存为64G，无业务时系统占用4G。; • Atlas 900 A2 PoD 集群基础单元、A200I A2 Box 异构组件、Atlas 800I A2 推理服务器的片上内存为32G或64G，无业务时系统占用3G或4G。 |
 | HBM Clock Speed(MHz) | 当前片上内存时钟频率（单位：MHz） |
 | HBM Temperature(C) | 片上内存温度（单位：°C） |
 | HBM Manufacturer ID | 片上内存制造商ID |
@@ -1341,7 +1350,7 @@ npu-smi info -t usages -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1366,6 +1375,7 @@ npu-smi info -t usages -i 0
     DDR Bandwidth Usage Rate(%)    : 0
     HBM Bandwidth Usage Rate(%)    : 0
     NPU Utilization(%)             : 0
+    Aicube Usage Rate(%)           : 0
     Chip ID                        : 0
 ```
 
@@ -1391,6 +1401,7 @@ npu-smi info -t usages -i 0
 | HBM Capacity(MB) | 片上内存容量 |
 | HBM Usage Rate(%) | 片上内存使用率，无业务下系统会占用一部分内存 |
 | NPU Utilization(%) | NPU综合利用率。 |
+| Aicube Usage Rate(%) | Aicube占用率。 |
 
 ---
 
@@ -1427,7 +1438,7 @@ npu-smi info -t usages -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1449,6 +1460,7 @@ npu-smi info -t usages -i 0 -c 0
        DDR Bandwidth Usage Rate(%)    : 0
        HBM Bandwidth Usage Rate(%)    : 0
        NPU Utilization(%)             : 0
+       Aicube Usage Rate(%)           : 0
 ```
 
 输出说明
@@ -1470,6 +1482,7 @@ npu-smi info -t usages -i 0 -c 0
 | HBM Usage Rate(%) | 片上内存占用率，无业务下系统会占用一部分内存 |
 | HBM Bandwidth Usage Rate(%) | 片上内存带宽占用率 |
 | NPU Utilization(%) | NPU综合利用率。 |
+| Aicube Usage Rate(%) | Aicube占用率。 |
 
 ---
 
@@ -1502,8 +1515,8 @@ npu-smi info -t temp -i id
 | Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
-| A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A200I A2 Box 异构组件 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1529,8 +1542,8 @@ LM75A_TE (C)                   : 33
 | --- | --- |
 | NPU ID | 设备ID |
 | Chip Count | 芯片个数 |
-| NPU Temperature (C) | NPU温度（单位：°C） 说明对于Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、 A200I A2 Box 异构组件，显示该字段。 |
-| Temperature (C) | NPU温度（单位：°C） 说明对于Atlas 300I A2 推理卡，显示该字段。 |
+| NPU Temperature (C) | NPU温度（单位：°C） 说明对于Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、Atlas 200T A2 Box16 异构子框、 A200I A2 Box 异构组件显示该字段。 |
+| Temperature (C) | NPU温度（单位：°C） 说明对于A300I A2 推理卡显示该字段。 |
 | Chip ID | 芯片ID |
 | LM75A_TE (C) | 进风口温度（单位：°C） |
 | LM75B_TE (C) | 出风口温度（单位：°C） |
@@ -1567,9 +1580,9 @@ npu-smi info -t temp -i id -c chip_id
 | Atlas 900 A2 PoD 集群基础单元 | Y | Y | Y | Y | Y |
 | Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
-| Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
+| Atlas 200T A2 Box16 异构子框 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1584,15 +1597,8 @@ npu-smi info -t temp -i id -c chip_id
 
 | 字段 | 说明 |
 | --- | --- |
-| NPU Temperature (C) 说明 chip_id指定为NPU的Chip ID时输出该字段。 | NPU温度（单位：°C） |
-| LM75A_TE (C) 说明 chip_id指定为MCU的Chip ID时输出该字段。 | 进风口温度（单位：°C） |
-| LM75B_TE (C) 说明 chip_id指定为MCU的Chip ID时输出该字段。 | 出风口温度（单位：°C） |
-
-表4-35 Atlas 300I A2 推理卡打印信息说明
-
-| 字段 | 说明 |
-| --- | --- |
-| Temperature (C) 说明 chip_id指定为NPU的Chip ID时输出该字段。 | NPU温度（单位：°C） |
+| NPU Temperature (C) 说明 chip_id指定为NPU的Chip ID时输出该字段。 | NPU温度（单位：°C） 说明仅Atlas 200T A2 Box16 异构子框、Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件显示该字段。 |
+| Temperature (C) 说明 chip_id指定为NPU的Chip ID时输出该字段。 | NPU温度（单位：°C） 说明仅A300I A2 推理卡显示该字段。 |
 | LM75A_TE (C) 说明 chip_id指定为MCU的Chip ID时输出该字段。 | 进风口温度（单位：°C） |
 | LM75B_TE (C) 说明 chip_id指定为MCU的Chip ID时输出该字段。 | 出风口温度（单位：°C） |
 
@@ -1618,7 +1624,7 @@ npu-smi info -t power -i id
 
 使用指南
 
-表4-36 不同部署场景下的支持情况
+表4-35 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -1627,8 +1633,8 @@ npu-smi info -t power -i id
 | Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
-| A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A200I A2 Box 异构组件 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1645,7 +1651,7 @@ NPU Real-time Power(W)         : 93.4
 
 输出说明
 
-表4-37 打印信息说明
+表4-36 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -1677,7 +1683,7 @@ npu-smi info -t power -i id -c chip_id
 
 使用指南
 
-表4-38 不同部署场景下的支持情况
+表4-37 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -1687,7 +1693,7 @@ npu-smi info -t power -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1698,7 +1704,7 @@ npu-smi info -t power -i 0 -c 0 NPU Real-time Power(W)         : 93.4
 
 输出说明
 
-表4-39 打印信息说明
+表4-38 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -1728,17 +1734,17 @@ npu-smi info -t volt -i id
 
 Atlas 200T A2 Box16 异构子框、Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件不支持查询MCU的电压。
 
-表4-40 不同部署场景下的支持情况
+表4-39 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | Y | Y | Y | Y | Y |
+| Atlas 900 A2 PoD 集群基础单元 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
-| Atlas 200T A2 Box16 异构子框 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | NA root用户 |
+| Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1757,7 +1763,7 @@ Voltage(V)                     : 0.00
 
 输出说明
 
-表4-41 打印信息说明
+表4-40 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -1792,17 +1798,17 @@ npu-smi info -t volt -i id -c chip_id
 
 Atlas 200T A2 Box16 异构子框、Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器和Atlas 800I A2 推理服务器、A200I A2 Box 异构组件不支持查询MCU的电压。
 
-表4-42 不同部署场景下的支持情况
+表4-41 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | Y | Y | Y | Y | Y |
-| Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
+| Atlas 800T A2 训练服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1813,7 +1819,7 @@ npu-smi info -t volt -i 0 -c 0 Voltage(V)                     : 0.90
 
 输出说明
 
-表4-43 打印信息说明
+表4-42 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -1841,7 +1847,7 @@ npu-smi info -t health -i id
 
 使用指南
 
-表4-44 不同部署场景下的支持情况
+表4-43 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -1851,7 +1857,7 @@ npu-smi info -t health -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1863,14 +1869,14 @@ npu-smi info -t health -i 0
     NPU ID                         : 0
     Chip Count                     : 1
 Health                         : OK
-    Chip ID                        : 0
+Chip ID                        : 0
 Health                         : OK
     Chip Name                      : MCU
 ```
 
 输出说明
 
-表4-45 打印信息说明
+表4-44 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -1903,7 +1909,7 @@ npu-smi info -t health -i id -c chip_id
 
 使用指南
 
-表4-46 不同部署场景下的支持情况
+表4-45 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -1913,7 +1919,7 @@ npu-smi info -t health -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -1929,7 +1935,7 @@ npu-smi info -t health -i 0 -c 0
 
 输出说明
 
-表4-47 打印信息说明
+表4-46 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -1960,7 +1966,7 @@ npu-smi info -t mcu-monitor -i id -c chip_id
 
 使用指南
 
-表4-48 不同部署场景下的支持情况
+表4-47 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -1970,7 +1976,7 @@ npu-smi info -t mcu-monitor -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2003,7 +2009,7 @@ npu-smi info -t ssh-enable -i id
 
 使用指南
 
-表4-49 不同部署场景下的支持情况
+表4-48 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2013,7 +2019,7 @@ npu-smi info -t ssh-enable -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2049,7 +2055,7 @@ npu-smi info -t ssh-enable -i id -c chip_id
 
 使用指南
 
-表4-50 不同部署场景下的支持情况
+表4-49 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2059,7 +2065,7 @@ npu-smi info -t ssh-enable -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2096,7 +2102,7 @@ npu-smi info -t ecc -i id
 
 该命令支持在物理机+特权容器场景下使用。
 
-表4-51 不同部署场景下的支持情况
+表4-50 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2106,7 +2112,7 @@ npu-smi info -t ecc -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2130,7 +2136,7 @@ npu-smi info -t ecc -i 1
 
 输出说明
 
-表4-52 打印信息说明
+表4-51 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -2175,7 +2181,7 @@ npu-smi info -t ecc -i id -c chip_id
 
 该命令支持在物理机+特权容器场景下使用。
 
-表4-53 不同部署场景下的支持情况
+表4-52 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2185,7 +2191,7 @@ npu-smi info -t ecc -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2206,7 +2212,7 @@ npu-smi info -t ecc -i 0 -c 0
 
 输出说明
 
-表4-54 打印信息说明
+表4-53 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -2245,7 +2251,7 @@ npu-smi info -t ecc-enable -i id
 
 使用指南
 
-表4-55 不同部署场景下的支持情况
+表4-54 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2255,7 +2261,7 @@ npu-smi info -t ecc-enable -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2266,7 +2272,7 @@ npu-smi info -t ecc-enable -i 0 HBM ECC-Enable Status          : True
 
 输出说明
 
-表4-56 打印信息说明
+表4-55 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -2294,7 +2300,7 @@ npu-smi info -t p2p-enable -i id
 
 使用指南
 
-表4-57 不同部署场景下的支持情况
+表4-56 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2304,7 +2310,7 @@ npu-smi info -t p2p-enable -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2340,7 +2346,7 @@ npu-smi info -t boot-area -i id -c chip_id
 
 使用指南
 
-表4-58 不同部署场景下的支持情况
+表4-57 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2350,7 +2356,7 @@ npu-smi info -t boot-area -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2386,7 +2392,7 @@ npu-smi info -t sensors -i id -c chip_id
 
 使用指南
 
-表4-59 不同部署场景下的支持情况
+表4-58 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2396,7 +2402,7 @@ npu-smi info -t sensors -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2413,7 +2419,7 @@ npu-smi info -t sensors -i 0 -c 0
 
 输出说明
 
-表4-60 打印信息说明
+表4-59 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -2445,7 +2451,7 @@ npu-smi info -t sys-time -i id -c chip_id
 
 使用指南
 
-表4-61 不同部署场景下的支持情况
+表4-60 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2455,7 +2461,7 @@ npu-smi info -t sys-time -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2466,7 +2472,7 @@ npu-smi info -t sys-time -i 0 -c 0 System Time(local)             : Sat Mar 11 1
 
 输出说明
 
-表4-62 打印信息说明
+表4-61 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -2494,7 +2500,7 @@ npu-smi info -t i2c_check -i id
 
 使用指南
 
-表4-63 不同部署场景下的支持情况
+表4-62 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2504,7 +2510,7 @@ npu-smi info -t i2c_check -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2539,7 +2545,7 @@ npu-smi info -t product -i id
 
 使用指南
 
-表4-64 不同部署场景下的支持情况
+表4-63 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2549,7 +2555,7 @@ npu-smi info -t product -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2585,7 +2591,7 @@ npu-smi info -t product -i id -c chip_id
 
 使用指南
 
-表4-65 不同部署场景下的支持情况
+表4-64 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2595,7 +2601,7 @@ npu-smi info -t product -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2632,7 +2638,7 @@ npu-smi info proc -i id -c chip_id -d delay_seconds
 
 使用指南
 
-表4-66 不同部署场景下的支持情况
+表4-65 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2642,7 +2648,7 @@ npu-smi info proc -i id -c chip_id -d delay_seconds
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2677,7 +2683,7 @@ npu-smi info -t license -i id
 
 使用指南
 
-表4-67 不同部署场景下的支持情况
+表4-66 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2687,7 +2693,7 @@ npu-smi info -t license -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2722,7 +2728,7 @@ npu-smi info -t customized-info -i id
 
 使用指南
 
-表4-68 不同部署场景下的支持情况
+表4-67 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2732,7 +2738,7 @@ npu-smi info -t customized-info -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2768,7 +2774,7 @@ npu-smi info -t ip -i id -c chip_id
 
 使用指南
 
-表4-69 不同部署场景下的支持情况
+表4-68 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2778,7 +2784,7 @@ npu-smi info -t ip -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2819,7 +2825,7 @@ npu-smi info -t pcie-err -i id
 
 npu-smi info -t err-count -i id
 
-表4-70 不同部署场景下的支持情况
+表4-69 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2829,7 +2835,7 @@ npu-smi info -t err-count -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 npu-smi info -t pcie-err -i id
@@ -2838,7 +2844,7 @@ host与device采用HCCS互联的设备另采用HCCS命令查询链路信息。
 
 该命令支持在物理机+特权容器场景下使用。
 
-表4-71 不同部署场景下的支持情况
+表4-70 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2848,7 +2854,7 @@ host与device采用HCCS互联的设备另采用HCCS命令查询链路信息。
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2872,7 +2878,7 @@ npu-smi info -t pcie-err -i 0
 
 输出说明
 
-表4-72 打印信息说明
+表4-71 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -2914,7 +2920,7 @@ npu-smi info -t pcie-err -i id -c chip_id
 
 npu-smi info -t err-count -i id -c chip_id
 
-表4-73 不同部署场景下的支持情况
+表4-72 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2924,7 +2930,7 @@ npu-smi info -t err-count -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 npu-smi info -t pcie-err -i id -c chip_id
@@ -2933,7 +2939,7 @@ host与device采用HCCS互联的设备另采用HCCS命令查询链路信息。
 
 该命令支持在物理机+特权容器场景下使用。
 
-表4-74 不同部署场景下的支持情况
+表4-73 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -2943,7 +2949,7 @@ host与device采用HCCS互联的设备另采用HCCS命令查询链路信息。
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -2963,7 +2969,7 @@ npu-smi info -t pcie-err -i 0 -c 0
 
 输出说明
 
-表4-75 打印信息说明
+表4-74 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -2995,28 +3001,47 @@ npu-smi info -t device-share -i id
 
 使用指南
 
-表4-76 不同部署场景下的支持情况
+-  虚拟机场景不支持容器共享功能，该命令查询结果无实际意义。
+
+-  设置容器共享模式后，重启系统后容器使能状态默认为禁用。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
+表4-75 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N | N | N | N | N |
-| Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
-| A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| Atlas 900 A2 PoD 集群基础单元 | Y | Y | Y | Y | Y |
+| Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
+| Atlas 800I A2 推理服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
+| A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 查询设备0所有芯片的容器共享模式。
 
-npu-smi info -t device-share -i 0 This device does not support querying device-share.
+```
+npu-smi info -t device-share -i 0
+        NPU ID                         : 0
+        Chip Count                     : 1
+Device-share Status            : True
+        Chip ID                        : 0
+```
 
 输出说明
 
-无
+表4-76 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| NPU ID | 设备ID。 |
+| Chip Count | 芯片个数。 |
+| Device-share Status | 设备共享状态。 有如下两种状态：False、True。 |
+| Chip ID | 芯片ID。 |
 
 ---
 
@@ -3041,34 +3066,95 @@ npu-smi info -t device-share -i id -c chip_id
 
 使用指南
 
+-  虚拟机场景不支持容器共享功能，该命令查询结果无实际意义。
+
+-  设置容器共享模式后，重启系统后容器使能状态默认为禁用。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
 表4-77 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N | N | N | N | N |
-| Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
-| A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| Atlas 900 A2 PoD 集群基础单元 | Y | Y | Y | Y | Y |
+| Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
+| Atlas 800I A2 推理服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
+| A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 查询设备0中编号为0的芯片的容器共享模式。
 
-npu-smi info -t device-share -i 0 -c 0 This device does not support querying device-share.
+npu-smi info -t device-share -i 0 -c 0 Device-share Status            : False
 
 输出说明
 
-无
+表4-78 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Device-share Status | 设备共享状态。 有如下两种状态：False、True。 |
 
 ---
 
-## 4.45 查询指定芯片的算力等级
+## 4.45 查询容器共享持久化使能状态
 
-4.45 查询指定芯片的算力等级
+4.45 查询容器共享持久化使能状态
+
+功能说明
+
+npu-smi info -t device-share-cfg-recover用于查询容器共享持久化使能状态。
+
+命令格式
+
+npu-smi info -t device-share-cfg-recover
+
+参数说明
+
+无
+
+使用指南
+
+-  设置容器共享模式后，若持久化功能为开启状态，则重启系统后容器使能状态与重启前保持一致。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
+表4-79 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | N | N |
+| Atlas 800T A2 训练服务器 | Y | N | N | N | N |
+| Atlas 800I A2 推理服务器 | Y | N | N | N | N |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
+| A200I A2 Box 异构组件 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+查询当前环境的容器共享持久化使能状态。 npu-smi info -t device-share-cfg-recover
+
+Device-share config recover mode : Enable
+
+输出说明
+
+表4-80 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Device-share config recover mode | 命令执行的结果，有如下两种状态：; • mode = 1（Enable）; • mode = 0（Disable） |
+
+---
+
+## 4.46 查询指定芯片的算力等级
+
+4.46 查询指定芯片的算力等级
 
 功能说明
 
@@ -3087,17 +3173,17 @@ npu-smi info -t nve-level -i id -c chip_id
 
 使用指南
 
-表4-78 不同部署场景下的支持情况
+表4-81 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
+| Atlas 900 A2 PoD 集群基础单元 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3112,9 +3198,9 @@ npu-smi info -t nve-level -i 0 -c 0 This device does not support querying nve-le
 
 ---
 
-## 4.46 查询指定芯片的AI CPU和control CPU的数量
+## 4.47 查询指定芯片的AI CPU和control CPU的数量
 
-4.46 查询指定芯片的AI CPU 和control CPU 的数量
+4.47 查询指定芯片的AI CPU 和control CPU 的数量
 
 功能说明
 
@@ -3133,17 +3219,17 @@ npu-smi info -t aicpu-config -i id -c chip_id
 
 使用指南
 
-表4-79 不同部署场景下的支持情况
+表4-82 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3158,9 +3244,9 @@ npu-smi info -t aicpu-config -i 0 -c 0 This device does not support querying aic
 
 ---
 
-## 4.47 查询所有芯片的AI CPU、control CPU和data CPU数量
+## 4.48 查询所有芯片的AI CPU、control CPU和data CPU数量
 
-4.47 查询所有芯片的AI CPU、control CPU 和data CPU 数量
+4.48 查询所有芯片的AI CPU、control CPU 和data CPU 数量
 
 功能说明
 
@@ -3178,7 +3264,7 @@ npu-smi info -t cpu-num-cfg -i id
 
 使用指南
 
-表4-80 不同部署场景下的支持情况
+表4-83 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3186,9 +3272,9 @@ npu-smi info -t cpu-num-cfg -i id
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
+| Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3203,9 +3289,9 @@ npu-smi info -t cpu-num-cfg -i 0 This device does not support querying cpu-num-c
 
 ---
 
-## 4.48 查询指定芯片的AI CPU、control CPU和data CPU数量
+## 4.49 查询指定芯片的AI CPU、control CPU和data CPU数量
 
-4.48 查询指定芯片的AI CPU、control CPU 和data CPU 数量
+4.49 查询指定芯片的AI CPU、control CPU 和data CPU 数量
 
 功能说明
 
@@ -3224,17 +3310,17 @@ npu-smi info -t cpu-num-cfg -i id -c chip_id
 
 使用指南
 
-表4-81 不同部署场景下的支持情况
+表4-84 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
-| Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3249,9 +3335,9 @@ npu-smi info -t cpu-num-cfg -i 0 -c 0 This device does not support querying cpu-
 
 ---
 
-## 4.49 查询KMSAgent进程的服务状态
+## 4.50 查询KMSAgent进程的服务状态
 
-4.49 查询KMSAgent 进程的服务状态
+4.50 查询KMSAgent 进程的服务状态
 
 功能说明
 
@@ -3267,7 +3353,7 @@ npu-smi info -t key-manage
 
 使用指南
 
-表4-82 不同部署场景下的支持情况
+表4-85 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3277,7 +3363,7 @@ npu-smi info -t key-manage
 | Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | NA |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3286,7 +3372,7 @@ npu-smi info -t key-manage
 
 输出说明
 
-表4-83 打印信息说明
+表4-86 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3295,9 +3381,9 @@ npu-smi info -t key-manage
 
 ---
 
-## 4.50 查询NPU设备首次上电的时间
+## 4.51 查询NPU设备首次上电的时间
 
-4.50 查询NPU 设备首次上电的时间
+4.51 查询NPU 设备首次上电的时间
 
 功能说明
 
@@ -3317,17 +3403,17 @@ npu-smi info -t first-power-on-date -i id
 
 若NPU设备首次上电时间未记录时，请24小时之后再执行此命令。
 
-表4-84 不同部署场景下的支持情况
+表4-87 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
-| Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | Y | N | N | N |
+| A300I A2 推理卡 | Y | Y | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3340,9 +3426,9 @@ npu-smi info -t first-power-on-date -i id
 
 ---
 
-## 4.51 查询所有芯片的进程占用内存
+## 4.52 查询所有芯片的进程占用内存
 
-4.51 查询所有芯片的进程占用内存
+4.52 查询所有芯片的进程占用内存
 
 功能说明
 
@@ -3362,7 +3448,7 @@ npu-smi info -t proc-mem -i id
 
 在宿主机（包括物理机和虚拟机）和特权容器场景下执行该命令时可查询到宿主机、 普通容器、特权容器中运行的所有进程，在普通容器场景下执行该命令时仅能查询到普通容器中运行的所有进程。
 
-表4-85 不同部署场景下的支持情况
+表4-88 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3372,7 +3458,7 @@ npu-smi info -t proc-mem -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3390,7 +3476,7 @@ Process id:38329   Process name:hlt_host_devmm_   Process memory(MB):96
 
 输出说明
 
-表4-86 打印信息说明
+表4-89 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3403,9 +3489,9 @@ Process id:38329   Process name:hlt_host_devmm_   Process memory(MB):96
 
 ---
 
-## 4.52 查询指定芯片的进程占用内存
+## 4.53 查询指定芯片的进程占用内存
 
-4.52 查询指定芯片的进程占用内存
+4.53 查询指定芯片的进程占用内存
 
 功能说明
 
@@ -3426,7 +3512,7 @@ npu-smi info -t proc-mem -i id -c chip_id
 
 在宿主机（包括物理机和虚拟机）和特权容器场景下执行该命令时可查询到宿主机、 普通容器、特权容器中运行的所有进程，在普通容器场景下执行该命令时仅能查询到普通容器中运行的所有进程。
 
-表4-87 不同部署场景下的支持情况
+表4-90 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3436,7 +3522,7 @@ npu-smi info -t proc-mem -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3451,7 +3537,7 @@ npu-smi info -t proc-mem -i 0 -c 0
 
 输出说明
 
-表4-88 打印信息说明
+表4-91 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3461,9 +3547,9 @@ npu-smi info -t proc-mem -i 0 -c 0
 
 ---
 
-## 4.53 查询指定芯片异步拷贝的业务数据长度
+## 4.54 查询指定芯片异步拷贝的业务数据长度
 
-4.53 查询指定芯片异步拷贝的业务数据长度
+4.54 查询指定芯片异步拷贝的业务数据长度
 
 功能说明
 
@@ -3482,17 +3568,17 @@ npu-smi info -t vnpu-svm -i id -c chip_id
 
 使用指南
 
-表4-89 不同部署场景下的支持情况
+表4-92 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
+| Atlas 900 A2 PoD 集群基础单元 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
+| Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3507,9 +3593,9 @@ npu-smi info -t vnpu-svm -i 0 -c 0 This device does not support querying vnpu-sv
 
 ---
 
-## 4.54 根据芯片的物理ID查询对应的Logic ID、NPU ID和Chip ID信息
+## 4.55 根据芯片的物理ID查询对应的Logic ID、NPU ID和Chip ID信息
 
-4.54 根据芯片的物理ID 查询对应的Logic ID、NPU ID 和 Chip ID 信息
+4.55 根据芯片的物理ID 查询对应的Logic ID、NPU ID 和 Chip ID 信息
 
 功能说明
 
@@ -3521,7 +3607,7 @@ npu-smi info -t phyid-remap -p phy_id
 
 参数说明
 
-表4-90 参数说明
+表4-93 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -3529,7 +3615,7 @@ npu-smi info -t phyid-remap -p phy_id
 
 使用指南
 
-表4-91 不同部署场景下的支持情况
+表4-94 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3539,16 +3625,17 @@ npu-smi info -t phyid-remap -p phy_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 根据芯片的物理ID为0，查询对应的Logic ID、NPU ID和Chip ID信息。
 
-```
 npu-smi info -t phyid-remap -p 0
-    Chip Physical ID              :0
+
+```
+Chip Physical ID              :0
     Chip Logic ID                 :0
     NPU ID                        :0
     Chip ID                       :0
@@ -3556,7 +3643,7 @@ npu-smi info -t phyid-remap -p 0
 
 输出说明
 
-表4-92 打印信息说明
+表4-95 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -3567,9 +3654,9 @@ npu-smi info -t phyid-remap -p 0
 
 ---
 
-## 4.55 查询PKCS使能状态
+## 4.56 查询PKCS使能状态
 
-4.55 查询PKCS 使能状态
+4.56 查询PKCS 使能状态
 
 功能说明
 
@@ -3585,17 +3672,17 @@ npu-smi info -t pkcs-enable
 
 使用指南
 
-表4-93 不同部署场景下的支持情况
+表4-96 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N | N | N | N | N |
+| Atlas 800T A2 训练服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
+| Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3610,9 +3697,9 @@ npu-smi info -t pkcs-enable This device does not support querying pkcs-enable.
 
 ---
 
-## 4.56 查询所有芯片BAR空间拷贝使能状态
+## 4.57 查询所有芯片BAR空间拷贝使能状态
 
-4.56 查询所有芯片BAR 空间拷贝使能状态
+4.57 查询所有芯片BAR 空间拷贝使能状态
 
 功能说明
 
@@ -3630,7 +3717,7 @@ npu-smi info -t p2p-mem-cfg -i id
 
 使用指南
 
-表4-94 不同部署场景下的支持情况
+表4-97 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3640,7 +3727,7 @@ npu-smi info -t p2p-mem-cfg -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3655,9 +3742,9 @@ npu-smi info -t p2p-mem-cfg -i 0 This device does not support querying p2p-mem-c
 
 ---
 
-## 4.57 查询指定芯片BAR空间拷贝使能状态
+## 4.58 查询指定芯片BAR空间拷贝使能状态
 
-4.57 查询指定芯片BAR 空间拷贝使能状态
+4.58 查询指定芯片BAR 空间拷贝使能状态
 
 功能说明
 
@@ -3676,17 +3763,17 @@ npu-smi info -t p2p-mem-cfg -i id -c chip_id
 
 使用指南
 
-表4-95 不同部署场景下的支持情况
+表4-98 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
-| Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
+| Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3701,9 +3788,9 @@ npu-smi info -t p2p-mem-cfg -i 0 -c 0 This device does not support querying p2p-
 
 ---
 
-## 4.58 查询风扇模式
+## 4.59 查询风扇模式
 
-4.58 查询风扇模式
+4.59 查询风扇模式
 
 功能说明
 
@@ -3719,7 +3806,7 @@ npu-smi info -t pwm-mode
 
 使用指南
 
-表4-96 不同部署场景下的支持情况
+表4-99 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3729,7 +3816,7 @@ npu-smi info -t pwm-mode
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3744,9 +3831,9 @@ npu-smi info -t pwm-mode This device does not support querying pwm-mode.
 
 ---
 
-## 4.59 查询风扇调速比
+## 4.60 查询风扇调速比
 
-4.59 查询风扇调速比
+4.60 查询风扇调速比
 
 功能说明
 
@@ -3762,7 +3849,7 @@ npu-smi info -t pwm-duty-ratio
 
 使用指南
 
-表4-97 不同部署场景下的支持情况
+表4-100 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3772,7 +3859,7 @@ npu-smi info -t pwm-duty-ratio
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3787,9 +3874,9 @@ npu-smi info -t pwm-duty-ratio This device does not support querying pwm-duty-ra
 
 ---
 
-## 4.60 查询指定芯片MAC地址
+## 4.61 查询指定芯片MAC地址
 
-4.60 查询指定芯片MAC 地址
+4.61 查询指定芯片MAC 地址
 
 功能说明
 
@@ -3808,7 +3895,7 @@ npu-smi info -t mac-addr -i id -c chip_id
 
 使用指南
 
-表4-98 不同部署场景下的支持情况
+表4-101 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3818,7 +3905,7 @@ npu-smi info -t mac-addr -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3833,9 +3920,9 @@ npu-smi info -t mac-addr -i 0 -c 0 This device does not support querying mac-add
 
 ---
 
-## 4.61 查询所有芯片MAC地址
+## 4.62 查询所有芯片MAC地址
 
-4.61 查询所有芯片MAC 地址
+4.62 查询所有芯片MAC 地址
 
 功能说明
 
@@ -3853,7 +3940,7 @@ npu-smi info -t mac-addr -i id
 
 使用指南
 
-表4-99 不同部署场景下的支持情况
+表4-102 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3863,7 +3950,7 @@ npu-smi info -t mac-addr -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3878,9 +3965,9 @@ npu-smi info -t mac-addr -i 0 This device does not support querying mac-addr.
 
 ---
 
-## 4.62 查询NPU工作模式
+## 4.63 查询NPU工作模式
 
-4.62 查询NPU 工作模式
+4.63 查询NPU 工作模式
 
 功能说明
 
@@ -3898,7 +3985,7 @@ npu-smi info -t work-mode -i id
 
 使用指南
 
-表4-100 不同部署场景下的支持情况
+表4-103 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3908,7 +3995,7 @@ npu-smi info -t work-mode -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3923,9 +4010,9 @@ npu-smi info -t work-mode -i 0 This device does not support querying work-mode.
 
 ---
 
-## 4.63 查询启动介质
+## 4.64 查询启动介质
 
-4.63 查询启动介质
+4.64 查询启动介质
 
 功能说明
 
@@ -3944,7 +4031,7 @@ npu-smi info -t boot-select -i id -c chip_id
 
 使用指南
 
-表4-101 不同部署场景下的支持情况
+表4-104 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3954,7 +4041,7 @@ npu-smi info -t boot-select -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -3969,9 +4056,9 @@ npu-smi info -t boot-select -i 0 -c 1 This device does not support querying boot
 
 ---
 
-## 4.64 查询多NPU的拓扑结构
+## 4.65 查询多NPU的拓扑结构
 
-4.64 查询多NPU 的拓扑结构
+4.65 查询多NPU 的拓扑结构
 
 功能说明
 
@@ -3987,7 +4074,7 @@ npu-smi info -t topo
 
 使用指南
 
-表4-102 不同部署场景下的支持情况
+表4-105 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -3997,12 +4084,12 @@ npu-smi info -t topo
 | Atlas 800I A2 推理服务器 | Y | Y | Y | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | N | N |
-| Atlas 300I A2 推理卡 | Y | Y | Y | N | N |
+| A300I A2 推理卡 | Y | Y | Y | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
--  支持Arm架构的Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器、 Atlas 800I A2 推理服务器、A200I A2 Box 异构组件、Atlas 300I A2 推理卡查询设备CPU和NPU的亲和性关系、多NPU之间的拓扑结构。
+-  支持Arm架构的Atlas 900 A2 PoD 集群基础单元、Atlas 800T A2 训练服务器、 Atlas 800I A2 推理服务器、A200I A2 Box 异构组件、A300I A2 推理卡查询设备 CPU和NPU的亲和性关系、多NPU之间的拓扑结构。
 
 npu-smi info -t topo
 
@@ -4076,7 +4163,7 @@ X    = Self
 
 输出说明
 
-表4-103 打印信息说明
+表4-106 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4092,9 +4179,9 @@ X    = Self
 
 ---
 
-## 4.65 查询指定芯片超节点信息
+## 4.66 查询指定芯片超节点信息
 
-4.65 查询指定芯片超节点信息
+4.66 查询指定芯片超节点信息
 
 功能说明
 
@@ -4113,7 +4200,7 @@ npu-smi info -t spod-info -i id -c chip_id
 
 使用指南
 
-表4-104 不同部署场景下的支持情况
+表4-107 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4123,7 +4210,7 @@ npu-smi info -t spod-info -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4140,9 +4227,9 @@ This device does not support querying spod-info.
 
 ---
 
-## 4.66 查询指定芯片die间SIO状态
+## 4.67 查询指定芯片die间SIO状态
 
-4.66 查询指定芯片die 间SIO 状态
+4.67 查询指定芯片die 间SIO 状态
 
 功能说明
 
@@ -4161,7 +4248,7 @@ npu-smi info -t sio-info -i id -c chip_id
 
 使用指南
 
-表4-105 不同部署场景下的支持情况
+表4-108 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4171,7 +4258,7 @@ npu-smi info -t sio-info -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4188,9 +4275,9 @@ This device does not support querying sio-info.
 
 ---
 
-## 4.67 查询NPU指定芯片的HCCS链路信息
+## 4.68 查询NPU指定芯片的HCCS链路信息
 
-4.67 查询NPU 指定芯片的HCCS 链路信息
+4.68 查询NPU 指定芯片的HCCS 链路信息
 
 功能说明
 
@@ -4213,7 +4300,7 @@ npu-smi info -t hccs -i id -c chip_id
 
 该命令支持在物理机+特权容器场景下使用。
 
-表4-106 不同部署场景下的支持情况
+表4-109 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4223,7 +4310,7 @@ npu-smi info -t hccs -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4234,42 +4321,43 @@ npu-smi info -t hccs -i 0 -c 0
 
 ```
 hccs health status             : OK
-        hccs lane mode                 : [4            4            4            4            4            4            4            ]
-        hccs link lane list            : [1111         1111         1111         1111         1111         1111
-1111         ]
-        hccs link speed                : [224          224          224          224          224          224          224          ]
-        hccs tx packets                : [0            0            0            0            0            0            0            ]
-        hccs tx bytes                  : [0            0            0            0            0            0            0            ]
-        hccs rx packets                : [0            0            0            0            0            0            0            ]
-        hccs rx bytes                  : [0            0            0            0            0            0            0            ]
-        hccs retry count               : [0            0            0            0            0            0            0            ]
-hccs error count               : [0            0            0            0            0            0            0            ]
+        hccs lane mode                 : [4            4            4            4             4            4              4           ]
+        hccs link lane list            : [1111         1111         1111         1111          1111         1111
+1111        ]
+        hccs link speed                : [224          224          224          224           224          224
+224         ]
+        hccs tx packets                : [0            0            0            0             0            6898581360     0           ]
+        hccs tx bytes                  : [0            0            0            0             0            137971627200   0           ]
+        hccs rx packets                : [0            0            0            0             0            3743416320     0           ]
+        hccs rx bytes                  : [0            0            0            0             0            74868326400    0           ]
+        hccs retry count               : [0            0            0            0             0            0              0           ]
+hccs error count               : [0            0            0            0             0            0              0           ]
         hccs first error lane          : NA
 ```
 
 输出说明
 
-表4-107 打印信息说明
+表4-110 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | hccs health status | HCCS健康状态。 有如下两种状态：OK，NOK。 |
 | hccs lane mode | HCCS当前建链lane模式。 |
 | hccs link lane list | HCCS当前建链lane ID。 |
-| hccs link speed | 表示链路的标准速率，范围：0~224。 |
-| hccs tx packets | 表示累积发包数量，范围： 0~4,294,967,295。 20*tx packets=tx bytes |
-| hccs tx bytes | 表示累积发出字节数量，范围： 0~85,899,345,900。 |
-| hccs rx packets | 表示累积收包数量，范围： 0~4,294,967,295。 20*rx packets=rx bytes |
-| hccs rx bytes | 表示累积收到字节数量，范围： 0~85,899,345,900。 |
-| hccs retry count | 表示数据包的重传次数，范围： 0~4,294,967,295。 0：表示无重传其他：表示重传的次数 |
-| hccs error count | 表示误码数量，范围： 0~4,294,967,295。 |
+| hccs link speed | 表示链路的标准速率，范围：0~224，单位Gb/s。 |
+| hccs tx packets | 表示累积发包数量，范围： 0~18,446,744,073,709,551,615。 20*tx packets=tx bytes |
+| hccs tx bytes | 表示累积发出字节数量，范围： 0~18,446,744,073,709,551,615。 |
+| hccs rx packets | 表示累积收包数量，范围： 0~18,446,744,073,709,551,615。 20*rx packets=rx bytes |
+| hccs rx bytes | 表示累积收到字节数量，范围： 0~18,446,744,073,709,551,615。 |
+| hccs retry count | 表示数据包的重传次数，范围： 0~18,446,744,073,709,551,615。 0：表示无重传其他：表示重传的次数 |
+| hccs error count | 表示误码数量，范围： 0~18,446,744,073,709,551,615。 |
 | hccs first error lane | HCCS当前最小异常的lane ID。 说明当HCCS健康状态为OK时，此字段显示为 NA。 |
 
 ---
 
-## 4.68 查询NPU指定芯片端口的HCCS链路信息
+## 4.69 查询NPU指定芯片端口的HCCS链路信息
 
-4.68 查询NPU 指定芯片端口的HCCS 链路信息
+4.69 查询NPU 指定芯片端口的HCCS 链路信息
 
 功能说明
 
@@ -4293,7 +4381,7 @@ npu-smi info -t hccs -i id -c chip_id -lane lane_id
 
 该命令支持在物理机+特权容器场景下使用。
 
-表4-108 不同部署场景下的支持情况
+表4-111 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4303,7 +4391,7 @@ npu-smi info -t hccs -i id -c chip_id -lane lane_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
 | A200I A2 Box 异构组件 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4314,41 +4402,41 @@ npu-smi info -t hccs -i 0 -c 0 -lane 2
 
 ```
 hccs health status             : OK
-        hccs lane mode                 : [4           ]
-        hccs link lane list            : [1111        ]
-        hccs link speed                : [224         ]
-        hccs tx packets                : [0           ]
-        hccs tx bytes                  : [0           ]
-        hccs rx packets                : [0           ]
-        hccs rx bytes                  : [0           ]
-        hccs retry count               : [0           ]
-        hccs error count               : [0           ]
+        hccs lane mode                 : [4                   ]
+        hccs link lane list            : [1111                ]
+        hccs link speed                : [224                 ]
+        hccs tx packets                : [6898581360          ]
+        hccs tx bytes                  : [137971627200        ]
+        hccs rx packets                : [3743416320          ]
+        hccs rx bytes                  : [74868326400         ]
+        hccs retry count               : [0                   ]
+        hccs error count               : [0                   ]
         hccs first error lane          : NA
 ```
 
 输出说明
 
-表4-109 打印信息说明
+表4-112 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | hccs health status | HCCS健康状态。 有如下两种状态：OK，NOK。 |
 | hccs lane mode | HCCS当前建链lane模式。 |
 | hccs link lane list | HCCS当前建链lane ID。 |
-| hccs link speed | 表示链路的标准速率，范围：0~224。 |
-| hccs tx packets | 表示累积发包数量，范围： 0~4,294,967,295。 20*tx packets=tx bytes |
-| hccs tx bytes | 表示累积发出字节数量，范围： 0~85,899,345,900。 |
-| hccs rx packets | 表示累积收包数量，范围： 0~4,294,967,295。 20*rx packets=rx bytes |
-| hccs rx bytes | 表示累积收到字节数量，范围： 0~85,899,345,900。 |
-| hccs retry count | 表示数据包的重传次数，范围： 0~4,294,967,295。 0：表示无重传其他：表示重传的次数 |
-| hccs error count | 表示误码数量，范围： 0~4,294,967,295。 |
+| hccs link speed | 表示链路的标准速率，范围：0~224，单位Gb/s。 |
+| hccs tx packets | 表示累积发包数量，范围： 0~18,446,744,073,709,551,615。 20*tx packets=tx bytes |
+| hccs tx bytes | 表示累积发出字节数量，范围： 0~18,446,744,073,709,551,615。 |
+| hccs rx packets | 表示累积收包数量，范围： 0~18,446,744,073,709,551,615。 20*rx packets=rx bytes |
+| hccs rx bytes | 表示累积收到字节数量，范围： 0~18,446,744,073,709,551,615。 |
+| hccs retry count | 表示数据包的重传次数，范围： 0~18,446,744,073,709,551,615。 0：表示无重传其他：表示重传的次数 |
+| hccs error count | 表示误码数量，范围： 0~18,446,744,073,709,551,615。 |
 | hccs first error lane | HCCS当前最小异常的lane ID。 说明当HCCS健康状态为OK时，此字段显示为 NA。 |
 
 ---
 
-## 4.69 查询NPU指定芯片的HCCS链路拓扑信息
+## 4.70 查询NPU指定芯片的HCCS链路拓扑信息
 
-4.69 查询NPU 指定芯片的HCCS 链路拓扑信息
+4.70 查询NPU 指定芯片的HCCS 链路拓扑信息
 
 功能说明
 
@@ -4367,7 +4455,7 @@ npu-smi info -t hccs -i id -c chip_id -R
 
 使用指南
 
-表4-110 不同部署场景下的支持情况
+表4-113 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4377,7 +4465,7 @@ npu-smi info -t hccs -i id -c chip_id -R
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | N |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4394,9 +4482,9 @@ This device does not support hccs topo.
 
 ---
 
-## 4.70 查询NPU指定芯片端口的HCCS链路拓扑信息
+## 4.71 查询NPU指定芯片端口的HCCS链路拓扑信息
 
-4.70 查询NPU 指定芯片端口的HCCS 链路拓扑信息
+4.71 查询NPU 指定芯片端口的HCCS 链路拓扑信息
 
 功能说明
 
@@ -4416,7 +4504,7 @@ npu-smi info -t hccs -i id -c chip_id -lane lane_id -R
 
 使用指南
 
-表4-111 不同部署场景下的支持情况
+表4-114 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4426,7 +4514,7 @@ npu-smi info -t hccs -i id -c chip_id -lane lane_id -R
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4441,9 +4529,9 @@ npu-smi info -t hccs -i 0 -c 0 -lane 3 -R This device does not support hccs topo
 
 ---
 
-## 4.71 查询指定芯片的HCCS链路带宽
+## 4.72 查询指定芯片的HCCS链路带宽
 
-4.71 查询指定芯片的HCCS 链路带宽
+4.72 查询指定芯片的HCCS 链路带宽
 
 功能说明
 
@@ -4469,7 +4557,7 @@ npu-smi info -t hccs-bw -i id -c chip_id -time profiling_time
 
 该命令支持在物理机+特权容器和直通虚拟机+特权容器场景下使用。
 
-表4-112 不同部署场景下的支持情况
+表4-115 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4479,7 +4567,7 @@ npu-smi info -t hccs-bw -i id -c chip_id -time profiling_time
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4501,7 +4589,7 @@ total                               24.150825                      24.154407
 
 输出说明
 
-表4-113 打印信息说明
+表4-116 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4512,9 +4600,9 @@ total                               24.150825                      24.154407
 
 ---
 
-## 4.72 查询CPU频率信息
+## 4.73 查询CPU频率信息
 
-4.72 查询CPU 频率信息
+4.73 查询CPU 频率信息
 
 功能说明
 
@@ -4532,7 +4620,7 @@ npu-smi info -t cpu-freq-up -i id
 
 使用指南
 
-表4-114 不同部署场景下的支持情况
+表4-117 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4542,7 +4630,7 @@ npu-smi info -t cpu-freq-up -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | N |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4557,9 +4645,9 @@ npu-smi info -t cpu-freq-up -i 1 This device does not support querying cpu-freq-
 
 ---
 
-## 4.73 查询所有芯片的HCCS可用信用证数量
+## 4.74 查询所有芯片的HCCS可用信用证数量
 
-4.73 查询所有芯片的HCCS 可用信用证数量
+4.74 查询所有芯片的HCCS 可用信用证数量
 
 功能说明
 
@@ -4571,7 +4659,7 @@ npu-smi info -t hccs-credit -i id
 
 参数说明
 
-表4-115 参数说明
+表4-118 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -4579,7 +4667,7 @@ npu-smi info -t hccs-credit -i id
 
 使用指南
 
-表4-116 不同部署场景下的支持情况
+表4-119 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4589,7 +4677,7 @@ npu-smi info -t hccs-credit -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | N |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4604,9 +4692,9 @@ npu-smi info -t hccs-credit -i 0 This device does not support querying hccs-cred
 
 ---
 
-## 4.74 查询指定芯片的HCCS可用信用证数量
+## 4.75 查询指定芯片的HCCS可用信用证数量
 
-4.74 查询指定芯片的HCCS 可用信用证数量
+4.75 查询指定芯片的HCCS 可用信用证数量
 
 功能说明
 
@@ -4618,7 +4706,7 @@ npu-smi info -t hccs-credit -i id -c chip_id
 
 参数说明
 
-表4-117 参数说明
+表4-120 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -4627,7 +4715,7 @@ npu-smi info -t hccs-credit -i id -c chip_id
 
 使用指南
 
-表4-118 不同部署场景下的支持情况
+表4-121 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4637,7 +4725,7 @@ npu-smi info -t hccs-credit -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | N |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4652,9 +4740,9 @@ npu-smi info -t hccs-credit -i 0 -c 0 This device does not support querying hccs
 
 ---
 
-## 4.75 查询日志落盘持久化配置信息
+## 4.76 查询日志落盘持久化配置信息
 
-4.75 查询日志落盘持久化配置信息
+4.76 查询日志落盘持久化配置信息
 
 功能说明
 
@@ -4672,7 +4760,7 @@ npu-smi info -t sys-log-info
 
 如果日志落盘持久化配置信息查询失败，返回“ERROR: The configuration file has been maliciously modified, please clear configuration and stop syslog collecting process first. Failed to query "sys-log-info" info.”，则用户需要先执行npu-smi set -t clear-syslog-cfg命令将配置文件恢复为默认配置且结束日志落盘相关进程，再查询日志落盘持久化配置信息。
 
-表4-119 不同部署场景下的支持情况
+表4-122 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -4682,7 +4770,7 @@ npu-smi info -t sys-log-info
 | Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4702,7 +4790,7 @@ npu-smi info -t sys-log-info
 
 输出说明
 
-表4-120 打印信息说明
+表4-123 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4713,9 +4801,9 @@ npu-smi info -t sys-log-info
 
 ---
 
-## 4.76 查询AI CPU算子用户自定义验签能力使能状态
+## 4.77 查询AI CPU算子用户自定义验签能力使能状态
 
-4.76 查询AI CPU 算子用户自定义验签能力使能状态
+4.77 查询AI CPU 算子用户自定义验签能力使能状态
 
 功能说明
 
@@ -4733,17 +4821,21 @@ npu-smi info -t custom-op-secverify-enable -i id
 
 使用指南
 
-表4-121 不同部署场景下的支持情况
+-  重启系统后AI CPU算子用户自定义验签能力使能状态与重启前保持一致。
+
+-  该命令支持在物理机+特权容器场景和虚拟机+特权容器场景使用（仅root用户）。
+
+表4-124 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | Y | N |
 | Atlas 800T A2 训练服务器 | Y | N | N | Y | N |
 | Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4760,7 +4852,7 @@ Custom-op-secverify-enable     : False
 
 输出说明
 
-表4-122 打印信息说明
+表4-125 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -4771,9 +4863,9 @@ Custom-op-secverify-enable     : False
 
 ---
 
-## 4.77 查询AI CPU算子验签模式
+## 4.78 查询AI CPU算子验签模式
 
-4.77 查询AI CPU 算子验签模式
+4.78 查询AI CPU 算子验签模式
 
 功能说明
 
@@ -4791,17 +4883,21 @@ npu-smi info -t custom-op-secverify-mode -i id
 
 使用指南
 
-表4-123 不同部署场景下的支持情况
+-  重启系统后AI CPU算子验签模式与重启前保持一致。
+
+-  该命令支持在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表4-126 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | Y | N |
-| Atlas 800T A2 训练服务器 | Y | N | N | Y | N |
-| Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
-| Atlas 200T A2 Box16 异构子框 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
-| A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | Y | N |
+| Atlas 900 A2 PoD 集群基础单元 | Y | Y | Y | Y | Y |
+| Atlas 800T A2 训练服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
+| Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
+| A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4818,13 +4914,146 @@ Custom-op-secverify-mode       : 1
 
 输出说明
 
-表4-124 打印信息说明
+表4-127 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | NPU ID | 设备ID。 |
 | Chip Count | 芯片个数。 |
-| Custom-op-secverify-mode | AI CPU算子验签模式，默认为1。; • 0：关闭验证，不验签; • 1：华为证书，使用华为证书验签 |
+
+| 字段 | 说明 |
+| --- | --- |
+| Custom-op-secverify-mode | AI CPU算子验签模式，默认为5。; • 0：关闭验证，不验签; • 1：华为证书，使用华为证书验签; • 2：客户证书，使用客户证书验签; • 3：华为证书验签或客户证书验签; • 4：社区证书，使用社区证书验签; • 5：华为证书验签或社区证书验签; • 6：客户证书验签或社区证书验签; • 7：华为证书验签、客户证书验签或社区证书验签 |
+| Chip ID | 芯片ID。 |
+
+---
+
+## 4.79 查询AI CPU算子超时时间刻度
+
+4.79 查询AI CPU 算子超时时间刻度
+
+功能说明
+
+npu-smi info -t op-timeout -i id -c chip_id用于查询指定芯片的AI CPU算子超时时间刻度。
+
+命令格式
+
+npu-smi info -t op-timeout -i id -c chip_id
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+| chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片ID。 该命令不支持指定MCU的Chip ID。 |
+
+使用指南
+
+该命令支持root用户在物理机+特权容器场景使用和虚拟机+特权容器场景使用。
+
+表4-128 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y | Y | Y | Y | Y |
+| Atlas 800T A2 训练服务器 | Y | Y | Y | Y | Y |
+| Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
+| Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
+| A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+查询设备0中编号为0的芯片的AI CPU算子超时时间刻度。
+
+```
+npu-smi info -t op-timeout -i 0 -c 0
+    Timeout Exponent : 32
+    Timeout Duration : 4295ms
+```
+
+输出说明
+
+表4-129 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Timeout Exponent | 超时时间刻度值，默认32，取值范围为 [20，32]。 |
+| Timeout Duration | 超时时间，单位ms。 说明; • 超时时间的计算公式： Timeout Duration=2^Timeout Exponent/1000,000,000*1000。; • 1000,000,000等于1 GHz。 |
+
+---
+
+## 4.80 查询所有芯片AI CPU算子验签导入的证书信息
+
+4.80 查询所有芯片AI CPU 算子验签导入的证书信息
+
+功能说明
+
+npu-smi info -t custom-op-secverify-cert -i id用于查询所有芯片AI CPU算子验签导入的证书信息。
+
+命令格式
+
+npu-smi info -t custom-op-secverify-cert -i id
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+
+使用指南
+
+该命令支持root用户在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表4-130 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | Y | N |
+| Atlas 800T A2 训练服务器 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
+| Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
+| A200I A2 Box 异构组件 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+查询设备0的AI CPU算子验签导入的证书信息。
+
+```
+npu-smi info -t custom-op-secverify-cert -i 0
+        NPU ID                         : 0
+        Chip Count                     : 1
+        custom_op_secverify_cert1 info
+        Subject                        : /C=CN/O=xxx/CN=Test RSA CA
+        Issuer                         : /C=CN/O=xxx/CN=Test RSA CA
+        Start time                     : Apr  5 07:26:13 2025 GMT
+        End time                       : Apr  8 07:26:13 2055 GMT
+        custom_op_secverify_cert2 info
+        Subject                        : /C=CN/O=xxx/CN=111.test.xxx.com
+        Issuer                         : /C=CN/O=xxx/CN=Test RSA PSS Sub CA
+        Start time                     : Apr  5 07:27:32 2025 GMT
+        End time                       : Aug 21 07:27:32 2052 GMT
+        Chip ID                        : 0
+```
+
+输出说明
+
+表4-131 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| NPU ID | 设备ID。 |
+| Chip Count | 芯片个数。 |
+| custom_op_secverify_certX info | 证书对象。 X表示该芯片的证书编号。 |
+| Subject | 证书持有者的身份信息。 |
+| Issuer | 证书颁发机构。 |
+| Start time | 证书生效时间。 |
+| End time | 证书失效时间。 |
 | Chip ID | 芯片ID。 |
 
 ---
@@ -4859,16 +5088,16 @@ npu-smi set --help
 | Atlas 800I A2 推理服务器 | Y | N | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | N | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | N | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | N | Y | Y | Y |
+| A300I A2 推理卡 | Y | N | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 显示配置命令的帮助信息。
 
-npu-smi set -h Usage: npu-smi set <-h|-t type> [Options...]
-
 ```
+npu-smi set -h
+ Usage: npu-smi set <-h|-t type> [Options...]
 Commands:
        -h, --help     Show this help text and exit
        -t type        The set type for device
@@ -4878,12 +5107,13 @@ Commands:
                             vnpu-mode, create-vnpu, destroy-vnpu, vnpu-svm, cpu-num-cfg, vnpu-cfg-recover,
                             key-manage, pkcs-enable, p2p-mem-cfg, pwm-mode, pwm-duty-ratio, power-state,
                             boot-select, reset-vnpu, tls-cert, tls-cert-period, cpu-freq-up,
-                            sys-log-dump, clear-syslog-cfg, sys-log-enable, custom-op-secverify-enable,
-                            custom-op-secverify-mode.
+                            sys-log-dump, clear-syslog-cfg, sys-log-enable, device-share-cfg-recover,
+                            custom-op-secverify-enable, custom-op-secverify-mode, op-timeout-cfg,
+                            custom-op-secverify-cert, qos-master-config.
 Options:
        -i %d          Card ID
--c %d          Chip ID
-       -d %d          Config value
+       -c %d          Chip ID
+-d %d          Config value
        -s             String format configuration
        -f             License (1-255) or path of SoC certificate files
                       or path of all device logs are continuously collected
@@ -4928,7 +5158,9 @@ npu-smi set -t collect-log -i id
 
 使用指南
 
-系统不会自动删除日志文件，为避免日志文件占用磁盘空间，建议用户在下载后手动删除。
+-  系统不会自动删除日志文件，为避免日志文件占用磁盘空间，建议用户在下载后手动删除。
+
+-  为避免收集MCU日志失败，不支持npu-smi set -t collect-log -i id命令和iBMC 同时进行收集MCU日志。
 
 表5-3 不同部署场景下的支持情况
 
@@ -4940,7 +5172,7 @@ npu-smi set -t collect-log -i id
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -4979,11 +5211,11 @@ Collect log success,(2).
 
 2. 加载驱动：
 
-modprobe ipmi_si
+modprobe ipmi_msghandler
 
 modprobe ipmi_devintf
 
-modprobe ipmi_msghandler
+modprobe ipmi_si
 
 3. 执行lsmod | grep ipmi命令查看驱动是否加载成功。如果没有加载成功，执行2 重新加载驱动。
 
@@ -5027,7 +5259,7 @@ npu-smi set -t reset -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5076,7 +5308,7 @@ npu-smi set -t reset -i id -c chip_id [-m 1]
 | --- | --- |
 | id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
 | chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片ID。 该命令不支持指定MCU的Chip ID。 |
-| -m 1 | 可选。; • Atlas 300I A2 推理卡： – 若不带-m 1参数，表示带外热复位。 – 若带-m 1参数，表示带内热复位。; • 对于Atlas 900 A2 PoD 集群基础单元、Atlas 200T A2 Box16 异构子框、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件，使用或不使用该参数，本命令均为带内复位。 |
+| -m 1 | 可选。; • 对于A300I A2 推理卡： – 若不带-m 1参数，表示带外热复位。 – 若带-m 1参数，表示带内热复位。; • 对于Atlas 900 A2 PoD 集群基础单元、Atlas 200T A2 Box16 异构子框、Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器、A200I A2 Box 异构组件，使用或不使用该参数，本命令均为带内复位。 |
 
 使用指南
 
@@ -5093,7 +5325,7 @@ npu-smi set -t reset -i id -c chip_id [-m 1]
 – 对于Atlas 900 A2 PoD 集群基础单元、Atlas 200T A2 Box16 异构子框、 Atlas 800T A2 训练服务器、Atlas 800I A2 推理服务器（HCCS款），支持降 P启动，正常启动的NPU不支持单NPU复位。若同一设备上的多个NPU中部分降P启动，部分正常启动，则降P启动的NPU支持单NPU复位，但与之共用同一CDR及光模块的另一个NPU会出现网口down后再正常up（共用一个光模块的两个NPU，对其中一个NPU芯片进行复位会使光模块初始化从而引起另一个NPU芯片网口down）；正常启动的NPU不支持单NPU复位，即执行单 NPU复位命令时所有NPU都将被复位，包括被降P启动的NPU。查询指定 NPU是否为降P启动的方法请参见9.1 查询指定NPU是否为降P启动，对指定
 NPU进行降P启动的方法请参见9.2 对指定NPU进行降P启动。
 
--  在直通虚拟机场景，Atlas 900 A2 PoD 集群基础单元配置指定NPU直通虚拟机， 请确保已参见《Atlas 系列硬件产品 25.3.RC1 虚拟机配置指南》的“安装虚拟机> 配置NPU直通虚拟机>NPU直通虚拟机”章节的操作步骤1对指定NPU进行了降P 启动。
+-  在直通虚拟机场景，Atlas 900 A2 PoD 集群基础单元配置指定NPU直通虚拟机， 请确保已参见《Atlas 系列硬件产品 25.5.x 虚拟机配置指南》的“安装虚拟机>配置NPU直通虚拟机>NPU直通虚拟机”章节的操作步骤1对指定NPU进行了降P启动。
 
 -  复位NPU时网口状态由UP变为DOWN，iBMC网管上报网口闪断相关告警，复位 NPU完成后网口状态恢复为UP，告警消除，属于正常现象。
 
@@ -5115,7 +5347,7 @@ NPU进行降P启动的方法请参见9.2 对指定NPU进行降P启动。
 | Atlas 800I A2 推理服务器 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | NA |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5186,7 +5418,7 @@ npu-smi set -t mcu-monitor -i id -c chip_id -d value
 | Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5232,7 +5464,7 @@ npu-smi set -t boot-area -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5279,7 +5511,7 @@ npu-smi set -t disk-power -i id -c chip_id -d value
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| A300I A2 推理卡 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5325,7 +5557,7 @@ npu-smi set -t ssh-enable -i id -d value
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5372,7 +5604,7 @@ npu-smi set -t ssh-enable -i id -c chip_id -d value
 | Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5418,7 +5650,7 @@ npu-smi set -t ecc-enable -i id -d value
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5464,7 +5696,7 @@ npu-smi set -t license -i id -f "license"
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5510,7 +5742,7 @@ npu-smi set -t customized-info -i id -f customized info
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5559,7 +5791,7 @@ npu-smi set -t ip -i id -c chip_id -s ipstring
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5610,7 +5842,7 @@ npu-smi set -t errcount-clear -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 npu-smi set -t clear-pcie-err -i id
@@ -5625,7 +5857,7 @@ npu-smi set -t clear-pcie-err -i id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5677,7 +5909,7 @@ npu-smi set -t errcount-clear -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 npu-smi set -t clear-pcie-err -i id -c chip_id
@@ -5692,7 +5924,7 @@ npu-smi set -t clear-pcie-err -i id -c chip_id
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5743,7 +5975,7 @@ npu-smi set -t clear-ecc-info -i id
 | Atlas 800I A2 推理服务器 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5804,7 +6036,7 @@ npu-smi set -t clear-ecc-info -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5849,28 +6081,46 @@ npu-smi set -t device-share -i id -d value
 
 使用指南
 
+-  设置容器共享模式后，重启系统后容器使能状态默认为禁用。
+
+-  若物理机的NPU设备映射进普通容器且在该容器内对NPU执行过任意操作，则不支持修改容器共享模式。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
 表5-25 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N | N | N | N | N |
-| Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
-| A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | N | N |
+| Atlas 800T A2 训练服务器 | Y | N | N | N | N |
+| Atlas 800I A2 推理服务器 | Y | N | N | N | N |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
+| A200I A2 Box 异构组件 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 设置设备0所有芯片的容器共享模式为使能。
 
-npu-smi set -t device-share -i 0 -d 1 This device does not support setting device-share.
+```
+npu-smi set -t device-share -i 0 -d 1
+There are security risks when opening device sharing, Please ensure that only a single user uses the chip.
+Are you sure you want to continue setting?(Y/N)
+y
+        Status                         : OK
+        Message                        : The device-share is set successfully.
+```
 
 输出说明
 
-无
+表5-26 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果。 有如下两种状态：OK，Fail。 |
+| Message | 命令执行后的提示信息。 |
 
 ---
 
@@ -5896,34 +6146,114 @@ npu-smi set -t device-share -i id -c chip_id -d value
 
 使用指南
 
-表5-26 不同部署场景下的支持情况
+-  设置容器共享模式后，重启系统后容器使能状态默认为禁用。
+
+-  若物理机的NPU设备映射进普通容器且在该容器内对NPU执行过任意操作，则不支持修改容器共享模式。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
+表5-27 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
-| Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
-| A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | N | N |
+| Atlas 800T A2 训练服务器 | Y | N | N | N | N |
+| Atlas 800I A2 推理服务器 | Y | N | N | N | N |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
+| A200I A2 Box 异构组件 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
 设置设备0中编号为0的芯片的容器共享模式为使能。
 
-npu-smi set -t device-share -i 0 -c 0 -d 1 This device does not support setting device-share.
+```
+npu-smi set -t device-share -i 0 -c 0 -d 1
+There are security risks when opening device sharing, Please ensure that only a single user uses the chip.
+Are you sure you want to continue setting?(Y/N)
+y
+        Status                         : OK
+        Message                        : Set chip device-share successfully
+```
 
 输出说明
 
-无
+表5-28 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果。 有如下两种状态：OK，Fail。 |
+| Message | 命令执行后的提示信息。 |
 
 ---
 
-## 5.20 设置指定芯片的算力等级
+## 5.20 设置容器共享持久化使能状态
 
-5.20 设置指定芯片的算力等级
+5.20 设置容器共享持久化使能状态
+
+功能说明
+
+npu-smi set -t device-share-cfg-recover -d value用于设置容器共享持久化使能状态。
+
+命令格式
+
+npu-smi set -t device-share-cfg-recover -d value
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| value | 容器共享持久化的使能状态。取值为0或1，默认是0。; • 1：使能; • 0：禁用 |
+
+使用指南
+
+-  设置容器共享模式后，若持久化功能为开启状态，则重启系统后容器使能状态与重启前保持一致。
+
+-  该命令支持在物理机+特权容器场景下使用。
+
+表5-29 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | N | N |
+| Atlas 800T A2 训练服务器 | Y | N | N | N | N |
+| Atlas 800I A2 推理服务器 | Y | N | N | N | N |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
+| A200I A2 Box 异构组件 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+设置当前环境的容器共享持久化使能状态为使能。
+
+```
+npu-smi set -t device-share-cfg-recover -d 1
+Device share config recover will be allowed when opening device share enable, Please ensure that the
+custom code is secure and trustworthy.
+Are you sure you want to continue setting?(Y/N)
+y
+    Status                         : OK
+    Message                        : The device-share config recover mode Enable is set successfully.
+```
+
+输出说明
+
+表5-30 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果，有OK，Fail两种状态。 |
+| Message | 使能提示信息。 |
+
+---
+
+## 5.21 设置指定芯片的算力等级
+
+5.21 设置指定芯片的算力等级
 
 功能说明
 
@@ -5943,17 +6273,17 @@ npu-smi set -t nve-level -i id -c chip_id -d value
 
 使用指南
 
-表5-27 不同部署场景下的支持情况
+表5-31 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
+| Atlas 900 A2 PoD 集群基础单元 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -5968,9 +6298,9 @@ npu-smi set -t nve-level -i 0 -c 0 -d 3 This device does not support setting nve
 
 ---
 
-## 5.21 设置指定芯片的AI CPU数量
+## 5.22 设置指定芯片的AI CPU数量
 
-5.21 设置指定芯片的AI CPU 数量
+5.22 设置指定芯片的AI CPU 数量
 
 功能说明
 
@@ -5990,17 +6320,17 @@ npu-smi set -t aicpu-config -i id -c chip_id -d value
 
 使用指南
 
-表5-28 不同部署场景下的支持情况
+表5-32 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6015,9 +6345,9 @@ npu-smi set -t aicpu-config -i 0 -c 0 -d 4 This device does not support setting 
 
 ---
 
-## 5.22 设置所有芯片的AI CPU、control CPU和data CPU数量
+## 5.23 设置所有芯片的AI CPU、control CPU和data CPU数量
 
-5.22 设置所有芯片的AI CPU、control CPU 和data CPU 数量
+5.23 设置所有芯片的AI CPU、control CPU 和data CPU 数量
 
 功能说明
 
@@ -6038,17 +6368,17 @@ npu-smi set -t cpu-num-cfg -i id -v ai_cpu_num:ctrl_cpu_num:data_cpu_num
 
 设置CPU数量后，需要复位标卡生效。
 
-表5-29 不同部署场景下的支持情况
+表5-33 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N | N | N | N | N |
+| Atlas 800T A2 训练服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6063,9 +6393,9 @@ npu-smi set -t cpu-num-cfg -i 0 -v 7:1:0 This device does not support setting cp
 
 ---
 
-## 5.23 设置指定芯片的AI CPU、control CPU和data CPU数量
+## 5.24 设置指定芯片的AI CPU、control CPU和data CPU数量
 
-5.23 设置指定芯片的AI CPU、control CPU 和data CPU 数量
+5.24 设置指定芯片的AI CPU、control CPU 和data CPU 数量
 
 功能说明
 
@@ -6087,7 +6417,7 @@ npu-smi set -t cpu-num-cfg -i id -c chip_id -v ai_cpu_num:ctrl_cpu_num:data_cpu_
 
 设置CPU数量后，需要复位芯片生效。
 
-表5-30 不同部署场景下的支持情况
+表5-34 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6097,7 +6427,7 @@ npu-smi set -t cpu-num-cfg -i id -c chip_id -v ai_cpu_num:ctrl_cpu_num:data_cpu_
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6112,9 +6442,9 @@ npu-smi set -t cpu-num-cfg -i 0 -c 0 -v 7:1:0 This device does not support setti
 
 ---
 
-## 5.24 密钥吊销
+## 5.25 密钥吊销
 
-5.24 密钥吊销
+5.25 密钥吊销
 
 功能说明
 
@@ -6140,7 +6470,7 @@ npu-smi set -t revocate -i id -c chip_id -f file_path
 
 -  执行吊销操作成功后，设备将不可用。
 
-表5-31 不同部署场景下的支持情况
+表5-35 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6148,9 +6478,9 @@ npu-smi set -t revocate -i id -c chip_id -f file_path
 | Atlas 900 A2 PoD 集群基础单元 | Y | N | N | N | N |
 | Atlas 800T A2 训练服务器 | Y | N | N | N | N |
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6169,7 +6499,7 @@ npu-smi set -t revocate -i 0 -c 0 -f ***_CERT.data
 
 输出说明
 
-表5-32 打印信息说明
+表5-36 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -6178,9 +6508,9 @@ npu-smi set -t revocate -i 0 -c 0 -f ***_CERT.data
 
 ---
 
-## 5.25 设置KMSAgent进程的服务状态
+## 5.26 设置KMSAgent进程的服务状态
 
-5.25 设置KMSAgent 进程的服务状态
+5.26 设置KMSAgent 进程的服务状态
 
 前提条件
 
@@ -6237,7 +6567,7 @@ npu-smi set -t key-manage -s value
 
 OpenSSL版本需在3.0.0及以上，若版本不满足要求，请升级OpenSSL版本，建议安装最新且无漏洞版本。
 
-表5-33 不同部署场景下的支持情况
+表5-37 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6247,7 +6577,7 @@ OpenSSL版本需在3.0.0及以上，若版本不满足要求，请升级OpenSSL�
 | Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | NA |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6256,7 +6586,7 @@ OpenSSL版本需在3.0.0及以上，若版本不满足要求，请升级OpenSSL�
 
 输出说明
 
-表5-34 打印信息说明
+表5-38 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -6265,9 +6595,9 @@ OpenSSL版本需在3.0.0及以上，若版本不满足要求，请升级OpenSSL�
 
 ---
 
-## 5.26 设置指定芯片异步拷贝的业务数据长度
+## 5.27 设置指定芯片异步拷贝的业务数据长度
 
-5.26 设置指定芯片异步拷贝的业务数据长度
+5.27 设置指定芯片异步拷贝的业务数据长度
 
 功能说明
 
@@ -6287,17 +6617,17 @@ npu-smi set -t vnpu-svm -i id -c chip_id -v length
 
 使用指南
 
-表5-35 不同部署场景下的支持情况
+表5-39 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
-| Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6312,9 +6642,9 @@ npu-smi set -t vnpu-svm -i 0 -c 0 -v 100 This device does not support setting vn
 
 ---
 
-## 5.27 设置PKCS的使能状态
+## 5.28 设置PKCS的使能状态
 
-5.27 设置PKCS 的使能状态
+5.28 设置PKCS 的使能状态
 
 功能说明
 
@@ -6326,7 +6656,7 @@ npu-smi set -t pkcs-enable -d value
 
 参数说明
 
-表5-36 参数说明
+表5-40 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6334,7 +6664,7 @@ npu-smi set -t pkcs-enable -d value
 
 使用指南
 
-表5-37 不同部署场景下的支持情况
+表5-41 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6344,7 +6674,7 @@ npu-smi set -t pkcs-enable -d value
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6359,9 +6689,9 @@ npu-smi set -t pkcs-enable -d 0 This device does not support setting pkcs-enable
 
 ---
 
-## 5.28 设置所有芯片BAR空间拷贝使能状态
+## 5.29 设置所有芯片BAR空间拷贝使能状态
 
-5.28 设置所有芯片BAR 空间拷贝使能状态
+5.29 设置所有芯片BAR 空间拷贝使能状态
 
 功能说明
 
@@ -6373,7 +6703,7 @@ npu-smi set -t p2p-mem-cfg -i id -d value
 
 参数说明
 
-表5-38 参数说明
+表5-42 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6382,17 +6712,17 @@ npu-smi set -t p2p-mem-cfg -i id -d value
 
 使用指南
 
-表5-39 不同部署场景下的支持情况
+表5-43 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6407,9 +6737,9 @@ npu-smi set -t p2p-mem-cfg -i 0 -d 1 This device does not support setting p2p-me
 
 ---
 
-## 5.29 设置指定芯片BAR空间拷贝使能状态
+## 5.30 设置指定芯片BAR空间拷贝使能状态
 
-5.29 设置指定芯片BAR 空间拷贝使能状态
+5.30 设置指定芯片BAR 空间拷贝使能状态
 
 功能说明
 
@@ -6421,7 +6751,7 @@ npu-smi set -t p2p-mem-cfg -i id -c chip_id -d value
 
 参数说明
 
-表5-40 参数说明
+表5-44 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6431,17 +6761,17 @@ npu-smi set -t p2p-mem-cfg -i id -c chip_id -d value
 
 使用指南
 
-表5-41 不同部署场景下的支持情况
+表5-45 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N | N | N | N | N |
+| Atlas 800T A2 训练服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6456,9 +6786,9 @@ npu-smi set -t p2p-mem-cfg -i 0 -c 0 -d 1 This device does not support setting p
 
 ---
 
-## 5.30 设置风扇模式
+## 5.31 设置风扇模式
 
-5.30 设置风扇模式
+5.31 设置风扇模式
 
 功能说明
 
@@ -6470,7 +6800,7 @@ npu-smi set -t pwm-mode -d value
 
 参数说明
 
-表5-42 参数说明
+表5-46 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6478,7 +6808,7 @@ npu-smi set -t pwm-mode -d value
 
 使用指南
 
-表5-43 不同部署场景下的支持情况
+表5-47 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6488,7 +6818,7 @@ npu-smi set -t pwm-mode -d value
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6503,9 +6833,9 @@ npu-smi set -t pwm-mode -d 0 This device does not support setting pwm-mode.
 
 ---
 
-## 5.31 设置风扇调速比
+## 5.32 设置风扇调速比
 
-5.31 设置风扇调速比
+5.32 设置风扇调速比
 
 功能说明
 
@@ -6517,7 +6847,7 @@ npu-smi set -t pwm-duty-ratio -d value
 
 参数说明
 
-表5-44 参数说明
+表5-48 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6525,17 +6855,17 @@ npu-smi set -t pwm-duty-ratio -d value
 
 使用指南
 
-表5-45 不同部署场景下的支持情况
+表5-49 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
-| Atlas 800T A2 训练服务器 | N | N | N | N | N |
+| Atlas 800T A2 训练服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6550,9 +6880,9 @@ npu-smi set -t pwm-duty-ratio -d 40 This device does not support setting pwm-dut
 
 ---
 
-## 5.32 设置指定芯片MAC地址
+## 5.33 设置指定芯片MAC地址
 
-5.32 设置指定芯片MAC 地址
+5.33 设置指定芯片MAC 地址
 
 功能说明
 
@@ -6564,7 +6894,7 @@ npu-smi set -t mac-addr -i id -c chip_id -d mac_id -s mac_string
 
 参数说明
 
-表5-46 参数说明
+表5-50 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6575,7 +6905,7 @@ npu-smi set -t mac-addr -i id -c chip_id -d mac_id -s mac_string
 
 使用指南
 
-表5-47 不同部署场景下的支持情况
+表5-51 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6583,9 +6913,9 @@ npu-smi set -t mac-addr -i id -c chip_id -d mac_id -s mac_string
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
+| Atlas 200T A2 Box16 异构子框 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6600,13 +6930,13 @@ npu-smi set -t mac-addr -i 0 -c 0 -d 0 -s 00:05:xx:xx:55:07 This device does not
 
 ---
 
-## 5.33 设置指定芯片的休眠时间
+## 5.34 设置指定芯片的休眠时间
 
-5.33 设置指定芯片的休眠时间
+5.34 设置指定芯片的休眠时间
 
 功能说明
 
-npu-smi set -t power-state -i id -c chip_id -d value用于设置指定芯片的休眠状态。
+npu-smi set -t power-state -i id -c chip_id -d value用于设置指定芯片的休眠时间。
 
 命令格式
 
@@ -6614,7 +6944,7 @@ npu-smi set -t power-state -i id -c chip_id -d value
 
 参数说明
 
-表5-48 参数说明
+表5-52 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6626,7 +6956,7 @@ npu-smi set -t power-state -i id -c chip_id -d value
 
 命令执行后设备立即进入休眠状态，休眠时间结束后自动唤醒。
 
-表5-49 不同部署场景下的支持情况
+表5-53 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6635,8 +6965,8 @@ npu-smi set -t power-state -i id -c chip_id -d value
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
-| A200I A2 Box 异构组件 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A200I A2 Box 异构组件 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6651,9 +6981,9 @@ npu-smi set -t power-state -i 0 -c 0 -d 200 This device does not support setting
 
 ---
 
-## 5.34 设置启动介质
+## 5.35 设置启动介质
 
-5.34 设置启动介质
+5.35 设置启动介质
 
 功能说明
 
@@ -6665,7 +6995,7 @@ npu-smi set -t boot-select -i id -c chip_id -d value
 
 参数说明
 
-表5-50 参数说明
+表5-54 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6675,17 +7005,17 @@ npu-smi set -t boot-select -i id -c chip_id -d value
 
 使用指南
 
-表5-51 不同部署场景下的支持情况
+表5-55 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
 | Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
 | Atlas 800T A2 训练服务器 | N | N | N | N | N |
-| Atlas 800I A2 推理服务器 | N | N | N | N | N |
+| Atlas 800I A2 推理服务器 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | NA |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6700,9 +7030,9 @@ npu-smi set -t boot-select -i 0 -c 0 -d 3 This device does not support setting b
 
 ---
 
-## 5.35 设置CPU频率
+## 5.36 设置CPU频率
 
-5.35 设置CPU 频率
+5.36 设置CPU 频率
 
 功能说明
 
@@ -6714,7 +7044,7 @@ npu-smi set -t cpu-freq-up -i id -d value
 
 参数说明
 
-表5-52 参数说明
+表5-56 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6723,7 +7053,7 @@ npu-smi set -t cpu-freq-up -i id -d value
 
 使用指南
 
-表5-53 不同部署场景下的支持情况
+表5-57 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6733,7 +7063,7 @@ npu-smi set -t cpu-freq-up -i id -d value
 | Atlas 800I A2 推理服务器 | N | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | N | N | N | N | N |
 | A200I A2 Box 异构组件 | N | N | N | N | N |
-| Atlas 300I A2 推理卡 | N root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| A300I A2 推理卡 | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6748,9 +7078,9 @@ npu-smi set -t cpu-freq-up -i 0 -d 1 This device does not support setting cpu-fr
 
 ---
 
-## 5.36 设置日志落盘持久化功能开关模式
+## 5.37 设置日志落盘持久化功能开关模式
 
-5.36 设置日志落盘持久化功能开关模式
+5.37 设置日志落盘持久化功能开关模式
 
 功能说明
 
@@ -6762,7 +7092,7 @@ npu-smi set -t sys-log-enable -d mode
 
 参数说明
 
-表5-54 参数说明
+表5-58 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6772,21 +7102,19 @@ npu-smi set -t sys-log-enable -d mode
 
 -  该命令为持久化命令，重启系统后日志落盘持久化功能开关模式不变。
 
--  如果日志落盘配置持久化开关模式设置失败，返回“ERROR: The configuration file has been maliciously modified, please clear configuration and stop syslog collecting process first.”，则用户需要先执行npu-smi set -t clear-syslog-cfg
+-  如果日志落盘配置持久化开关模式设置失败，返回“ERROR: The configuration file has been maliciously modified, please clear configuration and stop syslog collecting process first.”，则用户需要先执行npu-smi set -t clear-syslog-cfg 命令将配置文件恢复为默认配置且结束日志落盘相关进程，再设置日志落盘持久化功能开关模式。
 
-命令将配置文件恢复为默认配置且结束日志落盘相关进程，再设置日志落盘持久化功能开关模式。
-
-表5-55 不同部署场景下的支持情况
+表5-59 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | Y | N |
+| Atlas 900 A2 PoD 集群基础单元 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
 | Atlas 800T A2 训练服务器 | Y | N | N | Y | N |
 | Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6797,7 +7125,7 @@ npu-smi set -t sys-log-enable -d 1 Set syslog mode success, mode = 1
 
 输出说明
 
-表5-56 打印信息说明
+表5-60 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -6806,9 +7134,9 @@ npu-smi set -t sys-log-enable -d 1 Set syslog mode success, mode = 1
 
 ---
 
-## 5.37 设置持续收集所有设备的日志
+## 5.38 设置持续收集所有设备的日志
 
-5.37 设置持续收集所有设备的日志
+5.38 设置持续收集所有设备的日志
 
 功能说明
 
@@ -6820,7 +7148,7 @@ npu-smi set -t sys-log-dump -s level -f path
 
 参数说明
 
-表5-57 参数说明
+表5-61 参数说明
 
 | 类型 | 描述 |
 | --- | --- |
@@ -6829,17 +7157,17 @@ npu-smi set -t sys-log-dump -s level -f path
 
 使用指南
 
--  若开启日志落盘持久化功能和设置持续收集所有设备的日志，则重启系统后会自动持续收集所有设备的日志。开启日志落盘持久化功能操作，详细参见5.36 设置日志落盘持久化功能开关模式。
+-  若开启日志落盘持久化功能和设置持续收集所有设备的日志，则重启系统后会自动持续收集所有设备的日志。开启日志落盘持久化功能操作，详细参见5.37 设置日志落盘持久化功能开关模式。
 
--  日志存放路径中，每个设备下都有一个时间戳文件用来保存持续收集的日志，该日志文件为当前时间戳文件。当前时间戳文件的日志容量或日志数量达到最大限制后，新日志将覆盖最早的日志。档位为1对应单个NPU设备当前时间戳文件存储日志最大容量约为100M，每增加1档对应单个NPU设备的当前时间戳文件存储日志最大容量增加约100M。
+-  日志存放路径中，每个设备下都有一个时间戳文件用来保存持续收集的日志，该日志文件为当前时间戳文件。当前时间戳文件的日志容量或日志数量达到最大限制后，新日志将覆盖最早的日志。档位为1对应单个NPU设备当前时间戳文件存储日志最大容量约为100MB，每增加1档对应单个NPU设备的当前时间戳文件存储日志最大容量增加约100MB。
 
--  重启设备和重新执行当前命令，当前时间戳文件会变成历史时间戳文件，当历史时间戳文件的日志容量或日志数量达到最大限制后，会删除最早的历史时间戳文件直到历史时间戳文件的日志容量和日志数量同时满足限制。档位为1时对应单个 NPU设备历史时间戳文件存储日志最大容量为200M，每增加1档对应单个NPU设备的历史时间戳文件存储日志最大容量增加200M。同时，系统最多保存99份历史时间戳文件。
+-  重启设备和重新执行当前命令，当前时间戳文件会变成历史时间戳文件，当历史时间戳文件的日志容量或日志数量达到最大限制后，会删除最早的历史时间戳文件直到历史时间戳文件的日志容量和日志数量同时满足限制。档位为1时对应单个 NPU设备历史时间戳文件存储日志最大容量为200MB，每增加1档对应单个NPU 设备的历史时间戳文件存储日志最大容量增加200MB。同时，系统最多保存99份历史时间戳文件。
 
--  档位为1对应单个NPU设备需要300M的日志存储空间，每增加1档对应单个NPU 设备所需的存储空间增加300M，用户可根据实际设备数量和日志落盘档位计算所需的日志存储空间，并确保日志存放路径下有当前所需的存储空间。
+-  档位为1对应单个NPU设备需要300MB的日志存储空间，每增加1档对应单个NPU 设备所需的存储空间增加300MB，用户可根据实际设备数量和日志落盘档位计算所需的日志存储空间，并确保日志存放路径下有当前所需的存储空间。
 
 -  如果设置持续收集所有设备的日志，升级（或覆盖安装）驱动时会先关闭日志收集任务，升级（或覆盖安装）完成后，会自动重新开启日志收集任务。
 
-表5-58 不同部署场景下的支持情况
+表5-62 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6849,7 +7177,7 @@ npu-smi set -t sys-log-dump -s level -f path
 | Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6876,9 +7204,9 @@ y
 
 ---
 
-## 5.38 设置结束日志进程并清除配置
+## 5.39 设置结束日志进程并清除配置
 
-5.38 设置结束日志进程并清除配置
+5.39 设置结束日志进程并清除配置
 
 功能说明
 
@@ -6894,7 +7222,7 @@ npu-smi set -t clear-syslog-cfg
 
 使用指南
 
-表5-59 不同部署场景下的支持情况
+表5-63 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6904,7 +7232,7 @@ npu-smi set -t clear-syslog-cfg
 | Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6919,9 +7247,9 @@ npu-smi set -t clear-syslog-cfg Clear syslog config success.
 
 ---
 
-## 5.39 设置AI CPU算子用户自定义验签能力使能状态
+## 5.40 设置AI CPU算子用户自定义验签能力使能状态
 
-5.39 设置AI CPU 算子用户自定义验签能力使能状态
+5.40 设置AI CPU 算子用户自定义验签能力使能状态
 
 功能说明
 
@@ -6940,9 +7268,11 @@ npu-smi set -t custom-op-secverify-enable -i id -d value
 
 使用指南
 
-关闭或开启AI CPU算子用户自定义验签能力，不会影响AI CPU算子验签模式。
+-  重启系统后AI CPU算子用户自定义验签能力使能状态与重启前保持一致。
 
-表5-60 不同部署场景下的支持情况
+-  关闭或开启AI CPU算子用户自定义验签能力，不会影响AI CPU算子验签模式。
+
+表5-64 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
@@ -6952,7 +7282,7 @@ npu-smi set -t custom-op-secverify-enable -i id -d value
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -6971,7 +7301,7 @@ y
 
 输出说明
 
-表5-61 打印信息说明
+表5-65 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
@@ -6980,9 +7310,9 @@ y
 
 ---
 
-## 5.40 设置AI CPU算子验签模式
+## 5.41 设置AI CPU算子验签模式
 
-5.40 设置AI CPU 算子验签模式
+5.41 设置AI CPU 算子验签模式
 
 功能说明
 
@@ -6997,23 +7327,29 @@ npu-smi set -t custom-op-secverify-mode -i id -d value
 | 类型 | 描述 |
 | --- | --- |
 | id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
-| value | AI CPU算子验签模式，默认为1。; • 0：关闭验证，不验签; • 1：华为证书，使用华为证书验签 |
+| value | AI CPU算子验签模式，默认为5。; • 0：关闭验证，不验签; • 1：华为证书，使用华为证书验签; • 2：客户证书，使用客户证书验签; • 3：华为证书验签或客户证书验签; • 4：社区证书，使用社区证书验签; • 5：华为证书验签或社区证书验签; • 6：客户证书验签或社区证书验签; • 7：华为证书验签、客户证书验签或社区证书验签 |
 
 使用指南
 
-AI CPU算子用户自定义验签能力使能状态默认为False，设置AI CPU算子验签模式前， 需要确保AI CPU算子用户自定义验签能力使能状态为True。查询AI CPU算子用户自定义验签能力使能状态请参考4.76 查询AI CPU算子用户自定义验签能力使能状态章节和设置AI CPU算子用户自定义验签能力使能状态请参考5.39 设置AI CPU算子用户自定义验签能力使能状态章节。
+-  AI CPU算子用户自定义验签能力使能状态默认为False，设置AI CPU算子验签模式前，需要确保AI CPU算子用户自定义验签能力使能状态为True。查询AI CPU算子用户自定义验签能力使能状态请参考4.77 查询AI CPU算子用户自定义验签能力使能状态章节和设置AI CPU算子用户自定义验签能力使能状态请参考5.40 设置AI CPU算子用户自定义验签能力使能状态章节。
 
-表5-62 不同部署场景下的支持情况
+-  重启系统后AI CPU算子验签模式与重启前保持一致。
+
+-  若在容器中设置AI CPU算子验签模式，需要将宿主机AI CPU算子验签模式持久化文件目录“/var/asdrv”挂载到容器中。具体操作可参考《Atlas A2 中心推理和训练硬件 25.5.x NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节内容。
+
+-  该命令支持root用户在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表5-66 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | Y | N |
 | Atlas 800T A2 训练服务器 | Y | N | N | Y | N |
 | Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
 | A200I A2 Box 异构组件 | Y | N | N | Y | N |
-| Atlas 300I A2 推理卡 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7028,12 +7364,188 @@ npu-smi set -t custom-op-secverify-mode -i 0 -d 1
 
 输出说明
 
-表5-63 打印信息说明
+表5-67 打印信息说明
 
 | 字段 | 说明 |
 | --- | --- |
 | Status | 命令执行结果，有OK，Fail两种状态。 |
 | Message | 模式提示信息。 |
+
+---
+
+## 5.42 设置AI CPU算子超时时间刻度
+
+5.42 设置AI CPU 算子超时时间刻度
+
+功能说明
+
+npu-smi set -t op-timeout-cfg -i id -c chip_id -d value用于设置指定芯片的AI CPU 算子超时时间刻度。
+
+命令格式
+
+npu-smi set -t op-timeout-cfg -i id -c chip_id -d value
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+| chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片ID。 该命令不支持指定MCU的Chip ID。 |
+| value | 超时时间刻度值，取值范围为[20，32]。 |
+
+使用指南
+
+该命令支持root用户在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表5-68 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | Y | N |
+| Atlas 800T A2 训练服务器 | Y | N | N | Y | N |
+| Atlas 800I A2 推理服务器 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
+| A200I A2 Box 异构组件 | Y | N | N | Y | N |
+| A300I A2 推理卡 | Y | N | N | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+设置设备0中编号为0的芯片的AI CPU算子超时时间刻度。
+
+```
+npu-smi set -t op-timeout-cfg -i 0 -c 0 -d 20
+Configuring the timeout value will enable customizable operations, Please ensure that any custom code is
+secure and trustworthy.
+Are you sure you want to continue setting?(Y/N)
+y
+    Status                         : OK
+    Message                        : Set chip op-timeout-cfg successfully
+```
+
+输出说明
+
+表5-69 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果，有OK，Fail两种状态。 |
+| Message | 命令执行后的提示信息。 |
+
+---
+
+## 5.43 设置所有芯片AI CPU算子验签导入的证书信息
+
+5.43 设置所有芯片AI CPU 算子验签导入的证书信息
+
+功能说明
+
+npu-smi set -t custom-op-secverify-cert -i id -f “证书路径”用于设置所有芯片AI CPU算子验签导入的证书信息。
+
+命令格式
+
+npu-smi set -t custom-op-secverify-cert -i id -f "证书路径"
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+| “证书路径” | 可以同时输入多个证书路径，证书路径之间用空格隔开。; • 全部证书内容总长度不超过8192个Byte。; • “证书路径”总长度不超过256个Byte。 |
+
+使用指南
+
+-  若在容器中设置AI CPU算子验签导入的证书信息，需要将宿主机AI CPU算子验签导入的证书持久化文件目录“/var/asdrv”挂载到容器中。具体操作可参考 《Atlas A2 中心推理和训练硬件 25.5.x NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节内容。
+
+-  该命令支持root在物理机+特权容器场景和虚拟机+特权容器场景使用。
+
+表5-70 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | Y | N |
+| Atlas 800T A2 训练服务器 | Y | N | N | Y | N |
+| Atlas 800I A2 推理服务器 | Y | N | N | Y | N |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | Y | N |
+| A200I A2 Box 异构组件 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | Y root用户 | N root用户 |
+| A300I A2 推理卡 | Y | N | N | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+设置设备0所有芯片的AI CPU算子验签导入的证书信息。
+
+```
+npu-smi set -t custom-op-secverify-cert -i 0 -f "client_rsa-pss.pem"
+        Status                         : OK
+        Message                        : The custom-op-secverify-cert of the chip is set successfully.
+```
+
+输出说明
+
+表5-71 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| Status | 命令执行结果。 有如下两种状态：OK，Fail。 |
+| Message | 命令执行后的提示信息。 |
+
+---
+
+## 5.44 设置指定芯片的QoS
+
+5.44 设置指定芯片的QoS
+
+功能说明
+
+npu-smi set -t qos-master-config -i id -c chip_id -s master_id mpamid qos bitmap[0] bitmap[1] bitmap[2] bitmap[3] mode用于设置指定芯片的QoS。
+
+命令格式
+
+npu-smi set -t qos-master-config -i id -c chip_id -s master_id mpamid qos bitmap[0] bitmap[1] bitmap[2] bitmap[3] mode
+
+参数说明
+
+| 类型 | 描述 |
+| --- | --- |
+| id | 设备ID。通过npu-smi info -l命令查出的NPU ID即为设备ID。 |
+| chip_id | 芯片ID。通过npu-smi info -m命令查出的Chip ID即为芯片ID。 |
+| master_id | master ID，表示芯片加速器的枚举值。 支持项： vdec=1,vpc=2,jpge=3,jpgd=4,roce=5,nic=6,pcie=7,aic_ins =10,aiv_ins=12,sdma=13 说明; • master_id取值为vdec、vpc、jpge、jpgd时，对应设备ID生效。; • master_id取值为roce、nic、pcie、aic_ins、aiv_ins、sdma 时，对应芯片ID生效。 |
+| mpamid | 识别芯片加速器数据流的标签，取值范围为[0,127]。 说明当master_id取值为pcie时，对应mpamid的取值范围为[0,31]。 |
+| qos | 带宽调度优先级，取值范围为[0,7]。 |
+| bitmap[0]、 bitmap[1]、 bitmap[2]、bitmap[3] | 预留字段。输入十六进制数，建议设置为 0xFFFFFFFFFFFFFFFF，不建议修改。 |
+| mode | 设置mpamid的生效位置（建议设置为0，不建议修改）。; • 0：芯片加速器中的mpamid生效。; • 2：SQE中的mpamid生效，透传过芯片加速器、 SMMU。 说明; • master_id取值为vdec、vpc、jpge、jpgd、pcie时，mode仅支持设置为0；mode设置为2时，mode参数不生效，其余参数设置生效。; • master_id取值为roce、nic时，mode仅支持设置为0；mode 设置为2时，返回失败信息。; • master_id取值为sdma，且mode设置为2时，仅mode参数设置生效，其余参数设置不生效。 |
+
+使用指南
+
+表5-72 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
+| --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
+| Atlas 900 A2 PoD 集群基础单元 | N | N | N | N | N |
+| Atlas 800T A2 训练服务器 | N | N | N | N | N |
+| Atlas 800I A2 推理服务器 | N | N | N | N | N |
+| Atlas 200T A2 Box16 异构子框 | N | N | N | N | N |
+| A200I A2 Box 异构组件 | N | N | N | N | N |
+| A300I A2 推理卡 | N | N | N | N | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
+
+使用示例
+
+设置设备0编号0芯片的QoS。
+
+```
+npu-smi set -t qos-master-config -i 0 -c 0 -s 1 127 7 0xFFFFFFFFFFFFFFFF
+0xFFFFFFFFFFFFFFFF 0xFFFFFFFFFFFFFFFF 0xFFFFFFFFFFFFFFFF 0
+This device does not support setting qos-master-config.
+```
+
+输出说明
+
+无
 
 ---
 
@@ -7067,7 +7579,7 @@ npu-smi upgrade --help
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7137,7 +7649,7 @@ npu-smi upgrade -q item -i id
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7200,7 +7712,7 @@ npu-smi upgrade -b item -i id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | NA |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7272,9 +7784,13 @@ npu-smi upgrade -t item -i id -f file_path
 
 使用指南
 
-该命令不支持并发升级MCU固件。
+-  该命令不支持多NPU并发升级MCU固件。
 
-对于Atlas 200T A2 Box16 异构子框，共用MCU的NPU不能同时升级MCU。Atlas 200T A2 Box16 异构子框有16个NPU，设备ID为0和1的两个NPU共用MCU，设备ID 为2和3的两个NPU共用MCU，……，设备ID为14和15的两个NPU共用MCU。
+-  MCU固件升级过程中，不支持执行MCU相关的其他操作，否则其他操作会返回超时，并在/var/log/nputools_LOG_ERR.log日志文件中打印“call mcu_get_lock failed. ret is -8005.”相关记录，但不会影响当前MCU固件升级操作执行。
+
+-  如果MCU升级被强制终止，则建议用户等待10分钟以上再升级MCU。
+
+-  对于Atlas 200T A2 Box16 异构子框，共用MCU的NPU不能同时升级MCU。Atlas 200T A2 Box16 异构子框有16个NPU，设备ID为0和1的两个NPU共用MCU，设备ID为2和3的两个NPU共用MCU，……，设备ID为14和15的两个NPU共用 MCU。
 
 表6-8 不同部署场景下的支持情况
 
@@ -7284,14 +7800,14 @@ npu-smi upgrade -t item -i id -f file_path
 | Atlas 900 A2 PoD 集群基础单元 | Y | N | N | N | N |
 | Atlas 800T A2 训练服务器 | Y | N | N | N | N |
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
+| Atlas 200T A2 Box16 异构子框 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
 
-升级设备0中的MCU固件。 npu-smi upgrade -t mcu -i 0 -f AscendAlan-hdk-xxx-mcu_x.x.x.hpm [WARNING]: Do not power off or restart the system during the upgrade. Validity                       : success
+升级设备0中的MCU固件。 npu-smi upgrade -t mcu -i 0 -f Ascend-hdk-xxx-mcu_x.x.x.hpm [WARNING]: Do not power off or restart the system during the upgrade. Validity                       : success
 
 ```
 file_len(281463)--offset(281463) [100].
@@ -7350,12 +7866,12 @@ npu-smi upgrade -a item -i id
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机+普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +普通容器场景 |
 | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非root用户） | root用户 | root用户 | root用户 |
-| Atlas 900 A2 PoD 集群基础单元 | Y | N | N | N | N |
+| Atlas 900 A2 PoD 集群基础单元 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A2 训练服务器 | Y | N | N | N | N |
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
-| Atlas 200T A2 Box16 异构子框 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | NA root用户 |
+| Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7411,7 +7927,7 @@ npu-smi clear --help
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7480,7 +7996,7 @@ npu-smi clear -t ecc-info -i id
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7541,7 +8057,7 @@ npu-smi clear -t ecc-info -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | NA |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7596,7 +8112,7 @@ npu-smi info -t tls-csr-get -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7668,7 +8184,7 @@ npu-smi set -t tls-cert -i id -c chip_id -f "TLS证书 CA根证书 二级CA证�
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7723,7 +8239,7 @@ npu-smi info -t tls-cert -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7783,7 +8299,7 @@ npu-smi set -t tls-cert-period -i id -c chip_id -s period
 | Atlas 800I A2 推理服务器 | Y root用户 | N 运行用户组 （非root用户） | N root用户 | N root用户 | N root用户 |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7838,7 +8354,7 @@ npu-smi info -t tls-cert-period -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y | Y | Y | Y | Y |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7888,7 +8404,7 @@ npu-smi clear -t tls-cert-period -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | N | N | N | N |
 | Atlas 200T A2 Box16 异构子框 | Y | N | N | N | N |
 | A200I A2 Box 异构组件 | Y | N | N | N | N |
-| Atlas 300I A2 推理卡 | Y | N | N | N | N |
+| A300I A2 推理卡 | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -7943,7 +8459,7 @@ npu-smi info -t rootkey -i id -c chip_id
 | Atlas 800I A2 推理服务器 | Y | Y | Y | Y | Y |
 | Atlas 200T A2 Box16 异构子框 | Y root用户 | Y 运行用户组 （非root用户） | Y root用户 | Y root用户 | Y root用户 |
 | A200I A2 Box 异构组件 | Y | Y | Y | Y | Y |
-| Atlas 300I A2 推理卡 | Y | Y | Y | Y | Y |
+| A300I A2 推理卡 | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |
 
 使用示例
@@ -8159,3 +8675,22 @@ dmidecode -t slot | grep "0000:3B:00.0" -i -B10
 – 若x大于等于64时，则Slot ID不是物理槽位号信息。
 
 ----结束
+
+---
+
+## 10 返回码
+
+10 返回码
+
+| 返回码类别 | NPU返回码 | 值 | 含义 | 处理建议 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| 执行成功 | NPU_OK | 0 | 执行成功。 | N/A | N/A |
+| 入参非法、 设备状态或环境异常 | NPU_ERR_CODE_INVALID_PARAMETER | -9001 | 输入参数错误。 | 请检查传入参数的合法性。 | 若按建议处理后仍无法处理，请联系工程师。 |
+|  | NPU_ERR_CODE_MEM_OPERATE_FAIL | -9003 | 内存接口操作失败。 | 请检查用户空间内存是否充足。 |  |
+|  | NPU_ERR_CODE_INVALID_DEVICE_ID | -9007 | 无效的 device ID。 | 请检查传入的 device ID是否有效。 |  |
+|  | NPU_ERR_CODE_DEVICE_NOT_EXIST | -9008 | 设备不存在。 | 请检查设备是否正常运行或是否存在该设备。 |  |
+|  | NPU_ERR_CODE_FILE_OPERATE_FAIL | -9014 | 文件操作失败。 | 请先检查文件是否存在，再检查文件权限是否满足要求，最后检查文件是否损坏。 |  |
+| 权限或功能不支持 | NPU_ERR_CODE_OPER_NOT_PERMITTED | -9002 | 权限错误。 | 请检查用户权限及当前场景是否符合接口权限要求。 |  |
+|  | NPU_ERR_CODE_NOT_SUPPORT_IN_CONTAINER NPU_ERR_CODE_NOT_SUPPORT | -9013 -9255 | 在容器中不支持该命令。 设备ID/功能不支持。 | 容器中不支持的命令。 该设备不支持该功能。 |  |
+| 超时重试 | NPU_ERR_CODE_TIME_OUT NPU_ERR_CODE_NOT_REDAY NPU_ERR_CODE_IS_UPGRADING NPU_ERR_CODE_RESOURCE_OCCUPIED | -9006 -9012 -9021 -9020 | 响应超时。 尚未就绪，请重试。 正在升级中。 设备资源被占用。 | 响应超时，请稍后重试 设备尚未就绪， 请稍后重试。 设备正在升级中，请稍后再试。 设备资源已被占用，请排查设备是否被其他容器、进程等占用后再重试。 |  |
+| 内部执行异常 | NPU_ERR_CODE_SECURE_FUN_FAIL NPU_ERR_CODE_INNER_ERR NPU_ERR_CODE_IOCTL_FAIL NPU_ERR_CODE_SEND_MSG_FAIL NPU_ERR_CODE_RECV_MSG_FAIL NPU_ERR_CODE_RESET_FAIL NPU_ERR_CODE_ABORT_OPERATE | -9004 -9005 -9009 -9010 -9011 -9015 -9016 | 安全函数执行失败。 内部错误。 ioctl返回失败。 消息发送失败。 消息接收失败。 复位失败。 复位取消。 | 请提供日志联系工程师处理。 | N/A |
