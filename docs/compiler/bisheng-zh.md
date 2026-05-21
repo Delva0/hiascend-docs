@@ -1,6 +1,6 @@
-# CANN 8.5.0 BiSheng Compiler Guide (ZH)
+# CANN 9.0.0 BiSheng Compiler Guide (ZH)
 
-> Version: `CANN 8.5.0` | Sections: 5 | Source: CANN 8.5.0 BiSheng Compiler Guide (ZH) (CANN 8.5.0, official PDF)
+> Version: `CANN 9.0.0` | Sections: 5 | Source: CANN 9.0.0 BiSheng Compiler Guide (ZH) (CANN 9.0.0, official PDF)
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@
 
 说明
 
-您可以通过本文档了解毕昇编译器的基础知识，如果需要进行Ascend C算子编译，详细内容请参考《Ascend C算子开发指南》。
+您可以通过本文档了解毕昇编译器的基础知识，如果需要进行Ascend C算子编译，详细内容请参考《Ascend C算子开发》。
 
 ---
 
@@ -38,7 +38,7 @@
 
 毕昇编译器跟随CANN软件包一起发布。安装完CANN包后，毕昇编译器所在目录为： ${INSTALL_DIR}/compiler/ccec_compiler。
 
-${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，则安装后文件存储路径为：/usr/local/Ascend/cann。
+${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，安装后文件默认存储路径为：/usr/local/Ascend/cann。
 
 编程开始前，需要配置毕昇编译器二进制程序相关环境变量，有配置CANN环境变量和设置PATH环境变量两种方式：
 
@@ -49,7 +49,7 @@ CANN软件包提供进程级环境变量设置脚本，供用户在进程中引�
 \# 以非root用户安装toolkit包后配置环境变量 source ${HOME}/Ascend/cann/set_env.sh
 
 -  方式二：设置PATH环境变量。
-\# 获取CANN包中的毕昇编译器安装目录,举例如下： $ export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin/:$PATH
+\# 获取CANN包中的毕昇编译器安装目录,举例如下： export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin/:$PATH
 
 简单的异构程序编译示例
 
@@ -110,7 +110,7 @@ aclrtDestroyStream(stream);
 export RT_INC=${INSTALL_DIR}/runtime/include
 export RT_LIB=${INSTALL_DIR}/runtime/lib64
 # 功能：Host & Device代码混合编译，生成可执行文件,需链接libascendcl.so 和 libruntime.so
-# 编译选项--npu-arch用于指定昇腾AI处理器架构版本号
+# 编译选项--npu-arch用于指定AI处理器架构版本号
 $bisheng -O2 --npu-arch=dav-2201  -I$RT_INC -L$RT_LIB -lascendcl -lruntime QuickStartDemo.cce  -o
 QuickStartDemo
 ```
@@ -245,7 +245,7 @@ return 0;
 export RT_INC=${INSTALL_DIR}/runtime/include
 export RT_LIB=${INSTALL_DIR}/runtime/lib64
 # 功能：Host & Device代码混合编译，生成可执行文件，仅需链接libruntime.so
-# 编译选项--npu-arch用于指定昇腾AI处理器架构版本号
+# 编译选项--npu-arch用于指定AI处理器架构版本号
 $bisheng -O2 --npu-arch=dav-2201  -I$RT_INC -L$RT_LIB -lascendcl -lruntime QuickStartDemoVecAdd.cce  -
 o QuickStartDemoVecAdd -I${INSTALL_DIR}/compiler/tikcpp/tikcfw/ -I${INSTALL_DIR}/compiler/tikcpp/
 tikcfw/impl -I${INSTALL_DIR}/compiler/tikcpp/tikcfw/interface --std=c++17
@@ -292,24 +292,57 @@ AI CPU异构编译
 | 选项 | 是否必需 | 说明 |
 | --- | --- | --- |
 | -help | 否 | 查看帮助。 |
-| --npu-arch | 是 | 编译时指定的昇腾AI处理器架构，取值为dav-<arch-version>，其中<arch-version>为NPU架构版本号，各产品型号对应的架构版本号请通过表3-3进行查询。 当前只支持--npu-arch=dav-2201 |
+| --npu-arch | 是 | 编译时指定的AI处理器架构，取值为dav-<arch-version>，其中<arch-version>为NPU架构版本号，各产品型号对应的架构版本号请通过表1 AI 处理器型号和__NPU_ARCH__的对应关系进行查询。 当前只支持--npu-arch=dav-2201。 |
 
-| 选项 | 是否必需 | 说明 |
-| --- | --- | --- |
-| --npu-soc | 否 | 编译时指定的昇腾AI处理器型号，npu-soc和 npu-arch同时配置时，优先使能npu-arch。 昇腾AI处理器的型号请通过如下方式获取：; • 针对如下产品：在安装昇腾AI处理器的服务器执行npu-smi info命令进行查询，获取 Name信息。实际配置值为AscendName，例如Name取值为xxxyy，实际配置值为 Ascendxxxyy。 Atlas A2 训练系列产品/Atlas A2 推理系列产品 Atlas 200I/500 A2 推理产品 Atlas 推理系列产品 Atlas 训练系列产品; • 针对如下产品，在安装昇腾AI处理器的服务器执行npu-smi info -t board -i id -c chip_id命令进行查询，获取Chip Name和 NPU Name信息，实际配置值为Chip Name_NPU Name。例如Chip Name取值为 Ascendxxx，NPU Name取值为1234，实际配置值为Ascendxxx_1234。其中： – id：设备id，通过npu-smi info -l命令查出的NPU ID即为设备id。 – chip_id：芯片id，通过npu-smi info -m 命令查出的Chip ID即为芯片id。 Atlas A3 训练系列产品/Atlas A3 推理系列产品 |
-| -o <file> | 否 | 指定输出文件的名称和位置。 |
-| -c | 否 | 编译生成目标文件。 |
-| -O | 否 | 用于指定编译器的优化级别，当前支持-O3，-O2，-O0。 |
-| -fPIC | 否 | 告知编译器产生位置无关代码。 |
-| -shared，--shared | 否 | 编译生成动态链接库。详见4.1.5 编译、链接、 库使用方法。 |
-| -lib，--cce-build-static-lib | 否 | 用于编译生成静态链接库。编译器会将Device侧的代码进行编译链接，生成Device侧二进制文件，随后将该文件作为Host侧编译的输入进行编译，最后链接生成静态链接库。详见4.1.5 编译、链接、库使用方法。 |
-| --cce-auto-sync | 否 | 开启自动同步。AI Core内部的执行单元是异步并行的，LocalTensor的读写可能存在数据依赖，可以通过该选项进行自动同步，无需用户通过接口手动插入同步。详细内容请参考4.1.4 支持自动同步。 |
-| --cce-auto-sync-log | 否 | “--cce-auto-sync-log=<file>”编译选项可以输出同步插入信息到<flie>文件中。 |
-| --std=c++17 | 否 | 用于配置使用的C++标准。当编译Ascend C算子时，需要使用C++17标准，该选项为必选项，使用asc作为文件后缀时，std默认为c++17。 |
-| -x | 否 | 将该选项后的输入文件按照特定语法接口进行解析编译，支持cce、asc、aicpu后缀。不支持 ccache编译缓存加速，若需使用ccache，请使用--cce-aicore-lang替代选项。 |
-| --cce-aicore-lang | 否 | 将该选项后的输入文件按照cce异构语言模式编译。支持ccache编译缓存加速（不可与-xcce同时使用）。缓存加速效果请参考ccache官网介绍。 |
-| -g | 否 | 编译时增加调试信息。 |
-| --sanitizer，--cce-enable-sanitizer | 否 | 编译时增加代码正确性校验信息。使用sanitizer 选项时，需要同步添加-g选项，且不能在-O0场景下使用。 |
+- **--npu-soc**
+  - **是否必需**: 否
+  - **说明**: 编译时指定的AI处理器型号，npu-soc和npu-arch同时配置时，优先使能npu-arch。 AI处理器的型号请通过如下方式获取：; • 针对如下产品：在安装AI处理器的服务器执行npu-smi info命令进行查询，获取Name 信息。实际配置值为AscendName，例如 Name取值为xxxyy，实际配置值为 Ascendxxxyy。 Atlas A2 训练系列产品/Atlas A2 推理系列产品 Atlas 200I/500 A2 推理产品 Atlas 推理系列产品 Atlas 训练系列产品; • 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，在安装AI处理器的服务器执行npu-smi info -t board -i id -c chip_id命令进行查询，获取Chip Name和NPU Name信息，实际配置值为Chip Name_NPU Name。例如 Chip Name取值为Ascendxxx，NPU Name 取值为1234，实际配置值为 Ascendxxx_1234。其中： – id：设备id，通过npu-smi info -l命令查出的NPU ID即为设备id。 – chip_id：芯片id，通过npu-smi info -m 命令查出的Chip ID即为芯片id。; • 针对Atlas 350 加速卡，在安装AI处理器的服务器执行npu-smi info -t board -i id命令进行查询，获取Chip Name和NPU Name信息，实际配置值为Chip Name_NPU Name。 例如Chip Name取值为Ascendxxx，NPU Name取值为1234，实际配置值为 Ascendxxx_1234。 其中，id为设备id，通过npu-smi info -l命令查出的NPU
+  ID即为设备id。
+- **-o <file>**
+  - **是否必需**: 否
+  - **说明**: 指定输出文件的名称和位置。
+- **-c**
+  - **是否必需**: 否
+  - **说明**: 编译生成目标文件。
+- **-O**
+  - **是否必需**: 否
+  - **说明**: 用于指定编译器的优化级别，当前支持-O3，-O2，-O0。
+- **-fPIC**
+  - **是否必需**: 否
+  - **说明**: 告知编译器产生位置无关代码。
+- **-shared，--shared**
+  - **是否必需**: 否
+  - **说明**: 编译生成动态链接库。详见4.1.5 编译、链接、 库使用方法。
+- **-lib，--cce-build-static-lib**
+  - **是否必需**: 否
+  - **说明**: 用于编译生成静态链接库。编译器会将Device侧的代码进行编译链接，生成Device侧二进制文件，随后将该文件作为Host侧编译的输入进行编译，最后链接生成静态链接库。详见4.1.5 编译、链接、库使用方法。
+- **--cce-auto-sync**
+  - **是否必需**: 否
+  - **说明**: 开启自动同步。AI Core内部的执行单元是异步并行的，LocalTensor的读写可能存在数据依赖，可以通过该选项进行自动同步，无需用户通过接口手动插入同步。详细内容请参考4.1.4 支持自动同步。
+- **--cce-auto-sync-log**
+  - **是否必需**: 否
+  - **说明**: “--cce-auto-sync-log=<file>”编译选项可以输出同步插入信息到<flie>文件中。
+- **--std=c++17**
+  - **是否必需**: 否
+  - **说明**: 用于配置使用的C++标准。当编译Ascend C算子时，需要使用C++17标准，该选项为必选项，使用asc作为文件后缀时，std默认为c++17。
+- **-x**
+  - **是否必需**: 否
+  - **说明**: 将该选项后的输入文件按照特定语法接口进行解析编译，支持cce、asc、aicpu后缀。不支持 ccache编译缓存加速，若需使用ccache，请使用--cce-aicore-lang替代选项。
+- **--cce-aicore-lang**
+  - **是否必需**: 否
+  - **说明**: 将该选项后的输入文件按照cce异构语言模式编译。支持ccache编译缓存加速（不可与-xcce同时使用）。缓存加速效果请参考ccache官网介绍。
+- **-g**
+  - **是否必需**: 否
+  - **说明**: 编译时增加调试信息。
+- **--sanitizer，--cce-enable-sanitizer**
+  - **是否必需**: 否
+  - **说明**: 编译时增加代码正确性校验信息。使用sanitizer 选项时，需要同步添加-g选项，且不能在-O0场景下使用。
+- **--run-mode=cpu/sim**
+  - **是否必需**: 否
+  - **说明**: cpu模式：编译时会将device代码也编译成可在 host侧运行的可执行文件，可以利用CPU仿真环境进行算子开发和测试。 sim模式：链接时用户添加仿真模式对应的实现库，实现代码在仿真下运行，可以查看仿真相关日志，方便用户性能调试。
+- **--cce-long-call=true**
+  - **是否必需**: 否
+  - **说明**: 用于开启长跳转功能，解决call/jump距离太远，甚至lld生成的thunk都无法达到的问题。典型报错为InputSection too large for range extension thunk。
 
 表3-2 待废弃编译选项列表
 
@@ -318,23 +351,13 @@ AI CPU异构编译
 | --cce-soc-version | 否 | 该选项将在后续的版本中废弃，请不要使用该编译选项，使用--npu-arch或者--npu-soc替换。 昇腾AI处理器的型号，配置后生成对应AI处理器型号的二进制。 如果无法确定具体的AI处理器型号，则在安装AI 处理器的服务器执行npu-smi info命令进行查询，在查询到的“Name”前增加Ascend信息， 例如“Name”对应取值为xxxyy，应配置为 --cce-soc-version=Ascendxxxyy。 |
 | --cce-soc-core-type | 否 | 该选项将在后续的版本中废弃，请不要使用该编译选项，使用--npu-arch或者--npu-soc替换。 生成对应核的二进制，参数取值为VecCore、 CubeCore、AICore。; • VecCore：编写的代码，仅包含Vector侧代码；; • CubeCore：编写的代码，仅包含Cube侧代码；; • AICore：编写的代码，同时包含Vector和 Cube侧代码。 |
 
-表3-3 昇腾AI 处理器型号和__NPU_ARCH__的对应关系
-
-| 昇腾AI处理器型号 | __NPU_ARCH__ |
-| --- | --- |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 2201 |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | 2201 |
-| Atlas 200I/500 A2 推理产品 | 3002 |
-| Atlas 推理系列产品 | 2002 |
-| Atlas 训练系列产品 | 1001 |
-
 3.1.2 异构编译步骤
 
 毕昇编译器支持AI Core异构编译，当需要编写包含AI Core的异构程序时，可按如下步骤进行：
 
 步骤1 从CANN发布包中获取毕昇编译器程序(bisheng)的路径，并设置环境变量。$
 
-{INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，则安装后文件存储路径为：/usr/local/Ascend/cann。
+{INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，安装后文件默认存储路径为：/usr/local/Ascend/cann。
 
 ```
 # 设置编译器环境变量，如：
@@ -415,7 +438,7 @@ $bisheng --npu-arch=dav-2201 -O2 axpy.cce -o axpy -I$RT_INC -L$RT_LIB
 
 AI CPU常用的编译选项如下：
 
-表3-4 常用编译选项列表
+表3-3 常用编译选项列表
 
 | 选项 | 是否必需 | 说明 |
 | --- | --- | --- |
@@ -428,8 +451,8 @@ AI CPU常用的编译选项如下：
 | -x | 否 | 将该选项后的输入文件按照特定语法接口进行解析编译，支持cce、asc、aicpu后缀。不支持 ccache编译缓存加速。 |
 | --cce-aicpu-L | 否 | 指定AI CPU Device依赖的库路径。 |
 | --cce-aicpu-l | 否 | 指定AI CPU Device依赖的库。 |
-| --cce-aicpu-sysroot= | 否 | 指定AI CPU Device编译时的sysroot。 AI CPU异构编译时，Host和Device CPU两者为架构可能不同，类似交叉编译，可以通过该选项为Device编译单独指定sysroot，避免缺少部分头文件。 |
-| --cce-aicpu-toolkit-path= | 否 | 指定AI CPU Device链接器路径。 HCC链接器（CANN软件包中HCC编译器携带的链接器）为AI CPU进行了适配优化，会在Device 链接时自动链接crt*.o等辅助运行库对象文件， 建议使用。 HCC编译器路径为${INSTALL_DIR}/toolkit/toolchain/hcc/bin，通过该选项指定HCC的bin 路径即可使能HCC链接器。${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，则安装后文件存储路径为：/usr/local/Ascend/cann。 |
+| --cce-aicpu-sysroot= | 否 | 指定AI CPU Device编译时的sysroot。 AI CPU异构编译时，Host和Device CPU两者的架构可能不同，类似交叉编译，可以通过该选项为Device编译单独指定sysroot，避免缺少部分头文件。 |
+| --cce-aicpu-toolkit-path= | 否 | 指定AI CPU Device链接器路径。 HCC链接器（CANN软件包中HCC编译器携带的链接器）为AI CPU进行了适配优化，会在Device 链接时自动链接crt*.o等辅助运行库对象文件， 建议使用。 HCC编译器路径为${INSTALL_DIR}/toolkit/toolchain/hcc/bin，通过该选项指定HCC的bin 路径即可使能HCC链接器。${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，安装后文件默认存储路径为：/usr/local/Ascend/cann。 |
 
 3.2.2 异构编译步骤
 
@@ -447,11 +470,11 @@ AI CPU常用的编译选项如下：
 
 步骤1 从CANN发布包中获取毕昇编译器程序（bisheng）的路径，并设置环境变量。$
 
-{INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，则安装后文件存储路径为：/usr/local/Ascend/cann。
+{INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，安装后文件默认存储路径为：/usr/local/Ascend/cann。
 
 ```
 # 设置编译器环境变量，如：
-$export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin:$PATH
+export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin:$PATH
 ```
 
 步骤2 代码开发。编写AI CPU异构程序的基本流程如下：
@@ -547,12 +570,36 @@ AI CPU编程指导
 | 预定义宏 | 默认值 | 含义 |
 | --- | --- | --- |
 | __CCE_IS_AICORE__ | 1 | 设备侧为1，可用于区分 device侧代码还是host侧代码 |
+| __DAV_CUBE__ | - | 隔离cube侧代码 |
+| __DAV_VEC__ | - | 隔离vec侧代码 |
+| __NPU_ARCH__ | - | 可用于区分device侧代码还是host侧代码， 同时隔离device侧不同架构的代码 |
+
+表4-1 AI 处理器型号和__NPU_ARCH__的对应关系
+
+| AI处理器型号 | __NPU_ARCH__ |
+| --- | --- |
+| Atlas 350 加速卡 | 3510 |
+| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 2201 |
+| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | 2201 |
+| Atlas 200I/500 A2 推理产品 | 3002 |
+| Atlas 推理系列产品 | 2002 |
+| Atlas 训练系列产品 | 1001 |
+
+注意事项：
+
+-  紧耦合的核（CUBE+VEC不分离），编译器同时定义__DAV_CUBE__, __DAV_VEC__
+
+-  松耦合的核（CUBE，VEC分离），编译CUBE的时候，编译器定义__DAV_CUBE__，编译VEC的时候，编译器定义__DAV_VEC__
+
+-  CUBE Only的核，只定义__DAV_CUBE__
+
+-  VECTOR Only的核，只定义__DAV_VEC__
 
 内建变量
 
 以下变量为毕昇编译器内建变量，开发者程序中定义的变量名不能和内建变量名相同；同时内建变量通常提供给框架使用，开发者不直接感知，如需获取核id或者核数需要使用对应的Ascend C API获取。
 
-表4-1 内建变量列表
+表4-2 内建变量列表
 
 | 内建变量 | 含义 |
 | --- | --- |
@@ -565,7 +612,9 @@ AI CPU编程指导
 
 - __global__
 
-__global__执行空间限定符声明一个kernel函数。kernel函数有如下性质：在 device上执行；只能被host侧函数调用；__global__只是表示这是device侧函数的入口，并不表示具体的设备类型，具体的设备类型由[aicore]标记。具有如下使用约束：
+__global__执行空间限定符声明一个kernel函数。kernel函数有如下性质：在 device上执行；只能被host侧函数调用；__global__只是表示这是device侧函数的
+
+入口，并不表示具体的设备类型，具体的设备类型由[aicore]标记。具有如下使用约束：
 
 – 一个[aicore] __global__函数必须返回void类型，并且不能是class的成员函数。
 
@@ -605,22 +654,64 @@ template模板特性分为函数模板和类模板两种。
 
 将模板特性作用在函数上，主要分为无类型模板参数、类型模板参数和变长模板参数，对于无类型和类型模板参数，又有有无默认值的区分。
 
-– 无类型模板参数 template<bool flag1, bool flag2 = true> uint32_t inline __aicore__ func() {
+– 无类型模板参数 template<bool flag1, bool flag2 = true> uint32_t inline __aicore__ func() {return flag1 ? 10 : (flag2 ? 20 : 30); } void inline __aicore__ foo(__gm__ uint32_t * out) {*out = func();                // 错误：第一个模板参数没有默认实参 *out = func<true>();          // OK， flag1 == true， flag2 == true，值为10 *out = func<false, false>();  // OK， flag1 == false， flag2 == false，值为30} –
+类型模板参数 template<typename T1, typename T2 = uint8_t> T1 inline __aicore__ func(T2 right) {return 10 + right; } void inline __aicore__ foo(__gm__ uint32_t * out) {*out = func(10);                       // 错误：第一个模板参数没有默认实参 *out = func<uint32_t>(10);  // OK，T1：uint32_t， T2：uint8_t *out = func<uint32_t, uint16_t>(10);   // OK，T1：uint32_t， T2：uint16_t} – 变长模板参数 uint32_t inline
+__aicore__ func() {return 10;
 
-return flag1 ? 10 : (flag2 ? 20 : 30); } void inline __aicore__ foo(__gm__ uint32_t * out) {*out = func();                // 错误：第一个模板参数没有默认实参 *out = func<true>();          // OK， flag1 == true， flag2 == true，值为10 *out = func<false, false>();  // OK， flag1 == false， flag2 == false，值为30} – 类型模板参数 template<typename T1, typename T2 = uint8_t> T1 inline __aicore__ func(T2 right)
-{return 10 + right; } void inline __aicore__ foo(__gm__ uint32_t * out) {*out = func(10);                     // 错误：第一个模板参数没有默认实参 *out = func<uint32_t>(10);           // OK，T1：uint32_t， T2：uint8_t *out = func<uint32_t, uint16_t>(10); // OK，T1：uint32_t， T2：uint16_t} – 变长模板参数 uint32_t inline __aicore__ func() {return 10; } template<typename T, typename ...Ts> uint32_t inline
-__aicore__ func(T first, Ts... last) {return first + func(last...); } void inline __aicore__ foo(__gm__ uint32_t * out) {*out = func((int)10, (short)20, (long)30);   // OK，参数列表分别为int，short，long， 值为70}
+```
+}
+template<typename T, typename ...Ts>
+uint32_t inline __aicore__ func(T first, Ts... last) {
+    return first + func(last...);
+}
+void inline __aicore__ foo(__gm__ uint32_t * out) {
+    *out = func((int)10, (short)20, (long)30);   // OK，参数列表分别为int，short，long， 值为70
+}
+```
 
 -  类模板
 
-将模板特性作用在类上，主要分为无类型模板参数、类型模板参数和变长模板参数，针对于无类型和类型模板参数，又有有无默认值的区分。
-
-– 无类型模板参数 template<bool flag1, bool flag2 = true> class A {public: uint8_t inline __aicore__ func() {return flag1 ? 10 : (flag2 ? 20 : 30); }}; void inline __aicore__ foo(__gm__ uint8_t * out) {A a1;                      // 错误：第一个模板参数没有默认实参 A<true> a2;                // OK， flag1 == true， flag2 == true A<false, false> a3;        // OK， flag1 == false，flag2 == false *out =
-a2.func();          // 值为10 *(out + 1) = a3.func();    // 值为30} – 类型模板参数 template<typename T1, typename T2 = uint8_t> class A {public: T1 inline __aicore__ func(T2 right) {return 10 + right; }}; void inline __aicore__ foo(__gm__ uint8_t * out) {A a1;                         // 错误：第一个模板参数没有默认实参 A<uint32_t> a2;               // OK， T1：uint32_t， T2：uint8_t A<uint32_t, uint16_t>
-a3;     // OK， T1：uint32_t， T2：uint16_t *out = a2.func(20); *(out+1) = a3.func(20); } – 变长模板参数 template<typename ...Ts> class A {public:
+将模板特性作用在类上，主要分为无类型模板参数、类型模板参数和变长模板参数，针对无类型和类型模板参数，又有有无默认值的区分。
 
 ```
-uint32_t inline __aicore__ func() {
+–
+无类型模板参数
+template<bool flag1, bool flag2 = true>
+class A {
+public:
+    uint8_t inline __aicore__ func() {
+        return flag1 ? 10 : (flag2 ? 20 : 30);
+    }
+};
+void inline __aicore__ foo(__gm__ uint8_t * out) {
+    A a1;                      // 错误：第一个模板参数没有默认实参
+    A<true> a2;                // OK， flag1 == true， flag2 == true
+    A<false, false> a3;        // OK， flag1 == false，flag2 == false
+    *out = a2.func();          // 值为10
+    *(out + 1) = a3.func();    // 值为30
+}
+–
+类型模板参数
+template<typename T1, typename T2 = uint8_t>
+class A {
+public:
+    T1 inline __aicore__ func(T2 right) {
+        return 10 + right;
+    }
+};
+void inline __aicore__ foo(__gm__ uint8_t * out) {
+    A a1;                         // 错误：第一个模板参数没有默认实参
+    A<uint32_t> a2;               // OK， T1：uint32_t， T2：uint8_t
+    A<uint32_t, uint16_t> a3;     // OK， T1：uint32_t， T2：uint16_t
+    *out = a2.func(20);
+    *(out+1) = a3.func(20);
+}
+–
+变长模板参数
+template<typename ...Ts>
+class A {
+public:
+    uint32_t inline __aicore__ func() {
         return 100;
     }
     template<typename T, typename ...TTs>
@@ -690,7 +781,7 @@ public:
 int inline __aicore__ f()
 {
     int res = 0;
-constexpr ConstClass t1;
+    constexpr ConstClass t1;
     if constexpr (t1.c > 0) // t1 是编译期常量，可以正常编译
            res = 100;
     else res = 200;
@@ -709,7 +800,7 @@ return res;
 ```
 void inline __aicore__  f()
 {
-    if constexpr (false) // 该段代码不会被编译
+if constexpr (false) // 该段代码不会被编译
     {
        int i = 0;
        int *p = i;   // 语法错误，导致编译失败
@@ -729,7 +820,7 @@ void inline __aicore__  f()
 
 -  Vector与Vector之间
 
-Ascend C编程框架和编译器为开发者提供以下自动同步功能，详细内容请参考 《Ascend C算子开发指南》。
+Ascend C编程框架和编译器为开发者提供以下自动同步功能，详细内容请参考 《Ascend C算子开发》。
 
 -  单流水同步：PIPE_V由编译器自动完成同步插入, PIPE_MTE2/PIPE_MTE3在搬运地址有重叠的情况下需要开发者插入同步。
 
@@ -754,7 +845,7 @@ __aicore__ void Process()
 __aicore__ void CopyIn()
 {
     LocalTensor<int32_t> srcLocal = inQueueSrc.AllocTensor<int32_t>();
-    DataCopy(srcLocal, srcGlobal, 512);
+DataCopy(srcLocal, srcGlobal, 512);
     inQueueSrc.EnQue(srcLocal);
 }
 __aicore__ void Compute()
@@ -801,7 +892,7 @@ __aicore__ inline void CopyOut()
 {
     LocalTensor<int32_t> dstLocal = outQueueDst.DeQue<int32_t>();
     DataCopy(dstGlobal, dstLocal, 512);
-outQueueDst.FreeTensor(dstLocal);
+    outQueueDst.FreeTensor(dstLocal);
 }
 ...
 ```
@@ -891,7 +982,7 @@ Vector_OP1(dstLocal, params);
 ave_tmp = dstLocal.GetValue(0);
 Vector_OP2(dstLocal, params);
 for (int i = 0; i < ave_tmp; ++i) {
-    dstLocal.SetValue(i,0);
+dstLocal.SetValue(i,0);
 }
 ```
 
@@ -936,17 +1027,9 @@ Position: absolute-path/sync_log_test.h:6 : line before insert sync : WaitFlag<H
 
 实际可运行用例，本章节编译指导均以此组用例代码为示例。使用前需要先配置环境，详见3.1.2 异构编译步骤。
 
+// 一个Device侧文件，包含Kernel函数代码 // test.cce__global__ [aicore] void foo(__gm__ uint8_t *Out, int Stride) {Out[block_idx * Stride] = block_idx; } // 一个Host侧文件，通过<<<>>>异构调用Kernel代码 // test_main.cce #include "acl/acl.h" #include <stdio.h> #include <stdlib.h>
+
 ```
-// 一个Device侧文件，包含Kernel函数代码
-// test.cce
-__global__ [aicore] void foo(__gm__ uint8_t *Out, int Stride) {
-Out[block_idx * Stride] = block_idx;
-}
-// 一个Host侧文件，通过<<<>>>异构调用Kernel代码
-// test_main.cce
-#include "acl/acl.h"
-#include <stdio.h>
-#include <stdlib.h>
 #define BLOCKS 4
 #define CACHELINE_SZ 64
 extern void __global__ [aicore] foo(__gm__ uint8_t *Out, int Stride);
@@ -1075,7 +1158,7 @@ int test() {
   foo<<<1, nullptr, stream>>>(a, sizeof(a)); // OK
   foo<<<1, nullptr, stream>>>(a); // Error, lack argument for paramsize
   foo<<<5, nullptr, stream>>>(a, sizeof(a)); // OK with compiler and run, but only simplely run foo for 5
-times, there may be undefined behavious
+times, there may be undefined behavior
 }
 ```
 
@@ -1107,7 +1190,7 @@ __global__ __aicpu__ int test(void *arg) {
 
 编译时需要指定头文件对应路径；通过--cce-aicpu-laicpu_api为Device链接 libaicpu_api.a，通过--cce-aicpu-L指定libaicpu_api.a的库路径。编译命令如下： $bisheng -O2 foo.aicpu --cce-aicpu-L${INSTALL_DIR}/lib64/device/lib64 --cce-aicpu-laicpu_api -I${INSTALL_DIR}/include/ascendc/aicpu_api -c -o foo.aicpu.o
 
-${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，则安装后文件存储路径为：/usr/local/Ascend/cann。
+${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，安装后文件默认存储路径为：/usr/local/Ascend/cann。
 
 该编译结果与Host调用文件的编译结果链接成可执行文件后，期望运行结果如下：
 
@@ -1133,7 +1216,7 @@ $bisheng -O2 foo.aicpu --cce-aicpu-L${INSTALL_DIR}/lib64/device/lib64 --cce-aicp
 {INSTALL_DIR}/include/ascendc/aicpu_api -c -o foo.aicpu.o
 ```
 
-${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，则安装后文件存储路径为：/usr/local/Ascend/cann。
+${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，安装后文件默认存储路径为：/usr/local/Ascend/cann。
 
 该编译结果与Host调用文件的编译结果链接成可执行文件后，期望运行结果如下：
 
@@ -1164,7 +1247,7 @@ __global__ __aicpu__ unsigned int KernelAicpu(void* args) {KernelArgs* cfg = (Ke
 ```
 struct KernelArgs {
     unsigned int a;
-unsigned int b;
+    unsigned int b;
     unsigned int *Device;
 };
 #define SPACESIZE 4096
@@ -1183,7 +1266,7 @@ void* InputHost= malloc(SPACESIZE);
 KernelArgs args;
   args.Device = (unsigned int*) OutputDevice ;
   args.a = 1;
-  args.b = 2;
+args.b = 2;
   // Invoke a kernel
   KernelAicpu<<<1, nullptr, stream>>>(&args, sizeof(KernelArgs));
   aclrtSynchronizeStream(stream);
@@ -1230,7 +1313,7 @@ ascendc/aicpu_api -D__AICPU_DEVICE__
 分步进行）
 $bisheng --shared -o libtest_aicpu.so test_aicpu.o -L${INSTALL_DIR}/lib64 -lascendc_runtime
 # 将Host文件编译成可执行文件，编译中链接动态链接库，libpthread.so、libstdc++.so、libdl.so为所需标准库
-$bisheng test_main.cce -I$RT_INC -L$RT_LIB -lprofapi -lascendalog -lascendcl -lruntime -lc_sec -lmmpa -
+$bisheng test_main.cce -I$RT_INC -L$RT_LIB -lprofapi -lunified_dlog -lascendcl -lruntime -lc_sec -lmmpa -
 lerror_manager -lascend_dump -L ./ -ltest_aicpu -lpthread lstdc++ -ldl -o test
 ```
 
@@ -1250,7 +1333,7 @@ ascendc/aicpu_api -D__AICPU_DEVICE__
 $ar x ${INSTALL_DIR}/lib64/libascendc_runtime.a
 $ar rcs libtest_aicpu.a test_aicpu.o */.o
 # 将Host文件编译成可执行文件，编译中链接静态链接库，libpthread.so、libstdc++.so、libdl.so为所需标准库
-$bisheng test_main.cce -I$RT_INC -L$RT_LIB -lprofapi -lascendalog -lascendcl -lruntime -lc_sec -lmmpa -
+$bisheng test_main.cce -I$RT_INC -L$RT_LIB -lprofapi -lunified_dlog -lascendcl -lruntime -lc_sec -lmmpa -
 lerror_manager -lascend_dump -L ./ -ltest_aicpu -lpthread lstdc++ -ldl -o test
 ```
 
@@ -1266,7 +1349,7 @@ lerror_manager -lascend_dump -L ./ -ltest_aicpu -lpthread lstdc++ -ldl -o test
 
 -  libprofapi.so，Ascend C算子运行性能数据采集库。
 
--  libascendalog.so，CANN日志收集库。
+-  libunified_dlog.so，CANN日志收集库。
 
 -  libmmpa.so，CANN系统接口库。
 
