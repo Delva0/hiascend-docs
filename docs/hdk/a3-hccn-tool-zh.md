@@ -1,6 +1,6 @@
-# HDK 25.5.x Atlas A3 HCCN Tool Interface Reference (ZH)
+# HDK 26.0.RCx Atlas A3 HCCN Tool Interface Reference (ZH)
 
-> Version: `HDK 25.5.x` | Sections: 162 | Source: HDK 25.5.x Atlas A3 HCCN Tool Interface Reference (ZH) (HDK 25.5.x, official PDF)
+> Version: `HDK 26.0.RCx` | Sections: 165 | Source: HDK 26.0.RCx Atlas A3 HCCN Tool Interface Reference (ZH) (HDK 26.0.RCx, official PDF)
 
 ## Table of Contents
 
@@ -84,88 +84,91 @@
 78. 2.76 获取诊断模式的状态
 79. 2.77 查询TC服务质量
 80. 2.78 查询光模块SNR相关信息
-81. 3.1 配置RoCE网卡IP地址和子网掩码
-82. 3.2 配置RoCE网卡默认网关接口
-83. 3.3 配置网络检测对象IP
-84. 3.4 设置RoCE网卡MAC地址
-85. 3.5 配置恢复功能接口
-86. 3.6 设置RoCE网卡MTU
-87. 3.7 Shut down网口
-88. 3.8 设置DSCP与TC的映射关系
-89. 3.9 配置网口队列优先级与TC的映射
-90. 3.10 配置使能PFC优先级队列
-91. 3.11 配置网卡TC Buffer和PFC上水线
-92. 3.12 设置免费ARP报文发送周期
-93. 3.13 设置免费ARP报文发送功能
-94. 3.14 配置光模块环回
-95. 3.15 设置RoCE网卡限速
-96. 3.16 恢复所有RoCE网卡配置功能
-97. 3.17 配置FEC模式
-98. 3.18 替换证书套件
-99. 3.19 使能或关闭TLS
-100. 3.20 配置TLS证书过期告警阈值
-101. 3.21 配置RoCE的UDP源端口号为固定模式
-102. 3.22 配置RoCE的UDP源端口号为自动模式
-103. 3.23 网口切速
-104. 3.24 网口自适应切速
-105. 3.25 使用udhcpc获取IP
-106. 3.26 使用udhcpc释放IP
-107. 3.27 使能或关闭DCQCN
-108. 3.28 配置DCQCN的cnp_dscp信息
-109. 3.29 配置DCQCN信息
-110. 3.30 配置和查询CDR相关信息
-111. 3.31 配置光模块复位信息
-112. 3.32 Link up网口
-113. 3.33 配置本端LLDP信息中Port ID类型
-114. 3.34 配置降lane信息
-115. 3.35 配置BAD_THD阈值
-116. 3.36 配置风暴检测watchdog信息
-117. 3.37 配置导入CA证书
-118. 3.38 配置光模块硬复位
-119. 3.39 配置光模块软复位
-120. 3.40 配置光模块关光
-121. 3.41 配置光模块开光
-122. 3.42 配置光模块高功耗
-123. 3.43 配置光模块低功耗
-124. 3.44 配置网口down滤抖时间
-125. 3.45 配置CDR重传检测滤抖时间
-126. 3.46 配置CRL文件
-127. 3.47 配置RoCE的UDP源端口号为code模式
-128. 3.48 配置RoCE的UDP源端口号为多QP模式
-129. 3.49 配置诊断模式
-130. 3.50 配置I2C进行写操作
-131. 3.51 配置I2C进行读操作
-132. 3.52 配置TC服务质量
-133. 3.53 配置光模块SNR查询开关
-134. 4.1 添加邻接表
-135. 4.2 添加ARP表项
-136. 4.3 添加路由表项
-137. 4.4 添加IP rule规则
-138. 4.5 添加IP route表项
-139. 5.1 删除邻接表
-140. 5.2 删除ARP表项
-141. 5.3 删除路由表项
-142. 5.4 删除TLS证书信息
-143. 5.5 删除基于IP对配置的RoCE UDP源端口号
-144. 5.6 删除IP rule规则
-145. 5.7 删除IP route表项
-146. 5.8 删除CA证书
-147. 5.9 删除CRL文件
-148. 6.1 清除路由表
-149. 6.2 清零网卡报文统计信息
-150. 6.3 清零网口link历史状态信息
-151. 6.4 清除基于IP对配置的RoCE UDP源端口号
-152. 6.5 清零网口扩展统计信息
-153. 6.6 清零PFC反压持续累计时间以及检测计数
-154. 6.7 清零TC统计信息
-155. 7.1 如何区分产品超节点组网场景和非超节点组网场景
-156. 7.2 如何查看日志记录
-157. 7.3 使用NPU打流工具打流之后hccn_tool工具查询NPU网口建链状态为down
-158. 7.4 RoCE带宽测试结果说明
-159. 7.5 如何区分光模块环回模式
-160. 7.6 执行配置网口队列优先级与TC的映射命令出现“Get invalid parameters, please check tc_qos config.”的报错
-161. 7.7 执行配置TC服务质量命令出现“Get invalid parameters, please check prio_tc config.”的报错
-162. A 缩略语
+81. 2.79 查询预留内存信息
+82. 3.1 配置RoCE网卡IP地址和子网掩码
+83. 3.2 配置RoCE网卡默认网关接口
+84. 3.3 配置网络检测对象IP
+85. 3.4 设置RoCE网卡MAC地址
+86. 3.5 配置恢复功能接口
+87. 3.6 设置RoCE网卡MTU
+88. 3.7 Shut down网口
+89. 3.8 设置DSCP与TC的映射关系
+90. 3.9 配置网口队列优先级与TC的映射
+91. 3.10 配置使能PFC优先级队列
+92. 3.11 配置网卡TC Buffer和PFC上水线
+93. 3.12 设置免费ARP报文发送周期
+94. 3.13 设置免费ARP报文发送功能
+95. 3.14 配置光模块环回
+96. 3.15 设置RoCE网卡限速
+97. 3.16 恢复所有RoCE网卡配置功能
+98. 3.17 配置FEC模式
+99. 3.18 替换证书套件
+100. 3.19 使能或关闭TLS
+101. 3.20 配置TLS证书过期告警阈值
+102. 3.21 配置RoCE的UDP源端口号为固定模式
+103. 3.22 配置RoCE的UDP源端口号为自动模式
+104. 3.23 网口切速
+105. 3.24 网口自适应切速
+106. 3.25 使用udhcpc获取IP
+107. 3.26 使用udhcpc释放IP
+108. 3.27 使能或关闭DCQCN
+109. 3.28 配置DCQCN的cnp_dscp信息
+110. 3.29 配置DCQCN信息
+111. 3.30 配置和查询CDR相关信息
+112. 3.31 配置光模块复位信息
+113. 3.32 Link up网口
+114. 3.33 配置本端LLDP信息中Port ID类型
+115. 3.34 配置降lane信息
+116. 3.35 配置BAD_THD阈值
+117. 3.36 配置风暴检测watchdog信息
+118. 3.37 配置导入CA证书
+119. 3.38 配置光模块硬复位
+120. 3.39 配置光模块软复位
+121. 3.40 配置光模块关光
+122. 3.41 配置光模块开光
+123. 3.42 配置光模块高功耗
+124. 3.43 配置光模块低功耗
+125. 3.44 配置网口down滤抖时间
+126. 3.45 配置CDR重传检测滤抖时间
+127. 3.46 配置CRL文件
+128. 3.47 配置RoCE的UDP源端口号为code模式
+129. 3.48 配置RoCE的UDP源端口号为多QP模式
+130. 3.49 配置诊断模式
+131. 3.50 配置I2C进行写操作
+132. 3.51 配置I2C进行读操作
+133. 3.52 配置TC服务质量
+134. 3.53 配置光模块SNR查询开关
+135. 3.54 导出DFX维测信息
+136. 3.55 配置预留内存
+137. 4.1 添加邻接表
+138. 4.2 添加ARP表项
+139. 4.3 添加路由表项
+140. 4.4 添加IP rule规则
+141. 4.5 添加IP route表项
+142. 5.1 删除邻接表
+143. 5.2 删除ARP表项
+144. 5.3 删除路由表项
+145. 5.4 删除TLS证书信息
+146. 5.5 删除基于IP对配置的RoCE UDP源端口号
+147. 5.6 删除IP rule规则
+148. 5.7 删除IP route表项
+149. 5.8 删除CA证书
+150. 5.9 删除CRL文件
+151. 6.1 清除路由表
+152. 6.2 清零网卡报文统计信息
+153. 6.3 清零网口link历史状态信息
+154. 6.4 清除基于IP对配置的RoCE UDP源端口号
+155. 6.5 清零网口扩展统计信息
+156. 6.6 清零PFC反压持续累计时间以及检测计数
+157. 6.7 清零TC统计信息
+158. 7.1 如何区分产品超节点组网场景和非超节点组网场景
+159. 7.2 如何查看日志记录
+160. 7.3 使用NPU打流工具打流之后hccn_tool工具查询NPU网口建链状态为down
+161. 7.4 RoCE带宽测试结果说明
+162. 7.5 如何区分光模块环回模式
+163. 7.6 执行配置网口队列优先级与TC的映射命令出现“Get invalid parameters, please check tc_qos config.”的报错
+164. 7.7 执行配置TC服务质量命令出现“Get invalid parameters, please check prio_tc config.”的报错
+165. A 缩略语
 
 ---
 
@@ -217,9 +220,9 @@
 
 -  Host操作系统启动完成后NPU驱动的加载时间上限为150秒，建议用户在Host操作系统启动完成后等待180秒再执行hccn_tool网络配置相关命令。
 
--  若需在容器中使用hccn_tool工具，需将宿主机hccn_tool工具“/usr/bin/hccn_tool”挂载到容器中，具体操作可参考对应版本的《Atlas A3 中心推理和训练硬件 25.5.x NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节内容。
+-  若需在容器中使用hccn_tool工具，需将宿主机hccn_tool工具“/usr/bin/hccn_tool”挂载到容器中，具体操作可参考对应版本的《Atlas A3 中心推理和训练硬件 26.0.RCx NPU驱动和固件安装指南》的“容器内安装与卸载 > 安装场景 > 宿主机目录挂载到容器”章节内容。
 
--  本文档中hccn_tool接口命令中的参数i取值均对应实际设备的Phy-ID（即NPU模组的AI芯片物理Die ID，简称芯片物理ID），该字段可使用npu-smi info命令查询获取，详见《Atlas A3 中心推理和训练硬件 25.5.x npu-smi 命令参考》中的“查询基本信息”章节，如图1-1所示。
+-  本文档中hccn_tool接口命令中的参数i取值均对应实际设备的Phy-ID（即NPU模组的AI芯片物理Die ID，简称芯片物理ID），该字段可使用npu-smi info命令查询获取，详见《Atlas A3 中心推理和训练硬件 26.0.RCx npu-smi 命令参考》中的 “查询基本信息”章节，如图1-1所示。
 
 图1-1 通过npu-smi info 命令查询Phy-ID
 
@@ -235,7 +238,7 @@
 
 -  执行hccn_tool命令触发网口状态由“UP”变为“DOWN”，iBMC网管会上报网口闪断相关告警，网口状态恢复为“UP”后告警消除，属于正常现象。
 
--  对于IPv6命令：Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持，Atlas 9000 A3 SuperPoD 集群算力系统不支持。
+-  对于IPv6命令：Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持，Atlas 9000 A3 SuperPoD 集群算力系统不支持。
 
 ---
 
@@ -265,10 +268,10 @@ hccn_tool -h
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -280,7 +283,7 @@ hccn_tool -i devid -ip
    [-inet6]             : use IPv6, when not specified default is IPv4
    [-s]                 : set ip cfg
        address %s       : set IPv4 ip address, such as x.x.x.x
-netmask %s       : set IPv4 ip netmask, such as x.x.x.x
+       netmask %s       : set IPv4 ip netmask, such as x.x.x.x
        ipv6_address  %s : set IPv6 ip address, such as x:x:x:x:x:x:x:x
        prefix_length %d : set prefix length of IPv6 address, [0 ~ 128]
    [-g]                 : get ip address and netmask/prefix_length
@@ -315,14 +318,14 @@ hccn_tool [-i %d] -ip -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ip | 指定IP属性。 |
-| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -g | 获取属性。 |
 
 使用指南
 
-Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 表2-2 不同部署场景下的支持情况
 
@@ -330,10 +333,10 @@ Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -395,14 +398,14 @@ hccn_tool [-i %d] -gateway -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -gateway | 指定网关属性。 |
-| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -g | 获取属性。 |
 
 使用指南
 
-Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 表2-4 不同部署场景下的支持情况
 
@@ -410,10 +413,10 @@ Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800I A3 系列硬件产品 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -468,25 +471,25 @@ hccn_tool [-i %d] -netdetect -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -netdetect | 指定网络检测对象IP属性。 |
-| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -g | 获取属性。 |
 
 使用指南
 
-Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 表2-6 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -533,7 +536,7 @@ hccn_tool [-i %d] -mac -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -mac | 指定MAC属性。 |
 | -g | 获取属性。 |
 
@@ -545,10 +548,10 @@ hccn_tool [-i %d] -mac -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -585,7 +588,7 @@ hccn_tool [-i %d] -lldp -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -lldp | 指定LLDP属性。 |
 | -g | 获取属性。 |
 
@@ -607,10 +610,10 @@ hccn_tool [-i %d] -lldp -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -706,7 +709,7 @@ hccn_tool [-i %d] -cfg status
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -cfg | 指定cfg属性。 |
 | status | 查询配置恢复状态。 |
 
@@ -722,10 +725,10 @@ hccn_tool [-i %d] -cfg status
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -762,7 +765,7 @@ hccn_tool [-i %d] -link -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -link | 指定link属性。 |
 | -g | 获取属性。 |
 
@@ -776,10 +779,10 @@ hccn_tool [-i %d] -link -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -816,10 +819,10 @@ hccn_tool [-i %d] -bandwidth -g [time %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -bandwidth | 指定bandwidth属性。 |
 | -g | 获取属性。 |
-| time | 指定测量具体时间段内的带宽收发速率，取值范围：100~10000，单位：ms。未指定time时，默认查询1000ms（1s）内的带宽值。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| time | 指定测量具体时间段内的带宽收发速率，取值范围：100~10000，单位：ms。未指定time时，默认查询1000ms（1s）内的带宽值。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 
 使用指南
 
@@ -831,10 +834,10 @@ hccn_tool [-i %d] -bandwidth -g [time %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -875,7 +878,7 @@ hccn_tool [-i %d] -speed -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -speed | 指定speed属性。 |
 | -g | 获取属性。 |
 
@@ -889,10 +892,10 @@ hccn_tool [-i %d] -speed -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -929,7 +932,7 @@ hccn_tool [-i %d] -duplex -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -duplex | 指定duplex属性。 |
 | -g | 获取属性。 |
 
@@ -941,10 +944,10 @@ hccn_tool [-i %d] -duplex -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -981,7 +984,7 @@ hccn_tool [-i %d] -mtu -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -mtu | 指定MTU属性。 |
 | -g | 获取属性。 |
 
@@ -993,10 +996,10 @@ hccn_tool [-i %d] -mtu -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1033,7 +1036,7 @@ hccn_tool [-i %d] -net_health -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -net_health | 指定网络健康状态属性。 |
 | -g | 获取属性。 |
 
@@ -1051,10 +1054,10 @@ hccn_tool [-i %d] -net_health -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1097,12 +1100,12 @@ hccn_tool [-i %d] -ping -inet6 -g [ipv6_address %s] [pkt %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ping | 指定ping功能。 |
 | -g | 获取属性。 |
 | address | 指定ping的目的IPv4地址。 |
-| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
-| ipv6_address | 指定ping的目的IPv6地址。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
+| ipv6_address | 指定ping的目的IPv6地址。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | pkt | 可选参数。指定ping的数据包的数据大小，取值范围：0~65507，默认值为4096。 |
 
 使用指南
@@ -1113,11 +1116,11 @@ hccn_tool [-i %d] -ping -inet6 -g [ipv6_address %s] [pkt %d]
 
 -  如果ping发送的IP包大小大于MTU大小，则ping失败。IP包大小 = ping的数据包大小（pkt大小）+ IP包报文头部（IPv4场景时为20Byte，IPv6场景时为40Byte） + ICMP包报文头部（8Byte）。
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器同一个NPU的两个chip需配置成不同网段的 IP。当同一个NPU的两个chip配置成同网段IP时，会导致HCCN Tool ping不通。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品同一个NPU的两个chip需配置成不同网段的IP。当同一个NPU的两个chip配置成同网段IP时，会导致HCCN Tool ping不通。
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器不支持获取同一个NPU两个chip间的ping结果。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品不支持获取同一个NPU两个chip间的ping 结果。
 
 -  该命令会因3.8 设置DSCP与TC的映射关系与3.9 配置网口队列优先级与TC的映射命令配置的TC值大小差异而存在查询异常，此时用户可执行3.8 设置DSCP与TC的映射关系（hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]）命令设置TC 值（要求小于或等于3.9 配置网口队列优先级与TC的映射hccn_tool [-i %d] -prio_tc -s [map %s]命令所使能的参数map最大值）排除异常。
 
@@ -1127,10 +1130,10 @@ hccn_tool [-i %d] -ping -inet6 -g [ipv6_address %s] [pkt %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1194,10 +1197,10 @@ hccn_tool [-i %d] -hccs_ping -g [address/sdid %s ] [pkt %d] [cnt %d] [interval %
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -hccs_ping | 指定HCCS Ping功能。 |
 | -g | 获取属性。 |
-| address | 指定ping的IP目的地址。; • IP地址格式：[192].[Server ID].[2 + Chip ID]. [199 - Phy ID]（其中Chip ID，Phy ID为npu-smi info命令查询到的“chip“和“Phy-ID “，Server ID为npu-smi info -t spod-info -i id -c chip_id命令查询到的“Server Index “。）; • 可直接通过获取vnic IP及Link状态命令查询该 IP地址。 |
+| address | 指定ping的IP目的地址。; • IP地址格式：[192].[Server ID].[2 + Chip ID]. [199 - Phy ID]（其中Chip ID，Phy ID可使用 npu-smi info命令获取。）; • 可直接通过获取vnic IP及Link状态命令查询该 IP地址。 |
 | sdid | 指定ping设备的sdid值。指定目的地址时，参数 sdid和address二选一。 sdid数值格式共32位，依次为10位Server ID，4位 NPU ID，2位Chip ID，16位Phy ID。其中NPU ID，Chip ID，Phy ID可使用npu-smi info命令获取。 |
 | pkt（可选） | ping的数据包的数据大小。取值范围： 1792~3000，单位：Byte。 |
 | cnt（可选） | 指定ping的数据包数量。取值范围：1~1000。默认值为3。 |
@@ -1224,10 +1227,10 @@ hccn_tool [-i %d] -hccs_ping -g [address/sdid %s ] [pkt %d] [cnt %d] [interval %
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1284,7 +1287,7 @@ hccn_tool [-i %d] -dscp_to_tc -g [dscp %u]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -dscp_to_tc | 指定DSCP与TC的映射属性。 |
 | -g | 获取属性。 |
 | dscp | DSCP值。取值范围：0~63。 |
@@ -1297,10 +1300,10 @@ hccn_tool [-i %d] -dscp_to_tc -g [dscp %u]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1354,7 +1357,7 @@ hccn_tool [-i %d] -prio_tc -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -prio_tc | 指定网口队列优先级与TC的映射。 |
 | -g | 获取属性。 |
 
@@ -1368,10 +1371,10 @@ hccn_tool [-i %d] -prio_tc -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1414,7 +1417,7 @@ hccn_tool [-i %d] -pfc -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -pfc | 指定PFC优先级使能。 |
 | -g | 获取属性。 |
 
@@ -1428,10 +1431,10 @@ hccn_tool [-i %d] -pfc -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1472,7 +1475,7 @@ hccn_tool [-i %d] -tc_cfg -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tc_cfg | 指定TC的配置。 |
 | -g | 获取属性。 |
 
@@ -1484,10 +1487,10 @@ hccn_tool [-i %d] -tc_cfg -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1534,7 +1537,7 @@ hccn_tool [-i %d] -cur_tc_buf -g [tc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -cur_tc_buf | 指定当前已记录的TC Buffer大小。 |
 | -g | 获取属性。 |
 | tc | 指定要获取的TC。取值范围：0~7。 当前未使能tc 4~7，不支持获取tc 4~7的当前已记录的最大的TC Buffer。 |
@@ -1547,10 +1550,10 @@ hccn_tool [-i %d] -cur_tc_buf -g [tc %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1587,7 +1590,7 @@ hccn_tool [-i %d] -send_arp -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -send_arp | 指定send_arp属性。 |
 | -g | 获取属性。 |
 
@@ -1599,10 +1602,10 @@ hccn_tool [-i %d] -send_arp -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1645,7 +1648,7 @@ hccn_tool [-i %d] -neigh -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -neigh | 指定邻接表属性。 |
 | -inet6 | 表示使用IPv6协议。 |
 | -g | 获取属性。 |
@@ -1660,10 +1663,10 @@ hccn_tool [-i %d] -neigh -inet6 -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1703,7 +1706,7 @@ hccn_tool [-i %d] -arp -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -arp | 指定ARP属性。 |
 | -g | 获取属性。 |
 
@@ -1715,10 +1718,10 @@ hccn_tool [-i %d] -arp -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1764,14 +1767,14 @@ hccn_tool [-i %d] -route -inet6 -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -route | 指定路由表属性。 |
-| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -g | 获取属性。 |
 
 使用指南
 
-Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 表2-46 不同部署场景下的支持情况
 
@@ -1779,10 +1782,10 @@ Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1851,7 +1854,7 @@ hccn_tool [-i %d] -pci -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -pci | 指定PCI设备属性。 |
 | -g | 获取属性。 |
 
@@ -1863,10 +1866,10 @@ hccn_tool [-i %d] -pci -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1910,7 +1913,7 @@ hccn_tool [-i %d] -context -g [qpc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | qpc | context的索引编号。 |
@@ -1925,10 +1928,10 @@ hccn_tool [-i %d] -context -g [qpc %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1955,7 +1958,7 @@ hccn_tool [-i %d] -context -g [aeqc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | aeqc | context的索引编号。 |
@@ -1968,10 +1971,10 @@ hccn_tool [-i %d] -context -g [aeqc %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -1998,7 +2001,7 @@ hccn_tool [-i %d] -context -g [ceqc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | ceqc | context的索引编号。 |
@@ -2011,10 +2014,10 @@ hccn_tool [-i %d] -context -g [ceqc %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2041,7 +2044,7 @@ hccn_tool [-i %d] -context -g [cqc %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | cqc | context的索引编号。 |
@@ -2056,10 +2059,10 @@ hccn_tool [-i %d] -context -g [cqc %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2086,7 +2089,7 @@ hccn_tool [-i %d] -context -g [mpt %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -context | 指定RoCE context属性。 |
 | -g | 获取属性。 |
 | mpt | key索引编号。 |
@@ -2101,10 +2104,10 @@ hccn_tool [-i %d] -context -g [mpt %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2129,7 +2132,7 @@ hccn_tool [-i %d] -optical -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -g | 获取属性。 |
 
@@ -2149,10 +2152,10 @@ hccn_tool [-i %d] -optical -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2268,7 +2271,7 @@ hccn_tool [-i %d] -reg -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -reg | 指定寄存器属性。 |
 | -g | 获取属性。 |
 
@@ -2280,10 +2283,10 @@ hccn_tool [-i %d] -reg -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2342,7 +2345,7 @@ hccn_tool [-i %d] -reg -a %x
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -reg | 指定寄存器属性。 |
 | -a | 指定寄存器地址偏移。 |
 
@@ -2354,10 +2357,10 @@ hccn_tool [-i %d] -reg -a %x
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2395,7 +2398,7 @@ hccn_tool [-i %d] -stat -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -stat | 指定统计属性。 |
 | -g | 获取属性。 |
 
@@ -2415,10 +2418,10 @@ nic_rx_all_oct_num数据返回值会为0。此时可执行3.32 Link up网口命�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2513,7 +2516,7 @@ nic_rx_all_oct_num:0
 | mac_rx_total_oct_num | MAC接收的总报文字节数。 |
 | mac_rx_bad_pkt_num | MAC接收的坏包总报文数。 |
 | mac_rx_bad_oct_num | MAC接收的坏包总报文字节数。 |
-| mac_rx_fcs_err_pkt_num | MAC接收的FCS错误报文数。FCS：帧校验序列。; • 字段值为0时，表示情况正常。; • 字段值为非0时，表示当前网络通信质量不佳。 网络通信质量不佳不一定会导致FCS位出现值，只有特定的错误（上一个检查点到本端传输过程中，报文内容发生改变）会反映在FCS 上。 Atlas A3 中心推理和训练硬件产品中，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、 Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器有该回显字段。 |
+| mac_rx_fcs_err_pkt_num | MAC接收的FCS错误报文数。FCS：帧校验序列。; • 字段值为0时，表示情况正常。; • 字段值为非0时，表示当前网络通信质量不佳。 网络通信质量不佳不一定会导致FCS位出现值，只有特定的错误（上一个检查点到本端传输过程中，报文内容发生改变）会反映在FCS 上。 Atlas A3 中心推理和训练硬件产品中，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、 Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品有该回显字段。 |
 | roce_rx_rc_pkt_num | RoCEE接收的RC类型报文数。 |
 | roce_rx_all_pkt_num | RoCEE接收的总报文数。 |
 | roce_rx_err_pkt_num | RoCEE接收的坏包总报文数。 |
@@ -2528,7 +2531,7 @@ nic_rx_all_oct_num:0
 | roce_verification_err_num | RoCEE接收的域段校验错误的报文数，如： ICRC、报文长度、目的端口号等校验失败。 |
 | roce_qp_status_err_num | RoCEE接收的QP连接状态异常产生的报文数。 |
 | roce_new_pkt_rty_num | RoCEE发送的重传的数量统计。 |
-| roce_ecn_db_num | RoCEE接收的存在ECN标记位的报文数。ECN：拥塞控制标记。; • 字段值为0时，表示网段内不曾发生过拥塞。; • 字段值为非0时，表示网段内发生拥塞，需注意网段内是否存在组网的设计问题，或是否有某个节点故障导致了拥塞的产生。 Atlas A3 中心推理和训练硬件产品中，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、 Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器有该回显字段。 |
+| roce_ecn_db_num | RoCEE接收的存在ECN标记位的报文数。ECN：拥塞控制标记。; • 字段值为0时，表示网段内不曾发生过拥塞。; • 字段值为非0时，表示网段内发生拥塞，需注意网段内是否存在组网的设计问题，或是否有某个节点故障导致了拥塞的产生。 Atlas A3 中心推理和训练硬件产品中，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、 Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品有该回显字段。 |
 | nic_tx_all_pkg_num | NIC发送的总报文数。 |
 | nic_tx_all_oct_num | NIC发送的总报文字节数。 |
 | nic_rx_all_pkg_num | NIC接收的总报文数。 |
@@ -2553,7 +2556,7 @@ hccn_tool [-i %d] -shaping -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -shaping | 指定限速属性。 |
 | -g | 获取属性。 |
 
@@ -2567,10 +2570,10 @@ hccn_tool [-i %d] -shaping -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2607,7 +2610,7 @@ hccn_tool [-i %d] -version -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -version | 指定版本属性。 |
 | -g | 获取属性。 |
 
@@ -2619,10 +2622,10 @@ hccn_tool [-i %d] -version -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2663,7 +2666,7 @@ hccn_tool [-i %d] -serdes -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -serdes | 指定SERDES属性。 |
 | -g | 获取属性。 |
 
@@ -2675,10 +2678,10 @@ hccn_tool [-i %d] -serdes -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2688,6 +2691,21 @@ hccn_tool -i 0 -serdes -g
 获取芯片0的SERDES信息。
 
 ```
+●
+对于Atlas 9000 A3 SuperPoD 集群算力系统，回显如下：
+----PHY 0 RX SNR INFO:-----------------------------
+npu serdes lane0  :  00649384
+npu serdes lane1  :  00639430
+npu serdes lane2  :  00618588
+npu serdes lane3  :  00587706
+npu serdes speed  :  56.125G
+npu lane cnt      :  4
+----THE SERDES INFO OF PORT 0----------------------
+npu serdes speed  :  56.125G
+npu lane cnt      :  4
+----THE SERDES INFO OF PORT 1----------------------
+●
+对于非Atlas 9000 A3 SuperPoD 集群算力系统，回显如下：
 ----PHY 0 RX SNR INFO:---------------------------
 npu serdes lane0 : 00620532
 npu serdes lane1 : 00630269
@@ -2702,6 +2720,8 @@ npu serdes lane3 : 00577319
 | 字段 | 说明 |
 | --- | --- |
 | npu serdes lane | npu serdes通道信噪比，非分贝值。 |
+| npu serdes speed | lane链路速率，仅Atlas 9000 A3 SuperPoD 集群算力系统有该回显字段。 |
+| npu lane cnt | lane数量，仅Atlas 9000 A3 SuperPoD 集群算力系统有该回显字段。 |
 
 ---
 
@@ -2721,7 +2741,7 @@ hccn_tool [-i %d] -fec -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -fec | 指定FEC属性。 |
 | -g | 获取属性。 |
 
@@ -2733,10 +2753,10 @@ hccn_tool [-i %d] -fec -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | N | N | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | N | N | N | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | N | N | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2773,7 +2793,7 @@ hccn_tool [-i %d] -tls -g [host]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -g | 获取属性。 |
 | host | 查询host侧的TLS证书信息的标志，命令不带 “host”时，查询Device侧的TLS证书信息。 |
@@ -2790,14 +2810,14 @@ hccn_tool [-i %d] -tls -g [host]
 
 表2-70 不同部署场景下的支持情况
 
-| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机 +特权容器场景 | 直通虚拟机 +普通容器场景 |
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） |
-| Atlas 800T A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
-| Atlas 800I A3 系列硬件产品 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） |
+| Atlas 800T A3 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
+| A200T A3 Box8 系列硬件产品 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2872,19 +2892,16 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -roce_test | 指定roce_test属性，支持ib_read_bw/ib_read_lat/ib_send_bw/ib_send_lat/ib_write_bw/ib_write_lat/reset。; • ib_read_bw：读操作带宽测试。; • ib_write_bw：写操作带宽测试。; • ib_send_bw：发送操作带宽测试。; • ib_read_lat：读操作时延测试。当参数-roce_test取ib_read_lat进行读操作时延测试时，仅在客户端返回bytes、iterations、 t_min[usec]、t_max[usec]等时延测试结果， 服务端不返回。; • ib_write_lat：写操作时延测试。; • ib_send_lat：发送操作时延测试。; • reset：复位指令，可终止对应device侧的所有 roce_test进程。当roce_test测试异常时，需要使用此指令结束device侧的测试进程。 |
 | -d（可选） | 指定昇腾芯片网卡设备。Chip ID为0取值hns_0、 Chip ID为1取值hns_1。 |
-
-| 参数 | 说明 |
-| --- | --- |
 | -s（可选） | 指定msg包的大小。取值范围：1~874736000，单位：B。 当设置的包大小（-s参数）较大，打流测试时长 （-D参数）较小时，打流结束时RoCE还在收发包，会导致收发方向存在包异常情况，执行2.34 获取统计信息命令查看到回显中的 “roce_rx_err_pkt_num”值为非0。 |
 | -a（可选） | 指定包的大小遍历2~223，单位：Byte。不支持和参数D同时使用。 |
 | -b（可选） | 指定测试双向带宽。默认为单向。该参数仅支持与-roce_test参数取ib_read_bw/ib_send_bw/ib_write_bw同时使用。 |
 | -f（可选） | 指定测试结果的精度。默认为2，取值范围： (0~D/2-1)s，单位：s。 |
 | -D（可选） | 自定义测试时长。默认为5，取值范围：1~500， 单位：s。不支持和参数a同时使用。 |
 | -l（可选） | 使用指定大小的WQE（Work Queue Element）列表进行测试。默认值为1，取值范围：1~1024。该参数为非默认值时仅支持与-roce_test参数取 ib_read_bw/ib_send_bw/ib_write_bw同时使用。; • 当同时设置-n、-l时，-n值需设置为-l值的整倍数。; • 当同时设置-t和-l时，-t取值需大于等于-l值。 |
-| -m（可选） | 指定MTU大小，可选项范围包括256、512、 1024、2048、4096。 实际打流MTU有效值与m参数设置值和当前MTU 设置值（可通过2.12 获取RoCE网卡MTU命令查询获取当前MTU设置值）有关。; • 当设置m值小于等于当前MTU设置值，则实际打流MTU有效值等于当前m设置值。; • 当设置m值大于当前MTU设置值，实际打流 MTU值将从[256,512,1024,2048,4096]数组中选取小于且最接近于当前MTU设置值的数字作为有效值。如：当前MTU设置值为3000，打流时参数m设置为4096，则实际打流MTU有效值为2048。; • 当不设置m参数，且使用3.6 设置RoCE网卡 MTU命令设置的MTU值大于4096时，m值默认为4096。建议打流时无需设置m参数。 |
+| -m（可选） | 指定MTU大小，可取256、512、1024、2048、 4096。 实际打流MTU有效值与m参数设置值和当前MTU 设置值（可通过2.12 获取RoCE网卡MTU命令查询获取当前MTU设置值）有关。; • 当设置m值小于等于当前MTU设置值，则实际打流MTU有效值等于当前m设置值。; • 当设置m值大于当前MTU设置值，实际打流 MTU值将从[256,512,1024,2048,4096]数组中选取小于且最接近于当前MTU设置值的数字作为有效值。如：当前MTU设置值为3000，打流时参数m设置为4096，则实际打流MTU有效值为2048。; • 当不设置m参数，且使用3.6 设置RoCE网卡 MTU命令设置的MTU值大于4096时，m值默认为4096。建议打流时无需设置m参数。 |
 | -ib（可选） | 使用指定的IB设备端口号，取值：1。 |
 | -p（可选） | 指定UDP端口号，默认为18515，端口号范围为 0~65535。建议取值范围4097~65535，0~1023通常作为系统端口使用，若取值小于1024，可能和系统端口冲突，导致打流失败。 |
 | -q（可选） | 指定QP（Queue Pair）数量。默认值为1，取值范围：1~100。该参数仅支持与-roce_test参数取 ib_read_bw/ib_send_bw/ib_write_bw同时使用。 |
@@ -2897,7 +2914,7 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 | -tclass（可选） | 指定trafcfi class，取值范围：0~255，RoCE报文中该字段共8bit，其中bit0~bit1用于存储ECN值， bit2~bit7用于存储DSCP值，DSCP值为tclass值除以4的结果的整数部分。 |
 | address | 指定对端服务器昇腾芯片网卡设备IP地址。; • 对于IPv4，可以通过hccn_tool -i x -ip -g命令查询（x为对应的设备ID）。; • 对于IPv6，可以通过hccn_tool -i x -ip -inet6 -g命令查询（x为对应的设备ID）。 |
 | -tcp | 指定建链方式为tcp建链。 |
-| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -report_gbits（可选） | 将BW peak带宽峰值和BW average带宽平均值的单位MB/sec转化为Gb/sec。 |
 | -S（可选） | • 指定报文发送时的优先级priority。取值范围： 0~7，默认值为0。该优先级用于网卡发送时映射到不同的TC Buffer物理缓冲区、收到PFC反压后暂停对应priority优先级的报文发送做流控，防止对端丢包。; • 通过配置参数-S，设置roce_test打流发送RoCE 报文的priority优先级，且设置的priority优先级对应的tc需和对端设置的priority优先级对应的 tc值相同。可使用2.17 获取网口队列优先级与 TC的映射（hccn_tool [-i %d] -prio_tc -g） 命令获取priority与tc的对应关系，使用3.9 配置网口队列优先级与TC的映射（hccn_tool [-i %d] -prio_tc -s [map %s]）命令设置priority 与tc的对应关系。 |
 | -bind_source_ip（可选） | 指定在建立连接时绑定的源IP地址。在多个NPU芯片都配置了IP的多IP场景下，执行打流测试时，在客户端和服务端通过配置该参数指定源IP地址，可确保两端能通过特定的网络接口建立连接。 |
@@ -2912,7 +2929,7 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 
 -  同时配置所有参数的较大取值，打流时回显可能会提示“There is not enough memory to perform the requested, please decrease your parameters”，表示内存不足，请减小参数取值执行命令。若提示“There isn't enough memory to perform the requested, only -n and -s parameters are allowed here.”，表示当前内存不足3500MB，请仅使用-n和-s参数执行命令。
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 -  在IPv6场景下，需预先配置IPv4地址。
 
@@ -2920,9 +2937,9 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 
 -  若执行强制中断host侧的指令，则还需执行hccn_tool [-i %d] -roce_test reset 命令结束device侧进程，-i参数的值可根据实际情况替换为对应的设备ID。
 
--  在Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品中，当同一NPU的两个chip配置为相同网段时，需要使用-bind_source_ip参数指定源IP地址，否则可能导致打流失败。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品同一个NPU的两个chip需配置成不同网段的IP。当同一个NPU的两个chip配置成同网段IP时，会导致HCCN Tool roce_test 打流不通。
 
--  在IPv6场景下，不支持同一个NPU的两个chip互相进行HCCN Tool roce_test打流。
+-  不支持同一个NPU的两个chip互相进行HCCN Tool roce_test打流。
 
 -  一个NPU的两个chip都做服务端或者都做客户端同时进行HCCN Tool roce_test打流时，需使用-p参数指定两个打流进程使用不同的UDP端口号。一个chip同时做服务端和客户端进行HCCN Tool roce_test打流时，可能会存在打流异常，建议进行HCCN Tool roce_test打流时设置NPU的一个chip只做服务端或客户端。
 
@@ -2934,16 +2951,18 @@ hccn_tool [-i %d] [-roce_test -inet6 %s] [-d %s] [-s %d] [-a] [-b] [-f %d] [-D %
 
 -  除参数roce_test取reset时日志记录在“hccn_config.log”日志文件中外，其余的日志都记录在“hccn.log”日志文件中。
 
+-  对于Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、Atlas 900 A3 SuperPoD 超节点，使用该命令打流测试前需将“PowerMode”恢复到默认配置 （非节能模式），详情请参见《Atlas 系列硬件产品 iBMC 300 Redfish 接口参考》的“Systems资源的操作 > 修改指定系统资源属性”章节。
+
 表2-72 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -2970,8 +2989,8 @@ xxx.xxx.xxx.xxx需替换为接收端实际的IPv4地址。
 
 ```
 a.
-在服务端（server端）执行hccn_tool -i 0 -roce_test ib_send_bw -s
-1048576 -n 1000 -tclass 132 -tcp命令，进入等待连接状态。
+在接收端执行hccn_tool -i 0 -roce_test ib_send_bw -s 1048576 -n 1000 -
+tclass 132 -tcp命令，进入等待连接状态。
 ...
 ---------------------------------------------------------------------------------------
                     Send BW Test
@@ -2996,8 +3015,8 @@ a.
  1048576      1000             23265.74               23256.69            0.023257
 ---------------------------------------------------------------------------------------
 b.
-在客户端（client端）执行hccn_tool -i 0 -roce_test ib_send_bw -s
-1048576 -n 1000 -tclass 132 address xxx.xxx.xxx.xxx -tcp命令。
+在发送端执行hccn_tool -i 0 -roce_test ib_send_bw -s 1048576 -n 1000 -
+tclass 132 address xxx.xxx.xxx.xxx -tcp命令。
 ---------------------------------------------------------------------------------------
                     Send BW Test
  Dual-port       : OFF          Device         : hns_0
@@ -3018,90 +3037,40 @@ b.
  GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
 ---------------------------------------------------------------------------------------
  #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
- 1048576      1000             23266.07            23256.94                   0.023257
----------------------------------------------------------------------------------------
 ```
 
+1048576      1000             23266.07            23256.94                   0.023257 ---------------------------------------------------------------------------------------
 -  IPv6使用示例1：发送操作带宽测试。
 
 说明
 
 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为接收端实际的IPv6地址。
 
-```
-a.
-在服务端（server端）执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s
-1048576 -n 1000 -tclass 132 -tcp命令，进入等待连接状态。部分回显如
-下。
-...
----------------------------------------------------------------------------------------
-                    Send BW Test
- Dual-port       : OFF          Device         : hns_0
- Number of qps   : 1            Transport type : IB
- Connection type : RC           Using SRQ      : OFF
- RX depth        : 512
- CQ Moderation   : 100
- Mtu             : 4096[B]
- Link type       : Ethernet
- GID index       : 5
- Max inline data : 0[B]
- rdma_cm QPs     : OFF
- Data ex. method : Ethernet
----------------------------------------------------------------------------------------
- local address: LID 0000 QPN 0x0002 PSN 0x4ffb44
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
- remote address: LID 0000 QPN 0x0003 PSN 0x926bbf
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
----------------------------------------------------------------------------------------
- #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
- 1048576      1000             23265.74               23256.69            0.023257
----------------------------------------------------------------------------------------
-b.
-在客户端（client端）执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s
-1048576 -n 1000 -tclass 132 address
-20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 -tcp命令。部分回显如下。
-...
----------------------------------------------------------------------------------------
-                    Send BW Test
- Dual-port       : OFF          Device         : hns_0
- Number of qps   : 1            Transport type : IB
- Connection type : RC           Using SRQ      : OFF
- TX depth        : 128
- CQ Moderation   : 100
- Mtu             : 4096[B]
- Link type       : Ethernet
- GID index       : 5
- Max inline data : 0[B]
- rdma_cm QPs     : OFF
- Data ex. method : Ethernet
----------------------------------------------------------------------------------------
- local address: LID 0000 QPN 0x0003 PSN 0x926bbf
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
- remote address: LID 0000 QPN 0x0002 PSN 0x4ffb44
- GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01
----------------------------------------------------------------------------------------
- #bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
- 1048576      1000             23266.07            23256.94                   0.023257
----------------------------------------------------------------------------------------
-```
-
+a. 在接收端执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s 1048576 -n
+1000 -tclass 132 -tcp命令，进入等待连接状态。部分回显如下。 ... ---------------------------------------------------------------------------------------Send BW Test Dual-port       : OFF          Device         : hns_0 Number of qps   : 1            Transport type : IB Connection type : RC           Using SRQ      : OFF RX depth        : 512 CQ Moderation   : 100 Mtu             : 4096[B] Link
+type       : Ethernet GID index       : 5 Max inline data : 0[B] rdma_cm QPs     : OFF Data ex. method : Ethernet ---------------------------------------------------------------------------------------local address: LID 0000 QPN 0x0002 PSN 0x4ffb44 GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 remote address: LID 0000 QPN 0x0003 PSN 0x926bbf GID:
+00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 ---------------------------------------------------------------------------------------#bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
+1048576      1000             23265.74               23256.69            0.023257 ---------------------------------------------------------------------------------------b. 在发送端执行hccn_tool -i 0 -roce_test -inet6 ib_send_bw -s 1048576 -n
+1000 -tclass 132 address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 -tcp 命令。部分回显如下。 ... ---------------------------------------------------------------------------------------Send BW Test Dual-port       : OFF          Device         : hns_0 Number of qps   : 1            Transport type : IB Connection type : RC           Using SRQ      : OFF TX depth        : 128 CQ Moderation
+: 100 Mtu             : 4096[B] Link type       : Ethernet GID index       : 5 Max inline data : 0[B] rdma_cm QPs     : OFF Data ex. method : Ethernet ---------------------------------------------------------------------------------------local address: LID 0000 QPN 0x0003 PSN 0x926bbf GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 remote address: LID 0000 QPN 0x0002
+PSN 0x4ffb44 GID: 00:00:00:00:00:00:00:00:00:00:255:255:01:01:01:01 ---------------------------------------------------------------------------------------#bytes     #iterations    BW peak[MB/sec]    BW average[MB/sec]   MsgRate[Mpps]
+1048576      1000             23266.07            23256.94                   0.023257 ---------------------------------------------------------------------------------------
 -  IPv6使用示例2：发送操作时延测试。
 
 说明
 
 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34需替换为接收端实际的IPv6地址。
 
+a. 在接收端执行hccn_tool -i 0 -roce_test -inet6 ib_send_lat -s 2 -n 1000 -tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
+
 ```
-a.
-在服务端（server端）执行hccn_tool -i 0 -roce_test -inet6 ib_send_lat -s
-2 -n 1000 -tclass 132 -tcp命令，进入等待连接状态。部分回显如下。
 ...
 ---------------------------------------------------------------------------------------
                     Send Latency Test
  Dual-port       : OFF          Device         : hns_0
  Number of qps   : 1            Transport type : IB
  Connection type : RC           Using SRQ      : OFF
-RX depth        : 512
+ RX depth        : 512
  Mtu             : 4096[B]
  Link type       : Ethernet
  GID index       : 5
@@ -3120,9 +3089,9 @@ RX depth        : 512
 6.40                    47.03
 ---------------------------------------------------------------------------------------
 b.
-在客户端（client端）执行hccn_tool -i 0 -roce_test -inet6 ib_send_lat -s
-2 -n 1000 -tclass 132 address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34
--tcp命令。部分回显如下。
+在发送端执行hccn_tool -i 0 -roce_test -inet6 ib_send_lat -s 2 -n 1000 -
+tclass 132 address 20xx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xx34 -tcp命令。
+部分回显如下。
 ...
 ---------------------------------------------------------------------------------------
                     Send Latency Test
@@ -3169,7 +3138,7 @@ hccn_tool -i 0 -roce_test reset
 | Transport type | 传输类型。 |
 | Connection type | 连接类型。 |
 | Using SRQ | 使用SRQ。 |
-| TX depth | 发送队列中可以同时处理的未完成发送操作的数量。; • 当-roce_test参数取ib_read_bw/ib_send_bw/ib_write_bw，“TX depth”字段值为128；当-roce_test参数取/ib_send_lat/ib_read_lat/ib_write_lat，“TX depth”字段值为 1。; • 当-t参数取值小于或等于-n参数的值时，“TX depth”字段值为-t的取值；-t参数取值大于-n参数值时， “TX depth”字段值为-n的取值。 |
+| TX depth | 发送队列中可以同时处理的未完成发送操作的数量。; • 当-roce_test参数取ib_read_bw/ib_send_bw/ib_write_bw，“TX depth”字段值为128；当-roce_test参数取/ib_send_lat/ib_write_bw/ib_write_lat，“TX depth”字段值为 1。; • 当-t参数取值小于或等于-n参数的值时，“TX depth”字段值为-t的取值；-t参数取值大于-n参数值时， “TX depth”字段值为-n的取值。 |
 | RX depth | 接收队列中可以同时处理的未完成接收操作的数量。仅当-roce_test参数取 ib_send_bw/ib_send_lat，有“RX depth”字段，“RX depth”字段值默认为512，若-n参数取值小于512时，“RX depth”字段值为-n参数的取值。 |
 | Post List | WQE列表个数。 |
 | CQ Moderation | 调整完成队列中事件的通知频率。; • 当-l取2~1024值时，“CQ Moderation”字段值为-l的值。; • 当-l取值为1时： – 配置-a时，“CQ Moderation”字段值为100。 – 不配置-a和-Q时，“CQ Moderation”字段值为1。 – 配置-Q时，“CQ Moderation”字段值为-Q、-n、-t三个参数中的最小值。 |
@@ -3213,7 +3182,7 @@ hccn_tool [-i %d] -status -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -status | 网口状态信息。 |
 | -g | 获取属性。 |
 
@@ -3224,11 +3193,11 @@ hccn_tool [-i %d] -status -g
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | Y | Y | Y | Y |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | N | Y | Y | NA | NA | NA |
-| Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | Y | Y | Y | Y |
+| Atlas 800I A3 系列硬件产品 | Y | N | Y | Y | NA | NA | NA |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3255,7 +3224,7 @@ Netdev status:Settings for eth0:
                                 10000baseSR/Full
                                 10000baseLR/Full
                                 200000baseSR4/Full
-                                200000baseLR4_ER4_FR4/Full
+200000baseLR4_ER4_FR4/Full
                                 200000baseCR4/Full
         Supported pause frame use: Symmetric
         Supports auto-negotiation: No
@@ -3321,7 +3290,7 @@ hccn_tool [-i %d] -process -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -process | 指定获取进程信息。 |
 | -g | 获取属性。 |
 
@@ -3333,10 +3302,10 @@ hccn_tool [-i %d] -process -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 800I A3 系列硬件产品 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3373,7 +3342,7 @@ hccn_tool [-i %d] -vnic -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -vnic | 指定vNIC。 |
 | -g | 获取属性。 |
 
@@ -3385,10 +3354,10 @@ hccn_tool [-i %d] -vnic -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 800I A3 系列硬件产品 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3410,7 +3379,7 @@ vnic netmask: 255.255.255.0
 | 参数 | 说明 |
 | --- | --- |
 | vnic link status | 虚拟网口的链接状态。 |
-| vnic ipaddr | 虚拟网口的IP地址。 vNIC IP地址格式为[192].[Server ID].[2 + Chip ID].[199 - Phy ID]。（其中Chip ID，Phy ID为npu-smi info命令查询到的“chip“和“Phy-ID“，Server ID为 npu-smi info -t spod-info -i id -c chip_id命令查询到的“Server Index “。） |
+| vnic ipaddr | 虚拟网口的IP地址。 vNIC IP地址格式为[192].[server_id]. [2+local_id].[199-dev_id]。 [192].[Server ID].[2 + Chip ID].[199 -Phy ID] |
 | vnic netmask | 虚拟网口的掩码。 |
 
 ---
@@ -3431,7 +3400,7 @@ hccn_tool [-i %d] -udp -g [sip %s] [dip %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udp | 指定UDP。 |
 | -g | 获取属性。 |
 | sip（可选） | 源IP地址，用于配置基于IP对的RoCE UDP源端口号。 |
@@ -3445,10 +3414,10 @@ hccn_tool [-i %d] -udp -g [sip %s] [dip %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3481,7 +3450,7 @@ index   src_ip                               dst_ip                             
 | 字段 | 说明 |
 | --- | --- |
 | udp_port | • 对于custom模式，udp_port为该模式下配置的UDP源端口号值。; • 对于auto模式，udp_port在 4097~65535之间随机取值。若设备刚启动未进行过UDP报文发送操作，此时不会获取到上次使用的UDP端口信息，会出现Unknown。; • 对于code模式，udp_port仅说明当前 UDP源端口号为NSLB-DP算法计算得出，不显示实际生效的端口号。; • 对于多QP模式，udp_port为基于QP配置的UDP源端口号列表。 |
-| status | 配置UDP源端口号模式，有custom、 auto、code(nslb_dp)、multi_qp模式， 默认为custom模式。; • custom：UDP源端口号配置模式为固定模式，由用户指定UDP源端口号。; • auto：UDP源端口号配置模式为自动模式，UDP源端口号会在4097~65535 之间随机取值。; • code(nslb_dp)：UDP源端口号配置模式为code模式，由业务面指定UDP源端口号。; • multi_qp：UDP源端口号配置模式为多QP模式，由业务面在配置的可选范围内指定UDP源端口号。 |
+| status | 配置UDP源端口号模式，有custom、 auto、code(nslb_dp)模式，默认为 custom模式。; • custom：UDP源端口号配置模式为固定模式，由用户指定UDP源端口号。; • auto：UDP源端口号配置模式为自动模式，UDP源端口号会在4097~65535 之间随机取值。; • code(nslb_dp)：UDP源端口号配置模式为code模式，由业务面指定UDP源端口号。; • multi_qp：UDP源端口号配置模式为多QP模式，由业务面在配置的可选范围内指定UDP源端口号。 |
 | UDP port list(based on IP pair) | UDP源端口号列表（基于IP对）。 |
 | index | 基于IP对的UDP端口列表成员索引，为 [0,127]范围内的值。 |
 | src_ip | 源IP地址。 |
@@ -3507,7 +3476,7 @@ hccn_tool [-i %d] -eth_test -g offline
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -eth_test | 网口自检测试。 |
 | -g | 获取属性。 |
 | offline | 离线状态。 |
@@ -3526,10 +3495,10 @@ hccn_tool [-i %d] -eth_test -g offline
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3579,7 +3548,7 @@ hccn_tool [-i %d] -link_stat -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -link_stat | 指定link历史状态属性。 |
 | -g | 获取属性。 |
 
@@ -3591,10 +3560,10 @@ hccn_tool [-i %d] -link_stat -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3623,7 +3592,7 @@ hccn_tool -i 0 -link_stat -g
 | current time | 当前时间。 |
 | link up count | 网口up的统计数量。 |
 | link down count | 网口down统计数量。 |
-| link change records | 网口状态改变的记录条数。总共会返回当前查询时间之前的最新10条记录。 |
+| link change records | 网口状态改变的记录条数。最多会返回当前查询时间之前的最新10条记录。 |
 | LINK UP | 网口up。 |
 | LINK DOWN | 网口down。 |
 
@@ -3645,7 +3614,7 @@ hccn_tool [-i %d] -hw_stats -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -hw_stats | 资源使用情况统计属性。 |
 | -g | 获取属性。 |
 
@@ -3657,10 +3626,10 @@ hccn_tool [-i %d] -hw_stats -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3725,7 +3694,7 @@ hccn_tool [-i %d] -dcqcn -g status
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -dcqcn | 指定DCQCN。 |
 | -g | 获取属性。 |
 | status | 使能状态。 |
@@ -3738,10 +3707,10 @@ hccn_tool [-i %d] -dcqcn -g status
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3782,7 +3751,7 @@ hccn_tool [-i %d] -dcqcn -g cnp_dscp
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -dcqcn | 指定DCQCN。 |
 | -g | 获取属性。 |
 | cnp_dscp | CNP的DSCP报文优先级。合理范围：0~63。 |
@@ -3795,10 +3764,10 @@ hccn_tool [-i %d] -dcqcn -g cnp_dscp
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3835,7 +3804,7 @@ hccn_tool [-i %d] -dcqcn -g param [alg_mode %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -dcqcn | 指定DCQCN。 |
 | -g | 获取属性。 |
 | param | 参数信息。 |
@@ -3849,10 +3818,10 @@ hccn_tool [-i %d] -dcqcn -g param [alg_mode %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3913,7 +3882,7 @@ hccn_tool [-i %d] -down_data -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -down_data | 指定网口历史down状态属性。 |
 | -g | 获取属性。 |
 
@@ -3927,10 +3896,10 @@ hccn_tool [-i %d] -down_data -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -3996,9 +3965,9 @@ hccn_tool [-i %d] -traceroute [reset] -inet6 -g [-m %d] [-t %d] [-sport %d] [-w 
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -traceroute | 指定traceroute属性。 |
-| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -g | 获取属性。 |
 | -m（可选） | 探测报文的最大跳数。默认为30，取值范围： 1~255。 |
 | -t（可选） | • IPv4设置TOS优先级，默认为0，数值越大优先级越高，取值范围：0~63。; • IPv6设置流量控制值，默认为0，取值范围： 0~255。 |
@@ -4016,7 +3985,7 @@ hccn_tool [-i %d] -traceroute [reset] -inet6 -g [-m %d] [-t %d] [-sport %d] [-w 
 
 -  Traceroute指令结束后，建议使用reset指令结束device侧相关进程，防止进程持续运行影响NPU性能。
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 表2-96 不同部署场景下的支持情况
 
@@ -4024,10 +3993,10 @@ hccn_tool [-i %d] -traceroute [reset] -inet6 -g [-m %d] [-t %d] [-sport %d] [-w 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4102,7 +4071,7 @@ hccn_tool [-i %d] -stat_extra -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -stat_extra | 指定网口扩展统计信息。 |
 | -g | 获取属性。 |
 
@@ -4114,10 +4083,10 @@ hccn_tool [-i %d] -stat_extra -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4179,7 +4148,7 @@ hccn_tool [-i %d] -xsfp_reset -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -xsfp_reset | 指定光模块复位自恢复。 |
 | -g | 获取属性。 |
 
@@ -4191,10 +4160,10 @@ hccn_tool [-i %d] -xsfp_reset -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | N | N | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | N | N | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4227,7 +4196,7 @@ hccn_tool [-i %d] -ip_rule -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ip_rule | 指定IP rule。 |
 | -g | 获取属性。 |
 
@@ -4239,10 +4208,10 @@ hccn_tool [-i %d] -ip_rule -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4285,7 +4254,7 @@ hccn_tool [-i %d] -ip_route -g [table %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ip_route | 指定IP route。 |
 | -g | 获取属性。 |
 | table | 指定路由表的位置（0~255）。 |
@@ -4298,10 +4267,10 @@ hccn_tool [-i %d] -ip_route -g [table %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4341,7 +4310,7 @@ hccn_tool [-i %d] -scdr -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -scdr | 指定SCDR属性。 |
 | -g | 获取属性。 |
 
@@ -4353,10 +4322,10 @@ hccn_tool [-i %d] -scdr -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4403,7 +4372,7 @@ hccn_tool [-i %d] -local_lldp -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -local_lldp | 指定本端LLDP属性。 |
 | -g | 获取属性。 |
 
@@ -4418,10 +4387,10 @@ hccn_tool [-i %d] -local_lldp -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4518,7 +4487,7 @@ hccn_tool [-i %d] -fec_err -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -fec_err | 指定FEC错误直方统计信息。 |
 | -g | 获取属性。 |
 
@@ -4534,10 +4503,10 @@ hccn_tool [-i %d] -fec_err -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4599,7 +4568,7 @@ hccn_tool [-i %d] -auto_downgrade -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -auto_downgrade | 指定降lane属性。 |
 | -g | 获取属性。 |
 
@@ -4611,10 +4580,10 @@ hccn_tool [-i %d] -auto_downgrade -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4659,7 +4628,7 @@ hccn_tool [-i %d] -pfc_stat -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -pfc_stat | 指定PFC统计信息。 |
 | -g | 获取属性。 |
 
@@ -4671,10 +4640,10 @@ hccn_tool [-i %d] -pfc_stat -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4747,7 +4716,7 @@ hccn_tool [-i %d] -tc_stat -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tc_stat | 指定TC统计信息。 |
 | -g | 获取属性。 |
 
@@ -4761,10 +4730,10 @@ hccn_tool [-i %d] -tc_stat -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4820,7 +4789,7 @@ hccn_tool [-i %d] -qp_info -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -qp_info | 指定QP context信息。 |
 | -g | 获取属性。 |
 
@@ -4832,10 +4801,10 @@ hccn_tool [-i %d] -qp_info -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -4884,7 +4853,7 @@ hccn_tool [-i %d] -hilink_info [-t %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -hilink_info | 指定HiLink信息。 |
 | -t | type类型，用于指定稳态查询或闪断记录查询模式，取值0、1。; • 0：稳态查询，实时获取寄存器信息。; • 1：闪断记录查询，输出上一次闪断时的寄存器信息。 |
 
@@ -4896,10 +4865,10 @@ hccn_tool [-i %d] -hilink_info [-t %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5001,7 +4970,7 @@ hccn_tool [-i %d] -bad_thd -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -bad_thd | 指定BAD_THD信息。 |
 | -g | 获取属性。 |
 
@@ -5013,10 +4982,10 @@ hccn_tool [-i %d] -bad_thd -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5053,7 +5022,7 @@ hccn_tool [-i %d] -pfc_storm -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -pfc_storm | 指定pfc_storm。 |
 | -g | 获取属性。 |
 
@@ -5065,10 +5034,10 @@ hccn_tool [-i %d] -pfc_storm -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5116,7 +5085,7 @@ hccn_tool -i %d -tlsca -showcert { alias %s | all }
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tlsca | 指定CA证书库功能。 |
 | -showcert | 指定查询CA证书库中的CA证书信息。 |
 | alias | 指定查询CA证书库中别名对应的CA证书，长度为 1~63，可在大写字母、小写字母、数字、中划线、下划线格式中任选一种或几种或全部。 |
@@ -5130,10 +5099,10 @@ hccn_tool -i %d -tlsca -showcert { alias %s | all }
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5218,7 +5187,7 @@ hccn_tool -i %d -scdr -reg_read address %s [nums %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -scdr | 指定SCDR属性。 |
 | -reg_read | 指定读取寄存器。 |
 | address | 寄存器地址，地址格式需为十六进制，以0x或0X 开头，取值范围为：0x02000000~0x02079FFF、 0x04000000~0x0400FFFF、 0x08000000~0x080FFFFF，该地址值需能被4整除。 |
@@ -5234,10 +5203,10 @@ hccn_tool -i %d -scdr -reg_read address %s [nums %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
+| A200T A3 Box8 系列硬件产品 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | Y root用户 | Y root用户 | Y root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5294,7 +5263,7 @@ Dump光模块的寄存器信息到日志。
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -dump | 指定dump属性，读取光模块寄存器信息。 |
 | all | 获取光模块的所有寄存器信息，并打印到日志中。 |
@@ -5311,10 +5280,10 @@ Dump光模块的寄存器信息到日志。
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5347,7 +5316,7 @@ hccn_tool -i %d -optical -dump page %x
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -dump | 指定dump属性，读取光模块寄存器信息。 |
 | page | 获取光模块指定page页的寄存器信息。page页取值：[0x0~0xFF]。 |
@@ -5364,10 +5333,10 @@ hccn_tool -i %d -optical -dump page %x
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5441,7 +5410,7 @@ hccn_tool -i %d -optical -g dfx_cfg
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -g | 获取属性。 |
 | dfx_cfg | DFX配置信息。 |
@@ -5454,10 +5423,10 @@ hccn_tool -i %d -optical -g dfx_cfg
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y root用户 | Y 运行用户组 （非 root用户） | Y root用户 | Y root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5498,7 +5467,7 @@ hccn_tool -i %d -optical -g v2
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -g | 获取属性。 |
 | v2 | 指定版本号。 |
@@ -5515,10 +5484,10 @@ hccn_tool -i %d -optical -g v2
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5610,7 +5579,7 @@ hccn_tool -i %d -link -g down_fault_time
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -link | 指定网口link状态。 |
 | -g | 获取属性。 |
 | down_fault_time | 网口down事件滤抖时间。 |
@@ -5623,10 +5592,10 @@ hccn_tool -i %d -link -g down_fault_time
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5663,7 +5632,7 @@ hccn_tool -i %d -scdr_reset -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -scdr_reset | 指定CDR固件重传检测。 |
 | -g | 获取属性。 |
 
@@ -5677,10 +5646,10 @@ hccn_tool -i %d -scdr_reset -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5717,7 +5686,7 @@ hccn_tool -i %d -esd -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -esd | 指定ESD属性。 |
 | -g | 获取属性。 |
 
@@ -5733,10 +5702,10 @@ hccn_tool -i %d -esd -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5791,7 +5760,7 @@ hccn_tool -i %d -diagnostic -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -diagnostic | 指定诊断模式。 |
 | -g | 获取属性。 |
 
@@ -5803,10 +5772,10 @@ hccn_tool -i %d -diagnostic -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5849,7 +5818,7 @@ hccn_tool -i %d -tc_qos -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tc_qos | 指定TC服务质量。 |
 | -g | 获取属性。 |
 
@@ -5863,10 +5832,10 @@ hccn_tool -i %d -tc_qos -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5907,7 +5876,7 @@ hccn_tool -i %d -optical_snr -g
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical_snr | 指定optical_snr属性。 |
 | -g | 获取属性。 |
 
@@ -5919,10 +5888,10 @@ hccn_tool -i %d -optical_snr -g
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -5949,6 +5918,64 @@ Media side ability  : support
 
 ---
 
+## 2.79 查询预留内存信息
+
+2.79 查询预留内存信息
+
+命令格式
+
+hccn_tool -i %d -mem_reserve -g
+
+功能说明
+
+查询Device侧的片上内存资源预留大小。该特性在HDK 26.0.RC2及之后版本支持。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
+| -mem_reserve | 指定预留内存。 |
+| -g | 获取属性。 |
+
+使用指南
+
+表2-147 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
+
+使用示例
+
+hccn_tool -i 0 -mem_reserve -g
+
+查询芯片0的内存预留信息。
+
+```
+process Type              :  pdccl
+Cur Reserve HBM Size      :  0 MB
+Rebooted Reserve HBM Size :  0 MB
+```
+
+输出说明
+
+表2-148 打印信息说明
+
+| 字段 | 说明 |
+| --- | --- |
+| process Type | 业务类型。 |
+| Cur Reserve HBM Size | 当前Device侧生效的预留内存，再次重启前无法更改。 |
+| Rebooted Reserve HBM Size | 最后一次调用配置命令生效的预留内存值，重启后可生效。 |
+
+---
+
 ## 3.1 配置RoCE网卡IP地址和子网掩码
 
 3.1 配置RoCE 网卡IP 地址和子网掩码
@@ -5971,14 +5998,14 @@ hccn_tool [-i %d] -ip -inet6 -s [ipv6_address %s] [prefix_length %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ip | 指定IP属性。 |
 | -s | 设置属性。 |
 | address | IPv4地址。 |
 | netmask | IPv4子网掩码。 |
-| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
-| ipv6_address | IPv6地址。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
-| prefix_length | IPv6地址的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
+| ipv6_address | IPv6地址。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
+| prefix_length | IPv6地址的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 
 使用指南
 
@@ -5998,10 +6025,10 @@ hccn_tool [-i %d] -ip -inet6 -s [ipv6_address %s] [prefix_length %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6046,18 +6073,18 @@ hccn_tool [-i %d] -gateway -inet6 -s [ipv6_gateway %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -gateway | 指定网关属性。 |
 | -s | 设置属性。 |
 | gateway | 网关IPv4地址。 |
-| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
-| ipv6_gateway | 网关IPv6地址。Atlas 900 A3 SuperPoD超节点、 Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
+| ipv6_gateway | 网关IPv6地址。Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 
 使用指南
 
 -  设置的目标网关必须与当前芯片物理ID IP在同一网段。
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 表3-2 不同部署场景下的支持情况
 
@@ -6065,10 +6092,10 @@ hccn_tool [-i %d] -gateway -inet6 -s [ipv6_gateway %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6113,16 +6140,16 @@ hccn_tool [-i %d] -netdetect -inet6 -s [ipv6_address %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -netdetect | 指定网络检测对象IP属性。 |
 | -s | 设置属性。 |
 | address | IPv4地址。 |
-| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
-| ipv6_address | IPv6地址。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、 A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
+| ipv6_address | IPv6地址。Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 
 使用指南
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 -  该功能主要用于检测网络状态，当多台服务器进行分布式训练时，可将检测对象 IP配置为网段内的网关地址，服务器会定时检测和网关地址通信是否正常，从而实现检测服务器参数面网络状态是否正常的效果。该功能需配合2.13 获取网络健康状态使用。
 
@@ -6134,10 +6161,10 @@ hccn_tool [-i %d] -netdetect -inet6 -s [ipv6_address %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
-| Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6176,7 +6203,7 @@ hccn_tool [-i %d] -mac -s [mac %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -mac | 指定MAC属性。 |
 | -s | 设置属性。 |
 | mac | MAC地址。 |
@@ -6189,10 +6216,10 @@ hccn_tool [-i %d] -mac -s [mac %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
-| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6223,7 +6250,7 @@ hccn_tool [-i %d] -cfg recovery
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -cfg | 指定cfg属性。 |
 | recovery | 恢复属性。 |
 
@@ -6237,10 +6264,10 @@ hccn_tool [-i %d] -cfg recovery
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
-| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6267,10 +6294,10 @@ hccn_tool [-i %d] -mtu -s [size %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -mtu | 指定MTU属性。 |
 | -s | 设置属性。 |
-| size | MTU值。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、 A200T A3 Box8 超节点服务器的MTU取值范围： 68~9702，Atlas 9000 A3 SuperPoD 集群算力系统MTU取值范围：68~4192。 |
+| size | MTU值。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、 A200T A3 Box8 系列硬件产品的MTU取值范围： 68~9702，默认值为8192；Atlas 9000 A3 SuperPoD 集群算力系统MTU取值范围： 68~4192，默认值为4192。 |
 
 使用指南
 
@@ -6288,10 +6315,10 @@ hccn_tool [-i %d] -mtu -s [size %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6318,7 +6345,7 @@ hccn_tool [-i %d] -link -s down
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -link | 指定link属性。 |
 | -s | 设置属性。 |
 | down | shut down属性。 |
@@ -6344,10 +6371,10 @@ hccn_tool [-i %d] -link -s down
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6378,7 +6405,7 @@ hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -dscp_to_tc | 指定DSCP与TC的映射属性。 |
 | -s | 设置属性。 |
 | dscp | DSCP值。取值范围：0~63。 |
@@ -6386,16 +6413,18 @@ hccn_tool [-i %d] -dscp_to_tc -s [dscp %u] [tc %u]
 
 使用指南
 
+DSCP与TC默认的映射关系为：DSCP值为0时对应TC值为3，DSCP值为33时对应TC值为2，其余DSCP值对应TC值都为0。
+
 表3-8 不同部署场景下的支持情况
 
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6422,10 +6451,10 @@ hccn_tool [-i %d] -prio_tc -s [map %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -prio_tc | 指定网口队列优先级与TC的映射。 |
 | -s | 设置属性。 |
-| map | 优先级与TC的映射配置。共有8个优先级，每个优先级映射的TC序号的取值范围为0~3。 |
+| map | 优先级与TC的映射配置。共有8个优先级，每个优先级映射的TC序号的取值范围为0~3。map默认配置为3,3,3,2,2,1,0,3。 |
 
 使用指南
 
@@ -6441,10 +6470,10 @@ hccn_tool [-i %d] -prio_tc -s [map %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6471,10 +6500,10 @@ hccn_tool [-i %d] -pfc -s [bitmap %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -pfc | 指定PFC优先级使能。 |
 | -s | 设置属性。 |
-| bitmap | PFC优先级队列使能配置，每个bit位对应一个优先级队列，共有8个优先级队列，对应位为1表示使能PFC，0表示不使能。最多同时配置使能4位PFC 优先级队列。 |
+| bitmap | PFC优先级队列使能配置，每个bit位对应一个优先级队列，共有8个优先级队列，对应位为1表示使能PFC，0表示不使能。最多同时配置使能4位PFC 优先级队列。bitmap默认配置为0,0,0,0,1,0,0,0， 即仅使能优先级队列4。 |
 
 使用指南
 
@@ -6488,10 +6517,10 @@ hccn_tool [-i %d] -pfc -s [bitmap %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6518,13 +6547,15 @@ hccn_tool [-i %d] -tc_cfg -s [size %s] [waterline %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围： 0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tc_cfg | 指定TC的配置。 |
 | -s | 设置属性。 |
-| size | 要配置的TC缓冲区大小，所有TC缓冲区总和不能超过 1797120。共有8个TC缓冲区，每一个TC缓冲区非0时值必须不小于6272。TC缓冲区取值范围： 0~1797120，单位：B。 |
-| waterline | TC达到发送PFC帧的上水线，PFC上水线取值须小于等于TC size，单位：B。 |
+| size | 要配置的TC缓冲区大小，所有TC缓冲区总和不能超过 1797120。共有8个TC缓冲区，每一个TC缓冲区非0时值必须不小于6272。TC缓冲区取值范围： 0~1797120，单位：B。; • 对于Atlas 9000 A3 SuperPoD 集群算力系统， size默认配置为 164608,164608,164608,164608,164608,164608, 164608,164608。; • 对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品，size默认配置为 413440,413440,413440,413440,0,0,0,0。 |
+| waterline | TC达到发送PFC帧的上水线，PFC上水线取值须小于等于TC size，单位：B。; • 对于Atlas 9000 A3 SuperPoD 集群算力系统， waterline默认配置为 36096,36096,36096,36096,36096,36096,36096,3 6096。; • 对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品，waterline默认配置为 250880,250880,250880,250880,36096,36096,36 096,36096。 |
 
 使用指南
+
+对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品，TC队列实际只用前4个（序号0， 1， 2， 3），且必须保证PFC上水线取值小于等于TC size，由于后4个TC缓冲区大小默认值为 0，所以PFC上水线值配置时，也需对应配置为0。
 
 表3-11 不同部署场景下的支持情况
 
@@ -6532,10 +6563,10 @@ hccn_tool [-i %d] -tc_cfg -s [size %s] [waterline %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6562,7 +6593,7 @@ hccn_tool [-i %d] -send_arp -s [period %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -send_arp | 指定ARP报文发送属性。 |
 | -s | 设置属性。 |
 | period | 发送周期，取值范围：1~3600，单位：s。若未配置ARP发送周期，默认为60s。 |
@@ -6574,11 +6605,11 @@ hccn_tool [-i %d] -send_arp -s [period %s]
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6605,7 +6636,7 @@ hccn_tool [-i %d] -send_arp -s [enable %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -send_arp | 指定ARP报文发送属性。 |
 | -s | 设置属性。 |
 | enable | 是否使能功能。默认值为0，取值：0或1。0表示禁用，1表示使能。 |
@@ -6617,11 +6648,11 @@ hccn_tool [-i %d] -send_arp -s [enable %s]
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
-| Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6648,7 +6679,7 @@ hccn_tool [-i %d] -optical [-t %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -t | type类型，用于指定光模块环回模式。 取值0、1、2、3、4：; • 0：解除回环。; • 1：设置host侧电信号input环回。; • 2：设置media侧光信号output环回。; • 3：设置host侧电信号output环回。; • 4：设置media侧光信号input环回。 参数其他配置说明：; • 执行该命令配置光模块环回，当参数t取值1、2 时，环回完毕后对端网口状态up或down视光模块情况而定；当参数t取值3、4时，环回完毕后本端网口状态up或down视光模块情况而定。; • 光模块环回配置（参数t取值1、2、3、4）之间存在互斥，光模块同一时刻仅能配置一种环回模式，环回模式如7.5 如何区分光模块环回模式。例如先设置host侧电信号input环回（参数 t取值1），再设置media侧光信号input环回 （参数t取值4），会解除host侧电信号input环回的配置，生效media侧光信号input环回的配置，使用2.71 获取光模块DFX配置信息查询当前的环回状态为“media side input loopback mode”。; • 若使用3.7 Shut down网口命令使网口link状态由up变为down后，此时配置光模块环回（参数t取值1、2时），无法使网口up。 |
 
@@ -6672,10 +6703,10 @@ hccn_tool [-i %d] -optical [-t %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6709,7 +6740,7 @@ hccn_tool [-i %d] -shaping -s [bw_limit %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -shaping | 指定限速属性。 |
 | -s | 设置属性。 |
 | bw_limit | 带宽值，取值范围：10000~200000，单位： Mbps。 |
@@ -6726,10 +6757,10 @@ hccn_tool [-i %d] -shaping -s [bw_limit %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6770,10 +6801,10 @@ hccn_tool -a -cfg recovery
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6806,7 +6837,7 @@ hccn_tool [-i %d] -fec -s [encoding %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -fec | 指定FEC模式。 |
 | -s | 设置属性。 |
 | encoding | FEC模式配置，模式取auto \| off \| rs。; • auto：自适应模式。; • off：关闭fec。; • rs：RS-FEC模式。 |
@@ -6819,10 +6850,10 @@ hccn_tool [-i %d] -fec -s [encoding %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | N root用户 | N root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | N root用户 | N root用户 | N root用户 |
 | Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | N | N | N | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | N | N | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6861,7 +6892,7 @@ hccn_tool [-i %d] -tls -s [path %s] [pri %s] [pub %s] [ca1 %s] [ca2 %s] ... [ca1
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、 Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、 A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、 A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -s | 设置属性。 |
 | path | 指定证书/私钥/吊销列表的存放路径（建议放在执行该命令的用户的家目录下，避免文件被非法用户篡改或删除），建议使用绝对路径。 |
@@ -6935,10 +6966,10 @@ hccn_tool [-i %d] -tls -s [path %s] [pri %s] [pub %s] [ca1 %s] [ca2 %s] ... [ca1
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
 | Atlas 800T A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
+| A200T A3 Box8 系列硬件产品 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -6977,10 +7008,10 @@ hccn_tool [-i %d] -tls -s [enable %d] [host]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -s | 设置属性。 |
-| enable | 使能开关。0：关闭；1：使能。当enable设置为0 时，TLS证书禁用，证书过期不告警。 |
+| enable | 使能开关。0：关闭；1：使能。当enable设置为0 时，TLS证书禁用，证书过期不告警。Device侧未配置时，默认为使能。 |
 | host | 将配置host侧的TLS开关的标志，命令不带 “host”时，配置Device侧的TLS开关。 |
 
 使用指南
@@ -6999,10 +7030,10 @@ hccn_tool [-i %d] -tls -s [enable %d] [host]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） |
 | Atlas 800T A3 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） |
+| A200T A3 Box8 系列硬件产品 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7033,7 +7064,7 @@ hccn_tool [-i %d] -tls -s [alarm %d] [host]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -s | 设置属性。 |
 | alarm | 证书有效期阈值，取值：0、7~180，单位：天。 |
@@ -7059,10 +7090,10 @@ hccn_tool [-i %d] -tls -s [alarm %d] [host]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
 | Atlas 800T A3 超节点 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
+| A200T A3 Box8 系列硬件产品 | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Devi ce侧、 Host侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） | Y （Host 侧证书） |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7091,7 +7122,7 @@ hccn_tool [-i %d] -udp -s [port %d] [sip %s] [dip %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udp | 指定UDP。 |
 | -s | 设置属性。 |
 | port | UDP源端口号。默认为4791，取值范围： 4097-65535。 |
@@ -7116,10 +7147,10 @@ hccn_tool [-i %d] -udp -s [port %d] [sip %s] [dip %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7150,7 +7181,7 @@ hccn_tool [-i %d] -udp -s auto
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udp | 指定UDP。 |
 | -s | 设置属性。 |
 | auto | UDP端口为自动模式，会在4097~65535之间浮动。 |
@@ -7165,10 +7196,10 @@ hccn_tool [-i %d] -udp -s auto
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7195,7 +7226,7 @@ hccn_tool [-i %d] -generic -s [static_speed %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -generic | 配置网卡通用参数。 |
 | -s | 设置属性。 |
 | static_speed | 合法的速率值，100G：100000和200G： 200000。 执行完该命令后，限速失效。当前网口限速 200G，配置static_speed速率值为100G，则网口限速失效，限速值为当前配置的100G。 |
@@ -7208,10 +7239,10 @@ hccn_tool [-i %d] -generic -s [static_speed %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | N | N | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | N | N | N | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | N | N | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7238,7 +7269,7 @@ hccn_tool [-i %d] -generic -s auto_adapt
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -generic | 配置网卡通用参数。 |
 | -s | 设置属性。 |
 | auto_adapt | 自动切速到当前支持的最大速率。 |
@@ -7251,10 +7282,10 @@ hccn_tool [-i %d] -generic -s auto_adapt
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | N | N | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | N | N | N | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | N | N | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7287,16 +7318,16 @@ hccn_tool [-i %d] -udhcpc -inet6 -a [timeout %d] [quit]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udhcpc | 使用udhcpc。 |
-| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -a | 获取并配置。 |
 | timeout（可选） | 超时时长，默认为3，取值范围：1~300，单位： s。 |
 | quit（可选） | 是否保留后台进程标志位。; • 不使用quit参数时，默认为获取IP等信息成功后保留后台进程。; • 使用quit参数时，在获取IP等信息成功后将不会保留后台进程，不会自动续租。 |
 
 使用指南
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 -  使用该命令前，需连接到DHCP服务器。
 
@@ -7318,10 +7349,10 @@ hccn_tool [-i %d] -udhcpc -inet6 -a [timeout %d] [quit]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7409,14 +7440,14 @@ hccn_tool [-i %d] -udhcpc -inet6 -r
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udhcpc | 使用udhcpc。 |
-| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -r | 释放属性。 |
 
 使用指南
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 -  当未连接DHCP服务器等情况时，执行该命令若提示“Command execute failed!”，表示需在路径/etc/hccn.conf配置文件中删除配置项“udhcpc_enable_%d= on”（%d为参数-i值），关闭udhcpc。
 
@@ -7430,10 +7461,10 @@ hccn_tool [-i %d] -udhcpc -inet6 -r
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7477,7 +7508,7 @@ hccn_tool [-i %d] -dcqcn -s [enable %d] [alg_mode %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -dcqcn | 指定DCQCN。 |
 | -s | 设置属性。 |
 | enable | 使能开关。默认值为0，取值0、1。 0：关闭；1：使能。 |
@@ -7491,10 +7522,10 @@ hccn_tool [-i %d] -dcqcn -s [enable %d] [alg_mode %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7521,7 +7552,7 @@ hccn_tool [-i %d] -dcqcn -s [cnp_dscp %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -dcqcn | 指定DCQCN。 |
 | -s | 设置属性。 |
 | cnp_dscp | CNP的DSCP报文优先级。默认值为48，取值范围：0~63。 |
@@ -7534,10 +7565,10 @@ hccn_tool [-i %d] -dcqcn -s [cnp_dscp %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7566,7 +7597,7 @@ hccn_tool [-i %d] -dcqcn -s [alg_mode %d] [f %d] [g_shift %d] [al %d] [tkp %d] [
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -dcqcn | 指定DCQCN。 |
 | -s | 设置属性。 |
 | alg_mode | 算法模式。默认值为0，取值0、1。必选项且为配置参数第一项。 0：DCQCN；1：预留。 |
@@ -7578,7 +7609,7 @@ hccn_tool [-i %d] -dcqcn -s [alg_mode %d] [f %d] [g_shift %d] [al %d] [tkp %d] [
 | ai | 目标速率的固定步长。默认值为100，取值范围： 0~65535，单位：Mbps。 |
 | tmp | tmp_shift，升速周期的偏移。默认值为6，取值范围：0~15，单位：us。 |
 | alp | α更新周期。默认值为32，取值范围：0~65535， 单位：us。 |
-| cnp_time | CNP过滤周期。默认值为10，取值范围：0~255， 单位：us。 |
+| cnp_time | CNP过滤周期，即发端接收到对端响应回来的CNP 报文后的过滤周期。默认值为10，取值范围： 0~255，单位：us。 |
 | alp_shift | alpha_shift，α初始值的偏移。默认值为10，取值范围：0~15。 |
 | max_des_shift | 最大降速比例，默认值为7，取值范围：0~9。 控制每次降速可以达到的最大比例为 1-(2max_des_shift/1024)，例如配置为9，则对应的最大降速比例为1/2。 max_des_shift减小需要对应减小al值，需保证al < 2max_des_shift，该值不易过小，推荐配置值大于4。 |
 
@@ -7595,11 +7626,11 @@ hccn_tool [-i %d] -dcqcn -s [alg_mode %d] [f %d] [g_shift %d] [al %d] [tkp %d] [
 | 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
-| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7627,7 +7658,7 @@ hccn_tool [-i %d] -scdr [-t %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -scdr | 指定SCDR属性。 |
 | -t | 指定命令类型，取值0、1、2、3、4、5、6、7、 8。; • 0：停止配置建链; • 1：恢复配置建链; • 2：解除CDR环回; • 3：配置CDR环回 – 解除CDR环回或配置CDR环回（参数t取值2 或3），若回显提示“Loopback can not be operated, because the xsfp has already been auto-downgraded. Please retry after disable the auto-downgrade switch.”， 表示当前已触发降lane，不可配置环回。降 lane状态下，需使用3.34 配置降lane信息命令关闭降lane，再进行环回配置。 – 若使用3.7 Shut down网口命令使网口link 状态由up变为down后，此时配置CDR环回 （参数t取值3时），无法使网口up。; • 4：获取CDR寄存器信息; • 5：获取CDR SNR和历史SNR信息; • 6：使能CDR复位自恢复（当CDR在启动阶段出现异常或故障时，能够通过复位操作使CDR自动恢复到正常工作状态。）; • 7：去使能CDR复位自恢复; • 8：获取HUYANG CDR的告警信息执行hccn_tool -i 0 -scdr -t 8命令后提示 “Cmd executed successfully!”，表示执行成功。需执行msnpureport -f命令搜集日志，在日志路径/slog/dev-os-X/debug/device-X/中查看告警信息。仅支持获取HUYANG型号的CDR 告警信息，可使用2.57 获取CDR厂家、型号、 固件版本号及其它信息命令查询CDR型号。 |
 
@@ -7653,10 +7684,10 @@ hccn_tool -i 0 -scdr -t 1
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 表3-34 不同部署场景下的支持情况（当参数t 取值为5、8 时）
@@ -7665,10 +7696,10 @@ hccn_tool -i 0 -scdr -t 1
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | Y | Y | Y | Y | Y | Y |
+| Atlas 900 A3 SuperPoD 超节点 | Y | Y | Y | Y | Y | Y | Y |
 | Atlas 800T A3 超节点 | Y | Y | Y | Y | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | Y | Y | Y | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | Y | Y | Y | Y | Y | Y |
+| A200T A3 Box8 系列硬件产品 | Y | Y | Y | Y | Y | Y | Y |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7752,7 +7783,7 @@ hccn_tool [-i %d] -xsfp_reset -s [max_times %d] [wait_times %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -xsfp_reset | 指定光模块复位自恢复。 |
 | -s | 设置属性。 |
 | max_times（可选） | 设置光模块最大复位自恢复次数。默认值为0，取值范围：0~30。值为0时禁止光模块复位自恢复， 非0时使能光模块复位自恢复。 |
@@ -7766,10 +7797,10 @@ hccn_tool [-i %d] -xsfp_reset -s [max_times %d] [wait_times %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | N | N | N | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | N | N | N | N | N | N | N |
 | Atlas 800T A3 超节点 | N | N | N | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | N | N | N | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | N | N | N | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | N | N | N | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7796,7 +7827,7 @@ hccn_tool [-i %d] -link -s up
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -link | 指定link属性。 |
 | -s | 设置属性。 |
 | up | up属性。 |
@@ -7809,10 +7840,10 @@ hccn_tool [-i %d] -link -s up
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7839,10 +7870,10 @@ hccn_tool [-i %d] -local_lldp -s [subtype %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -local_lldp | 指定本端LLDP属性。 |
 | -s | 设置属性。 |
-| subtype | 本端LLDP信息的Port ID TLV类型配置，可配置 mac或ifname类型。 |
+| subtype | 本端LLDP信息的Port ID TLV类型配置，可配置 mac或ifname类型。subtype默认类型为mac。 |
 
 使用指南
 
@@ -7856,10 +7887,10 @@ hccn_tool [-i %d] -local_lldp -s [subtype %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7886,7 +7917,7 @@ hccn_tool [-i %d] -auto_downgrade -s [enable %d] [filter_time %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -auto_downgrade | 指定降lane属性。 |
 | -s | 设置属性。 |
 | enable（可选） | 开关状态。0：关闭；1：开启。本端与对端设备需配置为同一状态。未配置时，默认为关闭。; • 如果本端与对端设备状态不一致，可能导致一端降lane成功，另一端无法降lane的异常。; • 如果本端与对端设备均为开启状态，则要求通过2.60 获取降lane开关与实际状态命令查询两端光模块的ability支持能力，均为support状态。否则可能导致一端降lane成功，另一端无法降lane的异常。 |
@@ -7908,10 +7939,10 @@ hccn_tool [-i %d] -auto_downgrade -s [enable %d] [filter_time %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7942,7 +7973,7 @@ hccn_tool [-i %d] -bad_thd -s [high_limit %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -bad_thd | 指定BAD_THD信息。 |
 | -s | 设置属性。 |
 | high_limit | 最大阈值，默认值为3，取值范围为：3~14。 IEEE Std 802.3-2022协议的第119.2.6.3条规定参数cw_bad_cnt_thd阈值为3，不建议修改；若修改则存在协议兼容性风险，可能会影响业务性能和稳定性。 |
@@ -7961,10 +7992,10 @@ hccn_tool [-i %d] -bad_thd -s [high_limit %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -7996,7 +8027,7 @@ hccn_tool [-i %d] -pfc_storm -s [mode %d] [close_time %d] [detect_period %d] [wa
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -pfc_storm | 指定pfc_storm信息。 |
 | -s | 设置属性。 |
 | mode（可选） | PFC风暴检测工作模式，默认值为0，取值0、1、 2。; • 0：关闭PFC风暴检测。; • 1：开启PFC风暴检测，仅统计告警和差错的计数，不关闭PFC。; • 2：开启PFC风暴检测，两次检测TX方向PFC反压累计时间差与检测间隔的比达到差错门限时，关闭PFC（仅关闭出现差错的PFC优先级队列的TX方向的PFC使能，不可通过hccn_tool [-i %d] -pfc -g命令查询关闭情况）。 |
@@ -8019,10 +8050,10 @@ hccn_tool [-i %d] -pfc_storm -s [mode %d] [close_time %d] [detect_period %d] [wa
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8064,7 +8095,7 @@ hccn_tool -i %d -tlsca -importcert alias %s path %s
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tlsca | 指定CA证书库功能。 |
 | -importcert | 指定将CA证书导入CA证书库功能。 |
 | alias | 指定CA证书库中CA证书别名，长度为1~63，可在大写字母、小写字母、数字、中划线、下划线字符类型中任选一种或几种或全部，例如 2041_CA1。 |
@@ -8082,10 +8113,10 @@ hccn_tool -i %d -tlsca -importcert alias %s path %s
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8114,7 +8145,7 @@ hccn_tool -i %d -optical -s hard_reset
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -s | 设置属性。 |
 | hard_reset | 光模块硬复位。 |
@@ -8137,10 +8168,10 @@ hccn_tool -i %d -optical -s hard_reset
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8173,7 +8204,7 @@ hccn_tool -i %d -optical -s soft_reset
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -s | 设置属性。 |
 | soft_reset | 光模块软复位。 |
@@ -8194,10 +8225,10 @@ hccn_tool -i %d -optical -s soft_reset
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8230,7 +8261,7 @@ hccn_tool -i %d -optical -s tx_disable all
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -s | 设置属性。 |
 | tx_disable | 停止发送信号。 |
@@ -8256,10 +8287,10 @@ hccn_tool -i %d -optical -s tx_disable all
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8293,7 +8324,7 @@ hccn_tool -i %d -optical -s tx_enable all
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -s | 设置属性。 |
 | tx_enable | 开始发送信号。 |
@@ -8319,10 +8350,10 @@ hccn_tool -i %d -optical -s tx_enable all
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8354,7 +8385,7 @@ hccn_tool -i %d -optical -s high_power
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -s | 设置属性。 |
 | high_power | 光模块高功耗。 |
@@ -8377,10 +8408,10 @@ hccn_tool -i %d -optical -s high_power
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8412,7 +8443,7 @@ hccn_tool -i %d -optical -s low_power
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical | 指定光模块属性。 |
 | -s | 设置属性。 |
 | low_power | 光模块低功耗。 |
@@ -8437,10 +8468,10 @@ hccn_tool -i %d -optical -s low_power
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8474,7 +8505,7 @@ hccn_tool -i %d -link -s down_fault_time %d
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -link | 指定网口link状态。 |
 | -s | 设置属性。 |
 | down_fault_time | 网口down告警的滤抖时间。; • 持续时间小于该值的网口down事件会被视为正常的网口抖动被过滤，不会在npu-smi和BMC 页面上触发告警，但2.46 获取网口link历史状态命令仍会记录所有网口状态变化。; • 未配置时down_fault_time默认为0，0表示任何网口down事件都会上报不会过滤。取值范围：0~3，单位：s; • 建议配置down_fault_time值为1。 |
@@ -8487,10 +8518,10 @@ hccn_tool -i %d -link -s down_fault_time %d
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8517,7 +8548,7 @@ hccn_tool -i %d -scdr_reset -s delay_time %d
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -scdr_reset | 指定CDR固件重传检测。 |
 | -s | 设置属性。 |
 | delay_time | CDR固件重传检测滤抖时间，单位为s，默认值为 0，范围：0~60。 |
@@ -8534,10 +8565,10 @@ hccn_tool -i %d -scdr_reset -s delay_time %d
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8569,7 +8600,7 @@ hccn_tool -i %d -tls -s path %s crl %s
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -s | 设置属性。 |
 | path | 指定证书/私钥/吊销列表的存放路径（建议放在执行该命令的用户的家目录下，避免文件被非法用户篡改或删除），建议使用绝对路径。 |
@@ -8597,10 +8628,10 @@ hccn_tool -i %d -tls -s path %s crl %s
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8630,7 +8661,7 @@ hccn_tool -i %d -udp -s code -t nslb-dp [listen_port %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udp | 指定UDP。 |
 | -s | 设置属性。 |
 | code | 配置UDP源端口号模式为code模式，由业务面指定UDP源端口号。 |
@@ -8652,10 +8683,10 @@ hccn_tool -i %d -udp -s code -t nslb-dp [listen_port %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8686,7 +8717,7 @@ hccn_tool -i %d -udp -s multi_qp count %d port %s
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udp | 指定UDP。 |
 | -s | 设置属性。 |
 | multi_qp | 配置UDP源端口号模式为多QP模式，由业务面指定源端口号。 |
@@ -8707,10 +8738,10 @@ hccn_tool -i %d -udp -s multi_qp count %d port %s
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8741,7 +8772,7 @@ hccn_tool -i %d -diagnostic -s enable on/off duration <time>
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -diagnostic | 指定诊断模式。 |
 | -s | 设置属性。 |
 | enable | 诊断模式开关状态，默认为off，取值on或off。 |
@@ -8757,10 +8788,10 @@ hccn_tool -i %d -diagnostic -s enable on/off duration <time>
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8793,7 +8824,7 @@ hccn_tool -i %d -diagnostic -s i2c_mode write object <name> page <index> offset 
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -diagnostic | 指定诊断模式。 |
 | -s | 设置属性。 |
 | i2c_mode | 指定I2C操作模式，本小节指定为write。 |
@@ -8830,10 +8861,10 @@ hccn_tool -i %d -diagnostic -s i2c_mode write object <name> page <index> offset 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| A200T A3 Box8 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8860,7 +8891,7 @@ hccn_tool -i %d -diagnostic -s i2c_mode read object <name> page <index> offset <
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -diagnostic | 指定诊断模式。 |
 | -s | 设置属性。 |
 | i2c_mode | 指定I2C操作模式，本小节指定为read。 |
@@ -8890,10 +8921,10 @@ hccn_tool -i %d -diagnostic -s i2c_mode read object <name> page <index> offset <
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8933,7 +8964,7 @@ hccn_tool -i %d -tc_qos -s tsa <params> tcbw <params>
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tc_qos | 指定TC服务质量。 |
 | -s | 设置属性。 |
 | tsa <params> | 为每个TC设置调度算法，TC范围为0~3，调度算法类型为ets或strict，默认为ets，最多可为4个TC 设置调度算法。例如输入格式为 0:strict,1:ets,2:ets,3:ets。; • ets：支持带宽分配，可为每个优先级队列分配比例带宽。; • strict：调度严格按照优先级从高到低的次序， 优先发送高优先级队列中的数据，当高优先级队列为空时，再发送低优先级队列中的数据。 |
@@ -8968,10 +8999,10 @@ hccn_tool -i %d -tc_qos -s tsa <params> tcbw <params>
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -8998,10 +9029,10 @@ hccn_tool -i %d -optical_snr -s status enable/disable
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -optical_snr | 指定optical_snr属性。 |
 | -s | 设置属性。 |
-| status | 光模块SNR查询开关状态，取值为enable或 disable，默认为disable。; • enable：开启非兼容性光模块SNR查询开关。; • disable：关闭非兼容性光模块SNR查询开关。 |
+| status | 光模块SNR查询开关状态，取值为enable或 disable，默认为disable。 -enable：开启非兼容性光模块SNR查询开关。 -disable：关闭非兼容性光模块SNR查询开关。 |
 
 使用指南
 
@@ -9017,10 +9048,10 @@ hccn_tool -i %d -optical_snr -s status enable/disable
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N root用户 | N 运行用户组 （非 root用户） | N root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9028,6 +9059,120 @@ hccn_tool -i %d -optical_snr -s status enable/disable
 hccn_tool -i 0 -optical_snr -s status enable
 
 Cmd executed successfully!
+
+---
+
+## 3.54 导出DFX维测信息
+
+3.54 导出DFX 维测信息
+
+命令格式
+
+hccn_tool -i %d -dump -t adapt_info
+
+功能说明
+
+导出DFX维测信息。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
+| -dump | 指定dump属性，读取-t指定的信息。 |
+| -t | 指定导出的具体DFX维测信息。 |
+| adapt_info | 建链状态机运行状态。 |
+
+使用指南
+
+执行该命令后提示“Cmd executed successfully!”，表示命令执行成功。执行 msnpureport -f搜集NPU侧日志，会在当前路径下生成一个以时间命名的日志文件夹。例如可在该日志文件夹的路径/slog/device-os-0/debug/device-1的NPU-IMP日志里查看建链状态机运行记录。
+
+表3-59 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
+
+使用示例
+
+hccn_tool -i 0 -dump -t adapt_info
+
+Cmd executed successfully!
+
+输出说明
+
+无。
+
+---
+
+## 3.55 配置预留内存
+
+3.55 配置预留内存
+
+命令格式
+
+hccn_tool -i %d -mem_reserve -s type <type> size <value>
+
+功能说明
+
+配置Device侧的片上内存资源预留大小。该特性在HDK 26.0.RC2及之后版本支持。
+
+参数说明
+
+| 参数 | 说明 |
+| --- | --- |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
+| -mem_reserve | 指定预留内存。 |
+| -s | 设置属性。 |
+| type <type> | 指定type类型，目前仅支持输入pdccl。 |
+| size <value> | 配置预留的内存空间大小，单位为MB。允许输入的值为0、2、4、8、16、32、64、128、256、 512。 |
+
+使用指南
+
+-  需在业务拉起前进行内存预留，否则预留内存命令虽然下发成功，但实际并未生效。
+
+-  预留的内存过小，可能会导致业务无法拉起，需根据业务场景评估，设置合理的预留内存大小。
+
+-  如果需更改预留内存大小，需在设置成功后，进行设备重启生效。
+
+表3-60 不同部署场景下的支持情况
+
+| 硬件型号/场景 | 物理机场景（裸机） |  | 物理机 +特权容器场景 | 物理机 +普通容器场景 | 直通虚拟机场景 | 直通虚拟机+特权容器场景 | 直通虚拟机+普通容器场景 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
+| Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
+| Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
+| 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
+
+使用示例
+
+-  示例1：首次配置执行成功，并下发到Device侧生效。
+
+hccn_tool -i 0 -mem_reserve -s type pdccl size 256
+
+Cmd executed successfully!
+
+-  示例2：非首次配置，仅配置到配置文件中，需下次重启生效。
+
+hccn_tool -i 0 -mem_reserve -s type pdccl size 512
+
+```
+[Info] The configuration takes effect only after the device is rebooted.
+Cmd executed successfully!
+```
+
+输出说明
+
+无。
 
 ---
 
@@ -9047,7 +9192,7 @@ hccn_tool [-i %d] -neigh -inet6 -a [dev %s] [ipv6_address %s] [mac %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -neigh | 指定邻接表属性。 |
 | -inet6 | 表示使用IPv6协议。 |
 | -a | 添加属性。 |
@@ -9063,10 +9208,10 @@ hccn_tool [-i %d] -neigh -inet6 -a [dev %s] [ipv6_address %s] [mac %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9099,7 +9244,7 @@ hccn_tool [-i %d] -arp -a [dev %s] [ip %s] [mac %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -arp | 指定ARP属性。 |
 | -a | 添加属性。 |
 | dev | 指定ARP表项应用到的网络设备，如eth0。 |
@@ -9114,10 +9259,10 @@ hccn_tool [-i %d] -arp -a [dev %s] [ip %s] [mac %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9154,16 +9299,16 @@ hccn_tool [-i %d] -route -inet6 -a [ipv6_address %s] [prefix_length %d] [next_ad
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -route | 指定路由表属性。 |
-| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -a | 添加属性。 |
 | address | 目的网段。 |
 | netmask | 目的网段子网掩码。 |
 | gateway | IPv4协议的本端网关IP。 |
-| ipv6_address | 目的网段。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、 A200T A3 Box8 超节点服务器支持该参数。 |
-| prefix_length | 目的网段的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
-| next_address | IPv6协议的本端网关IP。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| ipv6_address | 目的网段。Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
+| prefix_length | 目的网段的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
+| next_address | IPv6协议的本端网关IP。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 
 使用指南
 
@@ -9173,9 +9318,9 @@ hccn_tool [-i %d] -route -inet6 -a [ipv6_address %s] [prefix_length %d] [next_ad
 
 -  命令中目的网段的主机号需为0。
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
--  对于Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器，一个NPU的一个chip添加路由表项后，该NPU的另一个chip即同时添加了相同的路由表项。
+-  对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品，一个NPU的一个chip添加路由表项后，该NPU的另一个chip即同时添加了相同的路由表项。
 
 表4-3 不同部署场景下的支持情况
 
@@ -9183,10 +9328,10 @@ hccn_tool [-i %d] -route -inet6 -a [ipv6_address %s] [prefix_length %d] [next_ad
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9225,7 +9370,7 @@ hccn_tool [-i %d] -ip_rule -a [dir %s] [ip %s] [table %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ip_rule | 指定IP rule。 |
 | -a | 添加属性。 |
 | dir | 指定规则应用的报文方向，如from、to。 |
@@ -9240,10 +9385,10 @@ hccn_tool [-i %d] -ip_rule -a [dir %s] [ip %s] [table %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9270,7 +9415,7 @@ hccn_tool [-i %d] -ip_route -a [ip %s] [ip_mask %s] [via %s] [dev %s] [table %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ip_route | 指定IP route。 |
 | -a | 添加属性。 |
 | ip | 指定路由表的目的网段。 |
@@ -9289,10 +9434,10 @@ hccn_tool [-i %d] -ip_route -a [ip %s] [ip_mask %s] [via %s] [dev %s] [table %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9319,7 +9464,7 @@ hccn_tool [-i %d] -neigh -inet6 -d [dev %s] [ipv6_address %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -neigh | 指定邻接表属性。 |
 | -inet6 | 表示使用IPv6协议。 |
 | -d | 删除属性。 |
@@ -9334,10 +9479,10 @@ hccn_tool [-i %d] -neigh -inet6 -d [dev %s] [ipv6_address %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9368,7 +9513,7 @@ hccn_tool [-i %d] -arp -d [dev %s] [ip %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -arp | 指定ARP属性。 |
 | -d | 删除属性。 |
 | dev | 指定ARP表项应用到的网络设备，如eth0。 |
@@ -9382,10 +9527,10 @@ hccn_tool [-i %d] -arp -d [dev %s] [ip %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| A200T A3 Box8 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9418,20 +9563,20 @@ hccn_tool [-i %d] -route -inet6 -d [ipv6_address %s] [prefix_length %d]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -route | 指定路由表属性。 |
-| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6 | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -d | 删除属性。 |
 | address | 目的网段。 |
 | netmask | 目的网段子网掩码。 |
-| ipv6_address | 目的网段。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、 A200T A3 Box8 超节点服务器支持该参数。 |
-| prefix_length | 目的网段的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| ipv6_address | 目的网段。Atlas 900 A3 SuperPoD 超节点、 Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
+| prefix_length | 目的网段的前缀长度。取值范围：0~128。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 
 使用指南
 
--  Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+-  Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
--  对于Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器，一个NPU的一个chip的路由表项被删除后，该NPU的另一个chip中的此路由表项也被删除。
+-  对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品，一个NPU的一个chip的路由表项被删除后，该NPU的另一个chip中的此路由表项也被删除。
 
 表5-3 不同部署场景下的支持情况
 
@@ -9439,10 +9584,10 @@ hccn_tool [-i %d] -route -inet6 -d [ipv6_address %s] [prefix_length %d]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9481,7 +9626,7 @@ hccn_tool [-i %d] -tls -c [host]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -c | 清理证书、私钥信息。 |
 | host | 清理host侧的TLS证书信息的标志，命令不带 “host”时，清理Device侧的TLS证书信息。 |
@@ -9496,10 +9641,10 @@ hccn_tool [-i %d] -tls -c [host]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） |
+| Atlas 900 A3 SuperPoD 超节点 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） |
 | Atlas 800T A3 超节点 | Y （Devic e侧、 Host侧证书） root用户 | Y（Host 侧证书） 运行用户组 （非 root用户） | Y （Devic e侧、 Host侧证书） root用户 | Y（Host 侧证书） root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） |
+| A200T A3 Box8 系列硬件产品 | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y （Devic e侧、 Host侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） | Y（Host 侧证书） |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9530,7 +9675,7 @@ hccn_tool [-i %d] -udp -d [port %d] [sip %s] [dip %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udp | 指定UDP。 |
 | -d | 删除属性。 |
 | port | 指定删除的UDP源端口号。默认为4791，取值范围：4097-65535。 |
@@ -9545,10 +9690,10 @@ hccn_tool [-i %d] -udp -d [port %d] [sip %s] [dip %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
+| Atlas 900 A3 SuperPoD 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | Y root用户 | Y root用户 | N root用户 |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9575,7 +9720,7 @@ hccn_tool [-i %d] -ip_rule -d [dir %s] [ip %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ip_rule | 指定IP rule。 |
 | -d | 删除属性。 |
 | dir | 指定规则应用的报文方向，如from、to。 |
@@ -9589,10 +9734,10 @@ hccn_tool [-i %d] -ip_rule -d [dir %s] [ip %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9619,7 +9764,7 @@ hccn_tool [-i %d] -ip_route -d [ip %s] [ip_mask %s] [table %s]
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -ip_route | 指定IP route。 |
 | -d | 删除属性。 |
 | ip | 指定路由表的目的网段。 |
@@ -9628,7 +9773,7 @@ hccn_tool [-i %d] -ip_route -d [ip %s] [ip_mask %s] [table %s]
 
 使用指南
 
-对于Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器，一个NPU的一个chip的IP route表项被删除后， 该NPU的另一个chip中的此IP route表项也被删除。
+对于Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品，一个NPU的一个chip的IP route表项被删除后，该NPU的另一个chip中的此IP route表项也被删除。
 
 表5-7 不同部署场景下的支持情况
 
@@ -9636,10 +9781,10 @@ hccn_tool [-i %d] -ip_route -d [ip %s] [ip_mask %s] [table %s]
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9666,7 +9811,7 @@ hccn_tool -i %d -tlsca -deletecert { alias %s | all }
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tlsca | 指定CA证书库功能。 |
 | -deletecert | 删除CA证书库中的CA证书。 |
 | alias | 指定删除CA证书库中该别名对应的CA证书，长度为1~63，可在大写字母、小写字母、数字、中划线、下划线格式中任选一种或几种或全部。 |
@@ -9680,10 +9825,10 @@ hccn_tool -i %d -tlsca -deletecert { alias %s | all }
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | N root用户 | N root用户 | N root用户 |
+| A200T A3 Box8 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | N root用户 | N root用户 | N root用户 |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9718,7 +9863,7 @@ hccn_tool -i %d -tls -c crl
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tls | 指定TLS相关命令。 |
 | -c | 清理证书、私钥信息。 |
 | crl | 证书吊销列表文件名称。 |
@@ -9731,10 +9876,10 @@ hccn_tool -i %d -tls -c crl
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | N | N | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | N | N | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | N | N | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | N | N | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9767,14 +9912,14 @@ hccn_tool [-i %d] -route -inet6 -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -route | 指定路由表属性。 |
-| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持该参数。 |
+| -inet6（可选） | 表示使用IPv6协议。Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持该参数。 |
 | -c | 清除属性。 |
 
 使用指南
 
-Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器支持IPv6命令。
+Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品支持IPv6命令。
 
 表6-1 不同部署场景下的支持情况
 
@@ -9782,10 +9927,10 @@ Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9820,7 +9965,7 @@ hccn_tool [-i %d] -stat -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -stat | 指定统计属性。 |
 | -c | 清除属性。 |
 
@@ -9832,10 +9977,10 @@ hccn_tool [-i %d] -stat -c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9862,7 +10007,7 @@ hccn_tool [-i %d] -link_stat -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -link_stat | 指定link历史状态属性。 |
 | -c | 清除属性。 |
 
@@ -9874,10 +10019,10 @@ hccn_tool [-i %d] -link_stat -c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9904,7 +10049,7 @@ hccn_tool [-i %d] -udp -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -udp | 指定UDP。 |
 | -c | 清除属性。 |
 
@@ -9916,10 +10061,10 @@ hccn_tool [-i %d] -udp -c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9946,7 +10091,7 @@ hccn_tool [-i %d] -stat_extra -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -stat_extra | 指定网口扩展统计信息。 |
 | -c | 清除属性。 |
 
@@ -9958,10 +10103,10 @@ hccn_tool [-i %d] -stat_extra -c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y | N | Y | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -9988,7 +10133,7 @@ hccn_tool [-i %d] -pfc_stat -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -pfc_stat | 指定pfc_stat。 |
 | -c | 清零属性。 |
 
@@ -10000,10 +10145,10 @@ hccn_tool [-i %d] -pfc_stat -c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | N | N | N | N | NA | NA | NA |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -10030,7 +10175,7 @@ hccn_tool [-i %d] -tc_stat -c
 
 | 参数 | 说明 |
 | --- | --- |
-| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 超节点服务器的取值范围：0~15。 |
+| -i | 指定芯片物理ID，Atlas 9000 A3 SuperPoD 集群算力系统的取值范围：0~7，Atlas 900 A3 SuperPoD 超节点、Atlas 800T A3 超节点、Atlas 800I A3 系列硬件产品、A200T A3 Box8 系列硬件产品的取值范围：0~15。 |
 | -tc_stat | 指定tc_stat。 |
 | -c | 清零属性。 |
 
@@ -10042,10 +10187,10 @@ hccn_tool [-i %d] -tc_stat -c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | root用户 | 运行用户组 （非 root用户） | root用户 | root用户 | root用户 | root用户 | root用户 |
 | Atlas 9000 A3 SuperPoD 集群算力系统 | Y root用户 | N 运行用户组 （非 root用户） | Y root用户 | N root用户 | NA root用户 | NA root用户 | NA root用户 |
-| Atlas 900 A3 SuperP oD超节点 | Y | N | Y | N | Y | Y | N |
+| Atlas 900 A3 SuperPoD 超节点 | Y | N | Y | N | Y | Y | N |
 | Atlas 800T A3 超节点 | Y | N | Y | N | NA | NA | NA |
 | Atlas 800I A3 系列硬件产品 | Y | N | Y | N | NA | NA | NA |
-| A200T A3 Box8 超节点服务器 | Y | N | Y | N | Y | Y | N |
+| A200T A3 Box8 系列硬件产品 | Y | N | Y | N | Y | Y | N |
 | 注：Y表示支持；N表示不支持；NA表示不涉及，当前未规划此场景。 |  |  |  |  |  |  |  |
 
 使用示例
@@ -10158,7 +10303,7 @@ RoCE带宽测试结果是Payload传输速率（单位：MB/s）。由于完整�
 
 以msg包大小为65536Byte（RoCE带宽测试默认值）的ib_write_bw测试为例，数据会按照MTU（默认4096Byte）切分成多个报文传输。主要传输的报文类型为RDMA write middle，其完整以太网帧结构为：IFG(12Byte) + Preamble(8Byte) + ETH header(14Byte)+ IP header(20Byte)+ UDP header(8Byte)+ IB-BTH(12Byte)+ Payload(4096Byte)+ ICRC(4Byte) + FCS(4Byte)。
 
-其中，Payload为4096Byte，其他部分总开销为82Byte。
+其中，Payload为4096Byte，其它部分总开销为82Byte。
 
 -  若测试结果为X MB/s（指Payload传输速率），则完整以太报文的传输速率Y（单位：MB/s）为：
 
@@ -10297,7 +10442,6 @@ A 缩略语
 | QoS | Quality of Service | 服务质量 |
 | QP | Queue Pair | 队列对 |
 | QPC | Queue Pair Context | QP上下文 |
-| RA | Router Advertisement | 路由器通告 |
 | RoCE | Remote Direct Memory Access over Converged Ethernet | 基于融合以太的远程内存直接访问协议 |
 | TC | Traffic Class | 流量类别 |
 | TLS | Transport Layer Security | 传输层安全协议 |

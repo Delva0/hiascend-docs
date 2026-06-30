@@ -1,11 +1,11 @@
-# HDK 25.5.x Atlas A2 Health Management Fault Definitions (ZH)
+# HDK 26.0.RCx Atlas A2 Health Management Fault Definitions (ZH)
 
 ## 如何获取EventID
 
 |  | 如何通过Device日志获取EventID并排查RAS硬件故障 |  |  |  |  |
 | --- | --- | --- | --- | --- | --- |
 |  | 1. 在Host侧服务器上，通过msnpureport工具导出Device侧日志，包括slog日志、syslog日志、黑匣子等。msnpureport工具的使用请参考对应版本的《Atlas 系列硬件产品 msnpureport 工具使用指南》文档。 msnpureport工具命令示例如下，其中/usr/local/Ascend是驱动包的默认安装路径，请根据实际情况替换。 /usr/local/Ascend/driver/tools/msnpureport -f |  |  |  |  |
-|  | 2.从第1步收集的slog日志中，在report/*/slog/dev-os-id/debug/device-os/device-os_*.log目录下找到发生问题附近时间、对应Device的系统日志，检查日志中是否存在“event_id”关键字。若存在，则在该文档内的“故障描述表”页签中查阅其中的解决方法。若不存在，则排查其他地方。 如果slog日志中的时间与发生问题的时间相距较远，则旧日志可能已经被覆盖或清理，这种场景也会导致搜不到问题相关的“event_id”。 此时，还可以使用npu-smi命令查询指定芯片健康状态，若存在RAS故障，则最多可以查询到最近8次故障的Event ID，可作为定位问题时参考。 npu-smi命令示例如下（id表示设备ID，chip_id表示芯片ID，可以先使用npu-smi info命令获取设备ID和芯片ID）： npu-smi info -t health -i id -c chip_id |  |  |  |  |
+|  | 2. 从第1步收集的slog日志中，在report/*/slog/dev-os-id/debug/device-os/device-os_*.log目录下找到发生问题附近时间、对应Device的系统日志，检查日志中是否存在“event_id”关键字。若存在，则在该文档内的“故障描述表”页签中查阅其中的解决方法。若不存在，则排查其他地方。 如果slog日志中的时间与发生问题的时间相距较远，则旧日志可能已经被覆盖或清理，这种场景也会导致搜不到问题相关的“event_id”。 此时，还可以使用npu-smi命令查询指定芯片健康状态，若存在RAS故障，则最多可以查询到最近8次故障的Event ID，可作为定位问题时参考。 npu-smi命令示例如下（id表示设备ID，chip_id表示芯片ID，可以先使用npu-smi info命令获取设备ID和芯片ID）： npu-smi info -t health -i id -c chip_id |  |  |  |  |
 
 ## 故障描述表
 
@@ -3206,3 +3206,72 @@
   - **故障字符串描述信息**: node type=DVPP subsys smmu, sensor type=RAS State, event state=service timeout
   - **日志路径**: 故障日志路径（device）：slog目录/debug/device-os/device-os_xxx.log
   - **故障关键日志信息**: event_id: [0x814d800a] \|\| Event id=0x814d800a
+- **0x80D38001**
+  - **故障事件名称**: JPEGD复位失败
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: JPEGD
+  - **被检测对象**: JPEGD/0x69
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: JPEGD硬件复位失败; 通常是软件或硬件问题。大多是软件问题。
+  - **故障影响**: 1.对业务影响：算子执行失败 2.对系统影响：JPEGD功能持续不可用
+  - **故障自处理模式**: 1.上报故障到设备管理 2.记录错误日志
+  - **故障处理建议**: N/A
+  - **业务影响**: N/A
+  - **设备影响**: N/A
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 异常事件（异常分支）：内核驱动软件运行因软件异常处理原因主动进入不可恢复的分支
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: 不主动恢复
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=JPEGD, sensor type=RAS State, event state=module error can not be fixed
+  - **日志路径**: 故障日志路径（device）：slog目录/debug/device-os/device-os_xxx.log
+  - **故障关键日志信息**: event_id: [0x80d38001] \|\| Event id=0x80d38001
+- **0x80D58001**
+  - **故障事件名称**: JPEGE复位失败
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: JPEGE
+  - **被检测对象**: JPEGE/0x6A
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: JPEGE硬件复位失败; 通常是软件或硬件问题。大多是软件问题。
+  - **故障影响**: 1.对业务影响：算子执行失败 2.对系统影响：JPEGE功能持续不可用
+  - **故障自处理模式**: 1.上报故障到设备管理 2.记录错误日志
+  - **故障处理建议**: N/A
+  - **业务影响**: N/A
+  - **设备影响**: N/A
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 异常事件（异常分支）：内核驱动软件运行因软件异常处理原因主动进入不可恢复的分支
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=JPEGE, sensor type=RAS State, event state=module error can not be fixed
+  - **日志路径**: 故障日志路径（device）：slog目录/debug/device-os/device-os_xxx.log
+  - **故障关键日志信息**: event_id: [0x80d58001] \|\| Event id=0x80d58001
+- **0x80DD8001**
+  - **故障事件名称**: VPC复位失败
+  - **所属一级模块**: 芯片硬件
+  - **所属二级模块**: VPC
+  - **被检测对象**: VPC/0x6E
+  - **故障级别**: 重要
+  - **通知类型**: 故障事件
+  - **故障解释/可能原因**: VPC硬件复位失败; 通常是软件或硬件问题。大多是软件问题。
+  - **故障影响**: 1.对业务影响：算子执行失败 2.对系统影响：VPC功能持续不可用
+  - **故障自处理模式**: 1.上报故障到设备管理 2.记录错误日志
+  - **故障处理建议**: N/A
+  - **业务影响**: N/A
+  - **设备影响**: N/A
+  - **检测使能条件**: 正常运行
+  - **故障检测机制**: 异常事件（异常分支）：内核驱动软件运行因软件异常处理原因主动进入不可恢复的分支
+  - **检测周期**: 事件触发
+  - **检测防抖机制**: 离散型
+  - **检测恢复机制**: N/A
+  - **恢复时长**: N/A
+  - **恢复防抖机制**: N/A
+  - **故障字符串描述信息**: node type=VPC, sensor type=RAS State, event state=module error can not be fixed
+  - **日志路径**: 故障日志路径（device）：slog目录/debug/device-os/device-os_xxx.log
+  - **故障关键日志信息**: event_id: [0x80dd8001] \|\| Event id=0x80dd8001

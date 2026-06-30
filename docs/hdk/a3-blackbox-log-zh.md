@@ -1,6 +1,6 @@
-# HDK 25.5.x Atlas A3 Blackbox Log Reference (ZH)
+# HDK 26.0.RCx Atlas A3 Blackbox Log Reference (ZH)
 
-> Version: `HDK 25.5.x` | Sections: 3 | Source: HDK 25.5.x Atlas A3 Blackbox Log Reference (ZH) (HDK 25.5.x, official PDF)
+> Version: `HDK 26.0.RCx` | Sections: 3 | Source: HDK 26.0.RCx Atlas A3 Blackbox Log Reference (ZH) (HDK 26.0.RCx, official PDF)
 
 ## Table of Contents
 
@@ -510,7 +510,7 @@ Ascend EP 场景
 
 3.1 kernel log 解析失败
 
-现象故障
+故障现象
 
 解析kernel log时存在错误打印；时间戳目录下未生成log/kernel.log文件。
 
