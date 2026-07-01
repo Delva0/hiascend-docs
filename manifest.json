@@ -2,6 +2,29 @@
   "converter": "pymupdf-2.2",
   "documents": [
     {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 24546,
+          "path": "docs/error-codes/cann-9.0.0-nonoverlap-zh.md",
+          "sections": 76,
+          "title": "CANN 9.0.0 Non-Overlapping Error & Warning Codes (EI HCCL / EZ / EC / EB / EG / W*) (ZH)"
+        }
+      ],
+      "id": "error-codes-cann-9.0.0-nonoverlap-zh",
+      "kind": "llms_book",
+      "out_path": "docs/error-codes/cann-9.0.0-nonoverlap-zh.md",
+      "pages_404": 0,
+      "pages_fetched": 76,
+      "pages_skipped_stubs": 0,
+      "published_at": "2026-07-01",
+      "source_url": "https://www.hiascend.com/document/canncommercial/llms.txt",
+      "title": "CANN 9.0.0 Non-Overlapping Error & Warning Codes (EI HCCL / EZ / EC / EB / EG / W*) (ZH)",
+      "total_bytes": 24546,
+      "upstream_sha256": "7ef8e19f82ca6b9ed893080b1362fe5c5b744a25c773c970b105e5ca92142590",
+      "version": "CANN 9.0.0 Commercial"
+    },
+    {
       "doc_version": "01",
       "file_count": 1,
       "files": [
@@ -473,6 +496,44 @@
       "version": "MindCluster 7.3.0"
     },
     {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 42628,
+          "path": "docs/specs/ascend-hifloat4-whitepaper-en.md",
+          "title": "HiFloat4 Format for Language Model Inference Whitepaper (EN)"
+        }
+      ],
+      "id": "specs-ascend-hifloat4-whitepaper-en",
+      "kind": "llms_md",
+      "out_path": "docs/specs/ascend-hifloat4-whitepaper-en.md",
+      "published_at": "2026-07-01",
+      "source_url": "https://hifloat.gccorg.com/docs/en/hifloat4/white_paper/hifloat4_format_for_language_model_inference.md",
+      "title": "HiFloat4 Format for Language Model Inference Whitepaper (EN)",
+      "total_bytes": 42628,
+      "upstream_sha256": "e70b0fec6f6894ef267410da97aaf2b4f179d194d0eecc987dc7ad3c386c40c6",
+      "version": "2026-07"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 58492,
+          "path": "docs/specs/ascend-hifloat8-whitepaper-en.md",
+          "title": "Ascend HiFloat8 Format for Deep Learning Whitepaper (EN)"
+        }
+      ],
+      "id": "specs-ascend-hifloat8-whitepaper-en",
+      "kind": "llms_md",
+      "out_path": "docs/specs/ascend-hifloat8-whitepaper-en.md",
+      "published_at": "2026-07-01",
+      "source_url": "https://hifloat.gccorg.com/docs/en/hifloat8/white_paper/ascend_hifloat8_format_for_deep_learning.md",
+      "title": "Ascend HiFloat8 Format for Deep Learning Whitepaper (EN)",
+      "total_bytes": 58492,
+      "upstream_sha256": "052d8942f9e6b1bc8c0f921bf2607804d67cac40d03f4be98dccca2c5aba8f34",
+      "version": "2026-07"
+    },
+    {
       "doc_version": "01",
       "file_count": 1,
       "files": [
@@ -497,6 +558,44 @@
       "title": "OCP Microscaling Formats (MX) Specification v1.0 (MXFP8 / MXFP4 / E8M0)",
       "total_bytes": 24686,
       "version": "MX v1.0"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 21217,
+          "path": "docs/specs/tgcc-4002-2026-hifloat8-en.md",
+          "title": "T/GCC 4002-2026 Technical Specification of HiFloat8 Data Format (EN)"
+        }
+      ],
+      "id": "specs-tgcc-4002-2026-hifloat8-en",
+      "kind": "llms_md",
+      "out_path": "docs/specs/tgcc-4002-2026-hifloat8-en.md",
+      "published_at": "2026-07-01",
+      "source_url": "https://hifloat.gccorg.com/docs/en/hifloat8/format/technical_specification_of_hifloat8_data_format.md",
+      "title": "T/GCC 4002-2026 Technical Specification of HiFloat8 Data Format (EN)",
+      "total_bytes": 21217,
+      "upstream_sha256": "f63ea7e558d84e5a90acb5474135aeb4312f7dd53f908bdb110d3ec4f6a6feaf",
+      "version": "T/GCC 4002-2026"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 16332,
+          "path": "docs/specs/tgcc-4002-2026-hifloat8-zh.md",
+          "title": "T/GCC 4002-2026 HiFloat8 Data Format Technical Specification (ZH)"
+        }
+      ],
+      "id": "specs-tgcc-4002-2026-hifloat8-zh",
+      "kind": "llms_md",
+      "out_path": "docs/specs/tgcc-4002-2026-hifloat8-zh.md",
+      "published_at": "2026-07-01",
+      "source_url": "https://hifloat.gccorg.com/docs/zh/hifloat8/format/technical_specification_of_hifloat8_data_format.md",
+      "title": "T/GCC 4002-2026 HiFloat8 Data Format Technical Specification (ZH)",
+      "total_bytes": 16332,
+      "upstream_sha256": "5cad58516adb3bc3e86808d5d9e63ec65f6c016ab1d1a13063427fc329bd9c70",
+      "version": "T/GCC 4002-2026"
     }
   ],
   "schema_version": 1
