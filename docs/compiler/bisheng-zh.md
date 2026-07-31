@@ -1,30 +1,49 @@
-# CANN 9.0.0 BiSheng Compiler Guide (ZH)
+# CANN 9.1.0 BiSheng Compiler Guide (ZH)
 
-> Version: `CANN 9.0.0` | Sections: 5 | Source: CANN 9.0.0 BiSheng Compiler Guide (ZH) (CANN 9.0.0, official PDF)
+> Version: `CANN 9.1.0` | Sections: 5 | Source: CANN 9.1.0 BiSheng Compiler Guide (ZH) (CANN 9.1.0, official PDF)
 
 ## Table of Contents
 
-1. 1 简介
+1. 1 概述
 2. 2 快速上手
-3. 3 异构编译
-4. 4 基本编程指导
-5. 5 相关工具说明及风险分析
+3. 3 异构编译指南
+4. 4 编程语言参考
+5. 5 配套工具说明
 
 ---
 
-## 1 简介
+## 1 概述
 
-1 简介
+1 概述
 
-毕昇编译器是一款专为昇腾AI处理器设计的编译器，支持异构编程扩展，可以将用户编写的昇腾算子代码编译成二进制可执行文件和动态库等形式。
+产品说明
 
-毕昇编译器的可执行程序命名为bisheng，支持x86、aarch64等主机系统，并且原生支持设备侧AI Core架构指令集编译。
+毕昇编译器（可执行程序名为bisheng）是CANN软件栈中的昇腾AI处理器专用编译器。它支持Host（主机）与Device（设备）混合编程，可将用户编写的昇腾算子源码编译为可执行文件、动态库或静态库等产物。编译器支持x86、aarch64等主机平台， 并原生支持设备侧AI Core架构指令集编译。
 
-通过使用毕昇编译器，用户可以更加高效地进行针对昇腾AI处理器的编程和开发工作。
+通过毕昇编译器，开发者可以在同一份工程中组织Host侧运行时逻辑与Device侧 Kernel函数，由编译器完成异构代码的解析、编译与链接。
 
 说明
 
-您可以通过本文档了解毕昇编译器的基础知识，如果需要进行Ascend C算子编译，详细内容请参考《Ascend C算子开发》。
+本文档聚焦毕昇编译器的安装、异构编译流程与语言扩展说明。如果需要进行Ascend C算子编译，请参阅《Ascend C算子开发》。
+
+文档导读
+
+毕昇编译器是CANN异构编程的编译工具链入口。使用它前，您需要理解三件事：
+
+-  编程模型：Host侧负责设备管理、内存搬运与Kernel调度；Device侧（AI Core或 AI CPU）负责实际计算。
+
+-  编译方式：根据目标设备与工程组织形式，选择一步编译或分步编译/链接。
+
+-  语言扩展：Device侧代码使用__global__、[aicore]、__aicpu__等限定符，以及.cce/.asc/.aicpu等源文件后缀。
+
+表1-1 章节结构
+
+| 章节 | 内容定位 | 建议阅读场景 |
+| --- | --- | --- |
+| 快速上手 | 安装配置 + 可运行示例 | 首次上手，完成环境可用性验证 |
+| 异构编译指南 | 编译选项、流程与命令 | 编写编译脚本 |
+| 编程语言参考 | 宏、限定符、C++ 特性、 库用法 | 编写Device侧代码 |
+| 配套工具说明 | 编译器附带工具及风险 | 运维/安全评估 |
 
 ---
 
@@ -34,7 +53,7 @@
 
 本节介绍异构编程环境配置与编译器使用的简单用例，方便用户快速验证环境信息， 熟悉毕昇编译器的使用。
 
-毕昇编译器安装和环境配置
+安装和环境配置
 
 毕昇编译器跟随CANN软件包一起发布。安装完CANN包后，毕昇编译器所在目录为： ${INSTALL_DIR}/compiler/ccec_compiler。
 
@@ -49,14 +68,14 @@ CANN软件包提供进程级环境变量设置脚本，供用户在进程中引�
 \# 以非root用户安装toolkit包后配置环境变量 source ${HOME}/Ascend/cann/set_env.sh
 
 -  方式二：设置PATH环境变量。
-\# 获取CANN包中的毕昇编译器安装目录,举例如下： export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin/:$PATH
+\# 获取CANN包中的毕昇编译器安装目录,举例如下： $ export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin/:$PATH
 
 简单的异构程序编译示例
 
 ```
-本示例简单演示一个异构程序，启动4个block（核）的kernel函数，每个block写一份
-自己的数据，host侧使用Runtime接口进行运行时管理。
-// 文件名QuickStartDemo.cce
+本示例演示一个异构程序，启动4个block（核）的kernel函数，每个block写一份自己
+的数据，host侧使用Runtime接口进行运行时管理。
+// 文件名：QuickStartDemo.cce
 #include "acl/acl.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -103,7 +122,7 @@ aclrtDestroyStream(stream);
 }
 ```
 
-编译命令如下，编译选项的详细配置说明请参考3.1.1 编译选项。
+编译命令如下，编译选项的详细配置说明请参考3.2.1 编译选项。
 
 ```
 # CANN软件包中的runtime路径
@@ -125,12 +144,12 @@ i2       Expect: 0x0002                         Result: 0x0002
 i3       Expect: 0x0003                         Result: 0x0003
 ```
 
-Ascend C 算子编译样例
+Ascend C 算子编译示例
 
 本示例代码基于Ascend C实现了一个Add矢量算子。
 
 ```
-// 文件名为QuickStartDemoVecAdd.cce
+// 文件名：QuickStartDemoVecAdd.cce
 #include "acl/acl.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -145,7 +164,7 @@ constexpr int32_t BLOCK_LENGTH = TOTAL_LENGTH / USE_CORE_NUM;         // length 
 core
 constexpr int32_t TILE_NUM = 8;                                       // split data into 8 tiles for each core
 constexpr int32_t BUFFER_NUM = 2;                                     // tensor num for each queue
-constexpr int32_t TILE_LENGTH = BLOCK_LENGTH / TILE_NUM / BUFFER_NUM; // seperate to 2 parts, due
+constexpr int32_t TILE_LENGTH = BLOCK_LENGTH / TILE_NUM / BUFFER_NUM; // separate to 2 parts, due
 to double buffer
 // ---------- Device side code ------------------------------
 #include "kernel_operator.h"
@@ -239,7 +258,7 @@ return 0;
 }
 ```
 
-编译命令如下，编译选项的详细配置说明请参考3.1.1 编译选项。
+编译命令如下，编译选项的详细配置说明请参考3.2.1 编译选项。
 
 ```
 export RT_INC=${INSTALL_DIR}/runtime/include
@@ -273,37 +292,57 @@ i16383      Expect: 3.000000                               Result: 3.000000
 
 ---
 
-## 3 异构编译
+## 3 异构编译指南
 
-3 异构编译
+3 异构编译指南
+
+异构编译概述
 
 AI Core异构编译
 
 AI CPU异构编译
 
-3.1 AI Core 异构编译
+3.1 异构编译概述
 
-3.1.1 编译选项
+昇腾AI处理器采用Host + Device的异构架构：
+
+-  Host侧：运行在通用CPU（x86或aarch64）上，负责设备初始化、内存申请与数据搬运、Kernel调度，以及结果回收。Host侧代码通过CANN Runtime API（如 aclInit、aclrtMalloc、aclrtMemcpy等）与设备交互。
+
+-  Device侧：运行在昇腾AI处理器上，负责实际计算。Device侧代码以Kernel函数形式存在，由Host侧通过<<<>>>语法异步启动。
+
+– AICore： AI Core 设备代码，AI Core是AI处理器的计算核心，提供Cube、 Vector计算能力。
+
+– AICPU： AI CPU 设备代码，AI CPU是ARM64架构的处理器，通常作为AI Core的补充，主要承担非矩阵类、逻辑比较复杂的分支密集型计算。
+
+毕昇编译器的核心能力，就是将Host与Device代码识别、编译并链接为可在目标环境运行的二进制产物。
+
+3.2 AI Core 异构编译
+
+3.2.1 编译选项
 
 常用的编译选项说明如下：
 
 表3-1 常用编译选项列表
 
-| 选项 | 是否必需 | 说明 |
-| --- | --- | --- |
-| -help | 否 | 查看帮助。 |
-| --npu-arch | 是 | 编译时指定的AI处理器架构，取值为dav-<arch-version>，其中<arch-version>为NPU架构版本号，各产品型号对应的架构版本号请通过表1 AI 处理器型号和__NPU_ARCH__的对应关系进行查询。 当前只支持--npu-arch=dav-2201。 |
-
+- **--help**
+  - **是否必需**: 否
+  - **说明**: 查看帮助。
+- **--npu-arch**
+  - **是否必需**: 是
+  - **说明**: 编译时指定的AI处理器架构，取值为dav-<arch-version>，其中<arch-version>为NPU架构版本号，各产品型号对应的架构版本号请通过5表1 AI处理器型号和__NPU_ARCH__的对应关系进行查询。 当前只支持--npu-arch=dav-2201。
 - **--npu-soc**
   - **是否必需**: 否
-  - **说明**: 编译时指定的AI处理器型号，npu-soc和npu-arch同时配置时，优先使能npu-arch。 AI处理器的型号请通过如下方式获取：; • 针对如下产品：在安装AI处理器的服务器执行npu-smi info命令进行查询，获取Name 信息。实际配置值为AscendName，例如 Name取值为xxxyy，实际配置值为 Ascendxxxyy。 Atlas A2 训练系列产品/Atlas A2 推理系列产品 Atlas 200I/500 A2 推理产品 Atlas 推理系列产品 Atlas 训练系列产品; • 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，在安装AI处理器的服务器执行npu-smi info -t board -i id -c chip_id命令进行查询，获取Chip Name和NPU Name信息，实际配置值为Chip Name_NPU Name。例如 Chip Name取值为Ascendxxx，NPU Name 取值为1234，实际配置值为 Ascendxxx_1234。其中： – id：设备id，通过npu-smi info -l命令查出的NPU ID即为设备id。 – chip_id：芯片id，通过npu-smi info -m 命令查出的Chip ID即为芯片id。; • 针对Atlas 350 加速卡，在安装AI处理器的服务器执行npu-smi info -t board -i id命令进行查询，获取Chip Name和NPU Name信息，实际配置值为Chip Name_NPU Name。 例如Chip Name取值为Ascendxxx，NPU Name取值为1234，实际配置值为 Ascendxxx_1234。 其中，id为设备id，通过npu-smi info -l命令查出的NPU
-  ID即为设备id。
+  - **说明**: 编译时指定的AI处理器型号，npu-soc和npu-arch同时配置时，优先使能npu-arch。 AI处理器的型号请通过如下方式获取：; • 针对如下产品：在安装AI处理器的服务器执行npu-smi info命令进行查询，获取Name 信息。实际配置值为AscendName，例如 Name取值为xxxyy，实际配置值为 Ascendxxxyy。 Atlas A2 训练系列产品/Atlas A2 推理系列产品 Atlas 200I/500 A2 推理产品 Atlas 推理系列产品 Atlas 训练系列产品; • 针对Atlas A3 训练系列产品/Atlas A3 推理系列产品，在安装AI处理器的服务器执行npu-smi info -t board -i id -c chip_id命令进行查询，获取Chip Name和NPU Name信息，实际配置值为Chip Name_NPU Name。例如 Chip Name取值为Ascendxxx，NPU Name 取值为1234，实际配置值为 Ascendxxx_1234。其中： – id：设备id，通过npu-smi info -l命令查出的NPU ID即为设备id。 – chip_id：芯片id，通过npu-smi info -m 命令查出的Chip ID即为芯片id。; • 针对Ascend 950PR/Ascend 950DT，在安装 AI处理器的服务器执行npu-smi info -t board -i id命令进行查询，获取Chip Name 和NPU Name信息，实际配置值为Chip Name_NPU Name。例如Chip Name取值为 Ascendxxx，NPU Name取值为1234，实际配置值为Ascendxxx_1234。 其中，id为设备id，通过npu-smi info
+  -l命令查出的NPU ID即为设备id。
 - **-o <file>**
   - **是否必需**: 否
   - **说明**: 指定输出文件的名称和位置。
 - **-c**
   - **是否必需**: 否
   - **说明**: 编译生成目标文件。
+- **-dc**
+  - **是否必需**: 否
+  - **说明**: 编译生成relocatable目标文件。
 - **-O**
   - **是否必需**: 否
   - **说明**: 用于指定编译器的优化级别，当前支持-O3，-O2，-O0。
@@ -351,7 +390,7 @@ AI CPU异构编译
 | --cce-soc-version | 否 | 该选项将在后续的版本中废弃，请不要使用该编译选项，使用--npu-arch或者--npu-soc替换。 昇腾AI处理器的型号，配置后生成对应AI处理器型号的二进制。 如果无法确定具体的AI处理器型号，则在安装AI 处理器的服务器执行npu-smi info命令进行查询，在查询到的“Name”前增加Ascend信息， 例如“Name”对应取值为xxxyy，应配置为 --cce-soc-version=Ascendxxxyy。 |
 | --cce-soc-core-type | 否 | 该选项将在后续的版本中废弃，请不要使用该编译选项，使用--npu-arch或者--npu-soc替换。 生成对应核的二进制，参数取值为VecCore、 CubeCore、AICore。; • VecCore：编写的代码，仅包含Vector侧代码；; • CubeCore：编写的代码，仅包含Cube侧代码；; • AICore：编写的代码，同时包含Vector和 Cube侧代码。 |
 
-3.1.2 异构编译步骤
+3.2.2 异构编译步骤
 
 毕昇编译器支持AI Core异构编译，当需要编写包含AI Core的异构程序时，可按如下步骤进行：
 
@@ -361,7 +400,7 @@ AI CPU异构编译
 
 ```
 # 设置编译器环境变量，如：
-$export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin:$PATH
+export PATH=${INSTALL_DIR}/compiler/ccec_compiler/bin:$PATH
 ```
 
 步骤2 代码开发。编写AI Core异构程序的基本流程如下：
@@ -432,9 +471,9 @@ $bisheng --npu-arch=dav-2201 -O2 axpy.cce -o axpy -I$RT_INC -L$RT_LIB
 
 ----结束
 
-3.2 AI CPU 异构编译
+3.3 AI CPU 异构编译
 
-3.2.1 编译选项
+3.3.1 编译选项
 
 AI CPU常用的编译选项如下：
 
@@ -452,9 +491,12 @@ AI CPU常用的编译选项如下：
 | --cce-aicpu-L | 否 | 指定AI CPU Device依赖的库路径。 |
 | --cce-aicpu-l | 否 | 指定AI CPU Device依赖的库。 |
 | --cce-aicpu-sysroot= | 否 | 指定AI CPU Device编译时的sysroot。 AI CPU异构编译时，Host和Device CPU两者的架构可能不同，类似交叉编译，可以通过该选项为Device编译单独指定sysroot，避免缺少部分头文件。 |
+
+| 选项 | 是否必需 | 说明 |
+| --- | --- | --- |
 | --cce-aicpu-toolkit-path= | 否 | 指定AI CPU Device链接器路径。 HCC链接器（CANN软件包中HCC编译器携带的链接器）为AI CPU进行了适配优化，会在Device 链接时自动链接crt*.o等辅助运行库对象文件， 建议使用。 HCC编译器路径为${INSTALL_DIR}/toolkit/toolchain/hcc/bin，通过该选项指定HCC的bin 路径即可使能HCC链接器。${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，安装后文件默认存储路径为：/usr/local/Ascend/cann。 |
 
-3.2.2 异构编译步骤
+3.3.2 异构编译步骤
 
 毕昇编译器支持AI CPU异构编译，规范如下：
 
@@ -551,9 +593,9 @@ $bisheng foo.aicpu.o foo.cce.o -o foo -I$RT_INC -L$RT_LIBPATH -l$RT_LIB
 
 ---
 
-## 4 基本编程指导
+## 4 编程语言参考
 
-4 基本编程指导
+4 编程语言参考
 
 AI Core编程指导
 
@@ -578,7 +620,7 @@ AI CPU编程指导
 
 | AI处理器型号 | __NPU_ARCH__ |
 | --- | --- |
-| Atlas 350 加速卡 | 3510 |
+| Ascend 950PR/Ascend 950DT | 3510 |
 | Atlas A3 训练系列产品/Atlas A3 推理系列产品 | 2201 |
 | Atlas A2 训练系列产品/Atlas A2 推理系列产品 | 2201 |
 | Atlas 200I/500 A2 推理产品 | 3002 |
@@ -603,8 +645,8 @@ AI CPU编程指导
 
 | 内建变量 | 含义 |
 | --- | --- |
-| block_idx | 当前核id，核内逻辑值。开发者不直接感知。编程时使用的核id需要使用 AscendC::GetBlockIdx接口获取。 |
-| block_num | 使用核数，核内逻辑值，开发者不直接感知。编程时使用的核数需要使用 AscendC::GetBlockNum接口获取。 |
+| block_idx | 当前核id，核内逻辑值。开发者不直接感知。编程时使用的核id需要使用 《Ascend C算子开发》的“SIMD API > 基础API > 系统变量访问 > GetBlockIdx”接口获取。 |
+| block_num | 使用核数，核内逻辑值，开发者不直接感知。编程时使用的核数需要使用 《Ascend C算子开发》的“SIMD API > 基础API > 系统变量访问 > GetBlockNum”接口获取。 |
 
 4.1.2 函数执行空间限定符
 
@@ -612,15 +654,13 @@ AI CPU编程指导
 
 - __global__
 
-__global__执行空间限定符声明一个kernel函数。kernel函数有如下性质：在 device上执行；只能被host侧函数调用；__global__只是表示这是device侧函数的
-
-入口，并不表示具体的设备类型，具体的设备类型由[aicore]标记。具有如下使用约束：
+__global__执行空间限定符声明一个kernel函数。kernel函数有如下性质：在 device上执行；只能被host侧函数调用；__global__只是表示这是device侧函数的入口，并不表示具体的设备类型，具体的设备类型由[aicore]标记。具有如下使用约束：
 
 – 一个[aicore] __global__函数必须返回void类型，并且不能是class的成员函数。
 
 – 主机侧调用[aicore] __global__函数必须使用<<<>>>异构调用语法。
 
-– [aicore] __global__的调用是异步的，意味着函数返回，并不表示kernel函数在device侧已经执行完成，如果需要同步，需要使用Runtime同步接口显式同步，如aclrtSynchronizeStream接口。
+– [aicore] __global__的调用是异步的，意味着函数返回，并不表示kernel函数在device侧已经执行完成，如果需要同步，需要使用Runtime同步接口显式同步，如《Runtime运行时 API》的aclrtSynchronizeStream接口。
 
 -  [aicore]
 
@@ -654,11 +694,33 @@ template模板特性分为函数模板和类模板两种。
 
 将模板特性作用在函数上，主要分为无类型模板参数、类型模板参数和变长模板参数，对于无类型和类型模板参数，又有有无默认值的区分。
 
-– 无类型模板参数 template<bool flag1, bool flag2 = true> uint32_t inline __aicore__ func() {return flag1 ? 10 : (flag2 ? 20 : 30); } void inline __aicore__ foo(__gm__ uint32_t * out) {*out = func();                // 错误：第一个模板参数没有默认实参 *out = func<true>();          // OK， flag1 == true， flag2 == true，值为10 *out = func<false, false>();  // OK， flag1 == false， flag2 == false，值为30} –
-类型模板参数 template<typename T1, typename T2 = uint8_t> T1 inline __aicore__ func(T2 right) {return 10 + right; } void inline __aicore__ foo(__gm__ uint32_t * out) {*out = func(10);                       // 错误：第一个模板参数没有默认实参 *out = func<uint32_t>(10);  // OK，T1：uint32_t， T2：uint8_t *out = func<uint32_t, uint16_t>(10);   // OK，T1：uint32_t， T2：uint16_t} – 变长模板参数 uint32_t inline
-__aicore__ func() {return 10;
-
 ```
+–
+无类型模板参数
+template<bool flag1, bool flag2 = true>
+uint32_t inline __aicore__ func() {
+    return flag1 ? 10 : (flag2 ? 20 : 30);
+}
+void inline __aicore__ foo(__gm__ uint32_t * out) {
+    *out = func();                // 错误：第一个模板参数没有默认实参
+    *out = func<true>();          // OK， flag1 == true， flag2 == true，值为10
+    *out = func<false, false>();  // OK， flag1 == false， flag2 == false，值为30
+}
+–
+类型模板参数
+template<typename T1, typename T2 = uint8_t>
+T1 inline __aicore__ func(T2 right) {
+    return 10 + right;
+}
+void inline __aicore__ foo(__gm__ uint32_t * out) {
+    *out = func(10);                     // 错误：第一个模板参数没有默认实参
+    *out = func<uint32_t>(10);           // OK，T1：uint32_t， T2：uint8_t
+*out = func<uint32_t, uint16_t>(10); // OK，T1：uint32_t， T2：uint16_t
+}
+–
+变长模板参数
+uint32_t inline __aicore__ func() {
+    return 10;
 }
 template<typename T, typename ...Ts>
 uint32_t inline __aicore__ func(T first, Ts... last) {
@@ -726,7 +788,7 @@ void inline __aicore__ foo(__gm__ uint8_t * out) {
     A<int, long, short> a;              // OK， func_entry参数列表为3个
     *out = a.func_entry(200, 300);      // 错误：参数不匹配
     *out = a.func_entry(200, 300, 400); // 值为1000
-    *out = a.func_entry(200, 300, 400, 500); // 错误：参数不匹配
+*out = a.func_entry(200, 300, 400, 500); // 错误：参数不匹配
 }
 ```
 
@@ -800,7 +862,7 @@ return res;
 ```
 void inline __aicore__  f()
 {
-if constexpr (false) // 该段代码不会被编译
+    if constexpr (false) // 该段代码不会被编译
     {
        int i = 0;
        int *p = i;   // 语法错误，导致编译失败
@@ -820,7 +882,7 @@ if constexpr (false) // 该段代码不会被编译
 
 -  Vector与Vector之间
 
-Ascend C编程框架和编译器为开发者提供以下自动同步功能，详细内容请参考 《Ascend C算子开发》。
+Ascend C编程框架和编译器为开发者提供以下自动同步功能，详细内容请参考 《Ascend C API》的“SIMD API > 基础API > 同步控制 > 核内同步 > 同步控制简介”。
 
 -  单流水同步：PIPE_V由编译器自动完成同步插入, PIPE_MTE2/PIPE_MTE3在搬运地址有重叠的情况下需要开发者插入同步。
 
@@ -839,13 +901,13 @@ Ascend C编程框架和编译器为开发者提供以下自动同步功能，详
 __aicore__ void Process()
 {
     CopyIn();
-    Compute();
+Compute();
     CopyOut();
 }
 __aicore__ void CopyIn()
 {
     LocalTensor<int32_t> srcLocal = inQueueSrc.AllocTensor<int32_t>();
-DataCopy(srcLocal, srcGlobal, 512);
+    DataCopy(srcLocal, srcGlobal, 512);
     inQueueSrc.EnQue(srcLocal);
 }
 __aicore__ void Compute()
@@ -897,7 +959,7 @@ __aicore__ inline void CopyOut()
 ...
 ```
 
--  规范使用Ascend C编程模型
+-  规范使用《Ascend C算子开发》
 
 下面的样例中，没有使用Ascend C编程模型（EnQue()、DeQue()、 AllocTensor()、FreeTensor()接口），不支持自动同步。
 
@@ -924,11 +986,7 @@ private:
     GlobalTensor<int32_t> srcGlobal, dstGlobal;
     int dstDataSize = 512;
 ...
-```
-
 需要改写为如下形式才可以支持自动同步。
-
-```
 // 合理按照编程范式写法使用EnQue()、DeQue()、AllocTensor()以及FreeTensor()等内存管理与同步控制
 API接口
 ...
@@ -969,9 +1027,9 @@ private:
 
 -  直接使用毕昇编译器的场景，可以直接在编译命令中添加该编译选项
 
--  使用Ascend C kernel直调算子工程，可以通过ascendc_compile_options添加该编译选项
+-  使用Ascend C kernel直调算子工程，可以通过ascendc_compile_options添加该编译选项，详情可参考《Ascend C算子开发》的“编程指南 > 附录 > 基于样例工程完成Kernel直调 > CMake编译配置文件编写 > 表2 Cmake命令语法说明 > ascendc_compile_options”。
 
--  使用Ascend C自定义算子开发工程，可以通过add_ops_compile_options添加该编译选项
+-  使用Ascend C自定义算子开发工程，可以通过add_ops_compile_options添加该编译选项，详情可参考《Ascend C算子开发》的“算子实现 > 工程化算子开发 > 算子包编译 > 算子工程编译 > 支持自定义编译选项”。
 
 如下的代码文件sync_log_test.h：
 
@@ -982,7 +1040,7 @@ Vector_OP1(dstLocal, params);
 ave_tmp = dstLocal.GetValue(0);
 Vector_OP2(dstLocal, params);
 for (int i = 0; i < ave_tmp; ++i) {
-dstLocal.SetValue(i,0);
+    dstLocal.SetValue(i,0);
 }
 ```
 
@@ -1025,7 +1083,7 @@ Position: absolute-path/sync_log_test.h:6 : line before insert sync : WaitFlag<H
 
 代码示例
 
-实际可运行用例，本章节编译指导均以此组用例代码为示例。使用前需要先配置环境，详见3.1.2 异构编译步骤。
+实际可运行用例，本章节编译指导均以此组用例代码为示例。使用前需要先配置环境，详见3.2.2 异构编译步骤。
 
 // 一个Device侧文件，包含Kernel函数代码 // test.cce__global__ [aicore] void foo(__gm__ uint8_t *Out, int Stride) {Out[block_idx * Stride] = block_idx; } // 一个Host侧文件，通过<<<>>>异构调用Kernel代码 // test_main.cce #include "acl/acl.h" #include <stdio.h> #include <stdlib.h>
 
@@ -1035,7 +1093,7 @@ Position: absolute-path/sync_log_test.h:6 : line before insert sync : WaitFlag<H
 extern void __global__ [aicore] foo(__gm__ uint8_t *Out, int Stride);
 int main(int argc, char *argv[]) {
   aclInit(nullptr);
-  aclrtSetDevice(0);
+aclrtSetDevice(0);
   aclrtStream stream;
   aclrtCreateStream(&stream);
 uint8_t ExpectedValue[] = {0, 1, 2, 3};
@@ -1129,7 +1187,7 @@ __aicpu__执行空间限定符声明一个函数，它具有如下属性：
 
 -  Host侧调用__global__ __aicpu__函数时必须使用<<<>>>异构调用语法，输入的函数入参在入参指针的基础上需要输入从指针中读取的数据大小。
 
-- __global__的调用是异步的，意味着函数返回，并不表示kernel函数在Device侧已经执行完成，如果需要同步，需要使用Runtime同步接口显式同步，如 aclrtSynchronizeStream接口
+- __global__的调用是异步的，意味着函数返回，并不表示kernel函数在Device侧已经执行完成，如果需要同步，需要使用Runtime同步接口显式同步，如 《Runtime运行时 API》的aclrtSynchronizeStream接口。
 
 ```
 foo.aicpu
@@ -1140,7 +1198,7 @@ __global__ __aicpu__  void foo() {} // Error, return type is void
 __global__ __aicpu__  int foo(void *a) {} // OK
 __global__ __aicpu__  int foo(int a) {} // Error, input param is not pointer
 __global__ __aicpu__  int foo(void *a, void *b) {} // Error, input param num is not one
-int bar() {}  // OK, normal funciton on aicpu device
+int bar() {}  // OK, normal function on aicpu device
 __global__ __aicpu__ int test() {
   bar(); // OK.
   foo(); // Error
@@ -1174,7 +1232,7 @@ times, there may be undefined behavior
 
 printf
 
-AI CPU支持通过AscendC::printf实现Device运行时内容的格式化输出，调试信息可直接打印至Host终端。
+AI CPU支持通过《Ascend C API》的“AI CPU API > printf”接口实现Device运行时内容的格式化输出，调试信息可直接打印至Host终端。
 
 ```
 调用示例如下：
@@ -1198,12 +1256,12 @@ fmt string 0x123
 
 assert
 
-AI CPU支持算子调试过程中的断言功能。该功能通过在Device函数中调用assert实现，如果assert内部条件判断不为真，则在Host屏幕上输出assert条件、触发文件名、 行号等信息。assert使用时需要包含头文件aicpu_api.h，且不可包含系统的assert.h， 避免宏定义冲突。调用示例如下： foo.aicpu // 简化写法，无意义场景不可运行，仅演示编程编译使用方法 #include"aicpu_api.h"
+AI CPU支持算子调试过程中的断言功能。该功能通过在Device函数中调用《Ascend C API》的“AI CPU API > assert”实现，如果assert内部条件判断不为真，则在Host屏幕上输出assert条件、触发文件名、行号等信息。assert使用时需要包含头文件 aicpu_api.h，且不可包含系统的assert.h，避免宏定义冲突。调用示例如下： foo.aicpu // 简化写法，无意义场景不可运行，仅演示编程编译使用方法 #include"aicpu_api.h"
 
 ```
 __global__ __aicpu__ int test(void *arg) {
   int assertFlag = 10;
-  // 断言条件
+// 断言条件
   assert(assertFlag == 12);
   return 0;
 }
@@ -1266,7 +1324,7 @@ void* InputHost= malloc(SPACESIZE);
 KernelArgs args;
   args.Device = (unsigned int*) OutputDevice ;
   args.a = 1;
-args.b = 2;
+  args.b = 2;
   // Invoke a kernel
   KernelAicpu<<<1, nullptr, stream>>>(&args, sizeof(KernelArgs));
   aclrtSynchronizeStream(stream);
@@ -1331,7 +1389,7 @@ ascendc/aicpu_api -D__AICPU_DEVICE__
 # 将AI CPU二进制编译链接成静态链接库，libtest_aicpu.a亦为Host侧静态库，内嵌Device代码（与上一步必须
 分步进行）
 $ar x ${INSTALL_DIR}/lib64/libascendc_runtime.a
-$ar rcs libtest_aicpu.a test_aicpu.o */.o
+$ar rcs libtest_aicpu.a test_aicpu.o *.o
 # 将Host文件编译成可执行文件，编译中链接静态链接库，libpthread.so、libstdc++.so、libdl.so为所需标准库
 $bisheng test_main.cce -I$RT_INC -L$RT_LIB -lprofapi -lunified_dlog -lascendcl -lruntime -lc_sec -lmmpa -
 lerror_manager -lascend_dump -L ./ -ltest_aicpu -lpthread lstdc++ -ldl -o test
@@ -1373,21 +1431,21 @@ Device Result: 0x00000003
 
 ---
 
-## 5 相关工具说明及风险分析
+## 5 配套工具说明
 
-5 相关工具说明及风险分析
+5 配套工具说明
 
-毕昇编译器包含的主要二进制工具如下所示：
+本节介绍毕昇编译器发布包中附带的主要二进制工具及其安全风险。
 
 表5-1 毕昇编译器说明
 
 | 工具名称 | 存储相对路径 | 功能说明及使用场景 | 风险分析 | 保留原因 |
 | --- | --- | --- | --- | --- |
-| bisheng | ccec_comp iler/bin/bisheng | 毕昇编译器。 编译算子源码生成对应二进制。 | 用户只能使用此工具编译源码生成可执行的二进制文件，无法获取其他运行态信息，实际风险小。 | 属于编译器配套基础二进制工具集。 |
-| llvm-objdu mp | ccec_comp iler/bin/llvm-objdump | 调试工具，可打印算子函数名和地址偏移，用于辅助定位问题。 使用AI Core Error分析工具解析AI Core错误信息时会自动使用此工具，定位算子出错时函数位置信息。 | 用户定位算子出错位置信息时不会打印汇编信息，仅打印符号表和偏移量，无法获取其他运行态信息，实际风险小。 |  |
-| lld | ccec_comp iler/bin/lld | 单架构算子链接器。 编译算子过程中会自动使用此工具链接算子组成完整的可执行程序。 | 攻击者可以通过改变库文件链接顺序来控制程序行为，存在中等安全风险，应在受信任的环境中使用。 |  |
-| llvm-ar | ccec_comp iler/bin/llvm-ar | 打包归档二进制文件。 算子静态库打包时使用。 | 用户只能使用此工具将目标文件打包成库文件，无法获取其他运行态信息，实际风险小。 |  |
-| cce-ld | ccec_comp iler/bin/cce-ld | 算子异构链接器。 Runtime的HLT（HIGH LEVEL TEST）会使用此工具。 | 用户只能使用此工具链接中间文件生成可执行程序，无法获取其他运行态信息，工具实际风险小。 |  |
-| llvm-objcop y | ccec_comp iler/bin/llvm-objcopy | 复制和改变目标文件的工具。主要作用为将目标文件转换为二进制文件。 | 用户只能使用此工具转换二进制文件格式，无法获取其他运行态信息，实际风险小。 |  |
-| llvm-strip | ccec_comp iler/bin/llvm-strip | 去掉目标文件中的调试信息。 剥离调试信息，去除部分段内容时使用。 | 用户只能使用此工具去除调试信息，无法获取其他运行态信息，实际风险小。 |  |
-| bishen g-tune | ccec_comp iler/bin/bisheng-tune | 调试工具，用于统计覆盖率。 MindStudio会使用此工具。 | 用户只能使用此工具获得覆盖率等数据，无法获得其他运行态信息， 风险小。 |  |
+| bisheng | ccec_compiler/bin/bisheng | 毕昇编译器。 编译算子源码生成对应二进制。 | 用户只能使用此工具编译源码生成可执行的二进制文件，无法获取其他运行态信息，实际风险小。 | 属于编译器配套基础二进制工具集 。 |
+| llvm-objdu mp | ccec_compiler/bin/llvm-objdump | 调试工具，可打印算子函数名和地址偏移，用于辅助定位问题。 使用AI Core Error 分析工具解析AI Core错误信息时会自动使用此工具， 定位算子出错时函数位置信息。 | 用户定位算子出错位置信息时不会打印汇编信息，仅打印符号表和偏移量，无法获取其他运行态信息，实际风险小。 |  |
+| lld | ccec_compiler/bin/lld | 单架构算子链接器。 编译算子过程中会自动使用此工具链接算子组成完整的可执行程序。 | 攻击者可以通过改变库文件链接顺序来控制程序行为， 存在中等安全风险，应在受信任的环境中使用。 |  |
+| llvm-ar | ccec_compiler/bin/llvm-ar | 打包归档二进制文件。 算子静态库打包时使用。 | 用户只能使用此工具将目标文件打包成库文件，无法获取其他运行态信息，实际风险小。 |  |
+| cce-ld | ccec_compiler/bin/cce-ld | 算子异构链接器。 Runtime的HLT （HIGH LEVEL TEST）会使用此工具。 | 用户只能使用此工具链接中间文件生成可执行程序，无法获取其他运行态信息，工具实际风险小。 |  |
+| llvm-objcop y | ccec_compiler/bin/llvm-objcopy | 复制和改变目标文件的工具。主要作用为将目标文件转换为二进制文件。 | 用户只能使用此工具转换二进制文件格式，无法获取其他运行态信息，实际风险小。 |  |
+| llvm-strip | ccec_compiler/bin/llvm-strip | 去掉目标文件中的调试信息。 剥离调试信息，去除部分段内容时使用。 | 用户只能使用此工具去除调试信息，无法获取其他运行态信息，实际风险小。 |  |
+| bishen g-tune | ccec_compiler/bin/bisheng-tune | 调试工具，用于统计覆盖率。 MindStudio会使用此工具。 | 用户只能使用此工具获得覆盖率等数据，无法获得其他运行态信息，风险小。 |  |

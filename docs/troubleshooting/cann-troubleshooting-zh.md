@@ -1,6 +1,6 @@
-# CANN 9.0.0 Troubleshooting & Error Codes (ZH)
+# CANN 9.1.0 Troubleshooting & Error Codes (ZH)
 
-> Version: `CANN 9.0.0` | Sections: 44 | Source: CANN 9.0.0 Troubleshooting & Error Codes (ZH) (CANN 9.0.0, official PDF)
+> Version: `CANN 9.1.0` | Sections: 41 | Source: CANN 9.1.0 Troubleshooting & Error Codes (ZH) (CANN 9.1.0, official PDF)
 
 ## Table of Contents
 
@@ -29,25 +29,22 @@
 23. 6.3 FE Errors
 24. 6.4 AI CPU Errors
 25. 6.5 TEFusion Errors
-26. 6.6 Vector Operator Plugin Errors
-27. 6.7 Vector Operator Errors
-28. 6.8 TBE Pass Compiler Errors
-29. 6.9 Auto Tune Errors
-30. 6.10 RLTune Errors
-31. 6.11 RTS Errors
-32. 6.12 LxFusion Errors
-33. 6.13 AOE Errors
-34. 6.14 ACL Errors
-35. 6.15 HCCL Errors
-36. 6.16 Profiling Errors
-37. 6.17 Driver Errors
-38. 6.18 Queue Schedule Errors
-39. 6.19 DVPP Errors
-40. 6.20 AMCT Errors
-41. 6.21 DUMP Errors
-42. 6.22 Public Operator Errors
-43. 6.23 AclNN Errors
-44. 6.24 E*9*** Inner Error
+26. 6.6 Auto Tune Errors
+27. 6.7 RLTune Errors
+28. 6.8 RTS Errors
+29. 6.9 LxFusion Errors
+30. 6.10 AOE Errors
+31. 6.11 ACL Errors
+32. 6.12 HCCL Errors
+33. 6.13 Profiling Errors
+34. 6.14 Driver Errors
+35. 6.15 Queue Schedule Errors
+36. 6.16 DVPP Errors
+37. 6.17 AMCT Errors
+38. 6.18 DUMP Errors
+39. 6.19 Operator Errors
+40. 6.20 Nnopbase Errors
+41. 6.21 E*9*** Internal error
 
 ---
 
@@ -73,7 +70,7 @@
 
 – Device侧系统类日志和其他维测信息：用于记录系统运行信息，包括内核态日志、系统进程运行产生的用户态日志等。
 
-Device侧系统类日志和其他维测信息需要使用msnpureport工具导出到Host 侧，详细使用方法及约束请参见《msnpureport 工具》。
+Device侧系统类日志和其他维测信息需要使用msnpureport工具导出到Host 侧，详细使用方法及约束请参见《msnpureport工具》。
 
 -  分析故障原因
 
@@ -109,7 +106,7 @@ Device侧系统类日志和其他维测信息需要使用msnpureport工具导出
 -----------------------------------------
    Ascend Error Message:
 -----------------------------------------
-EZ9999: Inner Error!
+EZ9999: Internal error!
 EZ9999: The error from device(chipId:4, dieId:0), serial number is 2, there is an aivec error exception, core
 id is 11, error code = 0x10, dump info: pc start: 0x1240c46650b8, vec error info: 0xd019ddc1a, mte error
 info: 0x2ffeba07af, ifu error info: 0x4e5c097530000, ccu error info: 0x30c255954a000023, cude error info:
@@ -212,9 +209,7 @@ msaicerr工具的详细操作请参见2.1.4 使用msaicerr工具分析AI Core Er
 | 场景 | 是否复跑 |
 | --- | --- |
 | 依赖PyTorch/MindSpore/TensorFlow 框架的业务，例如训练、 在线推理等 | 无需复跑业务系统默认记录定位AI Core Error问题的信息。 |
-| 不依赖或不使用PyTorch/MindSpore/TensorFlow 框架的业务，例如离线推理、单算子调用、构图等。 | 需复跑业务用户手动收集部分信息时，需要先设置环境变量、再跑业务，才能收集。例如收集算子exception dump文件时，需要先设置NPU_COLLECT_PATH环境变量。关于 NPU_COLLECT_PATH的详细描述请参见《环境变量参考》中的“故障信息收集 > NPU_COLLECT_PATH”。 关于手动收集信息的详细描述请参见用户手动收集步骤。 若设置了环境变量NPU_COLLECT_PATH，会导致业务变慢，影响性能，不建议长期开启，定位问题之后建议及时关闭。 |
-
-说明：性能敏感、但磁盘资源充足的情况下，后续希望在不复跑业务的情况下自动生成exception dump文件分析AI Core Error问题，可调用aclInit接口开启异常算子Dump 配置（即在json文件中配置dump_scene参数）。该方式下，大部分网络，性能影响在 1%以下，但开启后，多次AI Core Error问题生成的dump文件会消耗磁盘空间，用户需自行清理历史dump数据。详细接口说明请参见《应用开发 (C&C++)》中的 “Runtime运行时 API > 初始化和去初始化 > aclInit”章节。
+| 不依赖或不使用PyTorch/MindSpore/TensorFlow 框架的业务，例如离线推理、单算子调用、构图等。 | 需复跑业务用户手动收集部分信息时，需要先设置环境变量、再跑业务，才能收集。例如收集算子exception dump文件时，需要先设置NPU_COLLECT_PATH环境变量。关于 NPU_COLLECT_PATH的详细描述请参见《环境变量参考》中的“故障信息收集 > NPU_COLLECT_PATH”。 关于手动收集信息的详细描述请参见用户手动收集步骤。 若设置了环境变量NPU_COLLECT_PATH，会导致业务变慢，影响性能，不建议长期开启，定位问题之后建议及时关闭。 说明性能敏感、但磁盘资源充足的情况下，后续希望在不复跑业务的情况下自动生成exception dump文件分析AI Core Error问题，可调用aclInit接口开启异常算子Dump配置（即在json文件中配置dump_scene参数）。该方式下，大部分网络，性能影响在1%以下，但开启后，多次AI Core Error问题生成的dump文件会消耗磁盘空间，用户需自行清理历史dump数据。详细接口说明请参见《Runtime运行时 API》中的“初始化和去初始化 > aclInit”章节。 |
 
 收集信息方式介绍
 
@@ -250,27 +245,18 @@ b. 收集应用类日志、trace日志、exception dump文件、异常算子编�
 
 -  由于Host服务器中trace日志不会自动清理，占用磁盘空间可能比较大，如果内存空间有限，用户也可以按需拷贝$HOME/ascend/atrace/目录下的指定进程的 trace日志，拷贝命令示例：cp -rf $HOME/ascend/atrace/trace_{进程组pid}* aic_err_info/
 
--  此处收集的dump文件无法通过文本工具直接查看其内容，若需查看dump文件内容，先将dump文件转换为numpy格式文件后，再通过Python查看numpy格式文件，详细转换步骤请参见《精度调试工具》中的“扩展功能 > 查看dump数据文件”章节，转换后的结果示例如下：
-\# 转换前的dump文件示例 aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889
-\# 转换后的npy文件示例 aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.input.0.npy aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.input.1.npy aclnnMatmul_4886226_L0.MatMulCommon.3975510.1717053072064889.output.0.npy
+-  此处收集的dump文件无法通过文本工具直接查看其内容，若需查看dump文件内容，请参见3.2.4 解析Dump文件。
 
 c. 收集Device侧系统类日志和其他维测信息，包括slog日志、syslog日志、黑匣子等。
 
 在Host侧以root用户运行msnpureport工具，将这部分日志导出到Host侧， 然后再移动至aic_err_info目录下：
 \# 在Host上有读写权限的目录下（例如${HOME}/ascend/report）执行msnpureport命令 msnpureport -f
 
-```
-# 移动日志文件到aic_err_info目录
-mv ${HOME}/ascend/report aic_err_info/
-```
-
-d. 将${HOME}/aic_err_info目录下的信息移动到另一个目录下，目录名上可带上时间戳，便于按时间管理每一次收集的故障信息。 mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
+\# 移动日志文件到aic_err_info目录 mv ${HOME}/ascend/report aic_err_info/d. 将${HOME}/aic_err_info目录下的信息移动到另一个目录下，目录名上可带上时间戳，便于按时间管理每一次收集的故障信息。 mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
 
 -  需复跑业务场景
 
-a. 创建一个空目录（此处以aic_err_info为例），用于统一存放收集到的AI Core Error问题信息。 mkdir ${HOME}/aic_err_info
-
-b. 设置环境变量。
+a. 创建一个空目录（此处以aic_err_info为例），用于统一存放收集到的AI Core Error问题信息。 mkdir ${HOME}/aic_err_info b. 设置环境变量。
 
 ```
 各环境变量的设置示例如下：
@@ -280,12 +266,9 @@ export ASCEND_WORK_PATH=${HOME}/aic_err_info
 # 指定存放应用类日志的目录，ASCEND_PROCESS_LOG_PATH环境变量存放应用类日志的优先级更
 高
 export ASCEND_PROCESS_LOG_PATH=${HOME}/aic_err_info/plog
-# 在NPU_COLLECT_PATH指定的目录下默认生成extra-info目录，其子目录data-dump中存放
-exception dump文件、异常算子编译信息
-export NPU_COLLECT_PATH=${HOME}/aic_err_info/
 ```
 
-关于环境变量的详细说明及约束，请参见《环境变量参考》中的以下章节：
+\# 在NPU_COLLECT_PATH指定的目录下默认生成extra-info目录，其子目录data-dump中存放 exception dump文件、异常算子编译信息 export NPU_COLLECT_PATH=${HOME}/aic_err_info/关于环境变量的详细说明及约束，请参见《环境变量参考》中的以下章节：
 -  “安装配置相关 > ASCEND_WORK_PATH”
 -  “日志 > ASCEND_PROCESS_LOG_PATH”
 -  “故障信息收集 > NPU_COLLECT_PATH”
@@ -302,7 +285,7 @@ mv ${HOME}/aic_err_info  ${HOME}/aic_err_info_timestamp
 
 工具自动收集步骤
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具环境准备处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 环境准备处的前提条件说明。
 
 -  无需复跑业务场景，执行asys collect命令，直接收集故障信息： asys collect --output=path
 
@@ -337,7 +320,9 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 
 注意：不能进入-p参数指定的目录或子目录下执行msaicerr工具，例如此处不能进入到aic_err_info_timestamp目录或其子目录中执行msaicerr工具；-out参数指定的目录也不能为-p参数指定的目录或子目录。否则，会出现工具解析卡住或失败的情况。
 
-执行命令后，用户根据终端界面提示的info.txt文件所在的路径，通过info.txt文件中的提示信息进行问题分析和定位，重点关注下表所示的关键信息。若2.1.3 收集AI Core Error问题信息中收集的信息中存在多个AI Core Error问题，则msaicerr工具按日志时间解析第一次出现的AI Core Error问题。
+执行命令后，用户根据终端界面提示的info.txt文件所在的路径，通过info.txt文件中的提示信息进行问题分析和定位，重点关注下表所示的关键信息。若2.1.3 收集AI Core
+
+Error问题信息中收集的信息中存在多个AI Core Error问题，则msaicerr工具按日志时间解析第一次出现的AI Core Error问题。
 
 表2-1 关键信息
 
@@ -346,11 +331,17 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 | Failed to execute the built-in sample operator. Check the environment. | 环境异常。 | 2.1.5.6 系统环境/硬件问题 |
 | Failed to execute the single-operator test case. The operator logic may be incorrect. | 单算子实现异常或编译过程异常。 根据提示信息分析是用户自定义算子，还是 cann内置算子。 查看debug_info.txt文件中的如下提示，表示工具自动生成了单算子用例脚本，您可以执行该脚本复现单算子问题， 根据提示排查问题，如果复现不了问题或者排查不出问题，请联系技术支持。您可以获取日志后单击Link联系技术支持。 Run 'export PYTHONPATH=/usr/local/Ascend/CANN-7.3/tools/msaicerr/:$PYTHONPATH;cd /usr/local/Ascend/CANN-7.3/tools/msaicerr;python3 /home/xxxxxxx/xxx/info_xxxx/aicerror_xxxx/test_single_op.py' can test op! | 2.1.5.7 单算子运行报错 |
 | Atomic add has a precision overflow. Check the operator precision. Note that if tasks are concurrently executed on the NPU, a false warning may be reported. | 由于精度问题导致溢出。 | 2.1.5.8 atomic add精度溢出 |
+
+| 关键信息 | 问题原因 | 典型案例及处理方法 |
+| --- | --- | --- |
 | The input/output memory address of the operator is abnormal (or the original dumped data fails). Check the framework or application. | 算子输入输出数据地址异常。 或者框架分配内存问题，此时需要区分是GE 或其它框架，联系技术支持。您可以获取日志后单击Link联系技术支持。 | 2.1.5.9 算子输入输出数据地址异常; 2.1.5.11 Dump数据失败 |
 | If the arguments are inconsistent before and after operator execution, memory access may be out of bounds. You are advised to use the memory error detection model to locate the fault. | 算子输入输出参数异常。 | 2.1.5.10 算子输入args下发前后不一致 |
 | The number of AI Cores in the environment is less than that required by the operator. | 环境中的AI Core数量比算子所需的AI Core数量少。 | 请检查使用msaicerr工具的环境与真实出错环境的AI Core数量是否一致，若一致，再联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
 | The memset or atomic_clean operatoris not inserted before this operator in the graph, while memory cleanup is required before operator execution. | 构图异常。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
 | The set_flag and wait_flag instructionsare not used togetherin the operator code. | set_falg和wait_flag指令不匹配。 | CANN内置算子联系技术支持处理。您可以获取日志后单击 Link联系技术支持。 自定义算子用户需自行排查算子代码。 |
+
+| 关键信息 | 问题原因 | 典型案例及处理方法 |
+| --- | --- | --- |
 | The single-operator test case is successfully executed. In case of an unknown error mode, you are advised to: (1) check the operator again by using the msSanitizer tool. (2) If out-of-bounds memory access occurson other operators, you are advised to enable memory error detection with op_debug_config=oom and then check the operators. For details: https://www.hiascend.com/zh /document. (3) For details aboutthe framework, contact technical support. | 单算子复现执行成功。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
 | Internal error. Contact technical support. | 内部错误。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
 | The maintenance and test information is insufficient or the format is incorrect, contact technical support. | 维测信息不足或格式错误。根据具体报错信息修改维测数据或格式。 | 联系技术支持处理。您可以获取日志后单击Link联系技术支持。 |
@@ -362,6 +353,8 @@ python3 msaicerr.py -p ${HOME}/aic_err_info_timestamp -out $HOME/result
 2. 再参见2.1.5.12 算子输入args错误排查算子参数问题；
 
 3. 如果无法定位问题，您可以获取日志后单击Link联系技术支持。
+
+msaicerr工具的其它参数及功能请参见3.2.1 msaicerr工具功能及约束。
 
 ----结束
 
@@ -409,7 +402,9 @@ DIMM location: not present. DMI handle: 0x0000
 | 故障影响 | 1. 启动过程中访问到错误地址，可能会启动失败。; 2. 业务访问到错误地址会返回错误数据，可能导致业务失败。; 3. 业务未访问到错误地址，不会影响当前业务。 |
 | 故障自处理模式 | 1.上报通知事件到设备管理，记录错误地址，尝试在线隔离，重启后进行离线隔离。; 2.记录错误日志。 |
 | 系统处理建议 | 无需操作。 |
+
 | Event ID | 0x80E01801 |
+| --- | --- |
 | 故障事件名称 | HBM用户内存空间内存颗粒访问多bit ECC错误。 |
 | 故障解释/可能原因 | HBM内存空间被访问，触发多bit ECC错误且地址热隔离失败，可能原因为HBM颗粒部分失效且失效地址仍被占用，通常是硬件问题。 |
 | 故障影响 | 访问HBM返回错误数据，可能导致NPU启动失败或者业务失败。 |
@@ -717,7 +712,7 @@ Atlas A2 训练系列产品/Atlas A2 推理系列产品上，由于硬件优化�
 
 训练场景下，对于TensorFlow框架，请参考《TensorFlow 2.6.5模型迁移》的“精度调优”章节调优精度。
 
-训练场景下，对于PyTorch框架，请参考《PyTorch 训练模型迁移调优指南》调优精度。
+训练场景下，对于PyTorch框架，请参考《传统模型性能调优指南》调优精度。
 
 2.1.5.9 算子输入输出数据地址异常
 
@@ -796,9 +791,9 @@ args after  execute: [[0x124080042000, 0x124080022000, 0x0, 0x0, 0x0, 0x0, 0x0, 
 
 打开算子踩内存检测开关（参考下文描述），再通过asys复跑业务收集故障信息，通过https://gitee.com/ascend网站提交issue获取帮助。
 
-推理场景：执行ATC模型转换，通过--op_debug_config调测选项使能内存检测功能。
+推理场景：执行ATC模型转换，通过--op_debug_config调测选项开启内存检测功能。
 
-假设使能Global Memory内存检测功能的配置文件名称为gm_debug.cfg，文件内容配置示例如下：
+假设开启Global Memory内存检测功能的配置文件名称为gm_debug.cfg，文件内容配置示例如下：
 
 op_debug_config=ccec_O0,ccec_g,oom
 
@@ -806,7 +801,7 @@ op_debug_config=ccec_O0,ccec_g,oom
 
 --op_debug_config=$HOME/module/gm_debug.cfg
 
-训练场景：通过修改NPU默认配置项npu.global_options().op_debug_config使能内存检测功能。
+训练场景：通过修改NPU默认配置项npu.global_options().op_debug_config开启内存检测功能。
 
 需要修改默认配置项，在初始化NPU设备前设置全局配置项，调用示例如下：
 
@@ -891,7 +886,9 @@ ext=none, program id=9, hash=10612039229658031084.
 
 在plog日志的报错信息中，args(xxxx) after execute部分的日志很关键，需检查args after execute处的参数地址是否合理，如果出现0，可以认定是地址分配错误导致。
 
-在Atlas 训练系列产品上，地址是0x1240开头，如果出现不是0x1240开头的地址则可能异常，需排查。以上报错日志中，在Atlas 训练系列产品上，args after execute处 0x4f453840、0x124201ea7400、0x12420240cc00、0x1241c006dc28等信息，其中第一个参数0x4f453840，非0x1240开头，怀疑该参数地址是Host内存地址而不是 Device内存地址，导致AI Core读取错误。
+在Atlas 训练系列产品上，地址是0x1240开头，如果出现不是0x1240开头的地址则可能异常，需排查。以上报错日志中，在Atlas 训练系列产品上，args after execute处
+
+0x4f453840、0x124201ea7400、0x12420240cc00、0x1241c006dc28等信息，其中第一个参数0x4f453840，非0x1240开头，怀疑该参数地址是Host内存地址而不是 Device内存地址，导致AI Core读取错误。
 
 在Atlas A2 训练系列产品/Atlas A2 推理系列产品上，地址不是0x1240开头，如果出现0x1240开头的地址则可能异常，需排查。
 
@@ -905,7 +902,7 @@ ext=none, program id=9, hash=10612039229658031084.
 
 联系技术支持定位一些疑难AI Core Error问题时，除了2.1.3 收集AI Core Error问题信息中收集的信息外，还需借助msnpureport工具获取Device配置信息、设置 TaskSchedule是否自动复位加速器、导出寄存器信息、设置AI Core上任务串联或并行执行、屏蔽指定AI Core或Vector Core上的任务执行等，以便更进一步排查算子问题、 硬件问题。定位问题后，建议恢复配置，以免影响业务性能。
 
-关于msnpureport工具的详细使用方法及约束请参见《msnpureport 工具》中的“查询和设置Device维测配置信息”。应用进程运行过程中不支持使用“查询和设置 Device维测配置信息”中的命令，可能会导致应用进程运行异常或本步骤中的命令执行异常，需应用进程退出后才能使用。
+关于msnpureport工具的详细使用方法及约束请参见《msnpureport工具》中的“查询和设置Device维测配置信息”。应用进程运行过程中不支持使用“查询和设置 Device维测配置信息”中的命令，可能会导致应用进程运行异常或本步骤中的命令执行异常，需应用进程退出后才能使用。
 
 2.1.6.2 手动收集算子编译信息（算子.o 和.json 文件）
 
@@ -1020,9 +1017,11 @@ aclrtMallocPhysical: [INIT][DEFAULT]malloc physical memory failed, runtime resul
 2. 应用类日志的默认路径为Host服务器的${HOME}/ascend/log目录。将日志文件移动至err_log_info目录下: mv ${HOME}/ascend/log ${HOME}/err_log_info/
 
 3. 使用msnpureport工具将Device侧系统类日志和其他维测信息导出到Host侧，包括slog日志、syslog日志、黑匣子等。
-\# 在${HOME}/err_log_info目录下创建一个存放日志和文件的目录 cd ${HOME}/err_log_info mkdir report
 
 ```
+# 在${HOME}/err_log_info目录下创建一个存放日志和文件的目录
+cd ${HOME}/err_log_info
+mkdir report
 # 在report目录下执行msnpureport命令
 cd report
 msnpureport -f
@@ -1032,7 +1031,7 @@ msnpureport -f
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具环境准备处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 环境准备处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
@@ -1079,7 +1078,7 @@ Direct leak of 10485760 byte(s) in 1 object(s) allocated from:
     #9 0xffff98c2d130 in _dl_catch_exception (/usr/lib64/libc.so.6+0x12c130)
     #10 0xffff98c2d1fc in _dl_catch_error (/usr/lib64/libc.so.6+0x12c1fc)
     #11 0xffff98b7bc5c  (/usr/lib64/libc.so.6+0x7ac5c)
-    #12 0xffff98b7c254 in dlopen (/usr/lib64/libc.so.6+0x7b254)
+#12 0xffff98b7c254 in dlopen (/usr/lib64/libc.so.6+0x7b254)
     #13 0xffff98cfb5d0  (/usr/lib64/libasan.so.6.0.0+0x4b5d0)
 ```
 
@@ -1182,11 +1181,9 @@ alloced_peak_size=20781957120; alloc_cnt=996; free_cnt=0)
 
 1. 查看并解读日志
 
+关键字：host侧用户态plog日志中搜索“DEV_PROC_MEM”，搜索结果示例如下所示： run/plog/plog-4176893_20240629161823165.log:474:[INFO] DRV(4176893,python3.7):2024-06-29-16:19:29.085.761 [ascend][curpid: 4176893, 4185695][drv]
+
 ```
-关键字：host侧用户态plog日志中搜索“DEV_PROC_MEM”，搜索结果示例如下
-所示：
-run/plog/plog-4176893_20240629161823165.log:474:[INFO]
-DRV(4176893,python3.7):2024-06-29-16:19:29.085.761 [ascend][curpid: 4176893, 4185695][drv]
 [devmm][svm_mem_stats_show_device_proc_mem 358]DEV_PROC_MEM dev6 Mem stats (Bytes).
 (module_name=AICPU; module_id=36; total_size=75464704)
 run/plog/plog-4176893_20240629161823165.log:475:[INFO]
@@ -1356,7 +1353,7 @@ msnpureport -f
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具环境准备处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 环境准备处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
@@ -1719,7 +1716,7 @@ os.environ["xxxxxxxxx"] = "xxxxxxxxx"
 算子时间长的问题。
 
 ```
-asys工具命令示例如下，其安装及详细参数说明请参见3.1.2 asys工具环境准备。
+asys工具命令示例如下，其安装及详细参数说明请参见3.1.2 环境准备。
 # pid表示卡住的用户进程ID，请根据实际情况替换
 asys collect -r=stacktrace --remote=pid --all --quiet
 ```
@@ -1995,7 +1992,7 @@ mv $HOME/ascend/atrace ${HOME}/err_log_info/
 
 工具自动收集方法
 
-asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 asys工具环境准备处的前提条件说明。
+asys工具的使用约束请参见3.1.1 asys工具功能及约束，在使用asys工具前需先安装、 配置asys工具，请先参见3.1.2 环境准备处的前提条件说明。
 
 asys工具命令示例如下，执行asys collect命令，收集故障信息：
 
@@ -2135,7 +2132,7 @@ c. 复跑训练业务，再次查看Python堆栈。
 
 -  组件检测：当前只支持AI Vector组件检测，不支持并行执行 。
 
--  trace文件解析/coredump文件解析/stackcore文件解析/coretrace文件解析：解析各类文件，以便后续定位问题。
+-  trace文件解析/coredump文件解析/stackcore文件解析/coretrace文件解析/UB 文件解析：解析各类文件，以便后续定位问题。
 
 -  实时堆栈导出：该功能适用于业务进程卡住场景，以便导出堆栈信息定位问题。
 
@@ -2181,7 +2178,7 @@ c. 复跑训练业务，再次查看Python堆栈。
 
 trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详细介绍请参见《日志参考》中的“查看trace日志”。
 
-3.1.2 asys 工具环境准备
+3.1.2 环境准备
 
 已在CANN运行环境上安装Toolkit软件包。详细安装请参见《CANN 软件安装》。
 
@@ -2194,17 +2191,6 @@ trace日志默认存放路径为$HOME/ascend/atrace/，关于trace日志的详�
 功能说明
 
 不复跑业务，仅收集故障信息，例如软硬件信息、日志等。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
 
 命令格式
 
@@ -2245,7 +2231,7 @@ asys collect --task_dir=$HOME/cache_path --tar="True" --output=$HOME/dfx_info
        └── log
            ├── device
            │     ├──dev-os-{id}
-           │           ├── firmware      // 固件生成的日志
+│           ├── firmware      // 固件生成的日志
            │           ├── slogd         // 日志相关进程的维测日志
            │           ├── application   // 业务进程产生的非EVENT级别应用日志
            │           └── system        // 常驻进程生成的日志
@@ -2276,22 +2262,11 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 
 复跑业务后再收集故障信息，例如软硬件信息、日志等。
 
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
-
 注意事项
 
 -  业务复跑默认开启算子编译文件、GE dump图和TF Adapter dump图收集功能。
 
--  asys launch命令执行时会自动开启NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_HOST_LOG_FILE_NUM、 ASCEND_WORK_PATH环境变量临时存放收集到的信息，asys launch命令执行结束时会自动关闭这些环境变量，若用户在执行asys launch命令前手动设置了这些环境变量，则用户设置的这部分环境变量会被覆盖、不生效；若复跑的用户任务脚本中涉及NPU_COLLECT_PATH、ASCEND_PROCESS_LOG_PATH、 ASCEND_HOST_LOG_FILE_NUM、ASCEND_WORK_PATH这些环境变量，则可能导致asys工具设置的环境变量被覆盖、不生效，进而导致无法收集对应的信息。各环境变量的详细说明及约束，请参见《环境变量参考》。
+-  asys launch命令执行时会自动开启NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_WORK_PATH环境变量临时存放收集到的信息，asys launch命令执行结束时会自动关闭这些环境变量，若用户在执行 asys launch命令前手动设置了这些环境变量，则用户设置的这部分环境变量会被覆盖、不生效；若复跑的用户任务脚本中涉及NPU_COLLECT_PATH、 ASCEND_PROCESS_LOG_PATH、ASCEND_WORK_PATH这些环境变量，则可能导致asys工具设置的环境变量被覆盖、不生效，进而导致无法收集对应的信息。 各环境变量的详细说明及约束，请参见《环境变量参考》。
 
 -  asys launch命令会拉起子进程执行业务命令，若用户主动终止launch命令，业务子进程可能未退出，这时需要用户自行终止业务子进程。
 
@@ -2330,13 +2305,12 @@ log_event_enable = TRUE         // 应用类日志是否开启Event日志，取�
 启，对应环境变量ASCEND_GLOBAL_EVENT_ENABLE
 log_print_to_stdout = FALSE     // 是否开启在终端屏幕打印日志，取值范围：TRUE开启、FALSE不开启，
 对应环境变量ASCEND_SLOG_PRINT_TO_STDOUT
+asys工具启动时，环境变量默认使用该文件里的配置值，但如果复跑任务脚本中
+将这些环境变量配置为其它值，则会发生环境变量覆盖，以复跑任务脚本中设置
+的值为准。因此，可能造成收集到的维测信息不满足定位需求。
 ```
 
-asys工具启动时，环境变量默认使用该文件里的配置值，但如果复跑任务脚本中将这些环境变量配置为其它值，则会发生环境变量覆盖，以复跑任务脚本中设置的值为准。因此，可能造成收集到的维测信息不满足定位需求。
-
-2. 执行业务复跑+故障信息收集命令。 asys launch --task="sh ../run.sh" --tar="True" --output=$HOME/dfx_info
-
-执行完命令后，在{output}/asys_output_timestamp路径下的故障信息文件目录如下所示：
+2. 执行业务复跑+故障信息收集命令。 asys launch --task="sh ../run.sh" --tar="True" --output=$HOME/dfx_info 执行完命令后，在{output}/asys_output_timestamp路径下的故障信息文件目录如下所示：
 
 ```
 ├── asys_output_timestamp
@@ -2365,7 +2339,7 @@ asys工具启动时，环境变量默认使用该文件里的配置值，但如�
                 ├── install         // 包历史安装情况的日志
                 ├── cann            // 应用类日志
                 ├── driver          // Host侧驱动日志
-                ├── screen.txt      // 打印到终端屏幕的日志（如果内容为空，则可能应用任务中设置了重定
+├── screen.txt      // 打印到终端屏幕的日志（如果内容为空，则可能应用任务中设置了重定
 向。）
                 └── user_cmd        // 用户执行任务的命令
 ```
@@ -2390,17 +2364,6 @@ libffi-dev,dpkg -l libffi-dev| grep libffi-dev| grep ii
 
 收集安装包版本信息、Device温度、功率等。
 
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
-
 命令格式
 
 asys info -r="status" -d=deviceId
@@ -2417,7 +2380,7 @@ asys info -r="status" -d=deviceId
 
 -  d：可选参数，指定需要展示信息的deviceId，不设置该参数，默认展示device 0 的信息, 仅-r=status时有效。
 
-使用示例和输出说明
+使用示例和输出示例
 
 asys info -r="status" -d=0
 
@@ -2434,10 +2397,10 @@ asys info -r="status" -d=0
  | AI CPU Count                     | 6                      |
  | AI CPU Usage (%)                 | 0                      |
  | Control CPU Count                | 1                      |
-| Control CPU Usage (%)            | 1                      |
+ | Control CPU Usage (%)            | 1                      |
  | Control CPU Frequency (MHZ)      | 2000                   |
  +--- AI Core Information ----------+------------------------+
- | AI Core Count                    | 20                     |
+| AI Core Count                    | 20                     |
  | AI Core Usage (%)                | 0                      |
  | AI Core Frequency (MHZ)          | 800                    |
  | AI Core Voltage (MV)             | 900                    |
@@ -2454,17 +2417,6 @@ asys info -r="status" -d=0
 功能说明
 
 检查所有Device或指定Device的健康状态（若不健康，会展示报错信息）。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
 
 命令格式
 
@@ -2513,20 +2465,11 @@ asys health -d=0
 
 包括压力检测、HBM硬件检测、CPU检测等功能。
 
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | ☓ |
-| Atlas 推理系列产品 | ☓ |
-| Atlas 训练系列产品 | ☓ |
-
 注意事项
 
 综合检测相关命令必须在物理机且root用户下执行。
+
+对于Atlas 200I/500 A2 推理产品、Atlas 推理系列产品、Atlas 训练系列产品，不支持使用综合检测功能。
 
 命令格式
 
@@ -2559,6 +2502,7 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 – hbm_detect：HBM检测
 
 显示检测结果时：
+
 -  不指定device但device只有一个时，仅显示这个device的状态。
 -  显示所有device的检测结果时，若所有device的状态都为Pass、Warn， 则直接显示Pass - All、Warn - All。
 -  若一个或多个device状态不一致时，则依次显示每个device的状态，例如 4个device时，显示Pass, Warn, Warn, Warn。
@@ -2569,7 +2513,6 @@ AICore压力检测涉及到对device侧部分电压调整，当压力检测正�
 
 显示检测结果时：
 -  不指定device但device只有一个时，仅显示这个device的状态。
-
 -  显示所有device的检测结果时，若所有device的状态都为Pass、Warn、 Fail，则直接显示Pass - All、Warn - All、Fail - All。
 -  若一个或多个device状态不一致时，则依次显示每个device的状态，例如 4个device时，显示Pass, Warn, Warn, Fail。
 -  若检测结果为Fail，表示检测出硬件故障，需联系技术支持。
@@ -2592,7 +2535,7 @@ asys diagnose -r=stress_detect
  | Group of 4 Device      | Diagnostic Result      |
  +========================+ =======================+
  +--- Performance --------+ -----------------------+
- | Stress Detect          | Pass - All             |
+| Stress Detect          | Pass - All             |
  +------------------------+ -----------------------+
 asys diagnose -r=hbm_detect --timeout=3000
  +------------------------+------------------------+
@@ -2621,7 +2564,7 @@ asys diagnose -r=stress_detect
 asys diagnose -r=hbm_detect
  +------------------------+ -----------------------+
  | Group of 4 Device      | Diagnostic Result      |
-+========================+ =======================+
+ +========================+ =======================+
  +--- Hardware -----------+ -----------------------+
  | HBM Detect             | Pass, Warn, Pass, Warn |
  |                        | (9, 0, 5, 0)           |
@@ -2664,17 +2607,6 @@ asys diagnose -d=0 -r=cpu_detect
 
 组件检测，当前只支持AI Vector组件检测，不支持并行执行 。
 
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
-
 命令格式
 
 asys diagnose -r=component -d=deviceId --output=path
@@ -2702,7 +2634,7 @@ asys diagnose -r=component -d=deviceId --output=path
 ```
 ●
 不指定device，所有device正常，此处以四卡为例：
- asys diagnose -r=component
+asys diagnose -r=component
  +------------------------+------------------------+
  | Group of 4 Device      | Diagnostic Result      |
  +========================+========================+
@@ -2737,17 +2669,6 @@ asys diagnose -d=0 -r=component
 
 若需获取trace文件（*.bin格式），请参见《日志参考》中的“查看trace日志”。
 
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
-
 命令格式
 
 asys analyze -r=trace --file=filename --output=path
@@ -2778,17 +2699,6 @@ asys analyze -r=trace --file=schedule_tracer_demo.bin --output=$HOME/dfx_info
 功能说明
 
 解析coredump文件。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
 
 注意事项
 
@@ -2827,9 +2737,7 @@ output=path
 
 使用示例和输出说明
 
--  将symbol指定为0（解析所有地址行） asys analyze -r=coredump --exe_file=atrace_test --core_file=core_atrace_test_001 --symbol=0 --output=$HOME/dfx_info
-
-解析后的stackcore格式文件示例如下，后续可以使用asys工具的stackcore文件解析功能进一步解析。
+-  将symbol指定为0（解析所有地址行） asys analyze -r=coredump --exe_file=atrace_test --core_file=core_atrace_test_001 --symbol=0 --output=$HOME/dfx_info 解析后的stackcore格式文件示例如下，后续可以使用asys工具的stackcore文件解析功能进一步解析。
 
 ```
 [process]
@@ -2852,9 +2760,7 @@ Thread 1 (37246)
 ......
 ```
 
--  将symbol指定为1（只解析in ?? () 行） asys analyze -r=coredump --exe_file=atrace_test --core_file=core_atrace_test_002 --symbol=1 --output=$HOME/dfx_info
-
-解析后的stackcore格式文件示例如下，后续可以使用asys工具的stackcore文件解析功能进一步解析。
+-  将symbol指定为1（只解析in ?? () 行） asys analyze -r=coredump --exe_file=atrace_test --core_file=core_atrace_test_002 --symbol=1 --output=$HOME/dfx_info 解析后的stackcore格式文件示例如下，后续可以使用asys工具的stackcore文件解析功能进一步解析。
 
 ```
 [process]
@@ -2892,20 +2798,9 @@ stackcore文件有多种获取来源：
 
 -  Host侧stackcore文件（stackcore_tracer_*.txt），请参见《日志参考》中的“查看trace日志”章节获取stackcore文件。
 
--  Device侧stackcore文件，请参见《msnpureport 工具》中的“导出Device侧系统类日志和其他维测信息 > 单次导出Device侧系统类日志和其他维测信息”章节导出stackcore文件。
+-  Device侧stackcore文件，请参见《msnpureport工具》中的“导出Device侧系统类日志和其他维测信息 > 单次导出Device侧系统类日志和其他维测信息”章节导出stackcore文件。
 
 -  使用asys工具的coredump文件解析功能获得的stackcore文件。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
 
 注意事项
 
@@ -2923,7 +2818,7 @@ asys analyze -r=stackcore --path=directory --symbol_path=path1,path2 --output=pa
 
 参数说明
 
--  r ： 必选参数，解析模式，此处设置为stackcore，用于解析stackcore格式的文件 （*.txt文件），供后续定位使用。
+-  r： 必选参数，解析模式，此处设置为stackcore，用于解析stackcore格式的文件 （*.txt文件），供后续定位使用。
 
 -  file：用于解析单个文件，此处设置为包含路径的文件名，stackcore模式必选。
 
@@ -2931,9 +2826,7 @@ asys analyze -r=stackcore --path=directory --symbol_path=path1,path2 --output=pa
 
 -  symbol_path：stackcore模式解析所需要的动态库目录，可传多个目录，用逗号隔开，symbol_path只扫描当前目录下的动态库，先找路径1，再找路径2，不扫描子目录，为防止误解析建议将相关动态库放在一个路径下。stackcore模式可选，不指定symbol_path参数时从stackcore文件中获取所需要的动态库路径，为防止找不到动态库文件，建议仅在发生coredump错误的环境上使用。
 
--  output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结
-
-果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+-  output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
 
 使用示例和输出说明
 
@@ -2992,24 +2885,19 @@ python3.7
 
 解析coretrace文件。
 
-若需获取coretrace文件，请参见《msnpureport 工具》中的“导出Device侧系统类日志和其他维测信息 > 单次导出Device侧系统类日志和其他维测信息”章节导出 coretrace文件。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | ☓ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | ☓ |
-| Atlas 200I/500 A2 推理产品 | ☓ |
-| Atlas 推理系列产品 | ☓ |
-| Atlas 训练系列产品 | ☓ |
+若需获取coretrace文件，请参见《msnpureport工具》中的“导出Device侧系统类日志和其他维测信息 > 单次导出Device侧系统类日志和其他维测信息”章节导出 coretrace文件。
 
 注意事项
 
-coretrace解析功能依赖addr2line进行堆栈函数名和行号的解析，这是linux系统自带工具，请确保addr2line已安装且执行该脚本的用户有权限执行。
+-  coretrace解析功能依赖addr2line进行堆栈函数名和行号的解析，这是linux系统自带工具，请确保addr2line已安装且执行该脚本的用户有权限执行。
 
-需在获取coretrace文件的环境中执行coretrace文件解析命令，否则可能导致解析结果不准确。
+-  需在获取coretrace文件的环境中执行coretrace文件解析命令，否则可能导致解析结果不准确。
+
+-  仅Ascend 950PR/Ascend 950DT支持使用coretrace文件解析功能。
+
+-  对于Atlas A3 训练系列产品/Atlas A3 推理系列产品、Atlas A2 训练系列产品/Atlas A2 推理系列产品，不支持使用coretrace文件解析功能。
+
+-  对于Atlas 200I/500 A2 推理产品、Atlas 推理系列产品、Atlas 训练系列产品，不支持使用coretrace文件解析功能。
 
 命令格式
 
@@ -3021,7 +2909,7 @@ asys analyze -r=coretrace --path=directory --symbol_path=path1,path2 --output=pa
 
 参数说明
 
--  r ： 必选参数，解析模式，此处设置为coretrace，用于解析coretrace格式的文件 （coretrace.*文件），供后续定位使用。
+-  r： 必选参数，解析模式，此处设置为coretrace，用于解析coretrace格式的文件 （coretrace.*文件），供后续定位使用。
 
 -  file：用于解析单个文件，此处设置为包含路径的文件名，coretrace模式必选。
 
@@ -3095,18 +2983,7 @@ daemon
 
 解析UB维测信息文件。
 
-若需获取UB（Unified Bus）文件，请参见《msnpureport 工具》中的“导出Device 侧系统类日志和其他维测信息 > 单次导出Device侧系统类日志和其他维测信息”章节导出UB文件。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
+若需获取UB（Unified Bus）文件，请参见《msnpureport工具》中的“导出Device侧系统类日志和其他维测信息 > 单次导出Device侧系统类日志和其他维测信息”章节导出UB文件。
 
 命令格式
 
@@ -3114,7 +2991,7 @@ asys analyze -r=ub --path=directory --output=path
 
 参数说明
 
--  r ： 必选参数，解析模式，此处设置为ub，用于解析二进制格式的UB维测信息采集文件，供后续定位使用。
+-  r： 必选参数，解析模式，此处设置为ub，用于解析二进制格式的UB维测信息采集文件，供后续定位使用。
 
 -  path：指定目录，用于解析指定目录下的二进制文件，ub模式下必选。asys会读取path路径下的以下二进制文件并解析为同名的txt文件。
 
@@ -3155,28 +3032,17 @@ ubnl_dfx_statistic.txt
 
 该功能适用于训练、推理业务进程卡住场景，以便导出堆栈信息定位问题。在业务未卡死时，执行实时堆栈导出，可能有：信号发送失败、bin文件生成超时、bin文件解析失败等异常，无法正常导出堆栈信息。另外，不支持对同一个卡住进程并行导出堆栈信息，否则可能执行命令失败。
 
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
-
 注意事项
 
 导出实时堆栈信息时，asys工具会检索trace日志所在的目录，若trace日志文件过多， 可能会导致asys工具执行时间长，因此建议先清理trace日志（trace日志默认存放路径为$HOME/ascend/atrace/），再执行asys工具导出实时堆栈信息。关于trace日志的详细介绍请参见《日志参考》中的“查看trace日志”。
 
 命令格式
 
-asys collect -r=stacktrace --remote=pid --all --quiet
+asys collect -r=stacktrace --remote=pid --all --quiet --timeout=num --output=path
 
 参数说明
 
--  r ： 必选参数，此处设置为stacktrace，用于实时导出堆栈信息，供后续定位使用。若不设置本参数，则表示执行故障信息收集功能，但此时不能与--remote、--all、--quiet参数混用。
+-  r： 必选参数，此处设置为stacktrace，用于实时导出堆栈信息，供后续定位使用。若不设置本参数，则表示执行故障信息收集功能，但此时不能与--remote、--all、--quiet参数混用。
 
 命令执行成功后，根据终端屏幕提示获取导出的文件。
 
@@ -3190,22 +3056,29 @@ asys collect -r=stacktrace --remote=pid --all --quiet
 
 关于ASCEND_COREDUMP_SIGNAL环境变量及trace处理的信号集的详细说明请参见《环境变量参考》。
 
+-  timeout：可选参数，指定导出实时堆栈的超时时间，取值范围：[1, 60]，单位秒。不设置该参数，默认10秒。
+
+output：可选参数，其值作为asys工具的结果输出目录的路径前缀，即最终输出目录为{output}/asys_output_timestamp。命令行中不带output参数时，输出结果存放在命令行执行目录下；若output指定值为空、无效字符串、或指定路径目录无写权限、或创建目录失败，则asys工具退出执行并报错。
+
 使用示例和输出说明
 
-asys collect -r=stacktrace --remote=468625 --all --quiet
+asys collect -r=stacktrace --remote=892839 --all --quiet --timeout=10 --output=./
 
 ```
-输出示例：
-2025-04-01 02:59:10,344 [ASYS] [INFO]: asys start.
-2025-04-01 02:59:10,370 [ASYS] [WARNING]: This command sends signal 35 to the process:468625. If the
+输出示例如下：
+2026-06-26 03:12:35,573 [ASYS] [INFO]: asys start.
+2026-06-26 03:12:35,615 [ASYS] [WARNING]: This command sends signal 35 to the process:892839. If the
 process is executed to disable signal receiving through the environment variable
-ASCEND_COREDUMP_SIGNAL=none, the process:468625 will be killed. Are you sure that signal reception is
-not disabled? (Y/N)
-2025-04-01 02:59:11,151 [ASYS] [INFO]: stackcore file path: /home/test/atrace/
-trace_468625_468625_20250401025858603877/stackcore_event_468625_20250401025910399626/
-stackcore_tracer_35_468625_atrace_test_20250401025910399934.txt
-2025-04-01 02:59:11,151 [ASYS] [INFO]: collect task execute finish.
-2025-04-01 02:59:11,151 [ASYS] [INFO]: asys finish.
+ASCEND_COREDUMP_SIGNAL=none, the process:892839 will be killed.
+2026-06-26 03:12:35,615 [ASYS] [INFO]: bin file generate path is /root/ascend/atrace, get from default path.
+2026-06-26 03:12:36,236 [ASYS] [INFO]: bin file generated, awaiting stack trace completion.
+2026-06-26 03:12:36,988 [ASYS] [INFO]: start parse bin file
+2026-06-26 03:12:36,997 [ASYS] [INFO]: stackcore file path: /root/ascend/atrace/
+trace_892633_892633_20260626030851615735/stackcore_event_892839_20260626031235677855/
+stackcore_tracer_35_892839_aoe_20260626031235677902.txt
+2026-06-26 03:12:36,998 [ASYS] [INFO]: Stacktrace output directory: /root/asys_output_20260626031235573
+2026-06-26 03:12:36,998 [ASYS] [INFO]: collect task execute finish.
+2026-06-26 03:12:36,998 [ASYS] [INFO]: asys finish.
 ```
 
 3.1.15 环境配置
@@ -3214,20 +3087,11 @@ stackcore_tracer_35_468625_atrace_test_20250401025910399934.txt
 
 获取或恢复指定配置。
 
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | ☓ |
-| Atlas 推理系列产品 | ☓ |
-| Atlas 训练系列产品 | ☓ |
-
 注意事项
 
 环境配置相关命令必须在物理机且root用户下执行。
+
+对于Atlas 200I/500 A2 推理产品、Atlas 推理系列产品、Atlas 训练系列产品，不支持使用环境配置功能。
 
 命令格式
 
@@ -3271,17 +3135,6 @@ asys config -d=0 --restore --stress_detect
 
 执行业务时，若日志文件或屏幕打印信息中包含AI Core Error报错（例如“there is an aivec error exception”或“there is an aicore error exception”），可使用AI Core Error故障信息解析功能，快速定位AI Core Error问题的原因，提高排查效率。
 
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
-
 注意事项
 
 1. 为保证解析数据的准确性，在复现AI Core Error问题前，建议先清理一下日志。
@@ -3297,7 +3150,7 @@ asys analyze -r=aicore_error -d=deviceId --path=${HOME}/aic_err_info_timestamp
 
 参数说明
 
--  r ：必选参数，解析模式，此处设置为aicore_error。
+-  r：必选参数，解析模式，此处设置为aicore_error。
 
 -  d：可选参数，指定待操作的deviceId，不设置该参数，默认device 0的配置。
 
@@ -3322,16 +3175,9 @@ asys analyze -r=aicore_error --path=${HOME}/aic_err_info_timestamp
 
 采集性能数据。
 
-产品支持情况
+注意事项
 
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | ☓ |
-| Atlas 推理系列产品 | ☓ |
-| Atlas 训练系列产品 | ☓ |
+对于Atlas 200I/500 A2 推理产品、Atlas 推理系列产品、Atlas 训练系列产品，不支持使用环境配置功能。
 
 命令格式
 
@@ -3339,7 +3185,7 @@ asys profiling -r=aicore -p=time -d=deviceId --output=./ --aic_metrics=PipeUtili
 
 参数说明
 
--  r ：必选参数，采集类型，类型为字符串枚举，取值如下，支持输入多个枚举类型，以英文逗号分隔。
+-  r：必选参数，采集类型，类型为字符串枚举，取值如下，支持输入多个枚举类型，以英文逗号分隔。
 
 – dvpp：采集dvpp的性能数据，例如执行时间、利用率等。
 
@@ -3411,9 +3257,19 @@ asys_profiling_result_20251127201545110/PROF_000001_20251127201545157_03062849EP
 
 -  问题现象
 
-先使用ctrl+z中止业务复跑task，接着再次拉起业务复跑task，屏显日志显示业务复跑task错误，如下图所示。
+先使用ctrl+z中止业务复跑task，接着再次拉起业务复跑task，屏显日志显示业务复跑task错误，如下所示。
 
-图3-1 业务复跑报task occurred error
+```
+[INFO]: launch task start, running:
+[WARNING]: task occurred error, output:
+Segmentation fault (core dumped)
+Process ForkServerPoolWorker-7:
+Traceback (most recent call last):
+  File "/usr/local/python3.7.5/lib/python3.7/multiprocessing/pool.py", line 127, in worker
+put((job, i, result))
+......
+BrokenPipeError: [Errno 32] Broken pipe
+```
 
 -  可能原因
 
@@ -3446,9 +3302,7 @@ b. ASCEND_COREDUMP_SIGNAL环境变量被设置为none，关闭了部分信号集
 
 c. 用户业务执行完成，实时堆栈导出功能相关的资源已释放。
 
-这时，可根据plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）中的unregister all signal handlers, can not capture
-
-signal关键字判断实时堆栈导出功能相关的资源已释放，需再次执行用户业务，才可以导出实时堆栈信息。
+这时，可根据plog日志（默认路径为$HOME/ascend/log/run|debug/plog/plog-pid_*.log）中的unregister all signal handlers, can not capture signal关键字判断实时堆栈导出功能相关的资源已释放，需再次执行用户业务，才可以导出实时堆栈信息。
 
 d. 实时堆栈导出功能异常。
 
@@ -3462,7 +3316,7 @@ d. 实时堆栈导出功能异常。
 
 3.2.1 msaicerr 工具功能及约束
 
-msaicerr工具可用于分析AI Core Error问题、解析Dump文件、转换Dump文件数据类型、检查环境。
+msaicerr工具可用于分析AI Core Error问题、解析Dump文件、检查环境。
 
 1. 该工具仅支持本地分析使用，即部署该工具的环境应该和日志所在环境为同一环境（运行环境）。
 
@@ -3502,9 +3356,7 @@ msaicerr工具可用于分析AI Core Error问题、解析Dump文件、转换Dump
 
 分析AI Core Error问题的故障信息，辅助定位AI Core Error问题。
 
-执行业务时，若日志文件或屏幕打印信息中包含如下AI Core Error报错，此时，需要先获取AI Core Error问题相关的故障信息（可参见2.1.3 收集AI Core Error问题信
-
-息），再配合使用msaicerr分析AI Core Error问题的故障信息，辅助定位AI Core Error 问题。
+执行业务时，若日志文件或屏幕打印信息中包含如下AI Core Error报错，此时，需要先获取AI Core Error问题相关的故障信息，再配合使用msaicerr工具分析AI Core Error 问题的故障信息，辅助定位AI Core Error问题。
 
 ```
 # 报错示例
@@ -3512,17 +3364,6 @@ there is an xx aicore error
 # 或报错示例
 there is an xx aivec error
 ```
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
 
 注意事项
 
@@ -3544,9 +3385,7 @@ python3 msaicerr.py -p path1 -out path2 -dev 0
 
 python3 msaicerr.py -p $HOME/aic_err_info -out $HOME/result
 
-执行命令后，用户根据终端界面提示的info.txt文件所在的路径，通过info.txt文件中的提示信息进行问题分析和定位，info.txt文件示例及各类问题的分析方法请参见2.1.4 使
-
-用msaicerr工具分析AI Core Error问题。若故障信息中存在多个AI Core Error问题， 则msaicerr工具按日志时间解析第一次出现的AI Core Error问题。
+执行命令后，用户根据终端界面提示的info.txt文件所在的路径，通过info.txt文件中的提示信息进行问题分析和定位。若故障信息中存在多个AI Core Error问题，则msaicerr 工具按日志时间解析第一次出现的AI Core Error问题。
 
 在执行msaicerr.py工具后，在执行msaicerr.py工具的同级目录下，会生成 “debug_info.txt”或“info_{时间戳}/debug_info.txt”文件，用于记录工具执行过程中的日志信息。
 
@@ -3555,17 +3394,6 @@ python3 msaicerr.py -p $HOME/aic_err_info -out $HOME/result
 功能说明
 
 将Dump文件解析成.bin或.npy文件，文件中记录算子的输入、输出、workspace等信息。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
 
 命令格式
 
@@ -3581,8 +3409,9 @@ python3 msaicerr.py -d path1 -out path2
 
 python3 msaicerr.py -d /demo/extra-info/data-dump/0/exception_info.2.1.20250611171538370
 
-```
 输出示例如下：
+
+```
 [INFO] The dump file directory will be used to as the output directory of the parsed results.
 [INFO] Parse dump file finished, result path is: /demo/dfx/data-dump/0
 ```
@@ -3598,17 +3427,6 @@ python3 msaicerr.py -d /demo/extra-info/data-dump/0/exception_info.2.1.202506111
 转换*.bin格式的Dump文件中的数据类型。
 
 *.bin格式的Dump文件可从3.2.4 解析Dump文件中获取。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
 
 命令格式
 
@@ -3645,17 +3463,6 @@ exception_info.2.1.20250611171538370.input.0.int8.npy
 功能说明
 
 运行内置算子样例检查软硬件环境。
-
-产品支持情况
-
-| 产品 | 是否支持 |
-| --- | --- |
-| Atlas 350 加速卡 | √ |
-| Atlas A3 训练系列产品/Atlas A3 推理系列产品 | √ |
-| Atlas A2 训练系列产品/Atlas A2 推理系列产品 | √ |
-| Atlas 200I/500 A2 推理产品 | √ |
-| Atlas 推理系列产品 | √ |
-| Atlas 训练系列产品 | √ |
 
 命令格式
 
@@ -4486,6 +4293,325 @@ int main() {
 }
 ```
 
+5.2.11 EE1023 资源不足问题
+
+问题现象描述
+
+当Runtime向Driver申请Stream、Event、Notify所涉及的硬件调度资源失败时触发 EE1023的报错，表示Device上硬件资源不足。
+
+EE1023报错示例如下：
+
+```
+Resource_Error(EE1023): Expanding the capacity failed. Reason: There are too many asynchronous copy
+tasks in the ACL Graph. 1. If the value of numBatches for aclrtMemcpyBatchAsync in the ACL Graph is too
+large, reduce the value of numBatches. 2. If the value of height for aclrtMemcpy2dAsync in the ACL Graph
+is too large, reduce the value of height.
+        Solution: For details about the troubleshooting method, search for the keyword "EE1023" on https://
+www.hiascend.com/document/.
+TraceBack (most recent call last):
+......
+```
+
+定位思路
+
+1. 确认资源类型。
+
+根据EE1023报错Reason的提示及同一时段的plog日志中的retCode，判断硬件资源不足的类型或场景。plog日志是指Host应用类日志，默认路径“$HOME/ascend/log/[run|debug]/plog/plog-pid_*.log”。
+
+| plog日志中的 retCode | 典型日志关键词 | 资源类型 |
+| --- | --- | --- |
+| 0x7020023 | Alloc Stream resource failed或resource alloc fail 或Failed to alloc stream id | Stream资源 |
+| 0x702001b | Alloc Notify resource failed 或no notify resource | Notify资源 |
+| 0x7020019 | Alloc Event resource failed | Event资源 |
+| 0x7110019 | The number of async copy tasks reaches the maximum limit | 异步拷贝任务队列资源 |
+
+2. 进一步排查各类资源不足的原因。
+
+各类资源不足的排查方法请参见Stream资源不足现象及解决方法、Notify资源不足现象及解决方法、Event资源不足现象及解决方法、异步拷贝任务队列资源不足现象及解决方法。
+
+不同类型的资源，涉及排查的接口不同，整体思路如下：
+
+a. 检查相关资源的创建和销毁是否配对。对不再使用的资源需及时调用对应的 Destroy接口释放，例如如 aclrtDestroyStream、aclrtDestroyEvent、 aclrtDestroyNotify、aclmdlRIDestroy。
+
+b. 查看设备资源占用。使用npu-smi info命令查看Device资源占用状态，确认是否有其他进程占用资源。
+
+c. 排查多进程。若多进程共用同一Device，需减少并发进程数量。
+
+3. 联系技术支持。
+
+若以上步骤无法解决，您可以获取日志后单击Link联系技术支持。
+
+Stream 资源不足现象及解决方法
+
+\### 问题现象
+
+-  报错示例1：
+
+```
+EE1023打屏报错：
+Resource_Error(EE1023): Alloc Stream resource failed. Reason: Too many streams are captured to the
+ACL graph (model_id=49).
+        Solution: For details about the troubleshooting method, search for the keyword "EE1023" on
+https://www.hiascend.com/document/.
+TraceBack (most recent call last):
+        Build SQ/CQ failed, stream_id=47, model_id=49, retCode=0x7020023.
+[FUNC:PrepareModelExecute][FILE:capture_model.cc][LINE:352]
+        rtModelExecute execution failed, reason=driver error:resource alloc fail[FUNC:FuncErrorReason]
+[FILE:error_message_manage.cc][LINE:69]
+```
+
+plog日志中的报错：
+
+```
+[ERROR] RUNTIME(227839,rtstest_host):2026-07-13-11:39:20.982.549
+[capture_model.cc:1078]227839 AllocSqCqProc:sq cq res alloc failed, model_id=63, alloc num=1, total
+res num=0, retCode=0x7020023.
+[ERROR] RUNTIME(227839,rtstest_host):2026-07-13-11:39:20.982.556
+[capture_model.cc:1799]227839 AllocSqCqAndBindInternal:alloc sq resource failed, model_id=63,
+required number=1, current available number=0, maximum number=0, retCode=0x7020023.
+[ERROR] RUNTIME(227839,rtstest_host):2026-07-13-11:39:20.982.566
+[capture_model.cc:1802]227839 AllocSqCqAndBindInternal:Alloc Stream resource failed. Reason: Too
+many streams are captured to the ACL Graph. ErrorCode=EE1023.
+[ERROR] RUNTIME(227839,rtstest_host):2026-07-13-11:39:20.982.619
+[capture_model.cc:1158]227839 BuildSqCq:alloc all sqcq failed, stream_id=61, model_id=63,
+retCode=0x7020023.
+[ERROR] RUNTIME(227839,rtstest_host):2026-07-13-11:39:20.982.624 [capture_model.cc:352]227839
+PrepareModelExecute:Build SQ/CQ failed, stream_id=61, model_id=63, retCode=0x7020023.
+[ERROR] RUNTIME(227839,rtstest_host):2026-07-13-11:39:20.982.640 [api_error.cc:3388]227839
+ModelExecute:Execute model failed.
+[ERROR] RUNTIME(227839,rtstest_host):2026-07-13-11:39:20.982.674 [api_c.cc:1713]227839
+rtModelExecute:ErrCode=207005, desc=[driver error:resource alloc fail], InnerCode=0x7020023
+[ERROR] RUNTIME(227839,rtstest_host):2026-07-13-11:39:20.982.681
+[error_message_manage.cc:69]227839 FuncErrorReason:rtModelExecute execution failed,
+reason=driver error:resource alloc fail
+```
+
+-  报错示例2：
+
+```
+EE1023打屏报错：
+Resource_Error(EE1023): Alloc Stream resource failed. Reason: Too many streams are created.
+        Solution: For details about the troubleshooting method, search for the keyword "EE1023" on
+https://www.hiascend.com/document/.
+TraceBack (most recent call last):
+        rtStreamCreateWithFlags execution failed, reason=driver error:resource alloc
+fail[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:69]
+```
+
+plog日志中的报错：
+
+```
+[ERROR] RUNTIME(11803,rtstest_host):2026-07-09-21:52:24.482.342 [stream.cc:728]11803
+Setup:Alloc sq cq failed, stream_id=2047, retCode=0x7020023.
+[ERROR] RUNTIME(11803,rtstest_host):2026-07-09-21:52:24.482.347 [stream.cc:731]11803
+Setup:Alloc Stream resource failed. Reason: Too many streams are created. ErrorCode=EE1023.
+[ERROR] RUNTIME(11803,rtstest_host):2026-07-09-21:52:24.482.377 [context.cc:1572]11803
+StreamCreate:Setup stream failed, retCode=0x7020023.
+[ERROR] RUNTIME(11803,rtstest_host):2026-07-09-21:52:24.482.388 [api_impl.cc:1487]11803
+StreamCreate:Create stream failed, priority=0, flags=0.
+[ERROR] RUNTIME(11803,rtstest_host):2026-07-09-21:52:24.482.402 [api_c_stream.cc:85]11803
+rtStreamCreateWithFlags:ErrCode=207005, desc=[driver error:resource alloc fail],
+InnerCode=0x7020023
+[ERROR] RUNTIME(11803,rtstest_host):2026-07-09-21:52:24.482.405
+[error_message_manage.cc:69]11803 FuncErrorReason:rtStreamCreateWithFlags execution failed,
+reason=driver error:resource alloc fail
+```
+
+\### 原因分析
+
+Device上的硬件资源总量有限，由当前Device上所有进程共享，显式创建的Stream （如通过aclrtCreateStream接口创建）或ACL Graph内部的Stream，均从同一Device 分配。
+
+当已分配的资源不再使用但未及时释放时，可用资源会逐渐减少，最终导致新的申请失败。此外，多个ACL Graph并发执行时，正在执行的ACL Graph所占有的资源在其执行结束前无法被回收，此时其他ACL Graph无法获取资源。
+
+\### 解决方法
+
+1. 检查创建Stream和销毁Stream的接口是否成对调用，例如aclrtCreateStream和 aclrtDestroyStream是否成对调用。另外，对于空闲的Stream，应及时调用 aclrtDestroyStream释放资源。
+
+2. ACL Graph场景下，若单个ACL Graph规格过大，导致所需硬件资源超过当前可用资源，需减小模型规格，降低单个ACL Graph占用的Stream数量。若多个ACL Graph并发执行，需减少并发数量，建议每批ACL Graph执行结束后再执行下一批。
+
+Notify 资源不足现象及解决方法
+
+\### 问题现象
+
+-  报错示例1：
+
+```
+EE1023打屏报错：
+Resource_Error(EE1023): Alloc Notify resource failed. Reason: Too many ACL graphs are executed
+concurrently.
+        Solution: For details about the troubleshooting method, search for the keyword "EE1023" on
+https://www.hiascend.com/document/.
+TraceBack (most recent call last):
+        rtStreamEndCapture execution failed, reason=driver error:no notify
+resource[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:69]
+```
+
+plog日志中的报错：
+
+```
+[ERROR] RUNTIME(486565,rtstest_host):2026-07-05-18:26:40.664.341
+[context_aclgraph.cc:385]486565 CreateNotify:Notify create failed, setup failed, device_id=0,
+retCode=0x702001b. ErrorCode=EE1023.
+[ERROR] RUNTIME(486565,rtstest_host):2026-07-05-18:26:40.664.393
+[context_aclgraph.cc:532]486565 StreamEndCapture:set notify for add capture stream failed,
+device_id=0, origin stream_id=61, capture model_id=21845, stream_id=43694, retCode=0x702001b.
+[ERROR] RUNTIME(486565,rtstest_host):2026-07-05-18:26:40.665.908
+[api_c_standard_soc.cc:726]486565 rtStreamEndCapture:ErrCode=207009, desc=[driver error:no notify
+resource], InnerCode=0x702001b
+[ERROR] RUNTIME(486565,rtstest_host):2026-07-05-18:26:40.665.917
+[error_message_manage.cc:69]486565 FuncErrorReason:rtStreamEndCapture execution failed,
+reason=no notify resource. ErrorCode=EE1023.
+```
+
+-  报错示例2：
+
+```
+EE1023打屏报错：
+Resource_Error(EE1023): Alloc Notify resource failed. Reason: Too many Notify objects are created.
+        Solution: For details about the troubleshooting method, search for the keyword "EE1023" on
+https://www.hiascend.com/document/.
+TraceBack (most recent call last):
+        Notify create failed, setup failed, drv devId=0, retCode=0x702001b[FUNC:NotifyCreate]
+[FILE:api_impl.cc][LINE:4634]
+        rtNotifyCreateWithFlag execution failed, reason=driver error:no notify
+resource[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:69]
+```
+
+plog日志中的报错：
+
+```
+[ERROR] RUNTIME(9521,rtstest_host):2026-07-16-19:24:34.804.811 [api_impl.cc:4631]9521
+NotifyCreate:Alloc Notify resource failed. Reason: Too many Notify objects are created.
+ErrorCode=EE1023.
+[ERROR] RUNTIME(9521,rtstest_host):2026-07-16-19:24:34.804.850 [api_impl.cc:4634]9521
+NotifyCreate:Notify create failed, setup failed, drv devId=0, retCode=0x702001b
+[ERROR] RUNTIME(9521,rtstest_host):2026-07-16-19:24:34.804.861 [api_error.cc:3681]9521
+NotifyCreate:Create notify failed, device id=0.
+[ERROR] RUNTIME(9521,rtstest_host):2026-07-16-19:24:34.804.875 [api_c.cc:1936]9521
+rtNotifyCreateWithFlag:ErrCode=207009, desc=[driver error:no notify resource], InnerCode=0x702001b
+[ERROR] RUNTIME(9521,rtstest_host):2026-07-16-19:24:34.804.879
+[error_message_manage.cc:69]9521 FuncErrorReason:rtNotifyCreateWithFlag execution failed,
+reason=driver error:no notify resource
+[ERROR] RUNTIME(9521,rtstest_host):2026-07-16-19:24:34.809.302 [stars_engine.cc:1569]9540
+ProcLogicCqReport:Task run failed, device_id=0, stream_id=60, task_id=0, sqe_type=63(unknown),
+errType=0x8(sqe error), sqSwStatus=0
+[ERROR] RUNTIME(9521,rtstest_host):2026-07-16-19:24:34.818.379 [device_error_proc.cc:1454]9540
+ProcessStarsSqeErrorInfo:The error from device(chipId:0, dieId:0), serial number is 7, sqe error
+occurred during task execution, stream_id:60, task_id:0, sq_id:3, sq_head:0.
+```
+
+\### 原因分析
+
+Device上的硬件资源总量有限，由当前Device上所有进程共享，通过aclrtCreateNotify 接口创建的Notify，均从同一Device分配。
+
+当已分配的资源不再使用但未及时释放时，可用资源会逐渐减少，最终导致新的申请失败。此外，多个ACL Graph并发执行时，正在执行的ACL Graph所占有的资源在其执行结束前无法被回收，此时其他ACL Graph无法获取资源。
+
+\### 解决方法
+
+1. 检查创建Notify和销毁Notify的接口是否成对调用，确认aclrtCreateNotify和 aclrtDestroyNotify是否成对调用。另外，对于空闲的Notify，应及时调用 aclrtDestroyNotify释放资源。
+
+2. 在ACL Graph场景下，需检查是否存在已执行完毕但尚未销毁的ACL Graph，并及时调用aclmdlRIDestroy释放其内部占用的Notify资源。若多个ACL Graph并发执行，应降低并发数量，以防止多个ACL Graph同时占用大量Notify。
+
+Event 资源不足现象及解决方法
+
+\### 问题现象
+
+```
+EE1023打屏报错：
+Resource_Error(EE1023): Alloc Event resource failed. Reason: Too many events are created.
+        Solution: For details about the troubleshooting method, search for the keyword "EE1023" on https://
+www.hiascend.com/document/.
+TraceBack (most recent call last):
+        rtEventCreateWithFlag execution failed, reason=driver error:no event resource[FUNC:FuncErrorReason]
+[FILE:error_message_manage.cc][LINE:69]
+```
+
+plog日志中的报错：
+
+```
+[ERROR] RUNTIME(277881,rtstest_host):2026-07-13-12:23:44.070.908 [event_david.cc:101]277881
+GenEventId:Alloc Event resource failed. Reason: Too many events are created. ErrorCode=EE1023.
+[ERROR] RUNTIME(277881,rtstest_host):2026-07-13-12:23:44.071.023 [event_david.cc:104]277881
+GenEventId:Failed to allocate event id, device_id=0, tsId=0, retCode=0x7020019.
+[ERROR] RUNTIME(277881,rtstest_host):2026-07-13-12:23:44.071.041 [api_impl_david.cc:405]277881
+EventCreate:Gen event id failed, device_id=0, tsId=0, retCode=0x7020019
+[ERROR] RUNTIME(277881,rtstest_host):2026-07-13-12:23:44.071.053 [api_error.cc:1343]277881
+EventCreate:Create event failed.
+[ERROR] RUNTIME(277881,rtstest_host):2026-07-13-12:23:44.071.110 [api_c.cc:661]277881
+rtEventCreateWithFlag:ErrCode=207007, desc=[driver error:no event resource], InnerCode=0x7020019
+[ERROR] RUNTIME(277881,rtstest_host):2026-07-13-12:23:44.071.122
+[error_message_manage.cc:69]277881 FuncErrorReason:rtEventCreateWithFlag execution failed,
+reason=driver error:no event resource
+```
+
+\### 原因分析
+
+Device上的硬件资源总量有限，由当前Device上所有进程共享，通过 aclrtCreateEvent、aclrtCreateEventWithFlag等接口创建的Event，均从同一Device分配。
+
+当已分配的资源不再使用却未及时释放时，可用资源会逐渐减少，最终导致新的申请失败。此外，在循环中频繁创建Event，却未成对调用aclrtDestroyEvent接口来销毁 Event，导致Event资源泄漏，也会导致Event资源申请失败。
+
+\### 解决方法
+
+检查创建Event和销毁Event的接口是否成对调用，例如aclrtCreateEvent和 aclrtDestroyEvent是否成对调用。另外，对于空闲的Event，应及时调用 aclrtDestroyEvent释放资源。
+
+异步拷贝任务队列资源不足现象及解决方法
+
+\### 问题现象
+
+```
+EE1023打屏报错：
+Resource_Error(EE1023): Expanding the capacity failed. Reason: There are too many asynchronous copy
+tasks in the ACL Graph. 1. If the value of numBatches for aclrtMemcpyBatchAsync in the ACL Graph is too
+large, reduce the value of numBatches. 2. If the value of height for aclrtMemcpy2dAsync in the ACL Graph
+is too large, reduce the value of height.
+        Solution: For details about the troubleshooting method, search for the keyword "EE1023" on https://
+www.hiascend.com/document/.
+TraceBack (most recent call last):
+        rtMemcpy2dAsync execution failed, reason=driver error:no stream resource[FUNC:FuncErrorReason]
+[FILE:error_message_manage.cc][LINE:69]
+```
+
+plog日志中的报错：
+
+```
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.683 [stream_jetty_context.cc:69]830375
+ExpandCapacity:Expanding the capacity failed. Reason: There are too many asynchronous copy tasks in the
+ACL Graph. 1. If the value of numBatches for aclrtMemcpyBatchAsync in the ACL Graph is too large, reduce
+the value of numBatches. 2. If the value of height for aclrtMemcpy2dAsync in the ACL Graph is too large,
+reduce the value of height. ErrorCode=EE1023.
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.712 [stream_jetty_handler.cc:115]830375
+CreateAndAppendWqe:ExpandCapacity failed, capacity=32768, max_depth=32768, stream_id=59,
+device_id=7, retCode=0x7110019.
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.714 [stream_jetty_handler.cc:163]830375
+HandleUbDmaTask:Append wqe failed, stream_id=59, retCode=0x7110019.
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.717 [memory_task.cc:60]830375
+ConvertAsyncDma2DForSoftWareSq:HandleUbDmaTask failed, device_id=7, stream_id=59,
+retCode=0x7110019.
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.719
+[memory_memcpy_async_task.cc:496]830375 MemcpyAsyncTaskInitV2:ConvertAsyncDma2D failed,
+retCode=0x7110019.
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.721 [memcpy_starsv2.cc:108]830375
+Memcpy2DAsync:Init MemcpyAsyncTask failed, stream_id=60, retCode=0x7110019
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.726 [api_error.cc:3051]830375
+MemCopy2DAsync:Memcpy2d async failed, dstPitch=1024, srcPitch=1024, width=1024, height=100, kind=1,
+isInvolvePageableMemory=0
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.740 [api_c.cc:1324]830375
+rtMemcpy2dAsync:ErrCode=207008, desc=[driver error:no stream resource], InnerCode=0x7110019
+[ERROR] RUNTIME(830375,rtstest_host):2026-07-22-18:23:32.741.743
+[error_message_manage.cc:69]830375 FuncErrorReason:rtMemcpy2dAsync execution failed, reason=driver
+error:no stream resource
+```
+
+\### 原因分析
+
+ACL Graph中提交大量异步拷贝任务会持续占用硬件资源，任务在队列中累计超过上限，导致后续异步拷贝任务提交失败。
+
+\### 解决方法
+
+-  在ACL Graph中，如果调用aclrtMemcpyBatchAsync批量复制接口时传入的 numBatches值过大，则需要减小numBatches的值。
+
+-  在ACL Graph中，如果调用aclrtMemcpy2dAsync矩阵数据复制接口时传入的 height值过大，则需要减小height的值。
+
 ---
 
 ## 5.3 模型推理问题
@@ -4521,7 +4647,7 @@ int main() {
                 "model_name":"ResNet-50",
                   "layer":[
                              "conv1conv1_relu"
-                          ]
+]
              },
              {
                 "model_name":"mxnet-model"
@@ -5215,7 +5341,7 @@ double free or corruption(!prev)
 加载单算子报错失败，日志显示如下类似信息：
 
 ```
-E19999: Inner Error
+E19999: Internal error
 E19999 The opp version of the model does not match the current opp run package, Model is
 [6.4.T11.0.B300], opp run package is [7.0.T3.0.B107], try to convert the om again!
 ```
@@ -5301,7 +5427,9 @@ aclmdlExecute: [EXEC][DEFAULT][Exec][Model]modelId[1] execute failed, result[507
 
 -  原因2：（长稳时高优排查）检查报错时间点是否出现网络交换机故障，例如网络闪断、交换机故障、光链路问题导致超时代答等。灵渠网络的超时代答机制会使跨卡通信算子以error code为0x800000的“MTE out of range”报错形式表现。
 
--  原因3：（长稳时高优排查）排查EP域其他卡上的服务进程有无异常退出：远端进程退出会导致映射至本端的远端进程地址资源释放，本端通信访问远端时会表现为算子error code为0x800000的“MTE out of range”报错，需要找到远端进程退出原因，可优先确认是否有core文件产生。
+-  原因3：（长稳时高优排查）排查EP域其他卡上的服务进程有无异常退出：远端进程退出会导致映射至本端的远端进程地址资源释放，本端通信访问远端时会表现
+
+为算子error code为0x800000的“MTE out of range”报错，需要找到远端进程退出原因，可优先确认是否有core文件产生。
 
 -  原因4：如果所有卡都存在报错，请确认报错时间点，优先排查最先报错的几张卡 ERROR（实例被推理服务主动释放退出时，其他卡可能来不及报错，plog无报错信息）。
 
@@ -5337,9 +5465,11 @@ aclmdlExecute: [EXEC][DEFAULT][Exec][Model]modelId[1] execute failed, result[507
 
 说明
 
-工具的获取和参数介绍参见《msnpureport 工具》。
+工具的获取和参数介绍参见《msnpureport工具》。
 
-msnpureport -f 执行完后，在当前路径下生成以时间戳命名的文件夹，假设为 “2025-12-20-19-11-27”。
+msnpureport -f
+
+执行完后，在当前路径下生成以时间戳命名的文件夹，假设为 “2025-12-20-19-11-27”。
 
 2. 进入Device日志slog目录，全局搜索"app exit begin"关键字并按时间排序。 cd 2025-12-20-19-11-27/slog grep -rn "app exit begin" | grep 2025-12-19-15 | awk -F"):" '{print $2}' | awk '{print $1}' | sort
 
@@ -5373,7 +5503,7 @@ Atlas A3 训练系列产品/Atlas A3 推理系列产品：该产品为双die架�
 
 问题现象描述
 
-视频解码失败，Device日志提示-512返回码：[dvpp_ioct1_vpc 845] call proc failed:-512, engine_id:1，如下所示。
+视频解码失败，Device日志提示-512返回码：[dvpp_ioctl_vpc 845] call proc failed:-512, engine_id:1，如下所示。
 
 ```
 [ERROR] KERNEL(1200,sklogd):2019-11-29-21:42:07.421.714 [8078.067669] [dvpp] [dvpp_print_vpc_job
@@ -5420,27 +5550,9 @@ call proc failed:-512, engine_id:1
 |  | -5 | 编码失败且复位成功 |  |
 |  | 5 | 编码失败且复位失败 |  |
 |  | -512 | 等待编码时被异常中断 |  |
-
-| 引擎类型 | 驱动IOCTL 返回码 | 返回码说明 | 常见错误日志参考 |
-| --- | --- | --- | --- |
-| PNGD | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值5/-5：日志1 “Time out: wait failed xx”解码超时 （图片格式不正确等码流异常等导致）。; • 返回值5/-5：日志2 “Signal interrupted:xx, engine_id:xx”解码时被异常中断。 |
-|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
-|  | -16 | 申请引擎失败 |  |
-|  | -5 | 解码失败且复位成功 |  |
-|  | 5 | 解码失败且复位失败 |  |
-| JPEGD | -22 | 参数错误或者不支持或者解码成功但是重置寄存器失败 | 常见错误打印：; • 返回值-1/-23：日志 “Decode abnormal, abnormal status:xx decode error! engine id:xx”硬件上报异常中断（图片格式不正确等码流异常导致）。; • 返回值-2/-24：日志 “Decode abnormal, abnormal status:xx decode over time!, engine id:xx”解码超时（总线繁忙，系统缺页等导致）。 |
-|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
-|  | -16 | 申请引擎失败 |  |
-|  | -1 | 解码失败且复位成功 |  |
-|  | -2/-3 | 解码超时且复位成功 |  |
-|  | -23 | 解码失败并且复位失败 |  |
-|  | -24/-25 | 解码超时并且复位失败 |  |
-| VPC | -22 | 参数错误或者不支持 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时（总线繁忙、异常缺页等导致）。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误（码流异常等导致）。 |
-|  | -11 | 引擎处理异常， 需要重试 |  |
-|  | -14 | 拷贝用户态数据时地址异常或者释放引擎失败 |  |
-|  | -16 | 申请引擎失败 |  |
-|  | -35 | 解码超时 |  |
-|  | -512 -32 | 等待解码时被异常中断 硬件解码失败驱动捕捉到异常 |  |
+| PNGD | -22 -14 -16 -5 5 | 参数错误或者不支持 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码失败且复位成功 解码失败且复位失败 | 常见错误打印：; • 返回值5/-5：日志1 “Time out: wait failed xx”解码超时 （图片格式不正确等码流异常等导致）。; • 返回值5/-5：日志2 “Signal interrupted:xx, engine_id:xx”解码时被异常中断。 |
+| JPEGD | -22 -14 -16 -1 -2/-3 -23 -24/-25 | 参数错误或者不支持或者解码成功但是重置寄存器失败 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码失败且复位成功 解码超时且复位成功 解码失败并且复位失败 解码超时并且复位失败 | 常见错误打印：; • 返回值-1/-23：日志 “Decode abnormal, abnormal status:xx decode error! engine id:xx”硬件上报异常中断（图片格式不正确等码流异常导致）。; • 返回值-2/-24：日志 “Decode abnormal, abnormal status:xx decode over time!, engine id:xx”解码超时（总线繁忙，系统缺页等导致）。 |
+| VPC | -22 -11 -14 -16 -35 -512 -32 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码超时 等待解码时被异常中断 硬件解码失败驱动捕捉到异常 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时（总线繁忙、异常缺页等导致）。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误（码流异常等导致）。 |
 | VPC_cmdlist | -22 -11 -14 -16 -35 -512 -32 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 解码超时 等待解码时被异常中断 硬件解码失败 | 常见错误打印：; • 返回值-35：日志 “dvpp_vpc_engine_p roc pipe wait time out: engine id:xx”解码超时（总线繁忙、异常缺页等导致）。; • 返回值-32：日志 “Hardware process failed, engine id:xx” 解码错误（码流异常等导致）。 |
 | VENC | -22 -11 -14 -16 -35 -61 | 参数错误或者不支持 引擎处理异常， 需要重试 拷贝用户态数据时地址异常或者释放引擎失败 申请引擎失败 未等到完成中断，编码失败 上报编码超时中断 | 常见错误打印：; • 返回值-35：日志 “wait timeout, Ret value is xx”未等到完成中断，编码失败（执行器配置参数错误或者总线繁忙等导致）。; • 返回值-61：日志 “venc err interrupt state = xx, wait_time_remain = xx”编码失败（执行器配置参数错误）。 |
 
@@ -5512,7 +5624,7 @@ acl and himpi mode is incompatible, please check! used channel-num: 10
 
 解决方法
 
-1. 检查代码，根据《应用开发 (C&C++)》中的“DVPP媒体加速库 > 媒体数据处理 V1 API > VPC图像处理功能”或“DVPP媒体加速库 > 媒体数据处理V2 API > VPC 图像处理功能”，检查对应格式的内存大小要求;
+1. 检查代码，根据《DVPP媒体加速库》中的“媒体数据处理V1 API > VPC图像处理功能”或《DVPP媒体加速库》中的“媒体数据处理V2 API > VPC图像处理功能”，检查对应格式的内存大小要求;
 
 2. 在代码中增加打印内存长度的日志，检查VPC任务接口传入的buffer size是否与实际申请的内存长度一致。
 
@@ -5600,7 +5712,7 @@ RoiNum(0): scale must be in [1/32, 16], cropWidth(1920), pasteWidth(10)! RoiNum(
 
 1. 根据日志描述的错误信息，找到VPC对应的配置参数，根据提示进行修改。
 
-2. 根据日志描述的错误信息，参考《应用开发 (C&C++)》中的“DVPP媒体加速库 > 媒体数据处理V1 API > VPC图像处理功能”或“DVPP媒体加速库 > 媒体数据处理V2 API > VPC图像处理功能”章节的约束修改。
+2. 根据日志描述的错误信息，参考《DVPP媒体加速库》中的“媒体数据处理V1 API > VPC图像处理功能”或《DVPP媒体加速库》中的“媒体数据处理V2 API > VPC 图像处理功能”章节的约束修改。
 
 解决方法
 
@@ -5678,7 +5790,7 @@ buffer address is null
 
 1. 根据日志描述的错误信息，找到VPC对应的配置参数，根据提示进行修改。
 
-2. 根据日志描述的错误信息，参考《应用开发 (C&C++)》中的“DVPP媒体加速库 > 媒体数据处理V1 API > VPC图像处理功能”或“DVPP媒体加速库 > 媒体数据处理V2 API > VPC图像处理功能”章节的约束修改。
+2. 根据日志描述的错误信息，参考《DVPP媒体加速库》中的“媒体数据处理V1 API > VPC图像处理功能”或《DVPP媒体加速库》中的“媒体数据处理V2 API > VPC 图像处理功能”章节的约束修改。
 
 解决方法
 
@@ -6091,7 +6203,7 @@ pstLogicFs->IsDummyFs == 0 fail
 
 -  通过对应版本的sample，解码这段保留下来的码流，验证码流是否正常或VDEC是否支持该格式。
 
-如果sample解码正常，那就是开发本身的代码逻辑有问题，可以参考《应用开发 (C&C++)》中的“专用加速器 > 媒体数据处理（DVPP）> 媒体数据处理V1 >VDEC视频解码”或“专用加速器 > 媒体数据处理（DVPP）> 媒体数据处理V2 >VDEC视频解码”章节优化代码逻辑。
+如果sample解码正常，那就是开发本身的代码逻辑有问题，可以参考“专用加速器 > 媒体数据处理（DVPP）> 媒体数据处理V1 >VDEC视频解码”或“专用加速器 > 媒体数据处理（DVPP）> 媒体数据处理V2 >VDEC视频解码”章节优化代码逻辑。
 
 ----结束
 
@@ -6147,14 +6259,9 @@ condition: ret == OMX_ErrorNone fail
 Unavailable now
 [ERROR] DVPP:2020-12-31-20:50:51.368.106 [VDEC][handle_release_instance:1352][T56] wait
 Component Exit Message Thread
-●
-日志信息：bit_depth_luma(*) not equal *
-[HiDvpp][A618] [Vfmw] process_sps [Line]:8994 bit_depth_luma(%d) not equal 8.
-[HiDvpp][A618] [Vfmw] hevc_process_sps [Line]:1462 chn 0, bit_depth_luma(9) is not supported,
-hevc only support 8 or 10 bit depth.
 ```
 
-或
+-  日志信息：bit_depth_luma(*) not equal * [HiDvpp][A618] [Vfmw] process_sps [Line]:8994 bit_depth_luma(%d) not equal 8. [HiDvpp][A618] [Vfmw] hevc_process_sps [Line]:1462 chn 0, bit_depth_luma(9) is not supported, hevc only support 8 or 10 bit depth. 或
 
 ```
 [ERROR] DVPP(13757,dvpp_performance):2020-12-31-21:18:26.998.657 [VDEC][ProcessSPS:9055]
@@ -6169,7 +6276,7 @@ hevc only support 8 or 10 bit depth.
 
 处理步骤
 
-根据《应用开发 (C&C++)》中的“acl API参考>媒体数据处理V1”或“acl API参考> 媒体数据处理V2”章节下的VDEC功能约束，使用第三方工具（如：eseye u等）对输入码流进行检查，查看码流类型、码流宽高等信息是否符合要求。如果码流不满足要求，请替换符合要求的码流。
+根据《DVPP媒体加速库》中的内容检查VDEC功能约束，使用第三方工具（如：eseye u等）对输入码流进行检查，查看码流类型、码流宽高等信息是否符合要求。如果码流不满足要求，请替换符合要求的码流。
 
 5.5.4.9 VDEC 视频帧解码失败不触发回调函数
 
@@ -6244,9 +6351,9 @@ Device内存不足，AI CPU无法处理VDEC解码任务，导致任务超时。
 
 处理步骤
 
-步骤1 在使用媒体数据处理V1版本的VDEC视频解码功能前，可查看《应用开发 (C&C++)》
+步骤1 在使用媒体数据处理V1版本的VDEC视频解码功能前，可查看《DVPP媒体加速库》手
 
-中的“acl API参考>媒体数据处理V1”或“acl API参考>媒体数据处理V2”章节下的 VDEC功能约束，参考“每路VDEC解码的内存消耗计算公式”，预估需使用的Device 内存，并合理规划Device上的内存。
+册中的VDEC功能约束，参考“每路VDEC解码的内存消耗计算公式”，预估需使用的 Device内存，并合理规划Device上的内存。
 
 步骤2 优化应用程序的代码逻辑，增加异常处理机制，获取VDEC解码异常信息，强制退出进
 
@@ -6356,11 +6463,9 @@ INFO_LOG("thread start ");
     }
     return (void*)0;
 }
-3.
-如果触发回调函数的接口调用逻辑正确，则在aclrtProcessReport接口处增加日志
-打印，判断应用运行过程中线程是否成功调用了aclrtProcessReport接口，只有成
-功调用aclrtProcessReport接口，才会触发回调函数。
 ```
+
+3. 如果触发回调函数的接口调用逻辑正确，则在aclrtProcessReport接口处增加日志打印，判断应用运行过程中线程是否成功调用了aclrtProcessReport接口，只有成功调用aclrtProcessReport接口，才会触发回调函数。
 
 示例代码如下：
 
@@ -6430,9 +6535,7 @@ synchronize sendFrameStream, runtime errorCode = 507018, channelId = 0.
 
 原因分析
 
-检查应用代码，发现循环解码视频中的每一帧码流时，复用aclvdecSendFrame接口的输出图片描述类型acldvppPicDesc，但在下一次解码前没有重新设置输出图片 format、width、height、widthStride、heightStride，这时，如果前一帧解码失败，
-
-acldvppPicDesc的参数format、width、height、widthStride、heightStride变成默认值0，width、height、widthStride、heightStride为0时，vdec会以实际图片宽高解码输出，但format为0，表示YUV400格式，vdec不支持解码输出该格式，会导致下一帧参数不合法解码失败。
+检查应用代码，发现循环解码视频中的每一帧码流时，复用aclvdecSendFrame接口的输出图片描述类型acldvppPicDesc，但在下一次解码前没有重新设置输出图片 format、width、height、widthStride、heightStride，这时，如果前一帧解码失败， acldvppPicDesc的参数format、width、height、widthStride、heightStride变成默认值0，width、height、widthStride、heightStride为0时，vdec会以实际图片宽高解码输出，但format为0，表示YUV400格式，vdec不支持解码输出该格式，会导致下一帧参数不合法解码失败。
 
 解决方法
 
@@ -6496,7 +6599,7 @@ height、widthStride、heightStride参数值
 认值0，
     // width、height、widthStride、heightStride为0时，vdec会以实际图片宽高解码输出，但Format为0，表示
 YUV400格式，vdec不支持解码输出该格式，会导致本帧参数不合法解码失败
-ret = acldvppMalloc(&g_picOutBufferDev, dataSize);
+        ret = acldvppMalloc(&g_picOutBufferDev, dataSize);
         ret = acldvppSetPicDescData(picOutputDesc, g_picOutBufferDev);
         ret = acldvppSetPicDescSize(picOutputDesc, dataSize);
         ret = aclvdecSendFrame(vdecChannelDesc, streamInputDesc, picOutputDesc, nullptr, nullptr);
@@ -6555,9 +6658,10 @@ frame_flag = 1解码失败，一般是由于送给VDEC视频解码模板的输�
 
 1. 在调用hi_mpi_vdec_send_stream接口成功之后，将输入码流进行写文件保存，可参考如下代码。
 
-```
 需要先将码流数据从Host传输至Device，再发送解码码流。
-     aclrtMemcpy(stream->addr, stream->len, buf, size, ACL_MEMCPY_HOST_TO_DEVICE);
+
+```
+aclrtMemcpy(stream->addr, stream->len, buf, size, ACL_MEMCPY_HOST_TO_DEVICE);
     ret = hi_mpi_vdec_send_stream(chn, stream, vdec_pic_info, milli_sec);
     if (ret == HI_SUCCESS) {
         FILE *fd = NULL;
@@ -6724,7 +6828,7 @@ RC模式下，登录板端环境，执行cat /proc/umap/vdec命令，可导出�
 
 解决方法
 
-参见《应用开发 (C&C++)》中的“acl API参考>媒体数据处理V1”或“acl API参考> 媒体数据处理V2”章节下的VDEC性能指标数据，自行调整送帧间隔。
+参见《DVPP媒体加速库》中的VDEC性能指标数据，自行调整送帧间隔。
 
 5.5.4.21 解码器帧存大小以及参考帧个数设置过小，VDEC 视频解码卡住
 
@@ -6936,7 +7040,7 @@ a. 入参的结构体没有进行memset初始化，导致有些参数如果没�
 
 b. 头文件不匹配，导致枚举类型传入和预期不符合;
 
-c. 参数支持范围不了解，各个参数的支持范围可以详细查看《应用开发 (C&C+ +)》中的媒体数据处理接口说明。
+c. 参数支持范围不了解，各个参数的支持范围请查看《DVPP媒体加速库》中的说明。
 
 -  如果是0xa0088004，则说明用户试图创建已经存在的通道，比如开始创建了通道号为0的通道，在这个通道还没销毁的情况下，又去创建通道号为0的通道 [Venc]:venc_create_chn [Line]:2449 device:0 chnl:0 had been created!
 
@@ -6970,7 +7074,7 @@ a. 入参的结构体没有进行memset初始化，导致有些参数如果没�
 
 b. 头文件不匹配，导致枚举类型传入和预期不符合;
 
-c. 参数支持范围不了解，各个参数的支持范围可以详细查看《应用开发 (C&C+ +)》中的媒体数据处理接口说明。
+c. 参数支持范围不了解，各个参数的支持范围请查看《DVPP媒体加速库》中的说明。
 
 -  如果是0xa008800d，则说明VENC的输入空闲队列已满，此时无法再继续往内部送入数据帧，这种问题一般是由于用户送帧的频率太快，大于了芯片处理的速度，导致输入队列堆积，VENC的输入空闲队列长度为6帧，只要堆积到了6帧再继续往里送就会出现这个报错。这种情况建议用户控制调用 hi_mpi_venc_send_frame的时间间隔，比如编码帧率30fps，调用的间隔可以控制在33ms一帧。
 
@@ -7709,7 +7813,7 @@ DVPP相关接口打包到libacl_dvpp.so中，测试用例使用了DVPP的相关�
 
 排查测试用例是否使用了预处理的接口，但未链接libacl_dvpp.so。如果未链接，需要在编译文件中链接libacl_dvpp.so。
 
-需要排查CmakeLists中的target_link_libraries()选项是否连接了acl_dvpp这个target。
+需要排查CMakeLists中的target_link_libraries()选项是否连接了acl_dvpp这个target。
 
 示例：
 
@@ -7803,1319 +7907,2113 @@ The [--dynamic_batch_size], [--dynamic_image_size], or [--dynamic_dims] argument
 
 6.2.1 E10001 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
 
 Value %s for parameter %s is invalid. Reason: %s
 
-Solution
+报错示例1如下：
 
-N/A
+Value 2 for parameter ge.exec.enableDump is invalid. Reason: The value must be 1 or 0.
+
+报错示例2如下：
+
+```
+Value -1 for parameter ge.exec.hostSchedulingMaxThreshold is invalid. Reason: The current value is not
+within the valid range. The valid range is [0, INT64_MAX].
+```
+
+报错示例3如下：
+
+```
+Value FORMAT_ALL for parameter --input_format is invalid. Reason: The current value is not within the
+valid range.
+```
+
+解决方法
+
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
 
 6.2.2 E10002 Invalid_Argument_Tensor_Input_Shape
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、报错原因、配置示例：
 
 Value %s for parameter --input_shape is invalid. Reason: %s. The value must be formatted as %s.
 
-Solution
+报错示例1如下：
 
-The valid format is input_name1:n1,c1,h1,w1;input_name2:n2,c2,h2,w2. Replace input_name with node names. Ensure that the shape values are integers.
+```
+Value n1~n2,c1,h1,w1 for parameter --input_shape is invalid. Reason: The shape must contain two parts:
+name and value. The value must be formatted as "input_name1:n1~n2,c1,h1,w1".
+```
+
+报错示例2如下：
+
+```
+Value input_name1:1.1,3,224,224 for parameter --input_shape is invalid. Reason: The float number is
+unsupported. The value must be formatted as "input_name1:1,3,224,224".
+```
+
+解决方法
+
+--input_shape参数值的有效格式为： input_name1:n1,c1,h1,w1;input_name2:n2,c2,h2,w2。其中，input_name替换为节点名称。请确保Shape值均为整数。
 
 6.2.3 E10003 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
 
 Value %s for parameter --%s is invalid. Reason: %s
 
-Solution
+报错示例1如下：
 
-N/A
+Value 1.1,2,4,8 for parameter --dynamic_batch_size is invalid. Reason: It can only contain digits and ",".
+
+解决方法
+
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
 
 6.2.4 E10004 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示参数名：
 
 Value for --%s is empty.
 
-Solution
+报错示例如下：
 
-Set a valid parameter value.
+Value for --input_shape is empty.
+
+解决方法
+
+参考官方文档查看相关参数的使用说明，设置有效的参数值。
 
 6.2.5 E10005 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名：
 
 Value %s for parameter --%s is invalid. The value must be either true or false.
 
-Solution
+报错示例如下：
 
-Set a valid parameter value. The parameter value can only be true or false.
+Value enable for parameter --is_input_adjust_hw_layout is invalid. The value must be either true or false.
+
+解决方法
+
+请设置有效的参数值，参数值只能是true或false。
 
 6.2.6 E10006 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名：
 
 Value %s for parameter --%s is invalid. The value must be either 1 or 0.
 
-Solution
+报错示例如下：
 
-Set a valid parameter value. The parameter value can only be 1 or 0.
+Value 2 for parameter --sparsity is invalid. The value must be either 1 or 0.
+
+解决方法
+
+请设置有效的参数值，参数值只能是1或0。
 
 6.2.7 E10007 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、参数值要求：
 
 --%s is required. The value must be %s.
 
-Solution
+报错示例如下：
 
-Set a valid parameter value.
+--framework is required. The value must be 0(Caffe) or 1(MindSpore) or 3(TensorFlow) or 5(Onnx).
+
+解决方法
+
+请设置有效的参数值。
 
 6.2.8 E10008 Invalid_Argument
 
-Symptom
+错误信息
 
 --weight must not be empty when --framework is set to 0 (Caffe).
 
-Solution
+解决方法
 
-1. If the source model framework is Caffe, try again with a valid --weight argument.
+-  如果源模型框架是Caffe，请尝试使用有效的--weight参数重新运行。
 
-2. If the source model framework is not Caffe, try again with a valid --framework argument.
+-  如果源模型框架不是Caffe，请尝试使用有效的--framework参数重新运行。
 
 6.2.9 E10009 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
 
---dynamic_batch_size, --dynamic_image_size, --input_shape_range, and --dynamic_dims are mutually exclusive.
+```
+--dynamic_batch_size, --dynamic_image_size, --input_shape_range, and --dynamic_dims are mutually
+exclusive.
+```
 
-Solution
+解决方法
 
-1. In dynamic shape scenarios, include only one of these options in your command line.
+1. 在动态Shape场景中，请在命令行中仅包含这些参数中的一个。
 
-2. In static shape scenarios, remove these options from your command line.
+2. 在静态Shape场景中，请从命令行中移除这些参数。
 
 6.2.10 E10010 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示参数值：
 
 Value %s for parameter --log is invalid.
 
-Solution
+报错示例如下：
 
-Select the value from debug, info, warning, error, and null.
+Value bug for parameter --log is invalid.
+
+解决方法
+
+请从debug、info、warning、error或null中选择一个值。
 
 6.2.11 E10011 Invalid_Argument_Tensor_Input_Shape
 
-Symptom
+错误信息
 
-Value %s for parameter --input_shape is invalid. Shape values must be positive integers. The error value in the shape is %s.
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
 
-Solution
+```
+Value %s for parameter --input_shape is invalid. Shape values must be positive integers. The error value in
+the shape is %s.
+```
 
-1. In static shape scenarios, set the shape values in --input_shape to positive integers.
+报错示例如下：
 
-2. In dynamic shape scenarios, add the related dynamic-input option in your command line, such as --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims.
+```
+Value [-1,2,3,4] for parameter --input_shape is invalid. Shape values must be positive integers. The error
+value in the shape is -1.
+```
+
+解决方法
+
+-  在静态Shape场景下，将--input_shape中的shape值设置为正整数。
+
+-  在动态shape场景下，请在命令行中添加相关的动态输入选项，例如--dynamic_batch_size、--dynamic_image_size或--dynamic_dims。
 
 6.2.12 E10012 Invalid_Argument_Tensor_Input_Shape
 
-Symptom
+错误信息
 
---dynamic_batch_size is included, but the dimension count of the dynamic-shape input configured in --input_shape is less than 1.
+```
+--dynamic_batch_size is included, but the dimension count of the dynamic-shape input configured in --
+input_shape is less than 1.
+```
 
-Solution
+解决方法
 
-1. In static shape scenarios, remove the --dynamic_batch_size option from your command line.
+-  在静态Shape场景下，从命令行中移除--dynamic_batch_size选项。
 
-2. In dynamic shape scenarios, set the corresponding axis of the dynamic-shape input in --input_shape to -1.
+-  在动态Shape场景下，将--input_shape中动态Shape输入的对应轴设置为-1。
 
 6.2.13 E10013 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名：
 
 Value %s for --%s is out of range.
 
-Solution
+报错示例如下：
 
-Run the "atc -h" command to view the usage. For details, see ATC Instructions.
+Value 99999999999999999999 for --input_shape is out of range.
+
+解决方法
+
+运行“atc -h”命令查看相关参数的使用方法，详情请参见官方文档中的ATC工具使用说明。
 
 6.2.14 E10014 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名：
 
 Value %s for parameter --%s is invalid.
 
-Solution
+报错示例如下：
 
-Run the "atc -h" command to view the usage. For details, see ATC Instructions.
+Value abc for parameter --input_shape is invalid.
+
+解决方法
+
+运行“atc -h”命令查看相关参数的使用方法，详情请参见官方文档中的ATC工具使用说明。
 
 6.2.15 E10016 Invalid_Argument_Operator_Name
 
-Symptom
+错误信息
 
-Opname %s specified in --%s is not found in the model. Confirm whether this node name exists, or the node is not split with the specified delimiter ';'.
+报错格式如下，占位符%s的含义依次为算子名称、参数名：
 
-Solution
+```
+Op name %s specified in --%s is not found in the model. Confirm whether this node name exists, or
+whether the node is not split with the specified delimiter ';'.
+```
 
-Specify the name of an existing node in the graph.
+报错示例如下：
+
+```
+Op name invalid_op specified in --input_shape is not found in the model. Confirm whether this node name
+exists, or whether the node is not split with the specified delimiter ';'.
+```
+
+解决方法
+
+指定Graph中已有节点的名称。
 
 6.2.16 E10017 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名称、参数名：
 
 Input Op %s specified in --%s is invalid. The Op type must be Data.
 
-Solution
+报错示例如下：
 
-N/A
+Input Op input1 specified in --input_shape is invalid. The Op type must be Data.
+
+解决方法
+
+需按照错误提示输入正确的值。
 
 6.2.17 E10018 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
 
-Value %s for shape %s is invalid. When --dynamic_batch_size is included, only batch size N can be -1 in --input_shape.
+报错格式如下，占位符%s的含义依次为Shape、index：
 
-Solution
+```
+Value %s for shape %s is invalid. When --dynamic_batch_size is included, only batch size N can be -1 in --
+input_shape.
+```
 
-Try again with a valid --input_shape argument. Make sure that non-batch size axes are not -1.
+报错示例如下：
+
+```
+Value -1 for shape -1,2,3,4 is invalid. When --dynamic_batch_size is included, only batch size N can be -1 in
+--input_shape.
+```
+
+解决方法
+
+请使用有效的--input_shape参数值重试，确保除batch size之外，其他维度的值不为-1。
 
 6.2.18 E10019 Invalid_Argument_Tensor_Input_Shape
 
-Symptom
+错误信息
 
 When --dynamic_image_size is included, only the height and width axes can be -1 in --input_shape.
 
-Solution
+解决方法
 
-Try again with a valid --input_shape argument. Make sure that axes other than height and width are not -1.
+请使用有效的--input_shape参数值重试，确保除高度和宽度之外，其他维度值不为-1。
 
 6.2.19 E10020 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示参数值：
 
 Value %s for parameter --dynamic_image_size is invalid.
 
-Solution
+报错示例如下：
 
-The value must be formatted as "imagesize1_height,imagesize1_width;imagesize2_height,imagesize2_width". Make sure that each profile has two dimensions.
+Value 1,2,3;4,5,6 for parameter --dynamic_image_size is invalid.
+
+解决方法
+
+该值必须格式化为 "imagesize1_height,imagesize1_width;imagesize2_height,imagesize2_width"，请确保每个配置项都有两个维度。
 
 6.2.20 E10021 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、取值：
 
 Path for parameter --%s is too long. Keep the length within %s.
 
-Solution
+报错示例如下：
 
-The path name exceeds the maximum length. Specify a valid path name.
+Path for parameter --output is too long. Keep the length within 4096.
+
+解决方法
+
+路径名称超出最大长度，请指定一个有效的路径名称。
 
 6.2.21 E10022 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为路径、参数名：
 
 Path %s for parameter --%s does not include the file name.
 
-Solution
+报错示例如下：
 
-Add the file name to the path.
+Path / for parameter --output does not include the file name.
+
+解决方法
+
+将文件名添加到路径中。
 
 6.2.22 E10023 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示参数值：
 
 Value %s for parameter --singleop is invalid.
 
-Possible Cause
+报错示例如下：
 
-The path does not exist or the file name is incorrect.
+Value &* for parameter --singleop is invalid.
 
-Solution
+可能原因
 
-Check whether the input file exists.
+路径不存在或文件名不正确。
+
+解决方法
+
+请检查输入文件是否存在。
 
 6.2.23 E10024 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示文件名：
 
 Failed to open file %s specified by --singleop.
 
-Solution
+报错示例如下：
 
-Check the owner group and permission settings and ensure that the user who runs the ATC command has enough permission to open the file.
+Failed to open file /home/singleop.json specified by --singleop.
+
+解决方法
+
+检查文件的用户属组和权限设置，确保运行atc命令的用户具有足够的权限来打开该文件。
 
 6.2.24 E10025 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
 
 File %s specified by --singleop is not a valid JSON file. Reason: %s.
 
-Solution
+报错示例如下：
 
-Check that the file is in valid JSON format.
+```
+File /home/singleop.json specified by --singleop is not a valid JSON file. Reason: ios_base::clear: unspecified
+iostream_category error.
+```
+
+解决方法
+
+检查文件是否为有效的JSON格式。
 
 6.2.25 E10026 Invalid_Argument
 
-Symptom
+错误信息
 
 The Op name is empty in the file specified by --singleop.
 
-Solution
+解决方法
 
-Check that the Op name is not empty in the file.
+检查文件中算子名称是否为空。
 
 6.2.26 E10027 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为属性名称、输入或输出、tensor index、算子名称：
 
 Attribute %s of %s tensor %s for Op %s is invalid when --singleop is specified.
 
-Solution
+报错示例如下：
 
-Try again with a valid tensor dtype and format.
+Attribute datatype of input tensor 1 for Op Add is invalid when --singleop is specified.
+
+解决方法
+
+请使用有效的tensor dtype和format。
 
 6.2.27 E10029 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示算子名称：
 
 Attribute name of Op %s is empty in the file specified by --singleop.
 
-Solution
+报错示例如下：
 
-Check that the Op attribute name is not empty in the file.
+Attribute name of Op Add is empty in the file specified by --singleop.
+
+解决方法
+
+检查文件中算子属性名称是否为空。
 
 6.2.28 E10030 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为属性名称、算子名称：
 
 There is an invalid value for attribute name %s of Op %s in the file specified by --singleop.
 
-Solution
+报错示例如下：
 
-Check that the Op attribute value is valid in the file.
+There is an invalid value for attribute name datatype of Op Add in the file specified by --singleop.
+
+解决方法
+
+检查文件中算子属性值是否有效。
 
 6.2.29 E10031 Invalid_Argument_Tensor_Input_Shape
 
-Symptom
+错误信息
 
---dynamic_batch_size is included, but none of the nodes specified in --input_shape has a batch size equaling -1.
+```
+--dynamic_batch_size is included, but none of the nodes specified in --input_shape has a batch size
+equaling -1.
+```
 
-Possible Cause
+可能原因
 
-As --dynamic_batch_size is included, ensure that at least one of the nodes specified in --input_shape has a batch size equaling -1.
+由于命令行中包含了--dynamic_batch_size参数，请确保在--input_shape参数中指定的节点中至少有一个节点的batch size等于-1。
 
-Solution
+解决方法
 
-1. In static shape scenarios, remove the --dynamic_batch_size option from your command line.
+1. 在静态Shape场景下，从命令行中移除--dynamic_batch_size参数。
 
-2. In dynamic shape scenarios, set the corresponding axis of the dynamic-shape input in --input_shape to -1.
+2. 在动态shape场景下，需要将--input_shape中动态shape输入的对应轴设置为-1。
 
 6.2.30 E10032 File_Operation_Error_Parse
 
-Symptom
+错误信息
 
-Parse json file %s failed. Reason: %s.
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
 
-Solution
+Failed to parse JSON file %s. Reason: %s.
 
-Check whether the json file is valid.
+报错示例如下：
+
+```
+Failed to parse JSON file /home/singleop.json. Reason: [json.exception.out_of_range.401] array index 5 is
+out of range.
+```
+
+解决方法
+
+检查JSON文件是否有效。
 
 6.2.31 E10034 Invalid_Argument
 
-Symptom
+错误信息
 
-Nodes (for example, %s) connected to AIPP must not be of type fp16.
+报错格式如下，占位符%s表示算子名称：
 
-Solution
+Nodes (for example, %s) connected to AIPP must not be of type FP16.
 
-1. To enable AIPP, remove the nodes connected to AIPP from the --input_fp16_nodes argument.
+报错示例如下：
 
-2. If AIPP is not required, remove the --insert_op_conf option from your ATC command line.
+Nodes (for example, Add) connected to AIPP must not be of type FP16.
+
+解决方法
+
+-  若要启用AIPP（Artificial Intelligence Pre-Processing，人工智能预处理）功能， 需从--input_fp16_nodes参数中删除与AIPP连接的节点。
+
+-  若无需启用AIPP功能 ，可atc命令中移除--insert_op_conf参数。
 
 6.2.32 E10035 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
 
---dynamic_batch_size, --dynamic_image_size, or --dynamic_dims has %s profiles, which is less than the minimum %s.
+报错格式如下，占位符%s的含义依次为Shape size、Shape size最小值：
 
-Solution
+```
+--dynamic_batch_size, --dynamic_image_size, or --dynamic_dims has %s profiles, which is less than the
+minimum %s.
+```
 
-Ensure that the number of profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims is at least the minimum.
+报错示例如下：
+
+```
+--dynamic_batch_size, --dynamic_image_size, or --dynamic_dims has 1 profiles, which is less than the
+minimum 2.
+```
+
+解决方法
+
+确保在--dynamic_batch_size、--dynamic_image_size或--dynamic_dims中配置的档位数量至少为最小值。
 
 6.2.33 E10036 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
 
---dynamic_batch_size, --dynamic_image_size, or --dynamic_dims has %s profiles, which is greater than the maximum %s.
+报错格式如下，占位符%s的含义依次为Shape size、Shape size最大值：
 
-Solution
+```
+--dynamic_batch_size, --dynamic_image_size, or --dynamic_dims has %s profiles, which is greater than the
+maximum %s.
+```
 
-Ensure that the number of profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims is at most the maximum.
+报错示例如下：
+
+```
+--dynamic_batch_size, --dynamic_image_size, or --dynamic_dims has 1024 profiles, which is greater than
+the maximum 100.
+```
+
+解决方法
+
+确保在--dynamic_batch_size、--dynamic_image_size或--dynamic_dims中配置的档位数量不超过最大值。
 
 6.2.34 E10037 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
 
-The profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims have inconsistent dimension counts. A profile has %s dimensions while another has %s dimensions.
+报错格式如下，占位符%s都表示维度数量：
 
-Solution
+```
+The profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims have
+inconsistent dimension counts. A profile has %s dimensions while another has %s dimensions.
+```
 
-Ensure that the profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims have the same dimension count.
+报错示例如下：
+
+```
+The profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims have
+inconsistent dimension counts. A profile has 4 dimensions while another has 8 dimensions.
+```
+
+解决方法
+
+确保在--dynamic_batch_size、--dynamic_image_size或--dynamic_dims中配置的各档位数据具有相同的维度数量。
 
 6.2.35 E10038 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示维度值：
 
 Dimension size %s is invalid. The value must be greater than 0.
 
-Solution
+报错示例如下：
 
-Set the shape values of each profile to positive in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims.
+Dimension size -1 is invalid. The value must be greater than 0.
+
+解决方法
+
+在--dynamic_batch_size、--dynamic_image_size或--dynamic_dims参数值中，将每个档位的值设置为正值。
 
 6.2.36 E10039 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
 
-The --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims argument have duplicate profiles.
+The --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims argument has duplicate profiles.
 
-Solution
+解决方法
 
-Check that the profiles configured in --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims are unique.
+在--dynamic_batch_size、--dynamic_image_size或--dynamic_dims参数值中，检查每个档位的值是否唯一。
 
 6.2.37 E10040 Invalid_Argument_Tensor_Input_Shape
 
-Symptom
+错误信息
 
-As the --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims argument is included, the corresponding nodes specified in --input_shape must have -1 axes and cannot have '~'.
+```
+As the --dynamic_batch_size, --dynamic_image_size, or --dynamic_dims argument is included, the
+corresponding nodes specified in --input_shape must have -1 axes and cannot have '~'.
+```
 
-Solution
+解决方法
 
-1. In static shape scenarios, remove the --dynamic_batch_size, --dynamic_image_size or --dynamic_dims option from your command line.
+-  静态shape场景下，从命令行中移除--dynamic_batch_size、--dynamic_image_size或--dynamic_dims参数。
 
-2. In dynamic multi-batch scenarios, set the corresponding axis of the dynamic-shape input in --input_shape to -1.
+-  动态多batch场景下，在--input_shape参数中将动态shape输入的batch size设置为-1。
 
-3. In dynamic shape scenarios, remove the --dynamic_batch_size, --dynamic_image_size or --dynamic_dims option from your command line and set --input_shape to -1 or n1~n2.
+-  动态Shape场景下，从命令行中删除--dynamic_batch_size、--dynamic_image_size或--dynamic_dims参数，并将--input_shape设置为-1或设置 range值范围。
 
 6.2.38 E10041 Invalid_Argument_Model
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示文件名：
 
 Failed to load the model from %s.
 
-Solution
+报错示例如下：
 
-1. Check that the model file is valid.
+Failed to load the model from /home/offline.om.
 
-2. Check that the weight file or path is valid when the model is more than 2 GB.
+解决方法
 
-3. Check that the --framework argument matches the actual framework of the model file.
+1. 检查模型文件是否有效。
+
+2. 当模型大小超过2GB时，检查权重文件或路径是否有效。
+
+3. 检查--framework参数值是否与模型文件的实际框架匹配。
 
 6.2.39 E10045 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
 
-The number of -1 axes in the --input_shape argument exceeds the dimension count per profile in --dynamic_dims.
+```
+The number of -1 axes in the --input_shape argument exceeds the dimension count per profile in --
+dynamic_dims.
+```
 
-Solution
+解决方法
 
-Ensure that the number of -1 axes in the --input_shape argument matches the dimension count per profile in --dynamic_dims.
+确保--input_shape参数中-1的数量与--dynamic_dims中每个档位的维度数量相匹配。
 
 6.2.40 E10046 Invalid_Argument_Tensor_Dynamic_Shape
 
-Symptom
+错误信息
 
-The total number of -1 axes in the --input_shape argument is greater than the dimension count per profile in --dynamic_dims.
+```
+The total number of -1 axes in the --input_shape argument is greater than the dimension count per profile
+in --dynamic_dims.
+```
 
-Solution
+解决方法
 
-Ensure that the total number of -1 axes in the --input_shape argument is less than the dimension count per profile in --dynamic_dims.
+确保--input_shape参数中-1轴的总数小于--dynamic_dims中每个档位的维度数量。
 
 6.2.41 E10047 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s都表示参数名：
 
 --%s and --%s are mutually exclusive.
 
-Solution
+报错示例如下：
 
-Remove either of them and try again.
+--enable_compress_weight and --compress_weight_conf are mutually exclusive.
+
+解决方法
+
+删除其中一个参数后再重试。
 
 6.2.42 E10048 Invalid_Argument
 
-Symptom
+错误信息
 
-Value %s for parameter --input_shape_range or dynamic_inputs_shape_range is invalid. Reason: %s. The value must be formatted as %s.
+报错格式如下，占位符%s的含义依次为参数值、报错原因、配置示例：
 
-Solution
+```
+Value %s for parameter --input_shape_range or dynamic_inputs_shape_range is invalid. Reason: %s. The
+value must be formatted as %s.
+```
 
-Try again with a valid argument.
+报错示例如下：
+
+```
+Value abc for parameter --input_shape_range or dynamic_inputs_shape_range is invalid. Reason: The
+current string cannot be converted to a number. The value must be formatted as 16.
+```
+
+解决方法
+
+请使用有效的参数值重试。
 
 6.2.43 E10049 Invalid_Argument_Tensor_Input_Shape
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s都表示维度数：
 
 Dimension count %s configured in --input_shape does not match dimension count %s of the node.
 
-Solution
+报错示例如下：
 
-Set the dimension count in --input_shape according to the dimension count of the node.
+Dimension count 3 configured in --input_shape does not match dimension count 4 of the node.
+
+解决方法
+
+根据节点的维度数量，在--input_shape中设置相应的维度数量。
 
 6.2.44 E10050 Invalid_Argument_Tensor_Input_Shape_Range
 
-Symptom
+错误信息
 
-Current dimension size %s is not in the range of %s–%s specified by --input_shape.
+报错格式如下，占位符%s的含义依次为当前维度大小、最小值、最大值：
 
-Solution
+Current dimension size %s is not in the range of %s-%s specified by --input_shape.
 
-Set the dimension size according to --input_shape.
+报错示例如下：
+
+Current dimension size 2 is not in the range of 4-8 specified by --input_shape.
+
+解决方法
+
+根据--input_shape参数值设置维度大小。
 
 6.2.45 E10051 Invalid_Argument
 
-Symptom
+错误信息
 
-Value %s for parameter --job_id exceeds the allowed maximum %s.
+报错格式如下，占位符%s的含义依次为参数值、长度：
 
-Solution
+Value %s for parameter --job_id exceeds the allowed maximum length %s.
 
-Try again with a valid argument.
+报错示例如下：
+
+Value 200 for parameter --job_id exceeds the allowed maximum length 128.
+
+解决方法
+
+请使用有效的参数值重试。
 
 6.2.46 E10052 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 AIPP configuration is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+AIPP configuration is invalid. Reason: When --dynamic_image_size is set, crop and padding cannot be set to
+'true'.
+```
+
+解决方法
+
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
 
 6.2.47 E10054 Invalid_Argument
 
-Symptom
+错误信息
 
-The required parameter %s for ATC is empty. Another possible reason is that the values of some parameters are not enclosed by quotation marks (\"\").
+报错格式如下，占位符%s表示参数名：
 
-Solution
+```
+The required parameter %s for ATC is empty. Another possible reason is that the values of some parameters
+are not enclosed by quotation marks ("").
+```
 
-Check whether the command line parameter format is correct.
+报错示例如下：
+
+```
+The required parameter --soc_version for ATC is empty. Another possible reason is that the values of some
+parameters are not enclosed by quotation marks ("").
+```
+
+解决方法
+
+检查命令行参数格式是否正确。
 
 6.2.48 E10055 Not_Supported
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 The operation is not supported. Reason: %s.
 
-Solution
+报错示例如下：
 
-Check whether the configured parameter or used function is supported.
+The operation is not supported. Reason: Options soc_version Ascend910B and mode 0 must be set together.
+
+解决方法
+
+检查配置的参数或使用的功能是否支持。
 
 6.2.49 E10056 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s都表示参数名：
 
 Cannot configure both parameters %s and %s simultaneously.
 
-Solution
+报错示例如下：
 
-The two parameters cannot be set at the same time. View the parameter descriptions by referring to the documentation.
+Cannot configure both parameters --precision_mode and --precision_mode_v2 simultaneously.
+
+解决方法
+
+这两个参数不能同时设置。请参考官方文档查看相关参数的使用说明。
 
 6.2.50 E10057 Invalid_Argument
 
-Symptom
+错误信息
 
---%s and --%s can only be used together
+报错格式如下，占位符%s都表示参数名：
 
-Solution
+--%s and --%s can only be used together.
 
-If the value of --mode is 6, it only needs to be used with --om. Please check and try again.
+报错示例如下：
+
+--om and --model can only be used together.
+
+解决方法
+
+如果--mode的值为6，则只能与--om一起使用，请检查并重试。
 
 6.2.51 E10058 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示参数名：
 
 Parameter %s is not configured or is empty.
 
-Solution
+报错示例如下：
 
-N/A
+Parameter --dynamic_dims is not configured or is empty.
+
+解决方法
+
+请参考官方文档查看相关参数的使用说明。
 
 6.2.52 E10059 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为xxx、报错原因：
 
 %s failed. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+SaveOriginalGraphToOmModel failed. Reason: The model file name cannot be empty.
+
+解决方法
+
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
 
 6.2.53 E10060 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Parameter is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+Parameter is invalid. Reason: Option ge.autoTuneMode has been discarded. Use the AOE tool for tuning.
+
+解决方法
+
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
 
 6.2.54 E10061 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s分别表示参数值、参数名、期望值：
 
 Value %s for parameter %s is invalid. Expected value: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+Value NZ for parameter input_format is invalid. Expected value: ND, NCHW, NHWC, CHWN, NC1HWC0, or
+NHWC1C0.
+```
 
-6.2.55 E10401 Invalid_Argument_Operator_Input_Count
+解决方法
 
-Symptom
+需按照报错提示输入正确的参数值。
+
+6.2.55 E10062 Invalid_Argument_API_Call_Sequence
+
+错误信息
+
+报错格式如下，占位符%s分别表示接口名、报错原因：
+
+Failed to %s. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to call RunGraphAsync. Reason: Graph <graph_id> has been compiled by calling CompileGraph.
+RunGraphAsync and CompileGraph are mutually exclusive and cannot be used together.
+```
+
+解决方法
+
+根据Reason中的提示调整代码。
+
+6.2.56 E10063 Environment_Error
+
+错误信息
+
+报错格式如下，占位符%s分别表示接口名、报错原因：
+
+Failed to call the %s API of the system or third-party software. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to call the localtime API of the system or third-party software. Reason: [Errno 75] Value too large for
+defined data type.
+```
+
+解决方法
+
+根据Reason中的提示调整代码。
+
+6.2.57 E10401 Invalid_Argument_Operator_Input_Count
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为输入数量、最大数量：
 
 The number of operator inputs %s exceeds the allowed maximum %s.
 
-Solution
+报错示例如下：
 
-Try again with a valid number of inputs.
+The number of operator inputs 5 exceeds the allowed maximum 4.
 
-6.2.56 E10402 Invalid_Argument_Operator_Input_Buffer
+解决方法
 
-Symptom
+请使用有效的输入数量重试。
+
+6.2.58 E10402 Invalid_Argument_Operator_Input_Buffer
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为index、期望buffer大小、实际buffer大小：
 
 Input indexed %s requires a %s buffer, but %s aligned buffer is allocated.
 
-Solution
+报错示例如下：
 
-Check whether the data type, dimensions, and shape are correctly set. For details, see the aclGetTensorDescSize API description in API Reference.
+Input indexed 1 requires a 200 buffer, but 100 aligned buffer is allocated.
 
-6.2.57 E10403 Invalid_Argument_Operator_Output_Count
+解决方法
 
-Symptom
+检查数据类型、维度和Shape是否设置正确，具体请参见官方文档中的 aclGetTensorDescSize接口说明。
+
+6.2.59 E10403 Invalid_Argument_Operator_Output_Count
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为输出数量、最大数量：
 
 The number of operator outputs %s exceeds the allowed maximum %s.
 
-Possible Cause
+报错示例如下：
 
-The number of outputs configured for operator execution does not match that described in the operator specifications.
+The number of operator outputs 5 exceeds the allowed maximum 4.
 
-Solution
+可能原因
 
-Check whether the number of elements in numoutputs is correctly set. The aclopCompile, aclopExecuteV2, and aclopCompileAndExecute APIs may be involved. For details, see API Reference.
+算子执行配置的输出个数与算子规格描述的不一致。
 
-6.2.58 E10404 Invalid_Argument_Operator_Output_Buffer
+解决方法
 
-Symptom
+请检查numoutputs中的元素个数是否设置正确，可能涉及aclopCompile、 aclopExecuteV2和aclopCompileAndExecute接口，接口说明请参见官方文档。
+
+6.2.60 E10404 Invalid_Argument_Operator_Output_Buffer
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为index、期望buffer大小、实际buffer大小：
 
 Output indexed %s requires a %s buffer, but %s aligned buffer is allocated.
 
-Solution
+报错示例如下：
 
-Check whether the data type, dimensions, and shape are correctly set. For details, see the aclGetTensorDescSize API description in API Reference.
+Output indexed 1 requires a 200 buffer, but 100 aligned buffer is allocated.
 
-6.2.59 E10405 Invalid_Argument
+解决方法
 
-Symptom
+检查数据类型、维度和Shape是否设置正确，具体请参见官方文档中的 aclGetTensorDescSize接口说明。
+
+6.2.61 E10405 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为内存大小、tensor数量：
 
 The number of input buffers is %s, which does not match the number of input tensors %s.
 
-Solution
+报错示例如下：
 
-Check whether the number of elements in inputDesc and inputs of the operator is correctly set. The aclopExecuteV2 and aclopCompileAndExecute APIs may be involved. For details, see API Reference.
+The number of input buffers is 5, which does not match the number of input tensors 4.
 
-6.2.60 E10406 Invalid_Argument
+解决方法
 
-Symptom
+检查算子inputDesc和inputs中的元素个数是否设置正确，可能涉及aclopExecuteV2和 aclopCompileAndExecute接口，接口说明请参见官方文档。
+
+6.2.62 E10406 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为内存大小、tensor数量：
 
 The number of output buffers is %s, which does not match the number of output tensors %s.
 
-Solution
+报错示例如下：
 
-Check whether the number of elements in outputDesc and outputs of the operator is correctly set. The aclopExecuteV2 and aclopCompileAndExecute APIs may be involved. For details, see API Reference.
+The number of output buffers is 5, which does not match the number of output tensors 4.
 
-6.2.61 E10410 File_Operation_Error_File_Not_Exist
+解决方法
 
-Symptom
+检查算子的outputDesc和outputs中的元素个数是否设置正确，可能涉及 aclopExecuteV2和aclopCompileAndExecute接口，接口说明请参见官方文档。
+
+6.2.63 E10410 File_Operation_Error_File_Not_Exist
+
+错误信息
+
+报错格式如下，占位符%s表示文件名：
 
 File %s does not exist.
 
-Possible Cause
+报错示例如下：
 
-The file specified by the --keep_dtype or --compress_weight_conf argument does not exist.
+File /home/keepdtype does not exist.
 
-Solution
+可能原因
 
-Try again with a valid file directory.
+通过--keep_dtype或--compress_weight_conf参数指定的文件不存在。
 
-6.2.62 E10501 Not_Supported_Operator
+解决方法
 
-Symptom
+请使用有效的文件重试。
+
+6.2.64 E10501 Not_Supported_Operator
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名称、算子类型：
 
 IR for Op %s with optype %s is not registered.
 
-Possible Cause
+报错示例如下：
 
-1. The environment variable ASCEND_OPP_PATH is not configured.
+IR for Op custom_op with optype CustomOp is not registered.
 
-2. IR is not registered.
+可能原因
 
-Solution
+1. 未配置环境变量ASCEND_OPP_PATH。
 
-1. Check whether ASCEND_OPP_PATH is correctly set.
+2. 算子IR（Intermediate Representation）未注册。
 
-2. Check whether the operator prototype has been registered. For details, see the operator developer guide.
+解决方法
 
-6.2.63 E11001 Invalid_Argument_Caffe_Model_Data
+1. 请配置该环境变量。
 
-Symptom
+2. 请参考算子开发文档检查算子原型是否已注册。
+
+6.2.65 E11001 Invalid_Argument_Caffe_Model_Data
+
+错误信息
 
 input_dim and input_shape are mutually exclusive in NetParameter for Caffe model conversion.
 
-Solution
+解决方法
 
-Remove either --input_dim or --input_shape from your atc command line.
+从atc命令行中删除--input_dim或--input_shape参数。
 
-6.2.64 E11003 Invalid_Argument_Caffe_Model_Data
+6.2.66 E11003 Invalid_Argument_Caffe_Model_Data
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为输入维度大小、输入数量：
 
 The number of input_dim fields in the model is %s, which is not 4x the input count %s.
 
-Solution
+报错示例如下：
 
-Modify your Caffe model and try again.
+The number of input_dim fields in the model is 4, which is not 4x the input count 8.
 
-6.2.65 E11004 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+修改Caffe模型并重试。
+
+6.2.67 E11004 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为输入Shape大小、输入数量：
 
 The number of input shapes is %s, which does not match the number of inputs %s.
 
-Solution
+报错示例如下：
 
-Modify your Caffe model and try again.
+The number of input shapes is 3, which does not match the number of inputs 4.
 
-6.2.66 E11005 Invalid_Argument_Tensor_Input_Shape
+解决方法
 
-Symptom
+修改Caffe模型并重试。
+
+6.2.68 E11005 Invalid_Argument_Tensor_Input_Shape
+
+错误信息
+
+报错格式如下，占位符%s表示输入名称：
 
 The shape is not defined by using --input_shape for input %s.
 
-Solution
+报错示例如下：
 
-Modify your Caffe model, or add the input shape to the --input_shape argument in your atc command line.
+The shape is not defined by using --input_shape for input Input1.
 
-6.2.67 E11008 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+修改Caffe模型，或者在atc命令行中将输入Shape添加到--input_shape参数中。
 
-Optype DetectionOutput is unsupported.
+6.2.69 E11008 Invalid_Argument_Caffe_Model_Data
 
-Solution
+错误信息
 
-Modify your Caffe model and replace DetectionOutput operators with FSRDetectionOutput or SSDDetectionOutput.
+Op type DetectionOutput is unsupported.
 
-6.2.68 E11009 Not_Supported_Operator
+解决方法
 
-Symptom
+修改Caffe模型，将DetectionOutput算子替换为FSRDetectionOutput或 SSDDetectionOutput。
 
-No Caffe parser is registered for Op %s with optype %s.
+6.2.70 E11009 Not_Supported_Operator
 
-Solution
+错误信息
 
-Check whether the Caffe plugin of the operator has been registered.
+报错格式如下，占位符%s的含义依次为算子名称、算子类型：
 
-6.2.69 E11012 Invalid_Argument_Caffe_Model_Data
+No Caffe parser is registered for Op %s with Op type %s.
 
-Symptom
+报错示例如下：
+
+No Caffe parser is registered for Op custom_op with Op type CustomOp.
+
+解决方法
+
+检查算子的Caffe插件是否已注册。
+
+6.2.71 E11012 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为bottom blob、layer：
 
 Unknown bottom blob %s at layer %s. The bottom blob is indexed %s.
 
-Solution
+报错示例如下：
 
-Modify your Caffe model and try again.
+Unknown bottom blob data at layer conv1. The bottom blob is indexed 1.
 
-6.2.70 E11014 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+修改Caffe模型并重试。
+
+6.2.72 E11014 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示layer：
 
 Failed to find the top blob for layer %s.
 
-Possible Cause
+报错示例如下：
 
-The top blob has no corresponding node in the source Caffe model.
+Failed to find the top blob for layer conv1.
 
-Solution
+可能原因
 
-Modify your Caffe model and try again.
+top blob在源Caffe模型中没有对应的节点。
 
-6.2.71 E11015 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+修改Caffe模型并重试。
+
+6.2.73 E11015 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示layer：
 
 Failed to find the bottom blob for layer %s.
 
-Possible Cause
+报错示例如下：
 
-The bottom blob has no corresponding node in the source Caffe model.
+Failed to find the bottom blob for layer conv1.
 
-Solution
+可能原因
 
-Modify your Caffe model and try again.
+bottom blob在源Caffe模型中没有对应的节点。
 
-6.2.72 E11016 Invalid_Argument
+解决方法
 
-Symptom
+修改Caffe模型并重试。
 
-Failed to add Op %s to NetOutput. Op output index %s is not less than %s. NetOutput input_index %s is not less than %s.
+6.2.74 E11016 Invalid_Argument
 
-Solution
+错误信息
 
-Try again with a valid --out_nodes argument.
+报错格式如下，占位符%s的含义依次为算子名称、output index、output index最大值、input index、input index最大值：
 
-6.2.73 E11017 Invalid_Argument
+```
+Failed to add Op add to NetOutput. Op output index 3 is not less than 2. NetOutput input_index 3 is not
+less than 2.
+```
 
-Symptom
+解决方法
+
+请使用有效的--out_nodes参数重试。
+
+6.2.75 E11017 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s表示算子名称：
 
 Failed to find node %s specified by --out_nodes.
 
-Solution
+报错示例如下：
 
-Try again with a valid --out_nodes argument.
+Failed to find node add specified by --out_nodes.
 
-6.2.74 E11018 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+请使用有效的--out_nodes参数重试。
+
+6.2.76 E11018 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示算子名称：
 
 Op name %s contains invalid characters.
 
-Solution
+报错示例如下：
 
-Allowed characters include: letters, digits, hyphens (-), periods (.), underscores (_), and slashes (/). Modify the Op name and try again.
+Op name add_&* contains invalid characters.
 
-6.2.75 E11021 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+允许的字符包括：字母、数字、连字符（-）、句号（。）、下划线（_）和斜杠 （/），请修改算子名称后重试。
+
+6.2.77 E11021 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示模型文件名称：
 
 Model file %s contains "layers" structures, which have been deprecated in Caffe and unsupported by ATC.
 
-Solution
+报错示例如下：
 
-Replace layers with layer.
+```
+Model file /home/caffe.prototxt contains "layers" structures, which have been deprecated in Caffe and
+unsupported by ATC.
+```
 
-6.2.76 E11022 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+请用layer替换layers。
+
+6.2.78 E11022 Invalid_Argument_Caffe_Model_Data
+
+错误信息
 
 Invalid prototxt file.
 
-Possible Cause
+可能原因
 
-No layer structures are found in the Caffe model.
+无效的Caffe模型，在Caffe模型中没有发现layer字段。
 
-Solution
+解决方法
 
-Invalid Caffe model. Modify the Caffe model and add the layer field.
+请修改Caffe模型并添加layer字段。
 
-6.2.77 E11023 Invalid_Argument_Caffe_Model_Data
+6.2.79 E11023 Invalid_Argument_Caffe_Model_Data
 
-Symptom
+错误信息
 
 Weight file contains "layers" structures, which have been deprecated in Caffe and unsupported by ATC."
 
-Solution
+解决方法
 
-Replace layers with layer.
+请用layer替换layers。
 
-6.2.78 E11024 Invalid_Argument_Caffe_Model_Data
+6.2.80 E11024 Invalid_Argument_Caffe_Model_Data
 
-Symptom
+错误信息
 
 Invalid Caffe weight file.
 
-Possible Cause
+可能原因
 
-No layer structures are found in the Caffe weight file.
+无效的Caffe权重文件，在Caffe权重中没有发现layer字段。
 
-Solution
+解决方法
 
-Invalid Caffe weight file. Modify the Caffe weight file and add the layer field.
+请修改Caffe权重文件并添加layer字段。
 
-6.2.79 E11027 Invalid_Argument_Caffe_Model_Data
+6.2.81 E11027 Invalid_Argument_Caffe_Model_Data
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名称、算子类型：
 
 Op %s with optype %s in the Caffe model has an input node with shape size 0.
 
-Solution
+报错示例如下：
 
-Invalid Caffe model. Modify the input shape of the node.
+Op add with optype Add in the Caffe model has an input node with shape size 0.
 
-6.2.80 E11029 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+无效的Caffe模型，请修改节点的输入Shape。
 
-Op %s exists in model file but not found in weight file.
+6.2.82 E11029 Invalid_Argument_Caffe_Model_Data
 
-Solution
+错误信息
 
-Try again with a valid Caffe model or weight file. Ensure that the two files match with each other.
+报错格式如下，占位符%s表示算子名称：
 
-6.2.81 E11032 Invalid_Argument_Caffe_Model_Data
+Op %s exists in the model file but is not found in weight file.
 
-Symptom
+报错示例如下：
+
+Op add exists in the model file but is not found in weight file.
+
+解决方法
+
+请尝试使用有效的Caffe模型或权重文件，确保这两个文件相互匹配。
+
+6.2.83 E11032 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为消息类型、错误字段、报错原因：
 
 Failed to parse message %s. The error field is %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-Check whether the Caffe model supports the field.
+```
+Failed to parse message model. The error field is LayerParameter. Reason: Cannot find
+domi.caffe.LayerParameter in google::protobuf::Descriptor.
+```
 
-6.2.82 E11033 Invalid_Argument_Caffe_Model_Weight
+解决方法
 
-Symptom
+检查Caffe模型是否支持该字段。
+
+6.2.84 E11033 Invalid_Argument_Caffe_Model_Weight
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为blob名称、blob大小、报错原因：
 
 Failed to convert the weight file. Blob %s of size %s is invalid. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-The blob size of the node in the Caffe weight file does not match the number of elements calculated based on its shape.
+Failed to convert the weight file. Blob data of size 100 is invalid. Reason: It does not match shape size 128.
 
-Solution
+可能原因
 
-Try again with a valid Caffe model or weight file. Ensure that the two files match with each other.
+Caffe权重文件中节点的blob大小与根据其Shape计算出的元素数量不匹配。
 
-6.2.83 E11035 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+请尝试使用有效的Caffe模型或权重文件，确保这两个文件相互匹配。
+
+6.2.85 E11035 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名称、数量：
 
 The top size of data node %s is not 1 but %s.
 
-Solution
+报错示例如下：
 
-Invalid Caffe model. Change the number of outputs for the data node to 1.
+The top size of data node data1 is not 1 but 2.
 
-6.2.84 E11036 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+无效的Caffe模型，请将data节点的数量更改为1。
+
+6.2.86 E11036 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示top blobs：
 
 Data nodes have duplicate top blobs %s.
 
-Solution
+报错示例如下：
 
-Invalid Caffe model. Make sure the data node has a unique output name.
+Data nodes have duplicate top blobs data1.
 
-6.2.85 E11037 Invalid_Argument_Caffe_Model_Data
+解决方法
 
-Symptom
+无效的Caffe模型。请确保data节点名称唯一。
+
+6.2.87 E11037 Invalid_Argument_Caffe_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示算子名称：
 
 Op %s has zero outputs.
 
-Solution
+报错示例如下：
 
-Nodes in the Caffe model must have at least one output.
+Op add has zero outputs.
 
-6.2.86 E12004 Invalid_Argument_Operator_Input_Index
+解决方法
 
-Symptom
+Caffe模型中的节点必须至少有一个输出。
 
-Failed to register the prototype of Op %s. If input index is less than 0, then input index –%s (absolute value) must be less than the input count %s
+6.2.88 E12004 Invalid_Argument_Operator_Input_Index
 
-Solution
+错误信息
 
-When the Const input is converted to an attribute, check whether the input index is correctly set.
+报错格式如下，占位符%s的含义依次为算子名称、input index、input数量：
 
-6.2.87 E12009 Invalid_Argument_TensorFlow_Model_Data
+```
+Failed to register the prototype of Op %s. If input index is less than 0, then input index -%s (absolute
+value) must be less than the input count %s.
+```
 
-Symptom
+报错示例如下：
+
+```
+Failed to register the prototype of Op add. If input index is less than 0, then input index -2 (absolute value)
+must be less than the input count 1.
+```
+
+解决方法
+
+当Const输入被转换为属性时，检查输入索引是否设置正确。
+
+6.2.89 E12009 Invalid_Argument_TensorFlow_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s都表示算子名称：
 
 Input %s for Op %s is not found in graph_def.
 
-Possible Cause
+报错示例如下：
 
-The input name of the node is not found in the graph.
+Input data for Op input is not found in graph_def.
 
-Solution
+可能原因
 
-Try again with a valid TensorFlow model.
+graph中未找到节点的输入名称。
 
-6.2.88 E12013 Invalid_Argument_TensorFlow_Model_Data
+解决方法
 
-Symptom
+请使用有效的TensorFlow模型重试。
+
+6.2.90 E12013 Invalid_Argument_TensorFlow_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示图名称：
 
 Failed to find a subgraph by the name %s.
 
-Solution
+报错示例如下：
 
-1. To use function subgraphs to convert a TensorFlow model, place the subgraph .proto description file in the same directory as the model file and name it graph_def_library.pbtxt.
+Failed to find a subgraph by the name tf_subgraph.
 
-2. Run the func2graph.py script in the ATC installation directory to save the subgraphs to graph_def_library.pbtxt.
+解决方法
 
-6.2.89 E12029 Invalid_Argument_TensorFlow_Model_Data
+1. 要使用function subgraphs转换TensorFlow模型，需将子图的.proto描述文件与模型文件放在同一目录下，并将其命名为graph_def_library.pbtxt。
 
-Symptom
+2. 然后在ATC工具安装目录下运行func2graph.py脚本，将子图保存到 graph_def_library.pbtxt中。
+
+6.2.91 E12029 Invalid_Argument_TensorFlow_Model_Data
+
+错误信息
 
 Failed to find the subgraph library.
 
-Possible Cause
+可能原因
 
-The model to convert contains function subgraphs, but the graph_def_library.pbtxt file is not found.
+要转换的模型包含function subgraphs，但未找到graph_def_library.pbtxt文件。
 
-Solution
+解决方法
 
-1. To use function subgraphs to convert a TensorFlow model, place the subgraph .proto description file in the same directory as the model file and name it graph_def_library.pbtxt.
+1. 要使用function subgraphs转换TensorFlow模型，需将子图的.proto描述文件与模型文件放在同一目录下，并将其命名为graph_def_library.pbtxt。
 
-2. Run the func2graph.py script in the ATC installation directory to save the subgraphs to graph_def_library.pbtxt.
+2. 然后在ATC工具安装目录下运行func2graph.py脚本，将子图保存到 graph_def_library.pbtxt中。
 
-6.2.90 E13000 File_Operation_Error_Invalid_Path
+6.2.92 E13000 File_Operation_Error_Invalid_Path
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件路径、报错原因：
 
 Path %s is empty. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-The file does not exist.
+Path /home/file is empty. Reason: [Error 2] No such file or directory.
 
-Solution
+可能原因
 
-Try again with a valid directory.
+文件不存在。
 
-6.2.91 E13001 File_Operation_Error_Open
+解决方法
 
-Symptom
+请使用有效的文件目录重试。
+
+6.2.93 E13001 File_Operation_Error_Open
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名称、报错原因：
 
 Failed to open file %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-Fix the error according to the error message.
+Failed to open file /home/json.json. Reason: [Error 13] Permission denied.
 
-6.2.92 E13002 Directory_Operation_Error_Name_Too_Long
+解决方法
 
-Symptom
+需按照Reason中的提示定位问题，提供正确的文件。
+
+6.2.94 E13002 Directory_Operation_Error_Name_Too_Long
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件目录、字符串长度：
 
 Directory %s is too long. Keep the length within %s characters.
 
-Solution
+报错示例如下：
 
-Try again with a valid file directory.
+Directory /home/demo/.../latest/test is too long. Keep the length within 4096 characters.
 
-6.2.93 E13003 File_Operation_Error_Read
+解决方法
 
-Symptom
+请使用有效的文件目录重试。
+
+6.2.95 E13003 File_Operation_Error_Read
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名称、报错原因：
 
 Failed to read file %s. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-Failed to read the file.
+Failed to read file /home/json.json. Reason: [Error 13] Permission denied.
 
-Solution
+可能原因
 
-Fix the error according to the error message.
+读取文件失败。
 
-6.2.94 E13004 File_Operation_Error_Write
+解决方法
 
-Symptom
+需按照Reason中的提示定位问题，提供正确的文件。
+
+6.2.96 E13004 File_Operation_Error_Write
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名称、报错原因：
 
 Failed to write file %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-NA
+Failed to write file /home/output. Reason: [Error 13] Permission denied.
 
-6.2.95 E13005 File_Operation_Error_Parse
+解决方法
 
-Symptom
+读取文件失败，需按照Reason中的提示定位问题，提供正确的文件。
+
+6.2.97 E13005 File_Operation_Error_Parse
+
+错误信息
+
+报错格式如下，占位符%s表示文件名称：
 
 Failed to parse file %s.
 
-Solution
+报错示例如下：
 
-Check that a matched Protobuf version is installed and try again with a valid file. For details, see section "--framework" in ATC Instructions.
+Failed to parse file /home/caffe.prototxt.
 
-6.2.96 E13006 File_Operation_Error_Parse
+解决方法
 
-Symptom
+请检查是否安装了匹配的Protobuf版本，并使用有效文件重试。有关详细信息，请参见官网ATC工具文档中的--framework参数说明。
+
+6.2.98 E13006 File_Operation_Error_Parse
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件类型、文件名称、期望的文件类型：
 
 Type %s of file %s is incorrect. Expected type: %s.
 
-Solution
+报错示例如下：
 
-NA
+Type 00170000 of file /home/file is incorrect. Expected type: 0100000.
 
-6.2.97 E13009 Invalid_Argument_Operator_Name
+解决方法
 
-Symptom
+请提供有效的文件并重试。
+
+6.2.99 E13009 Invalid_Argument_Operator_Name
+
+错误信息
+
+报错格式如下，占位符%s表示算子名称：
 
 Operator %s already exists in the graph. Ensure that operator names are unique.
 
-Solution
+报错示例如下：
 
-Ensure that the operators in the graph have unique names.
+Operator add already exists in the graph. Ensure that operator names are unique.
 
-6.2.98 E13010 Not_Supported_Operator
+解决方法
 
-Symptom
+确保graph中的算子名称唯一。
+
+6.2.100 E13010 Not_Supported_Operator
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名称、算子类型：
 
 No operator plugin is registered for Op: %s, optype: %s.
 
-Solution
+报错示例如下：
 
-1. If the operator is a custom operator, register related deliverables.
+No operator plugin is registered for Op: acustom_op, optype: CustomOp.
 
-2. If the operator is a built-in operator, install the package that supports this operator version.
+解决方法
 
-6.2.99 E13014 Invalid_Argument
+-  如果算子是自定义算子，则需要注册相关交付件。
 
-Symptom
+-  如果算子是内置算子，则需要安装支持该算子的版本包。
+
+6.2.101 E13014 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名称、算子名称：
 
 Value %s of parameter %s for Op %s is invalid. Reason: %s.
 
-Solution
+报错示例1如下：
 
-NA
+```
+Value shape range size for Op add is invalid. Reason: The tensor has dynamic dimensions, but the shape
+range is not empty.
+```
 
-6.2.100 E13015 File_Operation_Error_Invalid_File_Size
+报错示例2如下：
 
-Symptom
+```
+Value format for Op add is invalid. Reason: The format must be NCHW or NHWC in the dynamic AIPP
+scenario.
+```
+
+解决方法
+
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
+
+6.2.102 E13015 File_Operation_Error_Invalid_File_Size
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名、文件大小、最大值：
 
 File %s has a size of %s, which is out of valid range (0, %s].
 
-Solution
+报错示例如下：
 
-NA
+File /home/file.txt has a size of 2147483649, which is out of valid range (0, 2147483647].
 
-6.2.101 E13018 File_Operation_Error_Parse
+解决方法
 
-Symptom
+需按照提示提供有效大小的文件。
+
+6.2.103 E13018 File_Operation_Error_Parse
+
+错误信息
+
+报错格式如下，占位符%s表示文件名称：
 
 Failed to parse file %s through google::protobuf::TextFormat::Parse.
 
-Possible Cause
+报错示例如下：
 
-The file may not be in valid Protobuf format.
+Failed to parse file /home/file.prototxt through google::protobuf::TextFormat::Parse.
 
-Solution
+可能原因
 
-Check whether the Protobuf file is valid.
+该文件可能不是有效的Protobuf格式。
 
-6.2.102 E13023 Invalid_Argument_OM_Model_Size
+解决方法
 
-Symptom
+请检查Protobuf文件格式。
+
+6.2.104 E13023 Invalid_Argument_OM_Model_Size
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为模型属性名、内存大小、最大值：
 
 Model %s has a size of %s bytes, which exceeds system limit of %s bytes.
 
-Possible Cause
+报错示例如下：
 
-The generated OM model is too large and therefore cannot be dumped to the disk.
+Model tiling data has a size of 4294967298 bytes, which exceeds system limit of 4294967295 bytes.
 
-Solution
+可能原因
 
-Reduce the model size.
+生成的OM模型过大，无法转储到磁盘。
 
-6.2.103 E13024 Config_Error_Invalid_Environment_Variable
+解决方法
 
-Symptom
+请减小模型大小。
+
+6.2.105 E13024 Config_Error_Invalid_Environment_Variable
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为环境变量名称、环境变量取值、报错原因：
 
 Value %s for environment variable %s is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-Reset the environment variable by referring to the setup guide.
+```
+Value 1 for environment variable VIRTUAL_TYPE is invalid. Reason: L1_fusion is not supported in the Ascend
+virtual instance scenario.
+```
 
-6.2.104 E13025 Invalid_Argument
+解决方法
 
-Symptom
+请参见环境变量参考文档重新设置环境变量。
+
+6.2.106 E13025 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Input tensor is invalid. Reason: %s.
 
-Solution
+报错示例1如下：
 
-NA
+```
+Input tensor is invalid. Reason: Data indexes must be consecutive and start from 0 when the data shape
+range is enabled.
+```
 
-6.2.105 E13026 File_Operation_Error_Invalid_Path
+报错示例2如下：
 
-Symptom
+```
+Input tensor is invalid. Reason: The number of inputs/outputs provided by the user is inconsistent with that
+required by the model.
+```
+
+解决方法
+
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
+
+6.2.107 E13026 File_Operation_Error_Invalid_Path
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件路径、报错原因：
 
 Input path %s is invalid. Reason: %s
 
-Solution
+报错示例如下：
 
-NA
+Input path /home/file is invalid. Reason: It is not a real path. Please check your model path.
 
-6.2.106 E13027 Invalid_Argument_Network_Connection
+解决方法
 
-Symptom
+需按照Reason中的提示提供有效的文件路径。
+
+6.2.108 E13027 Invalid_Argument_Network_Connection
+
+错误信息
+
+报错格式如下，占位符%s表示ip address：
 
 Failed to connect to the peer address %s.
 
-Possible Cause
+报错示例如下：
 
-The ipaddr, port or token is invalid.
+Failed to connect to the peer address 192.0.0.1.
 
-Solution
+可能原因
 
-Check ipaddr, port or token in the configuration file, ensure that the configuration is correct.
+IP地址、端口或token无效。
 
-6.2.107 E13028 Compilation_Error_Execute_Custom_Fusion_Pass
+解决方法
 
-Symptom
+请检查配置文件中的ipaddr、port或token配置是否正确。
+
+6.2.109 E13028 Compilation_Error_Execute_Custom_Fusion_Pass
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为融合规则名称、返回码、报错原因：
 
 Failed to run custom fusion pass %s. Return code: %s. Reason: %s.
 
-Solution
+用户自定义的融合规则，规则名称、返回码、报错原因也是自定义的。
 
-Check the error log for details and verify whether the fusion logic is correct.
+解决方法
 
-6.2.108 E13029 Compilation_Error_Load_Custom_Fusion_Pass
+检查错误日志以获取详细信息，并验证融合逻辑是否正确。
 
-Symptom
+6.2.110 E13029 Compilation_Error_Load_Custom_Fusion_Pass
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为融合规则库、报错原因：
 
 Failed to load custom fusion pass lib %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-Analyze the failure reason mentioned above. Below are some typical solutions for common dlopen failures:
+```
+Failed to load custom fusion pass lib /custom_op.so. Reason: undefined symbol:
+_ZNK7c10_npu9NPUStream6streamEv.
+```
 
-1. Verify that the library path is correct and the file exists.
+解决方法
 
-2. Ensure the library and its dependencies have the correct permissions.
+分析上述提到的失败原因。以下是一些常见的dlopen失败情况的典型解决方案：
 
-3. Check that all dependencies are available using the 'ldd' command.
+1. 确认库路径正确且文件存在。
 
-6.2.109 E13030 Initialization_Error_Register_Custom_Fusion_Pass
+2. 确保库及其依赖项具有正确的权限。
 
-Symptom
+3. 使用'ldd'命令检查所有依赖项是否可用。
+
+6.2.111 E13030 Initialization_Error_Register_Custom_Fusion_Pass
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为融合规则名称、报错原因：
 
 Failed to get custom fusion pass func %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-Check that custom pass registration is valid.
+```
+Failed to get custom fusion pass func CustomOpPass. Reason: Custom stream allocation pass function is
+required in stage AfterBuiltinFusionPass, but got nullptr.
+```
 
-6.2.110 E13031 Invalid_Argument
+解决方法
 
-Symptom
+检查自定义融合规则注册是否有效。
+
+6.2.112 E13031 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Output tensor is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-NA
+```
+Output tensor is invalid. Reason: The output tensor memory size 100 is smaller than the actual size 128
+required by tensor.
+```
 
-6.2.111 E14001 Invalid_Argument_Operator_Compilation_Parameter
+解决方法
 
-Symptom
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
+
+6.2.113 E14001 Invalid_Argument_Operator_Compilation_Parameter
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、算子名称、算子类型、报错原因：
 
 Argument %s for Op %s with optype %s is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-Check whether the type, input, and output of the operator match the configured parameters.
+Argument inputs size 2 for Op add with optype Add is invalid. Reason: Input size is not equal to tensor size.
 
-6.2.112 E14002 Invalid_Argument_Tensor_Attribute
+解决方法
 
-Symptom
+检查算子的类型、输入和输出是否与配置的参数匹配。
+
+6.2.114 E14002 Invalid_Argument_Tensor_Attribute
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为属性名称、报错原因：
 
 In the current process, the attribute of %s must be obtained successfully. Reason: %s.
 
-Solution
+报错示例如下：
 
-The attribute in the error message must be set for the operator.
+```
+In the current process, the attribute of storage_format must be obtained successfully. Reason: Failed to get
+storage shape from node Failed to get storage shape from node add.
+```
 
-6.2.113 E16001 Invalid_Argument_ONNX_Model_Data
+解决方法
 
-Symptom
+请按照错误提示为算子设置属性信息。
+
+6.2.115 E16001 Invalid_Argument_ONNX_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示节点名称：
 
 The model has no %s node.
 
-Solution
+报错示例如下：
 
-Check whether the ONNX model contains the input node.
+The model has no input node.
 
-6.2.114 E16002 Invalid_Argument_ONNX_Model_Data
+解决方法
 
-Symptom
+检查ONNX模型是否包含输入节点。
+
+6.2.116 E16002 Invalid_Argument_ONNX_Model_Data
+
+错误信息
+
+报错格式如下，占位符%s表示算子类型：
 
 No ONNX parser is registered for optype %s.
 
-Solution
+报错示例如下：
 
-Check the version of the installation package and reinstall the package. For details, see the installation reference.
+No ONNX parser is registered for optype CustomOp.
 
-6.2.115 E16004 Invalid_Argument_ONNX_Model_Data
+解决方法
 
-Symptom
+检查安装包的版本并重新安装该包，安装方法请参见官网的安装指导。
+
+6.2.117 E16004 Invalid_Argument_ONNX_Model_Data
+
+错误信息
 
 ONNX model has no graph.
 
-Solution
+解决方法
 
-Invalid ONNX model. Modify the ONNX model and add the graph information.
+无效的ONNX模型，请修改ONNX模型并添加graph信息。
 
-6.2.116 E16005 Invalid_Argument_ONNX_Model_Data
+6.2.118 E16005 Invalid_Argument_ONNX_Model_Data
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示domain版本数量：
 
 The model has %s --domain_version fields, but only one is allowed.
 
-Solution
+报错示例如下：
 
-Invalid ONNX model. Modify the ONNX model. If no domain is specified on the operator node, only one domain can be specified on the model.
+The model has 2 --domain_version fields, but only one is allowed.
 
-6.2.117 W11001 Performance_Not_Optimal_Operator
+解决方法
 
-Symptom
+无效的ONNX模型。请修改ONNX模型，如果算子节点上没有指定domain，则模型上只能指定一个domain。
 
-Op %s does not hit the high-priority operator information library, which might result in compromised performance.
+6.2.119 W11001 Performance_Not_Optimal_Operator
 
-Possible Cause
+错误信息
 
-The operator does not hit the high-priority operator information library, which might result in compromised performance.
+报错格式如下，占位符%s表示算子名称：
 
-Solution
+```
+Op %s does not hit the high-priority operator information library, which might result in compromised
+performance.
+```
 
-Submit an issue to request for support at https://gitcode.com/cann.
+报错示例如下：
 
-6.2.118 W11002 Config_Error_Weight_Configuration
+```
+Op add does not hit the high-priority operator information library, which might result in compromised
+performance.
+```
 
-Symptom
+解决方法
+
+算子未命中高优先级算子信息库，这可能导致性能受损。请在https://gitcode.com/cann 提交问题以请求支持。
+
+6.2.120 W11002 Config_Error_Weight_Configuration
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名、算子名称：
 
 In the compression weight configuration file %s, some nodes do not exist in graph: %s.
 
-Solution
+报错示例如下：
 
-Check whether the weight file matches the model file.
+In the compression weight configuration file xxx, some nodes do not exist in graph: graph_name.
 
-6.2.119 W11003 Config_Error_Operator_Missing_Implementation
+解决方法
 
-Symptom
+检查权重文件是否与模型文件匹配。
+
+6.2.121 W11003 Config_Error_Operator_Missing_Implementation
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名称、交付件名称：
 
 Operator %s lacks required %s implementation.
 
-Possible Cause
+报错示例如下：
 
-Incomplete operator implementation.
+Operator CustomAdd lacks required InferShape implementation.
 
-Solution
+解决方法
 
-Ensure all operator required implementations(e.g., tiling) are provided. See acl API Reference for details.
+算子实现不完整，确保提供所有算子所需的实现（例如，tiling），详细信息请参见官方的算子开发文档。
 
-6.2.120 E19999 Inner_Error
+6.2.122 E19999 Inner_Error
 
-Symptom
+错误信息
 
 Unknown error occurred. Please check the log.
 
-Possible Cause
+可能原因
 
-System terminated abnormally without valid error messages.
+系统异常终止。
 
-Solution
+解决方法
 
-In this scenario, collect the logs generated when the fault occurs and locate the fault based on the logs.
+需收集故障发生时产生的日志，并根据日志定位故障。
 
 ---
 
@@ -9125,129 +10023,191 @@ In this scenario, collect the logs generated when the fault occurs and locate th
 
 6.3.1 E20001 Compilation_Error
 
-Symptom
+错误信息
 
-Operator %s compilation failed.Optype is %s.
+报错格式如下，占位符%s的含义依次为算子名称、算子类型：
 
-Possible Cause
+Operator %s compilation failed. Optype is %s.
 
-1. The operator has an invalid argument.
+报错示例如下：
 
-2. The operator implementation logic is abnormal.
+Operator QuantBatchMatmulV3 compilation failed. Optype is QuantBatchMatmulV3.
 
-Solution
+可能原因
 
-For a custom operator, check the operator implementation and arguments based on the error log. For a Huawei built-in operator, obtain the host log and contact technical support at https://www.hiascend.com/support.
+算子参数无效或者算子实现逻辑异常。
+
+解决方法
+
+对于自定义算子，请根据错误日志检查算子实现和参数。对于内置算子，请获取Host 日志并联系技术支持，网址为：https://www.hiascend.com/support。
 
 6.3.2 E20002 Config_Error_Invalid_Environment_Variable
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为环境变量值、环境变量名、报错原因：
 
 Value %s for environment variable %s is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-Reset the environment variable by referring to the Environment Variable Reference.
+```
+Value /usr/local/Ascend/cann/opp for environment variable ASCEND_OPP_PATH is invalid. Reason:
+ASCEND_OPP_PATH does not exist or access permission is denied during FE initialization.
+```
+
+解决方法
+
+需按照Reason中的提示设置环境变量，或根据环境变量参考文档重新设置环境变量。
 
 6.3.3 E20003 Config_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置项、配置文件、报错原因：
 
 Configuration item %s in configuration file %s is invalid. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-The content or format of the configuration file does not comply with the specifications provided in the documentation.
+```
+Configuration item false in configuration file /home/module/fusion_switch.json is invalid. Reason: The
+switch value of pass CustomSelfDefinePass must be on or off, instead of false.
+```
 
-Solution
+可能原因
 
-Modify the configuration file by referring to the specifications in the user guide.
+配置文件的内容或格式不符合规范。
+
+解决方法
+
+需按照Reason中的提示设置配置项，或参考官方文档中的说明配置文件。
 
 6.3.4 E20007 Compilation_Error_Execute_Fusion_Pass
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为融合规则名、融合规则类型：
 
 Graph fusion pass %s failed. The pass type is %s.
 
-Possible Cause
+报错示例如下：
 
-The current scenario is beyond the processing scope of the pass.
+```
+Graph fusion pass UserSemanticInferencePass failed. The pass type is built-in-before-transnode-insertion-
+graph-pass.
+```
 
-Solution
+可能原因
 
-1. If the pass code is custom, check the implementation logic of the pass.
+当前场景超出了融合规则的处理范围。
 
-2. If the pass code is not custom, obtain the host log and contact technical support at https://www.hiascend.com/support.
+解决方法
+
+如果融合规则是自定义的，请检查融合规则的实现逻辑。 如果融合规则不是自定义的，请获取Host日志并联系技术支持，网址为：https://www.hiascend.com/support。
 
 6.3.5 E20101 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
 
 Value %s for parameter %s is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-Please adjust the parameter according to the documentation or contact Huawei technical support.
+Value -1 for parameter --aicore_num is invalid. Reason: The AI Core num should be a positive integer.
+
+解决方法
+
+需按照Reason中的提示、参考官方文档中的说明调整参数值。
 
 6.3.6 E20103 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名、参数最大值：
 
 Value %s for parameter %s is invalid. The value must be in the range of (0, %s].
 
-Solution
+报错示例如下：
 
-NA
+Value 256 for parameter --aicore_num is invalid. The value must be in the range of (0, 8].
+
+解决方法
+
+请根据报错提示调整参数值。
 
 6.3.7 E21001 File_Operation_Error_Open
 
-Symptom
+错误信息
 
-Failed to open file %s. Reason: %s.
+报错格式如下，占位符%s的含义为文件名：
 
-Possible Cause
+Failed to open file %s.
 
-1. The file does not exist.
+报错示例如下：
 
-2. Insufficient file permissions.
+Failed to open file /home/module/fusion_switch.json.
 
-3. Package installation error.
+可能原因
 
-Solution
+1. 文件不存在。
 
-1. Configure the file path correctly.
+2. 文件权限不足。
 
-2. Configure the file permissions correctly.
+3. 软件包安装错误。
 
-3. Reinstall the package.
+解决方法
+
+1. 需配置正确的文件路径。
+
+2. 需确保文件有访问权限。
+
+3. 需重新安装软件包。
 
 6.3.8 E21002 File_Operation_Error_Parse
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
 
 Failed to parse file %s. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-File configuration path does not exist.
+```
+Failed to parse file /home/pb/support_errmsg_check.pb. Reason: The configuration file is not in JSON
+format or its content is invalid.
+```
 
-Solution
+可能原因
 
-Configure the file path correctly.
+配置文件路径不存在。
+
+解决方法
+
+需配置正确的文件路径。
 
 6.3.9 E22001 Compilation_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名称、算子类型：
 
 Compilation result for operator %s not found. Optype is %s.
 
-Possible Cause
+报错示例如下：
 
-A segmentation fault occurred in the compilation thread or the main process.
+Compilation result for operator QuantBatchMatmulV3 not found. Optype is QuantBatchMatmulV3.
 
-Solution
+可能原因
 
-Check the process cause of the segmentation fault.
+编译线程或主进程中发生了段错误。
+
+解决方法
+
+需检查算子编译线程是否发生异常。
 
 ---
 
@@ -9257,237 +10217,292 @@ Check the process cause of the segmentation fault.
 
 6.4.1 E30003 Not_Supported_Specification
 
-Symptom
+错误信息
 
-The number of started NN processes exceeds the limit.
+The number of started user processes on the device exceeds the limit.
 
-Possible Cause
+可能原因
 
-The number of processes started in the scheduling queue exceeds the limit. For details about the restrictions, see Processes in https://hiascend.com/document/redirect/CannCommercialCppAppendix.
+调度队列中拉起的进程数超过产品使用约束，具体约束参考Link中“关于进程”描述。
 
-Solution
+解决方法
 
-Try again 10 seconds after the last training job exits.
+在上次训练任务退出10秒后进行重试。
 
 6.4.2 E30004 NN_Process_Bin_Error（已废弃）
 
-Symptom
+错误信息
 
-The binary file of the NN process is damaged.
+The binary file of the user processes on the device is damaged.
 
-Possible Cause
+可能原因
 
-An ECC memory error occurs on the device.
+Device侧出现ECC内存错误。
 
-Solution
+解决方法
 
-Obtain the device log, check whether ECC errors are reported, and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志后分析是否有ECC相关报错，并通过https://www.hiascend.com/support联系技术支持。
 
 6.4.3 E30005 Device_Connection_Failure（已废弃）
 
-Symptom
+错误信息
 
 Failed to connect the device.
 
-Possible Cause
+可能原因
 
-1. Heartbeats are missing on the device.
+1. Decice侧心跳丢失。
 
-2. The underlying channel is disconnected.
+2. 底层通路断开连接。
 
-Solution
+解决方法
 
-1. Obtain the device log and contact technical support at https://www.hiascend.com/support.
+1. 获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
 
-2. Restart the device.
+2. 尝试重启，恢复设备。
 
 6.4.4 E30006 Package_Error_Verify_OPP
 
-Symptom
+错误信息
 
 Failed to verify the OPP.
 
-Possible Cause
+可能原因
 
-1. The AI CPU OPP on the host is tampered with.
+1. Host侧AI CPU算子包被篡改。
 
-2. An ECC memory error occurs on the device.
+2. Device侧出现ECC内存错误。
 
-Solution
+解决方法
 
-1. Install the correct OPP.
+1. 安装正确算子包。
 
-2. Obtain the device log, check whether ECC errors are reported, and contact technical support at https://www.hiascend.com/support.
+2. 获取Host侧和Device侧日志后分析是否有ECC相关报错，并通过https://www.hiascend.com/support联系技术支持。
 
 6.4.5 E30007 Cgroup_Add_Failure（已废弃）
 
-Symptom
+错误信息
 
 Failed to add the AI CPU scheduler to the Cgroup.
 
-Possible Cause
+可能原因
 
-The Cgroup configuration is incorrect.
+Cgroup配置不正确。
 
-Solution
+解决方法
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
 
 6.4.6 E30008 Execution_Error_AICPU_Operator_Timeout
 
-Symptom
+错误信息
 
-AI CPU operator execution timed out.
+报错格式如下，占位符%s表示扩展信息：
 
-Possible Cause
+AI CPU operator execution timed out. %s
 
-1. For a GetNext operator, its preprocessing time may be too long.
+报错示例如下：
 
-2. For a custom operator, it contains an ultra-large loop in the implementation logic or its input and output shapes are too large.
+```
+AI CPU operator execution timed out. The AI CPU operator RunAicpuRpcSrvLaunchV2_receive that times out
+is on device 0 stream 181. The task ID is 543, the so name is libccl_kernel.so, and the entry function for
+executing this AI CPU operator is RunAicpuRpcSrvLaunchV2.
+```
 
-3. The input and output shapes of a built-in operator are too large.
+可能原因
 
-Solution
+1. 对于GetNext算子，其预处理时间可能过长。
 
-1. For a GetNext operator, check its preprocessing or use the aclrtSetOpExecuteTimeOut interface to adjust the timeout.
+2. 对于自定义算子，实现逻辑中有超大循环，或者输入输出Shape过大。
 
-2. For a custom operator, ensure that the logic design is proper or modify the shape.
+3. 内置算子输入输出Shape过大。
 
-3. If the input and output shapes are too large, modify the shape or use the aclrtSetOpExecuteTimeOut interface to adjust the timeout.
+解决方法
 
-6.4.7 E39001 Invalid_Argument（已废弃）
+1. 针对GetNext算子，检查其预处理流程或通过aclrtSetOpExecuteTimeOut接口调整超时时间。
 
-Symptom
+2. 对于自定义算子，确保其逻辑设计合理或者尝试修改Shape。
+
+3. 针对输入输出Shape过大，可尝试修改shape或通过aclrtSetOpExecuteTimeOut接口调整超时时间。
+
+6.4.7 E30009 Package_Error_Verify_Package
+
+错误信息
+
+报错格式如下，占位符%s分别表示软件包名、报错原因：
+
+Failed to verify the signature of package %s on the device. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to verify the signature of package Ascend-aicpu_legacy.tar.gz on the device. Reason: Signature
+verification failed. The possible cause is that a multi-bit ECC error occurred on the device or the software
+package has been tampered with. Obtain the device log, check whether ECC errors are reported, and
+contact technical support at https://www.hiascend.com/support.
+```
+
+解决方法
+
+根据Reason中的提示使用正确的软件包。
+
+6.4.8 E39001 Invalid_Argument（已废弃）
+
+错误信息
 
 The argument is invalid.
 
-Possible Cause
+可能原因
 
-The argument has an empty value or an invalid length.
+参数取值为空或参数长度无效。
 
-Solution
+解决方法
 
-View the host log and check the argument in the error log.
+查看主机日志获取详细信息，并定位到报错日志处的参数进行核查。
 
-6.4.8 E39002 Inner_Error_Driver_API_Call_Failed
+6.4.9 E39002 Inner_Error_Driver_API_Call_Failed
 
-Symptom
+错误信息
 
 Failed to obtain the number of devices and the device list.
 
-Possible Cause
+可能原因
 
-Failed to obtain device information from the device driver.
+从设备驱动获取设备信息失败。
 
-Solution
+解决方法
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
 
-6.4.9 E39004 Inner_Error_AICPU_Scheduler_Init_Failed
+6.4.10 E39004 Inner_Error_AICPU_Scheduler_Init_Failed
 
-Symptom
+错误信息
 
 The AI CPU scheduler process initialization is abnormal.
 
-Possible Cause
+可能原因
 
-The internal processing of the AI CPU scheduler process is abnormal.
+AI CPU scheduler进程内部处理异常。
 
-Solution
+解决方法
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
 
-6.4.10 E39005 Inner_Error_TSDaemon_Process_Abnormal
+6.4.11 E39005 Inner_Error_TSDaemon_Process_Abnormal
 
-Symptom
+错误信息
 
 The TSDaemon process initialization is abnormal.
 
-Possible Cause
+可能原因
 
-The internal processing of the TSDaemon process is abnormal.
+TSDaemon进程内部处理异常。
 
-Solution
+解决方法
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
 
-6.4.11 E39006 Inner_Error_Failed_Send_OPP_To_Device
+6.4.12 E39006 Inner_Error_Failed_Send_OPP_To_Device
 
-Symptom
+错误信息
 
 Failed to send the OPP to the device.
 
-Possible Cause
+可能原因
 
-1. The HDC link is faulty.
+1. HDC（Host Device Communication，主机设备通信）链路故障。
 
-2. The device status is abnormal.
+2. Device状态异常。
 
-Solution
+解决方法
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
 
-6.4.12 E39007 Inner_Error_Device_Subprocess_Startup_Timeout
+6.4.13 E39007 Inner_Error_Device_Subprocess_Startup_Timeout
 
-Symptom
+错误信息
 
 Starting a subprocess on the device timed out.
 
-Possible Cause
+可能原因
 
-1. Failed to start the subprocess.
+1. 子进程启动失败。
 
-2. The HDC link is faulty.
+2. HDC（Host Device Communication，主机设备通信）链路故障。
 
-Solution
+解决方法
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
 
-6.4.13 E39008 Inner_Error_Verify_NN_Process_Binary
+6.4.14 E39008 Inner_Error_Verify_NN_Process_Binary
 
-Symptom
+错误信息
 
-The binary file of the NN process is damaged.
+The binary file of the user processes on the device is damaged.
 
-Possible Cause
+可能原因
 
-An ECC memory error occurs on the device.
+Device侧出现ECC内存错误。
 
-Solution
+解决方法
 
-Obtain the device log, check whether ECC errors are reported, and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志后分析是否有ECC相关报错，并通过https://www.hiascend.com/support联系技术支持。
 
-6.4.14 E39009 Inner_Error_Device_Status_Abnormal
+6.4.15 E39009 Inner_Error_Device_Status_Abnormal
 
-Symptom
+错误信息
 
 Failed to connect the device.
 
-Possible Cause
+可能原因
 
-1. Heartbeats are missing on the device.
+1. Decice侧心跳丢失。
 
-2. The underlying channel is disconnected.
+2. 底层通路断开连接。
 
-Solution
+解决方法
 
-1. Obtain the device log and contact technical support at https://www.hiascend.com/support.
+1. 获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
 
-2. Restart the device.
+2. 尝试重启，恢复设备。
 
-6.4.15 E39010 Inner_Error_Cgroup_Add_Failed
+6.4.16 E39010 Inner_Error_Cgroup_Add_Failed
 
-Symptom
+错误信息
 
 Failed to add the AI CPU scheduler to the Cgroup.
 
-Possible Cause
+可能原因
 
-The Cgroup configuration is incorrect.
+Cgroup配置不正确。
 
-Solution
+解决方法
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+获取Host侧和Device侧日志，通过https://www.hiascend.com/support联系技术支持。
+
+6.4.17 E39011 Inner_Error_Failed_Load_Package_To_Device
+
+错误信息
+
+报错格式如下，占位符%s表示软件包名：
+
+Failed to load the package %s on the device.
+
+报错示例如下：
+
+Failed to load the package Ascend-aicpu_legacy.tar.gz on the device.
+
+可能原因
+
+1. device侧软件包签名校验失败。
+
+2. device侧软件包解压失败
+
+3. device侧软件包安装失败
+
+解决方法
+
+获取Host侧和Device侧日志并联系技术支持，网址为：https://www.hiascend.com/support。
 
 ---
 
@@ -9497,2069 +10512,4354 @@ Obtain the device log and contact technical support at https://www.hiascend.com/
 
 6.5.1 E40001 Config_Error_Invalid_Environment_Variable
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为环境变量值、环境变量名、报错阶段、报错原因：
 
 Value %s for environment variable %s is invalid when %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-Reset the environment variable by referring to the installation guide.
+```
+Value /usr/local/Ascend/cann/opp for environment variable PATH is invalid when executing the cmd
+python3 -V and python -V. Reason: invalid Python version.
+```
+
+解决方法
+
+需按照Reason中的提示设置环境变量，或根据《环境变量参考》重新设置环境变量。
 
 6.5.2 E40002 Environment_Error_Incorrect_Python_Version
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s都表示版本号：
 
 Unsupported Python version: %s. Expected: %s or later.
 
-Possible Cause
+报错示例如下：
 
-The current Python version is too old for the system.
+Unsupported Python version: Python 2.7.18. Expected: Python 3.7.5 or later.
 
-Solution
+可能原因
 
-Update Python to a supported version.
+当前系统的Python版本过旧。
+
+解决方法
+
+需按照报错提示更新Python版本。
 
 6.5.3 E40003 File_Operation_Error_Open
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示文件名：
 
 Failed to open the JSON file: %s.
 
-Possible Cause
+报错示例如下：
 
-1. The file has been deleted.
+```
+Failed to open the JSON file: /usr/local/Ascend/cann/ascend-toolkit/opp/built-in/op_impl/ai_core/tbe/kernel/
+config/fusion_ops.json.
+```
 
-2. You do not have the permission to open the file.
+可能原因
 
-3. The file is locked.
+文件已被删除或锁定，或者没有权限打开该文件。
 
-Solution
+解决方法
 
-Run your program again in a single-user environment, that is, ensure that no other user accesses the file.
+在单用户环境中再次运行程序，确保没有其他用户访问该文件。
 
 6.5.4 E40020 Environment_Error_Import_Python_Module_Failed
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为Python模块名、报错原因：
 
 Failed to import Python module %s. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-Some required Python modules are not installed.
+```
+Failed to import Python module tbe.common. Reason: ModuleNotFoundError: No module named
+'tbe.common'.
+```
 
-Solution
+可能原因
 
-Check that all required components are properly installed and the specified Python path matches the Python installation directory. If the path does not match the directory, run set_env.sh in the installation package.
+一些必需的Python模块未安装。
+
+解决方法
+
+检查所有必需组件是否已正确安装，并且指定的Python路径与Python安装目录一致。 如果路径与目录不一致，请运行安装包中的set_env.sh脚本。
 
 6.5.5 E40021 Compilation_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名称、路径、算子类型：
 
 Failed to compile Op %s. oppath is %s and optype is %s.
 
-Solution
+报错示例如下：
 
-See the host log for details, and then check the Python stack where the error log is reported.
+```
+Failed to compile Op QuantBatchMatmulV3. oppath is /usr/local/Ascend/cann/opp and optype is
+QuantBatchMatmulV3.
+```
+
+解决方法
+
+查看Host日志以获取详细信息，然后检查日志中的Python堆栈。
 
 6.5.6 E40022 Invalid_Argument
 
-Symptom
+错误信息
 
-Value %s for parameter %s is invalid. The value must be in the range of %s.
+报错格式如下，占位符%s的含义依次为参数值、参数名、取值范围：
 
-Solution
+Value %s for parameter %s is invalid. The value must be %s.
 
-NA
+报错示例：
+
+Value true for parameter opDebugLevel is invalid. The value must be 0 or 1.
+
+解决方法
+
+根据报错提示，配置正确的参数值。
 
 6.5.7 E40023 File_Operation_Error_Invalid_Path
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为路径、参数名、错误结果、报错原因：
 
 Path %s for %s is invalid. Result: %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-NA
+```
+Path /aaa/bbb for --debug_dir is invalid. Result: real path get failed. Reason: the path does not exist or its
+access permission is denied.
+```
+
+解决方法
+
+根据报错提示，配置正确的路径。
 
 6.5.8 E40024 Environment_Error_Call_Python_Function_Failed
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为Python函数名、报错原因：
 
 Failed to call Python Method %s. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-The Python Method does not exist.
+```
+Failed to call Python Method op_params_to_json. Reason: TypeError: op_params_to_json() takes 1 positional
+argument but 2 were given.
+```
 
-Solution
+可能原因
 
-1. Check that the called function is correct or the Python dependency library is installed.
+Python函数不存在。
 
-2. Check the CANN environment variable settings.
+解决方法
 
-3. Reinstall the CANN package.
+1. 检查调用的函数是否正确，或确认Python依赖库是否已安装。
+
+2. 检查CANN环境变量设置。
+
+3. 重新安装CANN包。
 
 6.5.9 W40010 Config_Error_Invalid_Environment_Variable
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为环境变量值、环境变量名、错误结果、报错原因：
 
 Value %s for environment variable %s is invalid. Result: %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-NA
+```
+Value  for environment variable ASCEND_ADK_PATH is invalid. Result: unable to get current adk version
+info. Reason: path does not exist.
+```
+
+解决方法
+
+需按照Reason中的提示设置环境变量，或根据环境变量参考文档重新设置环境变量。
 
 6.5.10 W40011 Directory_Operation_Error_Create_Failed
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为目录、错误结果、报错原因：
 
 Failed to create disk cache directory %s. Result: %s. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-You do not have the permission for the directory or the directory name is invalid.
+Failed to create disk cache directory /root. Result: unable to copy files to npu path. Reason: path is invalid.
 
-Solution
+可能原因
 
-Modify the permission or directory name and try again.
+目录权限不对，或者目录名称无效。
+
+解决方法
+
+需调整目录权限或目录名称后重试。
 
 6.5.11 W40012 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名、取值范围、默认值：
 
 Value %s for parameter %s is invalid. The value must be in the range of %s and defaults to %s.
 
-Possible Cause
+报错示例如下：
 
-This parameter is not effective in the current value range.
+```
+Value -2 for parameter ASCEND_MAX_OP_CACHE_SIZE is invalid. The value must be in the range of [1,
+2147483647) or -1 and defaults to 500.
+```
 
-Solution
+可能原因
 
-Modify the parameter according to the effective value range.
+参数取值无效。
 
----
+解决方法
 
-## 6.6 Vector Operator Plugin Errors
-
-6.6 Vector Operator Plugin Errors
-
-6.6.1 E76002 ONNX_Model_Data_Error
-
-Symptom
-
-No ONNX parser is registered for optype [%s].
-
-Possible Cause
-
-No parser is registered for the optype in ONNX model conversion.
-
-Solution
-
-Submit an issue to request for support at https://gitee.com/ascend, or remove this type of operators from your model.
+请根据取值范围修改参数值。
 
 ---
 
-## 6.7 Vector Operator Errors
+## 6.6 Auto Tune Errors
 
-6.7 Vector Operator Errors
+6.6 Auto Tune Errors
 
-6.7.1 E80001 Invalid_Config_Value
+6.6.1 EC0000 Communication_Error
 
-Symptom
+错误信息
 
-The %s information is missing in the %s configuration file of OPP package
-
-Solution
-
-Try to reinstall the OPP package.
-
----
-
-## 6.8 TBE Pass Compiler Errors
-
-6.8 TBE Pass Compiler Errors
-
-6.8.1 EB0000 Compilation_Error
-
-Symptom
-
-Failed to compile the operator. Reason:%s, %s
-
-Possible Cause
-
-The IR is invalid.
-
-Solution
-
-Check that the Compute and Schedule APIs are used correctly. For details, see the TBE Custom Operator Developer Guide. If the error persists, contact Huawei technical support.
-
-6.8.2 EB1000 Compilation_Error_Invalid_Primitives
-
-Symptom
-
-Primitives check failed. Reason: %s
-
-Possible Cause
-
-1. The Primitives are not properly used or not aligned.
-
-2. Incorrect parameter types are used.
-
-3. The correct primitive is not punched on the corresponding axis.
-
-Solution
-
-Check the schedule and compute statements to ensure that the schedule is correct.
-
-6.8.3 EB3000 Compilation_Error
-
-Symptom
-
-Memory allocation check failed. Reason: %s
-
-Possible Cause
-
-The allocated memory is out of the allowed range.
-
-Solution
-
-Check whether the size of the specified memory is incorrectly calculated.
-
-6.8.4 EB4000 Compilation_Error_Invalid_Emit_Insn
-
-Symptom
-
-Insn check failed. Reason: %s
-
-Possible Cause
-
-The command parameter is incorrect.
-
-Solution
-
-Check whether the offset address of the instruction map is aligned and whether the correct instruction is selected.
-
-6.8.5 EB9000 Compilation_Error
-
-Symptom
-
-Compiler Error check failed. Reason: %s
-
-Possible Cause
-
-The IR is invalid.
-
-Solution
-
-N/A
-
-6.8.6 EB0500 Compilation_Error
-
-Symptom
-
-Compiler Error check failed. Reason: %s
-
-Possible Cause
-
-Please analyze reason according to the ErrMessage.
-
-Solution
-
-Please modify the configuration according to the ErrMessage.
-
----
-
-## 6.9 Auto Tune Errors
-
-6.9 Auto Tune Errors
-
-6.9.1 EC0000 Communication_Error
-
-Symptom
+报错格式如下，占位符%s的含义依次为IP地址、端口号：
 
 Failed to connect the remote device IP: %s, port: %s.
 
-Solution
+报错示例如下：
 
-1. Check the IP and port values in the config.json file in the ${install_path}/python/site-packages/auto_tune/estimate/python/ directory.
+Failed to connect the remote device IP: 10.78.106.107, port: 8000.
 
-2. Check whether the remote device is normal.
+解决方法
 
-6.9.2 EC0001 Permission_Error
+链接远端设备失败，解决方法如下
 
-Symptom
+1. 检查/usr/local/python/site-packages/auto_tune/estimate/python/目录下的 config.json文件中的IP和端口号。
+
+2. 检查远端设备是否正常。
+
+6.6.2 EC0001 Permission_Error
+
+错误信息
+
+报错格式如下，占位符%s表示用户名：
 
 User %s failed to log in to the remote device.
 
-Solution
+报错示例如下：
 
-Check the username or password in the config.json file in the ${install_path}/python/site-packages/auto_tune/estimate/python/ directory.
+User abc failed to log in to the remote device.
 
-6.9.3 EC0002 Directory_Operation_Error
+解决方法
 
-Symptom
+检查/usr/local/python/site-packages/auto_tune/estimate/python/目录下的 config.json文件中的用户名或密码。
+
+6.6.3 EC0002 Directory_Operation_Error
+
+错误信息
+
+报错格式如下，占位符%s表示mount路径：
 
 Remote mount path %s does not exist.
 
-Solution
+报错示例如下：
 
-Try again with a valid NFS mount path.
+Remote mount path /etc/mount does not exist.
 
-6.9.4 EC0003 File_Operation_Error_File_Not_Exist
+解决方法
 
-Symptom
+远端mount路径不存在，需使用一个有效的NFS路径重新挂载。
+
+6.6.4 EC0003 File_Operation_Error_File_Not_Exist
+
+错误信息
+
+报错格式如下，占位符%s表示mount路径：
 
 File tss/bin/kernel_perf_comm does not exist in remote mount path %s.
 
-Possible Cause
+报错示例如下：
 
-N/A
+File tss/bin/kernel_perf_comm does not exist in remote mount path /etc/mount.
 
-Solution
+解决方法
 
-N/A
+环境问题，在远程挂载路径下/bin/kernel_perf_comm文件不存在，需重新安装环境。
 
-6.9.5 EC0004 Permission_Error
+6.6.5 EC0004 Permission_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示mount路径：
 
 The permissions for tss/bin or tss/bin/kernel_perf_comm in the remote mount path %s are insufficient.
 
-Solution
+报错示例如下：
 
-1. Check that the current user has the "rwx" permissions for tss/bin and tss/bin/kernel_perf_comm.
+```
+The permissions for tss/bin or tss/bin/kernel_perf_comm in the remote mount path /etc/mount are
+insufficient.
+```
 
-2. Check that the current user is the root user.
+解决方法
 
-6.9.6 EC0005 Invalid_Argument
+访问远端路径下的文件权限不足，解决方法如下：
 
-Symptom
+1. 检查当前用户是否对tss/bin和tss/bin/kernel_perf_comm拥有 "rwx" 权限。
+
+2. 检查当前用户是否为 root 用户。
+
+6.6.6 EC0005 Invalid_Argument
+
+错误信息
 
 Value for parameter --soc_version is invalid or the config.json is not set correctly.
 
-Possible Cause
+可能原因
 
-The SoC version does not match the device or the config.json is not set correctly.
+soc_version与Device不匹配，或者config.json配置不正确。
 
-Solution
+解决方法
 
-N/A
+需根据报错提示检查参数配置。
 
-6.9.7 EC0006 Directory_Operation_Error
+6.6.7 EC0006 Directory_Operation_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Directory operation failed. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-N/A
+```
+Directory operation failed. Reason: Directory /home/demo/offline/repo2 for environment variable
+ANK_PATH does not exist.
+```
 
-Solution
+解决方法
 
-N/A
+目录操作失败，需按照Reason中的提示排查问题。
 
-6.9.8 EC0007 Config_Error_Invalid_Environment_Variable
+6.6.8 EC0007 Config_Error_Invalid_Environment_Variable
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为当前环境变量值、环境变量名称、期望配置的环境变量值：
 
 The environment variable argument is invalid. Value %s for environment variable %s must be less than %s.
 
-Possible Cause
+报错示例如下：
 
-N/A
+```
+The environment variable argument is invalid. Value 9 for environment variable ASCEND_DEVICE_ID must
+be less than 8.
+```
 
-Solution
+解决方法
 
-N/A
+环境变量配置错误，需按照提示配置正确的环境变量值。
 
-6.9.9 EC0008 Config_Error_Invalid_Environment_Variable
+6.6.9 EC0008 Config_Error_Invalid_Environment_Variable
 
-Symptom
+错误信息
 
-Environment variable %s is not set. Use bash command env to check whether the environment variable is missing, and then use the export command to set it correctly.
+报错格式如下，占位符%s表示环境变量名称：
 
-Possible Cause
+```
+Environment variable %s is not set. Use bash command env to check whether the environment variable is
+missing, and then use the export command to set it correctly.
+```
 
-N/A
+报错示例如下：
 
-Solution
+```
+Environment variable ASCEND_OPP_PATH is not set. Use bash command env to check whether the
+environment variable is missing, and then use the export command to set it correctly.
+```
 
-N/A
+解决方法
 
-6.9.10 EC0009 Resource_Error
+环境变量配置错误，需按照提示配置正确的环境变量值。
 
-Symptom
+6.6.10 EC0009 Resource_Error
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Computing resources are insufficient. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-1. Memory resources are insufficient.
+```
+Computing resources are insufficient. Reason: Python built-in object multiprocessing.Manager instantiation
+failed.
+```
 
-2. The number of file handles exceeds the limit.
+可能原因
 
-Solution
+1. 内存资源不足。
 
-1. Check whether the memory usage reaches the upper limit.
+2. 文件句柄数量超出限制。
 
-2. Check whether the file handle usage reaches the system limit.
+解决方法
 
-6.9.11 EC0010 Environment_Error_Import_Python_Module_Failed
+1. 需检查内存使用率是否达到上限，合理规划内存。
 
-Symptom
+2. 需及时释放不用的文件句柄。
+
+6.6.11 EC0010 Environment_Error_Import_Python_Module_Failed
+
+错误信息
+
+报错格式如下，占位符%s表示Python组件名称：
 
 Failed to import Python module %s.
 
-Possible Cause
+报错示例如下：
 
-N/A
+```
+Failed to import Python module ModuleNotFoundError: No Module named
+'tbe.common.repository_manager.utils.repository_manager_log'.
+```
 
-Solution
+解决方法
 
-Check that all required components are properly installed and the specified Python path matches the Python installation directory. If the path does not match the directory, run set_env.sh in the installation package.
+检查所有必需组件是否已正确安装，并且指定的Python路径与Python安装目录一致。 如果路径与目录不一致，请运行安装包中的set_env.sh脚本。
 
-6.9.12 EC0011 Permission_Error_User_Denied
+6.6.12 EC0011 Permission_Error_User_Denied
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示自定义策略文件路径：
 
 The permissions for current user in the custom strategy path %s are insufficient.
 
-Possible Cause
+报错示例如下：
 
-N/A
+The permissions for current user in the custom strategy path /home/demo/custom_bank are insufficient.
 
-Solution
+解决方法
 
-Check that the current user has the \"rwx\" permissions in the custom strategy file path or check that the current user is the root user.
+检查当前用户是否拥有自定义策略文件路径的“rwx”权限，或者确认当前用户是root 用户。
 
-6.9.13 EC0012 Config_Error_Invalid_Environment_Variable
+6.6.13 EC0012 Config_Error_Invalid_Environment_Variable
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为当前环境变量值、环境变量名称：
 
 Value %s for environment variable %s is invalid.
 
-Possible Cause
+报错示例如下：
 
-N/A
+Value 99 for environment variable ASCEND_DEVICE_ID is invalid.
 
-Solution
+解决方法
 
-Reset the environment variable by referring to the product documentation.
+请参考《环境变量参考》重新配置环境变量。
 
-6.9.14 EC0013 File_Operation_Error
+6.6.14 EC0013 File_Operation_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件路径、报错原因：
 
 File operation failed under %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-NA
+File operation failed under /root/Ascend/latest. Reason: [Errno 122] Disk quota exceeded.
+
+解决方法
+
+文件操作失败，需按照Reason中的提示排查问题。
 
 ---
 
-## 6.10 RLTune Errors
+## 6.7 RLTune Errors
 
-6.10 RLTune Errors
+6.7 RLTune Errors
 
-6.10.1 ED0000 Communication_Error
+6.7.1 ED0000 Communication_Error
 
-Symptom
+错误信息
 
 Failed to obtain the basic information about the remote device.
 
-Solution
+解决方法
 
-Check that the device is operating normally.
+获取远端设备信息失败，请检查设备是否正常运行。
 
-6.10.2 ED0001 Invalid_Argument
+6.7.2 ED0001 Invalid_Argument
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为当前参数值、Device ID：
 
 Value %s for parameter --soc_version is invalid. Reason: The SoC version does not match device %s.
 
-Solution
+报错示例如下：
 
-N/A
+Value abc for parameter --soc_version is invalid. Reason: The SoC version does not match device 0.
 
-6.10.3 ED0002 Config_Error_Invalid_Environment_Variable
+解决方法
 
-Symptom
+soc_version值无效，与对应Device不匹配。
+
+6.7.3 ED0002 Config_Error_Invalid_Environment_Variable
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为当前环境变量值、环境变量名称、期望配置的环境变量值：
 
 The environment variable argument is invalid. Value %s for environment variable %s must be less than %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+The environment variable argument is invalid. Value 9 for environment variable ASCEND_DEVICE_ID must
+be less than 8.
+```
+
+解决方法
+
+环境变量配置错误，需按照提示配置正确的环境变量值。
 
 ---
 
-## 6.11 RTS Errors
+## 6.8 RTS Errors
 
-6.11 RTS Errors
+6.8 RTS Errors
 
-6.11.1 EE1001 Invalid_Argument
+6.8.1 EE1001 Invalid_Argument
 
-Symptom
+错误信息
 
-The argument is invalid.Reason: %s
+报错格式如下，占位符%s表示报错原因：
 
-Solution
+The argument is invalid. Reason: %s
 
-1. Check the input parameter range of the function.
+报错示例如下：
 
-2. Check the function invocation relationship.
+The argument is invalid.Reason: Invalid device ID 8. Set drv devId to 8. The valid device range is [0, 7).
 
-6.11.2 EE1002 Execution_Error_Stream_Synchronize_Timeout
+解决方法
 
-Symptom
+1. 检查接口的输入参数范围。
+
+2. 检查接口的调用关系。
+
+6.8.2 EE1002 Execution_Error_Stream_Synchronize_Timeout
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Stream synchronize timeout. %s
 
-Possible Cause
+报错示例如下：
 
-The timeout interval may be improperly set.
+Stream synchronize timeout. rtModelExecute execution failed.
 
-Solution
+可能原因
 
-1. Check whether the timeout interval is properly set.
+超时时间间隔设置不合理。
 
-2. Check whether the network is normal.
+解决方法
 
-6.11.3 EE1003 Invalid_Argument
+1. 需调整超时时间。
 
-Symptom
+2. 检查网络是否正常。
+
+6.8.3 EE1003 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、参数值、参数名、期望值：
 
 %s failed because value %s for parameter %s is invalid. Expected value: %s.
 
-Solution
+报错示例如下：
 
-1. Check the input parameter range of the function.
+rtsStreamSetAttribute failed because value -5 for parameter stmAttrId is invalid. Expected value: [0, 5).
 
-2. Check the function invocation relationship.
+解决方法
 
-6.11.4 EE1004 Invalid_Argument_Null_Pointer
+1. 检查接口的输入参数范围。
 
-Symptom
+2. 检查接口的调用关系。
+
+6.8.4 EE1004 Invalid_Argument_Null_Pointer
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、参数名：
 
 %s failed because %s cannot be a NULL pointer.
 
-Solution
+报错示例如下：
 
-Try again with a correct pointer argument.
+rtsStreamSetAttribute failed because attrValue cannot be a NULL pointer.
 
-6.11.5 EE1005 Not_Supported
+解决方法
 
-Symptom
+请使用正确的参数值重试。
+
+6.8.5 EE1005 Not_Supported
+
+错误信息
+
+报错格式如下，占位符%s表示功能名称：
 
 The current system or device does not support %s.
 
-Solution
+报错示例如下：
 
-NA
+The current system or device does not support IpcCloseMemory.
 
-6.11.6 EE1006 Not_Supported
+解决方法
 
-Symptom
+请使用当前系统或Device支持的功能，详细说明请查阅官方文档。
 
-%s execution failed because %s is not supported.
+6.8.6 EE1006 Not_Supported
 
-Solution
+错误信息
 
-NA
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、不支持的参数或参数值、报错原因：
 
-6.11.7 EE1007 Resource_Error_Bind_Stream
+%s failed. %s is not supported. Reason: %s.
 
-Symptom
+报错示例如下：
 
-Failed to bind stream with ID %s. Reason: %s.
+```
+StreamWaitEvent failed. Parameter evt.eventFlag_ value 0x10 is not supported. Reason: Device-only events
+can be called only on the device.
+```
 
-Solution
+解决方法
 
-Unbind the stream from the already bound model and then rebind it to the current model.
+功能不支持，需调整代码逻辑。
 
-6.11.8 EE1008 Execution_Error_Load_OP_Kernel
+6.8.7 EE1007 Resource_Error_Bind_Stream
 
-Symptom
+错误信息
 
-OP kernel loading failed. Reason: %s.
+报错格式如下，占位符%s的含义依次为Stream ID、报错原因：
 
-Solution
+Failed to bind stream (stream_id=%s). Reason: %s.
 
-NA
+报错示例如下：
 
-6.11.9 EE1009 Execution_Error_Model
+Failed to bind stream (stream_id=1). Reason: The stream is already bound.
 
-Symptom
+解决方法
 
-Failed to execute model with ID %s. Reason: %s.
+根据Reason中的提示调整代码逻辑，例如将Stream从已绑定的模型中解绑，然后重新绑定到当前模型。
 
-Solution
+6.8.8 EE1009 Execution_Error_Model
 
-NA
+错误信息
 
-6.11.10 EE1010 Execution_Error_Invalid_Context
+报错格式如下，占位符%s的含义依次为Model ID、报错原因：
 
-Symptom
+Failed to execute model (model_id=%s). Reason: %s.
 
-%s execution failed because %s does not belong to the current context.
+报错示例如下：
 
-Solution
+```
+Failed to execute model (model_id=63). Reason: The current aclgraph model running instance neither
+contains any executable task nor contains any executable stream.
+```
 
-NA
+解决方法
 
-6.11.11 EE1011 Invalid_Argument
+根据Reason中的提示调整代码逻辑。
 
-Symptom
+6.8.9 EE1010 Execution_Error_Invalid_Context
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为接口名、对象名、扩展信息：
+
+%s execution failed because %s does not belong to the current context. Extended information: %s.
+
+报错示例如下：
+
+```
+MemCopy2DAsync execution failed because stream does not belong to the current context. Extended
+information: stream_id=61, stream_ctx=0x56519b7e0ee0, cur_ctx=0x5651a0428090.
+```
+
+解决方法
+
+根据报错提示调整接口参数。
+
+6.8.10 EE1011 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、参数值、参数名、报错原因：
 
 %s failed. Value %s for parameter %s is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-1. Check the input parameter range of the function.
+```
+StreamSwitchN failed. Value 0 for parameter stm->modelNum is invalid. Reason: The stream is not bound
+to a model.
+```
 
-2. Check the function invocation relationship.
+解决方法
 
-6.11.12 EE1015 Package_Error_Incorrect_Driver_Version
+1. 检查接口的输入参数范围。
 
-Symptom
+2. 检查接口的调用关系。
+
+6.8.11 EE1012 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、参数值、参数名、报错原因：
+
+%s failed. Value %s for %s is invalid. Reason: %s.
+
+报错示例如下：
+
+```
+NotifyWait failed. Value 1 for current deviceId is invalid. Reason: The current device cannot deliver Notify
+Wait, the corresponding Notify Wait must be delivered on the device that creates the IPC Notify.
+```
+
+解决方法
+
+根据Reason中的提示调整参数值。
+
+6.8.12 EE1013 Resource_Error_Insufficient_Host_Memory
+
+错误信息
+
+报错格式如下，占位符%s分别表示内存大小、内存申请接口：
+
+Failed to allocate %s bytes of host memory via %s to Runtime.
+
+报错示例如下：
+
+Failed to allocate 160 bytes of host memory via new to ACL
+
+可能原因
+
+Host内存不足导致内存分配失败。
+
+解决方法
+
+确保有足够的可用内存。您可以停止不必要的进程以释放内存。
+
+6.8.13 EE1014 File_Operation_Error_Parse
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+Failed to parse the binary file of the operator. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to parse the binary file of the operator. Reason: The ELF section header address in the operator
+binary ELF file header cannot be empty.
+```
+
+可能原因
+
+1. 算子的二进制文件损坏。
+
+2. 编译参数不正确。
+
+解决方法
+
+重新编译并加载算子的二进制文件。
+
+6.8.14 EE1015 Package_Error_Incorrect_Driver_Version
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、详细原因：
 
 %s failed. Reason: The driver version capacity is insufficient. %s
 
-Solution
+报错示例如下：
 
-Upgrade the driver software version.
+```
+rtsIpcMemImportByKey failed. Reason: The driver version capacity is insufficient. The driver interface
+halShmemInfoGet does not exist.
+```
 
-6.11.13 EE2002 Config_Error_Invalid_Environment_Variable
+解决方法
 
-Symptom
+升级driver软件版本。
+
+6.8.15 EE1016 Not_Supported
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、报错原因：
+
+%s failed. Reason: %s.
+
+报错示例如下：
+
+```
+MemCopySync failed. Reason: The current thread 198840 is in the capture state and the current operation
+cannot be performed. Check whether the mode set by the aclmdlRICaptureBegin API supports the current
+operation. This operation is supported only in the RELAXED mode. The mode set using the
+aclmdlRICaptureBegin API is 1, the capture mode of the current thread is 1, and the mode set using the
+aclmdlRICaptureThreadExchangeMode API is 1.
+```
+
+解决方法
+
+根据Reason中的提示调整参数值。
+
+6.8.16 EE1017 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、参数名、报错原因：
+
+%s failed. Parameter %s is invalid. Reason: %s.
+
+报错示例如下：
+
+```
+rtsBinaryLoadFromData failed. Parameter option.cpuKernelMode is invalid. Reason: When the AI CPU
+operator binary is loaded from data, the loading mode 1 is invalid. The valid value can only be 2:
+LoadFromData.
+```
+
+解决方法
+
+根据Reason中的提示调整参数值。
+
+6.8.17 EE1018 Invalid_Argument_API_Call_Sequence
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、报错原因：
+
+%s failed. Reason: %s.
+
+报错示例如下：
+
+rtsLabelSet failed. Reason: The label cannot be set repeatedly.
+
+解决方法
+
+按照报错提示定位问题。
+
+6.8.18 EE1019 Execution_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、报错原因：
+
+%s failed. Reason: %s.
+
+报错示例如下：
+
+Allocating task info failed. Reason: The number of pending tasks in the stream exceeds the limit.
+
+解决方法
+
+1. 减少提交到同一stream中的任务数量。
+
+2. 使用多个stream并行提交任务。
+
+6.8.19 EE1020 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为接口名、接口名、错误编号、报错原因、扩展信息：
+
+%s failed. Reason: Standard function %s failed. [Errno %s] %s. %s
+
+报错示例如下：
+
+```
+rtGetStreamId failed. Reason: Standard function memcpy_s failed. [Errno 1] Operation not permitted.
+src=socName, dest=3257281401236631602, dest_max=1223, count=1222.
+```
+
+解决方法
+
+按照报错提示定位问题。
+
+6.8.20 EE1021 Resource_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为资源类型、接口名：
+
+The runtime module failed to create host %s through API %s.
+
+报错示例如下：
+
+The runtime module failed to create host semaphore through API sem_init.
+
+可能原因
+
+由于系统资源不足，无法创建信号量、锁或线程等资源.
+
+解决方法
+
+停止不必要的线程，并确保所需资源可用。
+
+6.8.21 EE1022 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、参数值、参数名、报错原因：
+
+%s failed. Values %s for parameters %s are invalid. Reason: %s.
+
+报错示例如下：
+
+```
+MemGetAddressRange failed. Values nullptr and nullptr for parameters pbase and psize are invalid. Reason:
+Parameters pbase and psize cannot both be nullptr.
+```
+
+解决方法
+
+1. 检查函数的输入参数取值范围。
+
+2. 检查函数的调用关系。
+
+6.8.22 EE1023 Resource_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、报错原因：
+
+%s failed. Reason: %s.
+
+报错示例如下：
+
+```
+Expanding the capacity failed. Reason: The number of asynchronous copy tasks in the ACL graph is too
+large. 1. If the value of numBatches transferred by aclrtMemcpyBatchAsync in the ACL Graph is too large,
+reduce the value of numBatches. 2. If the height transferred by aclrtMemcpy2dAsync in the ACL graph is
+too large, reduce the height.
+```
+
+解决方法
+
+如需了解具体排查方法，请在https://www.hiascend.com/document/网站上搜索关键词“EE1023”。
+
+6.8.23 EE2002 Config_Error_Invalid_Environment_Variable
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为环境变量值、环境变量名、期望值：
 
 Value %s for environment variable %s is invalid. Expected value: %s.
 
-Solution
+报错示例如下：
 
-NA
+```
+Value 1,2,2 for environment variable ASCEND_RT_VISIBLE_DEVICES is invalid. Expected value: cannot be
+duplicated.
+```
 
-6.11.14 EE4001 Model_Binding_Errors
+解决方法
 
-Symptom
+参考《环境变量参考》重新设置环境变量。
+
+6.8.24 EE4001 Model_Binding_Errors
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Failed to bind the stream to the model. %s
 
-Possible Cause
+报错示例如下：
 
-The stream has been bound to another model.
+```
+Failed to bind the stream to the model. Stream [1] has been bound to model [2] and failed to be bound to
+model [3].
+```
 
-Solution
+可能原因
 
-Remove the repeated binding operation on the stream from the code.
+该Stream已绑定到其他模型。
 
-6.11.15 EE4002 Model_Unbinding_Errors
+解决方法
 
-Symptom
+请调整代码逻辑，删除对Stream的重复绑定操作。
+
+6.8.25 EE4002 Model_Unbinding_Errors
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Failed to unbind the stream to the model. %s
 
-Possible Cause
+报错示例如下：
 
-1. The stream to be unbound is not bound to the model.
+```
+Failed to unbind the stream to the model. Failed to unbind stream [1] from model [2]. Reason: model id is
+not equal to stream model id[0].
+```
 
-2. The model is running.
+可能原因
 
-Solution
+1. 要解绑的Stream未绑定到模型。
 
-1. Check the code to ensure that the stream to be unbound is bound to the model.
+2. 模型正在运行。
 
-2. Ensure that the model is not running.
+解决方法
 
-6.11.16 EE4004 Profiling_Enable_Errors
+1. 需检查代码逻辑，确保要解绑的Sream已绑定到模型上。
 
-Symptom
+2. 需确保模型未在运行。
 
-Failed to enable profiling. %s
+6.8.26 EE4004 Profiling_Enable_Errors
 
-Solution
+错误信息
 
-Do not enable profiling repeatedly.
+报错格式如下，占位符%s表示报错原因：
+
+Failed to enable profiling.  %s
+
+报错示例如下：
+
+Failed to enable profiling. Reason: sample based profiling is ongoing.
+
+解决方法
+
+不要重复启用Profiling功能。
+
+6.8.27 WE0001 Not_Supported
+
+错误信息
+
+报错格式如下，占位符%s分别表示操作任务、报错原因：
+
+Failed to %s because %s is not supported.
+
+报错示例如下：
+
+```
+Failed to set the Inf/NaN mode because only the saturation mode can be set，the Inf/NaN mode is not
+supported.
+```
+
+解决方法
+
+根据报错提示调整代码逻辑。
 
 ---
 
-## 6.12 LxFusion Errors
+## 6.9 LxFusion Errors
 
-6.12 LxFusion Errors
+6.9 LxFusion Errors
 
-6.12.1 EF0000 Directory_Operation_Error_Open_Failed
+6.9.1 EF0000 Directory_Operation_Error_Open_Failed
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示文件路径：
 
 Failed to open the directory where repository file %s is located with read, write and execute permissions.
 
-Solution
+报错示例如下：
 
-Check the existence and permissions of the directory. If the directory does not exist, create one with read, write and execute permissions.
+```
+Failed to open the directory where repository file /home/demo/custom is located with read, write and
+execute permissions.
+```
 
-6.12.2 EF0001 Invalid_Argument_SOC_Version
+解决方法
 
-Symptom
+检查目录是否存在及其权限。如果目录不存在，则创建一个具有读、写和执行权限的目录。
+
+6.9.2 EF0001 Invalid_Argument_SOC_Version
+
+错误信息
+
+报错格式如下，占位符%s表示AI处理器型号：
 
 soc_version %s is invalid. AOE SGAT is not supported on current platform.
 
-Solution
+报错示例如下：
 
-N/A
+soc_version abc is invalid. AOE SGAT is not supported on current platform.
 
-6.12.3 EF0003 Config_Error_Invalid_Environment_Variable
+解决方法
 
-Symptom
+soc_version无效，该型号不支持AOE SGAT。
+
+6.9.3 EF0003 Config_Error_Invalid_Environment_Variable
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为当前环境变量值、环境变量名称、期望配置的环境变量值：
 
 The environment variable argument is invalid. Value %s for environment variable %s must be %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+The environment variable argument is invalid. Value for environment variable ASCEND_OPP_PATH must be
+assigned.
+```
 
-6.12.4 WF0000 File_Operation_Error
+解决方法
 
-Symptom
+环境变量配置错误，需按照提示配置正确的环境变量值。
+
+6.9.4 WF0000 File_Operation_Error
+
+错误信息
+
+报错格式如下，占位符%s表示文件路径：
 
 Failed to open config file [%s].
 
-Solution
+报错示例如下：
 
-Check whether the config file exists according to the file path, whether the file is in Json format, and whether the user has the read permission.
+Failed to open config file ./ascend310p3_l2cache.json.
 
-6.12.5 WF0001 Invalid_Config_Value
+解决方法
 
-Symptom
+根据文件路径检查配置文件是否存在，文件是否为Json格式，以及用户是否具有读取权限。
 
-Value [%s] for key [%s] is invalid. The value must be in the range of [%s].
+6.9.5 WF0001 Invalid_Config_Value
 
-Solution
+错误信息
 
-N/A
+报错格式如下，占位符%s的含义依次为当前配置值、配置项名称、期望配置的值：
 
-6.12.6 WF0002 Model_Performance_Not_Optimal
+Value %s for key %s is invalid. The value must be in the range of %s.
 
-Symptom
+报错示例如下：
+
+Value 3 for key mode is invalid. The value must be in the range of 0 or 1.
+
+解决方法
+
+配置错误，需按照提示配置正确的值。
+
+6.9.6 WF0002 Model_Performance_Not_Optimal
+
+错误信息
 
 Model performance may not be optimal due to changes in UB fusion.
 
-Solution
+解决方法
 
-Re-tune the subgraphs with AOE SGAT.
+由于UB融合的变化，模型性能可能非最优，建议重新用AOE SGAT做子图调优。
 
 ---
 
-## 6.13 AOE Errors
+## 6.10 AOE Errors
 
-6.13 AOE Errors
+6.10 AOE Errors
 
-6.13.1 EG0000 Invalid_Argument_Command
+6.10.1 EG0000 Invalid_Argument_Command
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 The command line argument is invalid. Reason: %s.
 
-Solution
+报错示例1如下：
 
-Run the aoe -h command to view the usage. For more details, refer to AOE Tool User Guide.
+```
+The command line argument is invalid. Reason: Value 10 for --job_type must be selected from [1:sgat,
+2:opat].
+```
 
-6.13.2 EG0001 Config_Error
+报错示例2如下：
 
-Symptom
+The command line argument is invalid. Reason: Finner_axis_cut cannot be set under operator tuning.
+
+解决方法
+
+命令行参数无效，可执行aoe -h命令查看aoe命令中各参数的用法，更多详细信息，请参考《AOE调优工具》。
+
+6.10.2 EG0001 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 The configuration argument is invalid. Reason: %s.
 
-Solution
+报错示例1如下：
 
-N/A
+```
+The configuration argument is invalid. Reason: Value 98 for configuration item TUNNING_PARALLEL_NUM
+must be selected from [1, 64].
+```
 
-6.13.3 EG0002 Config_Error_Invalid_Environment_Variable
+报错示例2如下：
 
-Symptom
+```
+The configuration argument is invalid. Reason: Please check your tune_ops_file, and make sure the format
+of the file content is consistent with the example in "AOE Tool User Guide".
+```
+
+解决方法
+
+参数配置错误，需按照Reason中的提示配置正确的信息。
+
+6.10.3 EG0002 Config_Error_Invalid_Environment_Variable
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 The environment variable argument is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+Value 9999 for environment variable ASCEND_DEVICE_ID must be within [0 ~ (N-1)]. N is the total number
+of devices.
+```
 
-6.13.4 EG0004 Invalid_Argument_Command
+解决方法
 
-Symptom
+环境变量配置错误，需按照Reason中的提示正确设置环境变量。
+
+6.10.4 EG0004 Invalid_Argument_Command
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 The command line argument is invalid. Reason: %s.
 
-Solution
+报错示例1如下：
 
-For more details, refer to "AOE Tool User Guide".
+The command line argument is invalid. Reason: Invalid password. Please choose another one.
 
-6.13.5 EG0010 Directory_Operation_Error
+报错示例2如下：
 
-Symptom
+The command line argument is invalid. Reason: In remote mode, the device ID must be 0.
+
+解决方法
+
+命令行参数无效，可执行aoe -h命令查看aoe命令中各参数的用法，更多详细信息，请参考《AOE调优工具》。
+
+6.10.5 EG0010 Directory_Operation_Error
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Directory operation failed. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+Directory operation failed. Reason: There is no model file in model path ./repo.
 
-6.13.6 EG0011 File_Operation_Error
+解决方法
 
-Symptom
+文件夹操作失败，需按照Reason中的提示提供权限正确的文件或文件夹。
+
+6.10.6 EG0011 File_Operation_Error
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 File operation failed. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+File operation failed. Reason: File /home/demo/installed/patch/8.5.0/tools/aoe/conf/aoe.ini does not exist or
+has no permission.
+```
 
-6.13.7 EG0012 Environment_Error
+解决方法
 
-Symptom
+文件操作失败，需按照Reason中的提示提供正确的文件。
+
+6.10.7 EG0012 Environment_Error
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Component loading failed. Reason: %s.
 
-Solution
+报错示例1如下：
 
-N/A
+```
+Component loading failed. Reason: Dynamic library libaoe_runner.so is not found. Please specify the correct
+dynamic library by setting environment variable LD_LIBRARY_PATH.
+```
 
-6.13.8 EG0013 Invalid_Argument_Device_ID
+报错示例2如下：
 
-Symptom
+```
+Component loading failed. Reason: ModuleNotFoundError: No module named
+'optune_utils.tuning_utils'.Please specify the correct Python module by setting environment variable
+PYTHONPATH or install the corresponding module.
+```
+
+解决方法
+
+环境错误，导致组件加载失败，需按照Reason中的提示配置环境。
+
+6.10.8 EG0013 Invalid_Argument_Device_ID
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Device operation failed. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+Device operation failed. Reason: Device 99 does not exist.
 
-6.13.9 EG2000 Communication_Error
+解决方法
 
-Symptom
+无可用的Device，或者环境配置错误，环境配置的详细信息请参考《AOE调优工具》。
+
+6.10.9 EG2000 Communication_Error
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Network communication failed. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+Network communication failed. Reason: Failed to connect NCS. Please check the following possible causes:
+a. Abnormal service. NCS is not started or has been stopped on device. b. Network anomaly. Please check it
+by command line: "telnet device_ip device_port". c. Invalid certificate. When encrypting communication,
+ensure that certificates for host and device come from the same CA.
+```
 
-6.13.10 EG2001 Permission_Error_Private_Key_Certificate_Verify_Failed
+解决方法
 
-Symptom
+网络通信失败，需按照Reason中的提示排查问题。
+
+6.10.10 EG2001 Permission_Error_Private_Key_Certificate_Verify_Failed
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Verification of the private key or certificates failed. Reason: %s.
 
-Solution
+报错示例1如下：
 
-N/A
+```
+Verification of the private key or certificates failed. Reason: Certificate verification failed. Please check
+whether the system time is within the certificate validity period and the certificate chain can be verified.
+```
 
-6.13.11 WG0000 Resource_Error_Insufficient_Host_Memory
+报错示例2如下：
 
-Symptom
+```
+Verification of the private key or certificates failed. Reason: The public and private keys do not match.
+Please import the correct private key and certificates.
+```
+
+解决方法
+
+秘钥证书认证失败，需按照Reason中的提示排查问题。
+
+6.10.11 WG0000 Resource_Error_Insufficient_Host_Memory
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Memory check failed. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+Memory check failed. Reason: The memory is insufficient. To ensure proper tuning, use a memory of 32 GB
+or more.
+```
+
+解决方法
+
+Host侧资源不足，内存校验失败，需按照Reason中的提示排查问题。
 
 ---
 
-## 6.14 ACL Errors
+## 6.11 ACL Errors
 
-6.14 ACL Errors
+6.11 ACL Errors
 
-6.14.1 EH0001 Invalid_Argument
+6.11.1 EH0001 Invalid_Argument
 
-Symptom
+错误信息
 
-Value [%s] for [%s] is invalid. Reason: %s.
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
 
-Solution
+Value %s for %s is invalid. Reason: %s.
 
-N/A
+报错示例如下：
 
-6.14.2 EH0002 Invalid_Argument_Null_Pointer
+Value 0 for size is invalid. Reason: size must be greater than zero.
 
-Symptom
+解决方法
 
-Argument [%s] must not be null.
+根据报错提示调整参数值。
 
-Solution
+6.11.2 EH0002 Invalid_Argument_Null_Pointer
 
-Try again with a correct pointer argument.
+错误信息
 
-6.14.3 EH0003 File_Operation_Error_Invalid_Path
+报错格式如下，占位符%s表示参数名：
 
-Symptom
+Argument %s must not be null.
 
-Path [%s] is invalid. Reason: %s.
+报错示例如下：
 
-Solution
+Argument dataset must not be null.
 
-N/A
+解决方法
 
-6.14.4 EH0004 File_Operation_Error
+请使用正确的指针参数重试。
 
-Symptom
+6.11.3 EH0003 File_Operation_Error_Invalid_Path
 
-File [%s] is invalid. Reason: %s.
+错误信息
 
-Solution
+报错格式如下，占位符%s的含义依次为文件路径、报错原因：
 
-N/A
+Path %s is invalid. Reason: %s.
 
-6.14.5 EH0005 Invalid_Argument
+报错示例如下：
 
-Symptom
+Path /tmp/invalid.json is invalid. Reason: file open failed.
 
-AIPP argument [%s] is invalid. Reason: %s.
+解决方法
 
-Solution
+根据报错检查文件是否存在。
 
-N/A
+6.11.4 EH0004 File_Operation_Error
 
-6.14.6 EH0006 Not_Supported
+错误信息
 
-Symptom
+报错格式如下，占位符%s的含义依次为文件路径、报错原因：
+
+File %s is invalid. Reason: %s.
+
+报错示例如下：
+
+```
+File /home/acl.json is invalid. Reason: config content differs from the first aclInit config file path: /etc/
+acl.json.
+```
+
+解决方法
+
+根据报错检查文件内容是否正确。
+
+6.11.5 EH0005 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、报错原因：
+
+AIPP argument %s is invalid. Reason: %s.
+
+报错示例如下：
+
+AIPP argument batch_index is invalid. Reason: batch_index 3 is greater than or equal to batch_number 2.
+
+解决方法
+
+根据报错提示调整参数值。
+
+6.11.6 EH0006 Not_Supported
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为特性或接口、报错原因：
 
 %s is not supported. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+acltdtAddDataItem is not supported. Reason: item cannot be added because internal item already exists.
 
----
+解决方法
 
-## 6.15 HCCL Errors
+根据报错提示调整代码逻辑。
 
-6.15 HCCL Errors
+6.11.7 EH0007 Invalid_Argument
 
-6.15.1 EI0001 Config_Error_Invalid_Environment_Variable
+错误信息
 
-Symptom
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、参数值、参数名、期望值：
 
-Value %s for environment variable [%s] is invalid. Expected value: %s.
+%s failed because value %s for parameter %s is invalid. Expected value: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+aclrtMemcpyKindTranslate failed because value ACL_MEMCPY_INNER_DEVICE_TO_DEVICE for parameter
+kind is invalid. Expected value: ACL_MEMCPY_HOST_TO_DEVICE
+```
 
-6.15.2 EI0002 Communication_Error_Timeout
+解决方法
 
-Symptom
+1. 检查接口的输入参数范围。
 
-An timeout occurs when the Notify register waits for execution. Waiting peer end: %s; task information: %s; communication operator information: %s; communicator: %s.
+2. 检查接口的调用关系。
 
-Possible Cause
+6.11.8 EH0008 Invalid_Argument_Null_Pointer
 
-1. An exception occurs during the execution on some NPUs in the cluster. As a result, collective communication operation failed.
+错误信息
 
-2. The execution speed on some NPU in the cluster is too slow to complete a communication operation within the timeout interval. (The default timeout interval is 1800s, You can set the interval by using HCCL_EXEC_TIMEOUT.)
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、参数名：
 
-3. The number of training samples of each NPU is inconsistent.
+%s failed because %s cannot be a NULL pointer.
 
-4. Packet loss or other connectivity problems occur on the communication link.
+报错示例如下：
 
-Solution
+aclrtSynchronizeStream failed because stream cannot be a NULL pointer.
 
-1. If this error is reported on part of these ranks, check other ranks to see whether other errors have been reported earlier.
+解决方法
 
-2. If this error is reported for all ranks, check whether the error reporting time is consistent (the maximum difference must not exceed 1800s). If not, locate the cause or set the HCCL_EXEC_TIMEOUT environment variable to a larger value.
+请使用正确的参数值重试。
 
-3. Ensure that the number of training samples of each NPU is consistent.
+6.11.9 EH0009 Invalid_Argument
 
-4. Check whether the completion queue element (CQE) of the error exists in the plog(grep -rn 'error cqe'). If so, check the network connection status. For details about the troubleshooting method, search for the keyword \"EI0002\" on https://www.hiascend.com/en/document/.
+错误信息
 
-6.15.3 EI0003 Invalid_Argument_Collective_Communication_Operator
+报错格式如下，占位符%s的含义依次为报错阶段、参数值、参数名、报错原因：
 
-Symptom
+%s failed. Value %s for parameter %s is invalid. Reason: %s.
 
-Failed to verify parameters of operator %s (operator name). Value %s for parameter %s is invalid. The expected value is %s.
+报错示例如下：
 
-Solution
+```
+acltdtGetDataItem failed. Value 5 for parameter index is invalid. Reason: index 5 is greater than or equal to
+dataset size 10.
+```
 
-N/A
+解决方法
 
-6.15.4 EI0004 File_Operation_Error_Parse
+1. 检查接口的输入参数范围。
 
-Symptom
+2. 检查接口的调用关系。
 
-Failed to parse the ranktable file %s. Reason: %s
+6.11.10 EH0010 Resource_Error_Insufficient_Host_Memory
 
-Solution
+错误信息
 
-N/A
+报错格式如下，占位符%s分别表示内存大小、内存申请接口：
 
-6.15.5 EI0005 Invalid_Argument
+Failed to allocate %s bytes of host memory via %s to ACL.
 
-Symptom
+报错示例如下：
 
-The arguments for collective communication are inconsistent between ranks, ccl_op %s, group %s, parameter %s, local end %s, remote end %s.
+Failed to allocate 1024 bytes host memory for ACL.
 
-Solution
+可能原因
 
-N/A
+Host内存不足导致内存分配失败。
 
-6.15.6 EI0006 Communication_Error_Get_Socket
+解决方法
 
-Symptom
+确保有足够的可用内存。您可以停止不必要的进程以释放内存。
 
-Getting socket times out. Reason: %s
+6.11.11 EH0011 Not_Supported
 
-Solution
+错误信息
 
-N/A
-
-6.15.7 EI0007 Resource_Error
-
-Symptom
-
-Failed to allocate resource %s with info %s. Reason: Resources are exhausted.
-
-Solution
-
-N/A
-
-6.15.8 EI0008 Package_Error_Incorrect_HCCL_Version
-
-Symptom
-
-The HCCL versions are inconsistent. The local version is %s, while the remote version is %s.
-
-Solution
-
-Install the same HCCL version.
-
-6.15.9 EI0009 Communication_Error_Initialize_Transport
-
-Symptom
-
-Device %s transport init error. Reason: %s.
-
-Solution
-
-Use the following hccn_tool commands to check whether the port link is down. (The scope of i represents the number of NPUs of each node. 8 is used as an example.) 1. for i in {0..7}; do hccn_tool -i $i -optical -g; done | grep present: Check whether the optical module is in position. 2. for i in {0..7}; do hccn_tool -i $i -ip -g; done. Check whether the IP address is
-configured. 3. for i in {0..7}; do hccn_tool -i $i -lldp -g: Check whether the switch is connected.
-
-6.15.10 EI0010 Communication_Error_P2P
-
-Symptom
-
-P2P communication failed. Reason: %s
-
-Solution
-
-Ensure that the NPU card is normal and entering environment variables 'export HCCL_INTRA_ROCE_ENABLE=1'.
-
-6.15.11 EI0011 Resource_Error_Insufficient_Device_Memory
-
-Symptom
-
-Failed to allocate [%s] bytes of NPU memory.
-
-Possible Cause
-
-Allocation failure due to insufficient NPU memory.
-
-Solution
-
-Stop unnecessary processes and ensure the required memory is available.
-
-6.15.12 EI0012 Execution_Error_SDMA
-
-Symptom
-
-SDMA memory copy task exception occurred. Remote rank: [%s]. Base information: [%s]. Task information: [%s]. Communicator information: [%s].
-
-Possible Cause
-
-1. Network connection exception occurred during the SDMA task execution.
-
-2. The peer process exits abnormally.
-
-3. The input or output memory address is not allocated, the actual allocated size is smaller than the input data size, or the memory is freed before the operator execution is complete.
-
-Solution
-
-1. Check whether the network link is abnormal during the execution.
-
-2. Check whether a process in the cluster exits before an error is reported. If yes, locate the cause of the process exit.
-
-3. Check whether the size of the input/output memory passed to the communication operator meets the expectation, and whether the input/output memory or communicator is freed or destroyed before the operator execution is complete.
-
-6.15.13 EI0013 Execution_Error_ROCE_CQE
-
-Symptom
-
-An error CQE occurred during operator execution. Local information: server %s, device ID %s, device IP %s. Peer information: server %s, device ID %s, device IP %s.
-
-Possible Cause
-
-1. The network between two devices is abnormal. For example, the network port is intermittently disconnected.
-
-2. The peer process exits abnormally in advance. As a result, the local end cannot receive the response from the peer end.
-
-Solution
-
-1. Check whether the network devices between the two ends are abnormal.
-
-2. Check whether the peer process exits first. If yes, check the cause of the process exit.
-
-6.15.14 EI0014 Config_Error_Ranktable
-
-Symptom
-
-Value %s for ranktable variable %s is invalid. Expected value: %s.
-
-Possible Cause
-
-Failed to verify the content of the ranktable file, possibly due to inconsistency between the file content and the actual device information.
-
-Solution
-
-Try again with a valid cluster configuration in the ranktable file. Ensure that the configuration matches the operating environment.
-
-6.15.15 EI0015 Communication_Error_Ranktable_Detect
-
-Symptom
-
-Failed to collect cluster information of the communicator based on rootInfo detection. Reason: %s.
-
-Solution
-
-1. Check whether all ranks in the communicator have delivered the communicator creation interface.
-
-2. Check the connectivity between the host networks of all nodes and the server node.
-
-3. Check whether the HCCL_SOCKET_IFNAME environment variable of all nodes is correctly configured.
-
-4. Increase the timeout by configuring the HCCL_CONNECT_TIMEOUT environment variable.
-
-6.15.16 EI0016 Config_Error
-
-Symptom
-
-Value %s for config %s is invalid. Expected value: %s.
-
-Solution
-
-N/A
-
-6.15.17 EI0017 Config_Error_Ranktable
-
-Symptom
-
-Config %s is missing in the ranktable file.
-
-Solution
-
-N/A
-
-6.15.18 EI0018 Execution_Error_UB_CQE
-
-Symptom
-
-An error CQE occurred during operator execution. Local information: server %s, device ID %s, device IP %s. Peer information: server %s, device ID %s, device IP %s.
-
-Possible Cause
-
-1. The network between two devices is abnormal. For example, the network port is intermittently disconnected.
-
-2. The peer process exits unexpectedly in advance. As a result, the local end cannot receive the response from the peer end.
-
-3.The hardware of the HBM or UB chip processing module of either device is abnormal.
-
-Solution
-
-1. Check whether the network devices between the two ends are abnormal. Generally, packet loss occurs due to intermittent disconnection of the port. If the ping test fails, check whether the port is linkdown or the network configuration is incorrect.
-
-2. Check whether the peer process exits first. If yes, check the reason why the process exit.
-
-3.Use the RAS fault check mechanism to check whether the hardware of the HBM or UB chip processing module of either device is abnormal.If the hardware is abnormal, contact Huawei technical support.
-
-6.15.19 EI0019 Communication_Error_Bind_IP_Port
-
-Symptom
-
-Failed to enable listening for the host network adapter socket. Reason: %s
-
-Solution
-
-1. Check whether this port has been occupied by another process. If yes, you can make adjustment using the environment variable HCCL_IF_BASE_PORT and use sysctl -w net.ipv4.ip_local_reserved_ports=****-**** to adjust the scope of reserved ports.
-
-2. Check whether the service process is started multiple times on a device during this service.
-
-6.15.20 EI0020 Communication_Error_Bind_IP_Port
-
-Symptom
-
-Failed to enable listening for the host network adapter socket. Reason: %s
-
-Solution
-
-Check whether the single-card multi-process scenario is used. If yes, configure the port number using the environment variable HCCL_NPU_SOCKET_PORT_RANGE.
-
----
-
-## 6.16 Profiling Errors
-
-6.16 Profiling Errors
-
-6.16.1 EK0001 Invalid_Argument
-
-Symptom
-
-Value %s for parameter %s is invalid. Reason: %s.
-
-Solution
-
-N/A
-
-6.16.2 EK0002 Invalid_Argument_API_Call_Sequence
-
-Symptom
-
-Call the following APIs in order: %s and %s.
-
-Solution
-
-N/A
-
-6.16.3 EK0003 Config_Error
-
-Symptom
-
-Value %s for %s is invalid. Reason: %s.
-
-Solution
-
-N/A
-
-6.16.4 EK0004 Not_Supported_API
-
-Symptom
+报错格式如下，占位符%s表示接口名：
 
 The current system or device does not support %s.
 
-Solution
+报错示例如下：
 
-N/A
+The current system or device does not support aclrtGetDevice.
 
-6.16.5 EK0005 Not_Supported
+解决方法
 
-Symptom
+根据报错提示调整代码逻辑。
 
-Parameter %s is not supported.
+6.11.12 EH0012 Invalid_Argument
 
-Solution
+错误信息
 
-N/A
+报错格式如下，占位符%s的含义依次为报错阶段、参数名、报错原因：
 
-6.16.6 EK0006 Invalid_Argument_Null_Pointer
+%s failed. Parameter %s is invalid. Reason: %s.
 
-Symptom
+报错示例如下：
 
-%s failed because parameter %s cannot be a null pointer.
+```
+aclrtAllocatorGetByStream failed. Parameter stream is invalid. Reason: The stream is not registered with any
+allocator.
+```
 
-Solution
+解决方法
 
-N/A
+根据Reason中的提示调整参数值。
 
-6.16.7 EK0201 Resource_Error_Insufficient_Host_Memory
+6.11.13 EH0013 Invalid_Argument
 
-Symptom
+错误信息
 
-Failed to allocate host memory for Profiling: %s.
+报错格式如下，占位符%s的含义依次为报错阶段（或接口名）、接口名称、错误编号、报错原因、扩展信息：
 
-Possible Cause
+%s failed. Reason: Standard function %s failed. [Errno %s] %s. %s
 
-Allocation failed due to insufficient host memory.
+报错示例如下：
 
-Solution
+```
+acltdtSendTensor failed. Reason: Standard function memcpy_s failed. [Errno 22] Invalid argument.
+src=0x1234, dst=0x5678, dstLen=1024, srcLen=512
+```
 
-Stop unnecessary processes and ensure that the required memory is available.
+解决方法
 
-6.16.8 EK9999 System_Terminated
+按照报错提示定位问题。
 
-Symptom
+6.11.14 EH0014 Invalid_Argument_Null_Pointer
 
-An unknown error occurred. Please check the log.
+错误信息
 
-Solution
+报错格式如下，占位符%s的含义依次为接口功能、参数名：
 
-N/A
+%s failed because %s cannot be NULL pointers at the same time.
+
+报错示例如下：
+
+```
+aclrtFunctionGetParamInfo failed because paramOffset and paramSize cannot be NULL pointers at the
+same time.
+```
+
+解决方法
+
+请使用正确的指针参数重试。
 
 ---
 
-## 6.17 Driver Errors
+## 6.12 HCCL Errors
 
-6.17 Driver Errors
+6.12 HCCL Errors
 
-6.17.1 EL0001 Device_Absent/Abnormal
+6.12.1 EI0001 Config_Error_Invalid_Environment_Variable
 
-Symptom
+错误信息
 
-Device not found or invalid.
+报错格式如下，占位符%s的含义依次为环境变量值、环境变量名、报错原因：
 
-Possible Cause
+Value %s for environment variable %s is invalid. Expected value: %s.
 
-Device is not exist or abnormal.
+报错示例如下：
 
-Solution
+```
+Value 2147483648 for environment variable HCCL_EXEC_TIMEOUT is invalid. Expected value: a number
+greater than or equal to 0s and less than or equal to 2147483647s.
+```
 
-Check the error messages in the log.
+解决方法
 
-6.17.2 EL0002 Invalid_Device_ID
+环境变量配置无效，请根据错误提示重新配置环境变量。
 
-Symptom
+6.12.2 EI0002 Communication_Error_Timeout
 
-The device ID is invalid.
+错误信息
 
-Solution
+报错格式如下，占位符%s的含义依次为对端Rank ID、任务信息、通信算子信息、通信域信息：
 
-N/A
+```
+An timeout occurs when the Notify register waits for execution. Waiting peer rank: %s; task information:
+%s; communication operator information: %s; communicator: %s.
+```
 
-6.17.3 EL0003 Invalid_Argument
+报错示例如下：
 
-Symptom
+```
+An timeout occurs when the Notify register waits for execution. Waiting peer rank: 4; task information:
+streamID:[90], taskID[686], taskType[Notify Wait],
+tag[AllReduce_80.48.9.154%enp48s3u1u1_60000_0_1779783710697217ringAllReduceMeshSmallCountExecu
+tor_device], AlgType(level 0-1-2):[ring-ring-NHR].; communication operator information: notify id:
+[0x00000000000018fc], stage:[0], remote rank:[4]; communicator: none.
+```
 
-The argument is invalid.
+可能原因
 
-Solution
+1. 集群中的某些NPU在执行过程中发生异常，导致集合通信操作失败。
 
-Try again with a valid argument.
+2. 集群中的某些NPU执行速度过慢，无法在超时时间内完成通信操作（默认超时时间为1800秒，可通过环境变量HCCL_EXEC_TIMEOUT进行设置）。
 
-6.17.4 EL0004 Memory_Allocation_Failure
+3. 每个NPU的训练样本数量不一致。
 
-Symptom
+4. 通信链路出现丢包或其他连通性问题。
 
-Failed to allocate memory requested by %s module.
+解决方法
 
-Possible Cause
+1. 如果这些rank中的某一部分报错，需检查其他rank是否已提前报错。
 
-Available memory is insufficient.
+2. 如果所有rank都报错，需检查报错时间是否一致（最大差异不能超过1800秒），如果不一致，需定位原因或将HCCL_EXEC_TIMEOUT环境变量设置为更大的值。
 
-Solution
+3. 确保每个NPU的训练样本数量一致。
 
-Close applications not in use.
+4. 使用grep -rn 'error cqe'命令检查plog中是否存在该错误的completion queue element (CQE)，如果存在，则需要检查网络连接状态。具体排查方法可参考https://www.hiascend.com/document，搜索关键字“EI0002”。
 
-6.17.5 EL0005 Resource_Busy
+6.12.3 EI0003 Invalid_Argument_Collective_Communication_Operator
 
-Symptom
+错误信息
 
-The resources are busy.
+报错格式如下，占位符%s的含义依次为算子名、参数值、参数名、期望值：
 
-Possible Cause
+```
+Failed to verify parameters of operator %s (operator name). Value %s for parameter %s is invalid. The
+expected value is %s.
+```
 
-1. The resources have been occupied.
+报错示例如下：
 
-2. The device is being reset.
+```
+Failed to verify parameters of operator CheckRankID (operator name). Value 1sfa for parameter rank_id is
+invalid. The expected value is a non-negative decimal number.
+```
 
-3. Software is not ready.
+解决方法
 
-Solution
+请使用有效的参数重试。
 
-1. Close applications not in use.
+6.12.4 EI0004 File_Operation_Error_Parse
 
-2. Wait for a while and try again.
+错误信息
 
-6.17.6 EL0006 Insufficient_Resources
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
 
-Symptom
+Failed to parse the ranktable file %s. Reason: %s
 
-The resources are insufficient.
+报错示例如下：
 
-Solution
+```
+Failed to parse the ranktable file /home/HCCL_TEST/sess_run/rankta/intra_rank_table_2rank_v1.json.
+Reason: The rankTable file path does not exist, the permission is insufficient, or the JSON format is incorrect.
+```
 
-Close applications not in use.
+解决方法
 
-6.17.7 EL0007 No_Permission
+需按照Reason中的提示提供正确的ranktable文件。
 
-Symptom
+6.12.5 EI0005 Invalid_Argument
 
-You have no permission.
+错误信息
 
-Possible Cause
+报错格式如下，占位符%s的含义依次为算子名、通信域组、参数名、本端ID、对端 ID：
 
-1. The resources have been occupied.
+```
+The arguments for collective communication are inconsistent between ranks, operator %s, group %s,
+parameter %s, local rank %s, remote rank %s.
+```
 
-2. You have no permission on this API.
+报错示例如下：
 
-Solution
+```
+The arguments for collective communication are inconsistent between ranks, operator HcomAllReduce,
+group hccl_world_group, parameter count, local rank 2176, remote rank 4224.
+```
 
-1. Close applications not in use.
+解决方法
 
-2. Check that you have the required permission.
+请根据报错提示调整参数值。
 
-6.17.8 EL0008 Insufficient_Event_Resources
+6.12.6 EI0006 Communication_Error_Get_Socket
 
-Symptom
+错误信息
 
-The event resources are insufficient.
+报错格式如下，占位符%s表示报错原因：
 
-Solution
+Getting socket times out. Reason: %s
 
-Close applications not in use.
+报错示例如下：
 
-6.17.9 EL0009 Insufficient_Stream_Resources
+```
+Getting socket times out. Reason:
+This node (server 192.168.200.100, device ID 1) detects that srcRank (server 192.168.200.100, device ID 1)
+fails to connect to dstRank (server 192.168.200.100, device ID 0). Continue to analyze the fault based on
+the logs of srcRank and dstRank.1. If the link setup timeout is reported on both ends, check the network
+connectivity between the two ends.2. If dstRank reports other exceptions, locate the cause based on the
+exception information of dstRank.3. If dstRank does not report any error, the possible cause is that the
+service process is suspended or exits in advance.
+```
 
-Symptom
+解决方法
 
-The stream resources are insufficient.
+需按照Reason中的提示定位问题。
 
-Solution
+6.12.7 EI0007 Resource_Error
 
-Close applications not in use.
+错误信息
 
-6.17.10 EL0010 Insufficient_Notify_Resources
+报错格式如下，占位符%s的含义依次为内存所在位置、内存大小：
 
-Symptom
+Failed to allocate resource %s with info %s. Reason: Resources are exhausted.
 
-The Notify resources are insufficient.
+报错示例如下：
 
-Solution
+Failed to allocate resource HostMemory with info size:8928 bytes. Reason: Resources are exhausted.
 
-Close applications not in use.
+解决方法
 
-6.17.11 EL0011 Insufficient_Model_Resources
+资源不足，请根据报错提示调整代码。
 
-Symptom
+6.12.8 EI0008 Package_Error_Incorrect_HCCL_Version
 
-The model resources are insufficient.
+错误信息
 
-Solution
+报错格式如下，占位符%s的含义依次为本端版本、对端版本：
 
-Close applications not in use.
+The HCCL versions are inconsistent. The local version is %s, while the remote version is %s.
 
-6.17.12 EL0012 Full_Service_Queue
+报错示例如下：
 
-Symptom
+The HCCL versions are inconsistent. The local version is 9.0.0_888, while the remote version is 9.0.0_9.0.0.
 
-The service queue is full.
+解决方法
 
-Possible Cause
+需根据错误提示安装相同版本的HCCL。
 
-Available resources are insufficient due to busy services.
+6.12.9 EI0009 Communication_Error_Initialize_Transport
 
-Solution
+错误信息
 
-Reduce service loads.
+报错格式如下，占位符%s的含义依次为Device ID、报错原因：
 
-6.17.13 EL0013 Insufficient_CDQM_Resources
+Device %s transport init error. Reason: %s.
 
-Symptom
+报错示例如下：
 
-The CDQM resources are insufficient.
+Device 0 transport init error. Reason: The network port is down.
 
-Possible Cause
+解决方法
 
-Available resources are insufficient due to busy services.
+通过hccn_tool的如下命令排查端口是否linkdown（i的范围代表每个节点的npu数量， 以8个为例）：
 
-Solution
+1. 使用以下命令检查光模块是否在位： for i in {0..7}; do hccn_tool -i $i -optical -g; done | grep present
 
-Reduce service loads.
+2. 使用以下命令检查是否已配置IP地址： for i in {0..7}; do hccn_tool -i $i -ip -g; done
 
-6.17.14 EL0014 Operation_Unsupported
+3. 使用以下命令检查交换机是否已连接： for i in {0..7}; do hccn_tool -i $i -lldp -g; done
 
-Symptom
+6.12.10 EI0010 Communication_Error_P2P
 
-The operation is unsupported.
+错误信息
 
-Solution
+报错格式如下，占位符%s表示报错原因：
 
-N/A
+P2P communication failed. Reason: %s
 
-6.17.15 EL0015 Invalid_Device_Access
+报错示例如下：
 
-Symptom
+```
+P2P communication failed. Reason: Device ID 0 in module 0 and device ID 9 in module 1 are not on the
+same plane.
+```
 
-The device access is invalid.
+解决方法
 
-Possible Cause
+确保NPU卡正常，并设置环境变量 'export HCCL_INTRA_ROCE_ENABLE=1'。
 
-1. The device has been bound to another container.
+6.12.11 EI0011 Resource_Error_Insufficient_Device_Memory
 
-2. You have no permission on this device.
+错误信息
 
-Solution
+报错格式如下，占位符%s表示内存大小：
 
-1. Check your configurations.
+Failed to allocate %s bytes of NPU memory.
 
-2. Check whether there are residual container processes.
+报错示例如下：
+
+Failed to allocate 262144~3145728 bytes of NPU memory.
+
+可能原因
+
+NPU内存不足。
+
+解决方法
+
+需停止不必要的进程，并确保有所需的内存可用。
+
+6.12.12 EI0012 Execution_Error_SDMA
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为对端Rank信息、基础信息、任务信息、通信域信息：
+
+```
+SDMA memory copy task exception occurred. Remote rank: %s. Base information: %s. Task information: %s.
+Communicator information: %s.
+```
+
+报错示例如下：
+
+```
+SDMA memory copy task exception occurred. Remote rank: [4800]. Base information: [streamID:[44],
+taskID[2], taskType[Memcpy], tag[AllReduce_group_name_0], AlgType(level 0-1-2):[ring-ring-NHR].]. Task
+information: [src:[0x320000], dst:[0x12c088120000], size:[0x320000], notify id:[0xffffffffffffffff], link type:
+[OnChip], remote rank:[local]]. Communicator information: [group:[group_name_0], user define
+information[Unspecified], rankSize[16], rankId[13]].
+```
+
+可能原因
+
+1. SDMA任务执行过程中网络连接出现异常。
+
+2. 对端进程先异常退出。
+
+3. 输入或者输出的内存地址未分配、实际分配大小小于传入数据量或算子未执行完就释放了内存。
+
+解决方法
+
+1. 请检查执行过程中的网络链路是否有发生异常。
+
+2. 请检查集群中是否有进程在报错之前先退出，如果有，则需排查该进程先退出的原因。
+
+3. 检查输入/输出内存大小是否正确，以及内存或通信域是否提前释放。
+
+6.12.13 EI0013 Execution_Error_ROCE_CQE
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为本端Server ID、Device ID、Device IP以及对端Server ID、Device ID、Device IP：
+
+```
+An error CQE occurred during operator execution. Local information: server %s, device ID %s, device IP %s.
+Peer information: server %s, device ID %s, device IP %s.
+```
+
+报错示例如下：
+
+```
+An error CQE occurred during operator execution. Local information: server 10.78.106.107, device ID 0,
+device IP 192.168.200.100. Peer information: server 10.78.106.111, device ID 0, device IP 192.168.200.101.
+```
+
+可能原因
+
+1. 两个Device之间存在网络问题，如网口异常闪断。
+
+2. 对端进程提前异常退出，导致本端收不到对端的回复。
+
+解决方法
+
+1. 请检查两端之间的网络设备是否有异常。
+
+2. 请检查对端进程是否先退出，如果有，则需排查该进程先退出的原因。
+
+6.12.14 EI0014 Config_Error_Ranktable
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为取值、配置项、报错原因：
+
+Value %s for ranktable variable %s is invalid. Expected value: %s.
+
+报错示例如下：
+
+Value [192.168.200.1000] for ranktable variable [IP] is invalid. Expected value: is a valid IP address.
+
+可能原因
+
+无法验证ranktable文件的内容，可能是由于文件内容与实际设备信息不一致所致。
+
+解决方法
+
+请尝试使用ranktable文件中有效的集群配置。确保该配置与运行环境相匹配。
+
+6.12.15 EI0015 Communication_Error_Ranktable_Detect
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+Failed to collect cluster information of the communicator based on rootInfo detection. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to collect cluster information of the communicator based on rootInfo detection. Reason: No rank in
+the communicator can connect to the root node within the timeout period. List of unconnected ranks: "[1,]".
+```
+
+解决方法
+
+1. 检查通信域内是否所有rank都下发了通信域创建接口。
+
+2. 检查所有节点与server节点的host侧网络的连通性。
+
+3. 检查所有节点的HCCL_SOCKET_IFNAME环境变量配置是否正确。
+
+4. 通过配置HCCL_CONNECT_TIMEOUT环境变量增加超时等待时间。
+
+6.12.16 EI0016 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置项值、配置项、期望值：
+
+Value %s for config %s is invalid. Expected value: %s.
+
+报错示例如下：
+
+```
+Value Disable for config  "tls"  is invalid. Expected value:  "All ranks are consistent. Current status: rankList
+for enabled tls:[80.48.25.34/0]; rankList for disabled tls:[80.48.25.34/1,2,3,4,5,6,7]; rankList for query failure
+tls:N/A." .
+```
+
+解决方法
+
+根据报错提示检查并调整配置项的值，详细描述请参考官方网站上的文档。
+
+6.12.17 EI0017 Config_Error_Ranktable
+
+错误信息
+
+报错格式如下，占位符%s表示配置项：
+
+Config %s is missing in the ranktable file.
+
+报错示例如下：
+
+Config group_count is missing in the ranktable file.
+
+解决方法
+
+根据报错提示检查配置项，详细描述请参考官方网站上的文档。
+
+6.12.18 EI0018 Execution_Error_UB_CQE
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为本端Server ID、本端Device ID、本端Device IP、对端Server ID、对端Device ID、对端Device IP：
+
+```
+An error CQE occurred during operator execution. Local information: server %s, device ID %s, device IP %s.
+Peer information: server %s, device ID %s, device IP %s.
+```
+
+报错示例如下：
+
+```
+An error CQE occurred during operator execution. Local information: server az0-rack0, device ID 1, device IP
+0000:0000:0000:0000:0000:0000:df00:000a. Peer information: server az0-rack0, device ID 0, device IP
+0000:0000:0000:0000:0000:0000:df00:001c.
+```
+
+可能原因
+
+1. 两个设备之间的网络异常。例如，网口出现间歇性断开。
+
+2. 对端进程提前异常退出，导致本端无法接收到对端的响应。
+
+3. 两个设备中的任意一个设备的HBM或UB芯片处理模块发生了硬件异常。
+
+解决方法
+
+1. 检查两端之间的网络设备是否异常，通常原因为端口闪断导致的丢包，如果ping测试完全不通，则需要排查端口是否linkdown或者网络配置出了问题。
+
+2. 检查对端进程是否先退出。如果是，检查进程退出的原因。
+
+3. 通过RAS故障检查两台设备中任一设备的HBM或UB芯片处理模块是否发生硬件异常, 硬件错误请联系华为工程师处理。
+
+6.12.19 EI0019 Communication_Error_Bind_IP_Port
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+Failed to enable listening for the host network adapter socket. Reason: %s
+
+报错示例如下：
+
+```
+Failed to enable listening for the host network adapter socket. Reason: The IP address 10.23.146.197 add
+port 50001 have already been bound.
+```
+
+解决方法
+
+1.请确认是否已经有其他进程占用此端口，若已被占用可以通过环境变量 HCCL_IF_BASE_PORT进行调整，并通过sysctl -w net.ipv4.ip_local_reserved_ports=****-****调整预留端口范围。
+
+2.请确认是否可能存在本次业务中一个device被多次拉起业务进程的情况。
+
+6.12.20 EI0020 Communication_Error_Bind_IP_Port
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+Failed to enable listening for the NPU network adapter socket. Reason: %s
+
+报错示例如下：
+
+```
+Failed to enable listening for the NPU network adapter socket. Reason: The IP address 192.1.3.198 add port
+16666 have already been bound.
+```
+
+解决方法
+
+请确认是否为单卡多进程场景，如果是的话请通过环境变量 HCCL_NPU_SOCKET_PORT_RANGE配置对应的端口号。
 
 ---
 
-## 6.18 Queue Schedule Errors
+## 6.13 Profiling Errors
 
-6.18 Queue Schedule Errors
+6.13 Profiling Errors
 
-6.18.1 EM9001 Inner_Error_Group_Attach_Failed
+6.13.1 EK0001 Invalid_Argument
 
-Symptom
+错误信息
 
-Failed to attach the queue_schedule process to the shared memory group.
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
 
-Possible Cause
+Value %s for parameter %s is invalid. Reason: %s.
 
-The queue_schedule process is not added to the shared memory group.
+报错示例如下：
 
-Solution
+Value 64 for parameter device id is invalid. Reason: The device id should be in range [0, 1)
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+解决方法
 
-6.18.2 EM9002 Inner_Error_Queue_Scheduler_Init_Failed
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
 
-Symptom
+6.13.2 EK0002 Invalid_Argument_API_Call_Sequence
 
-Failed to initialize the queue_schedule process.
+错误信息
 
-Possible Cause
+报错格式如下，占位符%s都表示接口名：
 
-The internal processing of the queue_schedule process is abnormal.
+Please call the APIs in the following order: call %s first, then %s.
 
-Solution
+报错示例如下：
 
-Obtain the device log and contact technical support at https://www.hiascend.com/support.
+Please call the APIs in the following order: call aclprofInit first, then aclprofStart.
 
----
+解决方法
 
-## 6.19 DVPP Errors
+需根据报错提示，按照正确的顺序调用接口。
 
-6.19 DVPP Errors
+6.13.3 EK0003 Config_Error
 
-6.19.1 EN0001 Invalid_Argument
+错误信息
 
-Symptom
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
 
 Value %s for %s is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+Value /home/prof_path for output is invalid. Reason: The operation on directory /home/prof_path is
+abnormal. [Error 13] Permission denied.
+```
 
-6.19.2 EN0002 Invalid_Argument
+解决方法
 
-Symptom
+需按照Reason中的提示输入正确的参数值，或参考官方文档查看相关参数的使用说明。
 
-Some arguments are invalid. For details, see the description of API %s in the API Reference, the slog of device will display detailed errors.
+6.13.4 EK0004 Not_Supported_API
 
-Solution
+错误信息
 
-N/A
+报错格式如下，占位符%s表示接口名：
 
-6.19.3 EN0003 Invalid_Argument_Null_Pointer
+The current system or device does not support %s.
 
-Symptom
+报错示例如下：
 
-Parameter %s is null.
+The current system or device does not support aclprofSetConfig.
 
-Solution
+解决方法
 
-Try again with a correct pointer parameter.
+接口不支持。
 
-6.19.4 EN0004 Not_Supported
+6.13.5 EK0005 Not_Supported
 
-Symptom
+错误信息
 
-The operation is not supported. Reason: %s.
+报错格式如下，占位符%s表示参数名：
 
-Solution
+Parameter %s is not supported.
 
-N/A
+报错示例如下：
 
-6.19.5 EN0005 Invalid_Argument_Channel_ID
+Parameter aicpu2 is not supported.
 
-Symptom
+解决方法
 
-An error occurred on channel resource %s. Reason: %s.
+参数不支持。
 
-Solution
+6.13.6 EK0006 Invalid_Argument_Null_Pointer
 
-Check the input channel ID or the number of created channels.
+错误信息
 
-6.19.6 EN0006 Invalid_Argument_Memory_Address
+报错格式如下，占位符%s的含义依次为接口、参数名：
 
-Symptom
+%s failed because parameter %s cannot be a null pointer.
 
-The passed memory address is incorrect.
+报错示例如下：
 
-Solution
+aclprofDestroyConfig failed because parameter profilerConfig cannot be a null pointer.
 
-Use the hi_mpi_dvpp_malloc API to allocate memory.
+解决方法
 
-6.19.7 EN0007 Execution_Error_DVPP_Operator_Timeout
+参数值为空指针，需根据错误提示修改相应参数的值。
 
-Symptom
+6.13.7 EK0007 Invalid_Argument
 
-%s times out. Reason: %s.
+错误信息
 
-Possible Cause
+报错格式如下，占位符%s的含义依次为错误模式、正确模式：
 
-1. The input timeout interval is improper;
+Failed to start Profiling in %s mode because it is already in %s mode.
 
-2. The buffer is full;
+报错示例如下：
 
-3. An internal error occurred.
+Failed to start Profiling in subscribe mode because it is already in aclapi mode.
 
-Solution
+可能原因
 
-Set the timeout interval to a proper value.
+不可同时开启两种及以上性能数据采集方式。举例说明：使用msprof命令行方式启动 Profiling时，app中不能通过acl接口启动Profiiling数据采集。
 
-6.19.8 EN0008 Not_Supported_File_Type
+解决方法
 
-Symptom
+按要求修改Profiling启动方式。
 
-The input JPEG picture is not supported. Reason: %s.
+6.13.8 EK0201 Resource_Error_Insufficient_Host_Memory
 
-Solution
+错误信息
 
-N/A
+报错格式如下，占位符%s表示内存大小：
 
-6.19.9 EN0009 Not_Supported_File_Type
+Failed to allocate %s host memory for Profiling.
 
-Symptom
+报错示例如下：
 
-The input PNG picture is not supported. Reason: %s.
+Failed to allocate 100M host memory for Profiling.
 
-Solution
+可能原因
 
-N/A
+Host内存不足导致内存申请失败。
 
-6.19.10 EN0010 Resource_Error_Insufficient_Host_Memory
+解决方法
 
-Symptom
+需停止不必要的进程，并确保有足够的内存可用。
 
-Failed to allocate %s host memory for DVPP.
+6.13.9 EK0202 Resource_Error_Insufficient_Host_Memory
 
-Possible Cause
+错误信息
 
-Allocation failed due to insufficient host memory.
+报错格式如下，占位符%s表示申请内存的模块：
 
-Solution
+Failed to allocate host memory by %s.
 
-Stop unnecessary processes and ensure that the required memory is avaliable.
-
-6.19.11 EN0011 Resource_Error_Insufficient_Host_Memory
-
-Symptom
+报错示例如下：
 
 Failed to allocate host memory by std::make_shared.
 
-Possible Cause
+可能原因
 
-Allocation failed due to insufficient host memory.
+Host内存不足导致内存申请失败。
 
-Solution
+解决方法
 
-Stop unnecessary processes and ensure that the required memory is avaliable.
+需停止不必要的进程，并确保有足够的内存可用。
 
-6.19.12 EN0012 Resource_Error_Insufficient_Device_Memory
+6.13.10 EK0203 Resource_Error
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+Failed to create host thread for Profiling. Reason: %s.
+
+报错示例如下：
+
+Failed to create host thread for Profiling. Reason: 11 returned when the pthread_create API is called.
+
+可能原因
+
+系统线程资源不足，无法创建新线程。
+
+解决方法
+
+需停止不必要的进程，并确保有足够的内存可用。
+
+6.13.11 EK0204 Resource_Error
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+Insufficient disk space. Reason: %s.
+
+报错示例如下：
+
+Insufficient disk space. Reason: The remaining disk space of the system is 19MB, which is less than 20MB.
+
+解决方法
+
+Profiling落盘需求至少20MB的存储空间，请删除多余文件或更换落盘路径。
+
+6.13.12 EK9999 System_Terminated
+
+错误信息
+
+An unknown error occurred. Please check the log.
+
+解决方法
+
+内部错误，请根据日志进一步定位问题，或联系华为工程师。
+
+---
+
+## 6.14 Driver Errors
+
+6.14 Driver Errors
+
+6.14.1 EL0001 Device_Absent/Abnormal
+
+错误信息
+
+报错格式如下：
+
+Device not found or invalid.
+
+可能原因
+
+设备不存在或异常。
+
+解决方法
+
+检查日志中的报错信息。
+
+6.14.2 EL0002 Invalid_Device_ID
+
+错误信息
+
+报错格式如下：
+
+The device ID is invalid.
+
+解决方法
+
+根据报错提示调整device ID。
+
+6.14.3 EL0003 Invalid_Argument
+
+错误信息
+
+报错格式如下：
+
+The argument is invalid.
+
+解决方法
+
+请使用有效参数重试。
+
+6.14.4 EL0004 Memory_Allocation_Failure
+
+错误信息
+
+报错格式如下，占位符%s都表示模块名：
+
+Failed to allocate memory requested by %s module.
+
+报错示例如下：
+
+Failed to allocate memory requested by RUNTIME module.
+
+可能原因
+
+内存不足。
+
+解决方法
+
+关闭未使用的应用程序。
+
+6.14.5 EL0005 Resource_Busy
+
+错误信息
+
+报错格式如下：
+
+The resources are busy.
+
+可能原因
+
+1. 资源已被占用。
+
+2. 设备正在重启中。
+
+3. 软件尚未就绪。
+
+解决方法
+
+1. 关闭未使用的应用程序。
+
+2. 稍等片刻，再试一次。
+
+6.14.6 EL0006 Insufficient_Resources
+
+错误信息
+
+报错格式如下：
+
+The resources are insufficient.
+
+解决方法
+
+关闭未使用的应用程序。
+
+6.14.7 EL0007 No_Permission
+
+错误信息
+
+报错格式如下：
+
+You have no permission.
+
+可能原因
+
+1. 资源已被占用。
+
+2. 权限不足。
+
+解决方法
+
+1. 关闭未使用的应用程序。
+
+2. 检查您是否具有所需的权限。
+
+6.14.8 EL0008 Insufficient_Event_Resources
+
+错误信息
+
+报错格式如下：
+
+The event resources are insufficient.
+
+解决方法
+
+关闭未使用的应用程序。
+
+6.14.9 EL0009 Insufficient_Stream_Resources
+
+错误信息
+
+报错格式如下：
+
+The stream resources are insufficient.
+
+解决方法
+
+关闭未使用的应用程序。
+
+6.14.10 EL0010 Insufficient_Notify_Resources
+
+错误信息
+
+报错格式如下：
+
+The Notify resources are insufficient.
+
+解决方法
+
+关闭未使用的应用程序。
+
+6.14.11 EL0011 Insufficient_Model_Resources
 
 Symptom
+
+报错格式如下：
+
+The model resources are insufficient.
+
+解决方法
+
+关闭未使用的应用程序。
+
+6.14.12 EL0012 Full_Service_Queue
+
+错误信息
+
+报错格式如下：
+
+The service queue is full.
+
+可能原因
+
+由于服务繁忙，可用资源不足。
+
+解决方法
+
+减少服务负载。
+
+6.14.13 EL0013 Insufficient_CDQM_Resources
+
+错误信息
+
+报错格式如下：
+
+The CDQM resources are insufficient.
+
+可能原因
+
+由于服务繁忙，可用资源不足。
+
+解决方法
+
+减少服务负载。
+
+6.14.14 EL0014 Operation_Unsupported
+
+错误信息
+
+报错格式如下：
+
+The operation is unsupported.
+
+解决方法
+
+该操作不支持，请更换其他的操作。
+
+6.14.15 EL0015 Invalid_Device_Access
+
+错误信息
+
+报错格式如下：
+
+The device access is invalid.
+
+可能原因
+
+1. 该设备已绑定至其他容器。
+
+2. 您对该设备无权限。
+
+解决方法
+
+1. 检查您的配置。
+
+2. 检查是否存在残留的容器进程。
+
+6.14.16 EL0016 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为接口名、参数值、参数名、报错原因：
+
+%s failed. Value %s for parameter %s is invalid. Reason: %s.
+
+报错示例如下：
+
+```
+MemMap failed. Value 10 for parameter cmd is invalid. Reason: The input address does not meet the 4 KB
+alignment requirement.
+```
+
+解决方法
+
+检查接口的输入参数范围。
+
+6.14.17 EL0017 Invalid_Argument_Null_Pointer
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为接口名、参数名：
+
+%s failed because %s cannot be a null pointer.
+
+报错示例如下：
+
+halEschedQueryInfo failed because inPut cannot be a null pointer.
+
+解决方法
+
+请使用正确的指针参数再次尝试。
+
+6.14.18 EL0018 Resource_Error_Insufficient_Host_Memory
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为内存大小、模块名称：
+
+Failed to allocate %s host memory requested by the %s module.
+
+报错示例如下：
+
+Failed to allocate 1024 bytes host memory requested by DRV(hdc) module.
+
+可能原因
+
+由于Host内存不足导致内存分配失败。
+
+解决方法
+
+确保所需内存可用，采取措施（如停止不必要的进程）以释放内存。
+
+6.14.19 EL0019 Resource_Error_Insufficient_Device_Memory
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为内存大小、模块名称：
+
+Failed to allocate %s device memory requested by the %s module.
+
+报错示例如下：
+
+Failed to allocate 1024 bytes device memory requested by DRV(hdc) module.
+
+可能原因
+
+由于Device内存不足导致内存分配失败。
+
+解决方法
+
+确保所需内存可用，采取措施（如停止不必要的进程）以释放内存。
+
+6.14.20 EL0020 Resource_Busy
+
+错误信息
+
+报错格式如下，占位符%s表示Device ID：
+
+Device %s is occupied by multiple containers.
+
+报错示例如下：
+
+Device 0 is occupied by multiple containers.
+
+解决方法
+
+1. 检查设备是否被多容器共享。
+
+2. 如果需要多容器共享，通过npu-smi set -t device-share -i id -c chip_id -d value 开启单机多容器功能。
+
+6.14.21 EL0021 Not_Supported
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为接口名、报错原因：
+
+The %s operation is not supported. Reason: %s.
+
+报错示例如下：
+
+```
+The halGetPairPhyDevicesInfo operation is not supported. Reason: This API cannot be called in the split-
+scenario.
+```
+
+解决方法
+
+根据报错提示调整代码。
+
+6.14.22 EL0022 Resource_Error_Insufficient_SQCQ
+
+错误信息
+
+报错格式如下，占位符%s表示最大值：
+
+The number of SQ and CQ resources exceeds the upper limit. The maximum number of resources is %s.
+
+报错示例如下：
+
+The number of SQ and CQ resources exceeds the upper limit. The maximum number of resources is 256.
+
+解决方法
+
+检查SQ和CQ申请和释放情况，不要超过资源上限。
+
+---
+
+## 6.15 Queue Schedule Errors
+
+6.15 Queue Schedule Errors
+
+6.15.1 EM9001 Inner_Error_Group_Attach_Failed
+
+错误信息
+
+Failed to attach the queue_schedule process to the shared memory group.
+
+可能原因
+
+队列调度进程没有被加入共享内存组。
+
+解决方法
+
+获取Host侧和Device侧日志后，并通过https://www.hiascend.com/support联系技术支持。
+
+6.15.2 EM9002 Inner_Error_Queue_Scheduler_Init_Failed
+
+错误信息
+
+Failed to initialize the queue_schedule process.
+
+可能原因
+
+队列调度进程内部处理异常。
+
+解决方法
+
+获取Host侧和Device侧日志后，通过https://www.hiascend.com/support联系技术支持。
+
+---
+
+## 6.16 DVPP Errors
+
+6.16 DVPP Errors
+
+6.16.1 EN0001 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
+
+%s failed, value %s for parameter %s is invalid. Reason: %s.
+
+报错示例1如下：
+
+```
+VdecWrapperHdc::hi_mpi_vdec_send_stream failed, Value -2 for parameter milli_sec is invalid. Reason:
+milli_sec must only be -1, 0 or positive number.
+```
+
+报错示例2如下：
+
+```
+SysManager::hi_mpi_dvpp_malloc failed, Value -1 for parameter size is invalid. Reason: size must be greater
+than 0.
+```
+
+解决方法
+
+参数值错误，需按照Reason中的提示输入正确的参数值。
+
+6.16.2 EN0002 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s表示接口名：
+
+```
+Some argument are invalid. For details, See the description of API %s in the API Reference, the slog of
+device will display detailed errors.
+```
+
+报错示例如下：
+
+```
+Some argument are invalid. For details, See the description of API hi_mpi_sys_init in the API Reference, the
+slog of device will display detailed errors.
+```
+
+解决方法
+
+参数错误，请根据API参考检查接口的参数，或通过日志获取更多的错误信息。
+
+6.16.3 EN0003 Invalid_Argument_Null_Pointer
+
+错误信息
+
+报错格式如下，占位符%s表示参数名：
+
+%s failed because %s cannot be a NULL pointer.
+
+报错示例如下：
+
+hi_mpi_vpc_crop_resize failed because source_pic cannot be a NULL pointer
+
+解决方法
+
+参数值为空，请使用正确的参数值重试。
+
+6.16.4 EN0004 Not_Supported
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+The operation is not supported. Reason: %s.
+
+报错示例1如下：
+
+The operation is not supported. Reason: The interface hi_mpi_vdec_send_stream is not supported.
+
+报错示例2如下：
+
+The operation is not supported. Reason: type:5 is not supported.
+
+解决方法
+
+接口或参数值不支持。
+
+6.16.5 EN0005 Invalid_Argument_Channel_ID
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为通道ID、报错原因：
+
+An error occurred on channel resource %s. Reason: %s.
+
+报错示例1如下：
+
+An error occurred on channel resource 0. Reason: dev[0] all channels are being used.
+
+报错示例2如下：
+
+An error occurred on channel resource 0. Reason: input stream addr invalid or too large len.
+
+解决方法
+
+检查输入通道ID或已创建通道的数量。
+
+6.16.6 EN0006 Invalid_Argument_Memory_Address
+
+错误信息
+
+The passed memory address is incorrect.
+
+解决方法
+
+使用hi_mpi_dvpp_malloc接口分配内存。
+
+6.16.7 EN0007 Execution_Error_DVPP_Operator_Timeout
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为操作任务名、报错原因：
+
+%s times out. Reason: %s.
+
+报错示例如下：
+
+GetResult times out. Reason: the configured timeout might be too short.
+
+可能原因
+
+1. 输入超时时间设置不当。
+
+2. 缓冲区已满。
+
+3. 发生内部错误。
+
+解决方法
+
+需设置为合理的超时时间，尝试复跑业务。
+
+6.16.8 EN0008 Not_Supported_File_Type
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+The input JPEG picture is not supported. Reason: %s.
+
+报错示例如下：
+
+```
+The input JPEG picture is not supported. Reason: Arithmetic codes are not supported. Only Huffman codes
+are supported.
+```
+
+解决方法
+
+需按照Reason中的提示提供正确的文件。
+
+6.16.9 EN0009 Not_Supported_File_Type
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
+
+The input PNG picture is not supported. Reason: %s.
+
+报错示例如下：
+
+```
+The input PNG picture is not supported. Reason: The input file is not a PNG file. Signature header check
+failed.
+```
+
+解决方法
+
+需按照Reason中的提示提供正确的文件。
+
+6.16.10 EN0010 Resource_Error_Insufficient_Host_Memory
+
+错误信息
+
+报错格式如下，占位符%s表示内存大小：
+
+Failed to allocate %s host memory for DVPP.
+
+报错示例如下：
+
+Failed to allocate 128 bytes host memory for DVPP.
+
+可能原因
+
+Host内存不足。
+
+解决方法
+
+停止不必要的进程，确保有足够的可用内存。
+
+6.16.11 EN0011 Resource_Error_Insufficient_Host_Memory
+
+错误信息
+
+报错格式如下：
+
+Failed to allocate host memory by std::make_shared.
+
+可能原因
+
+Host内存不足。
+
+解决方法
+
+停止不必要的进程，确保有足够的可用内存。
+
+6.16.12 EN0012 Resource_Error_Insufficient_Device_Memory
+
+错误信息
+
+报错格式如下，占位符%s表示内存大小：
 
 Failed to allocate %s device memory for DVPP.
 
-Possible Cause
+报错示例如下：
 
-Allocation failed due to insufficient NPU memory.
+Failed to allocate 128 bytes device memory for DVPP.
 
-Solution
+可能原因
 
-Stop unnecessary processes and ensure that the required memory is avaliable.
+Device内存不足。
 
-6.19.13 EN0013 Resource_Error_Busy
+解决方法
 
-Symptom
+停止不必要的进程，确保有足够的可用内存。
+
+6.16.13 EN0013 Resource_Error_Busy
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 The channel resources are busy. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+The channel resources are busy. Reason: Channel 0 of device 0 has been created.
 
-6.19.14 EN0014 Resource_Error_Insufficient_Channel
+解决方法
 
-Symptom
+需按照Reason中的提示调整参数值或代码逻辑。
+
+6.16.14 EN0014 Resource_Error_Insufficient_Channel
+
+错误信息
+
+报错格式如下，占位符%s表示最大通道数量：
 
 The channel resources are insufficient. The maximum number of channels is %s.
 
-Solution
+报错示例如下：
 
-Close channels that are not in use.
+The channel resources are insufficient. The maximum number of channels is 256.
 
-6.19.15 EN0015 Resource_Error
+解决方法
 
-Symptom
+及时释放无需使用的通道资源。
+
+6.16.15 EN0015 Resource_Error
+
+错误信息
+
+报错格式如下，占位符%s分别表示功能模块、接口：
 
 The %s has not been initialized. Call %s to initialize the resource first.
 
-Solution
+报错示例如下：
 
-N/A
+The vpc resource has not been initialized. Call hi_mpi_sys_init to initialize the resource first.
 
-6.19.16 EN0016 File_Operation_Error_Open
+解决方法
 
-Symptom
+请按照报错提示调整代码逻辑。
+
+6.16.16 EN0016 File_Operation_Error_Open
+
+错误信息
+
+报错格式如下，占位符%s分别表示文件名、报错原因：
 
 Failed to open file %s. Reason: %s.
 
-Possible Cause
+报错示例如下：
 
-1. The file does not exist.
+Failed to open file libmpi_dvpp_adapter.so. Reason: libmpi_dvpp_adapter.so: No such file or directory.
 
-2. Insufficient file permissions.
+可能原因
 
-3. Package installation error.
+1. 文件不存在。
 
-Solution
+2. 文件权限不足。
 
-1. Configure the file path correctly.
+3. 包安装错误。
 
-2. Configure the file permissions correctly.
+解决方法
 
-3. Reinstall the package.
+1. 需配置正确的文件路径。
 
-6.19.17 EN0017 Invalid_Argument_API_Call_Sequence
+2. 需确保文件有可访问的权限。
 
-Symptom
+3. 需重新安装软件包。
+
+6.16.17 EN0017 Invalid_Argument_API_Call_Sequence
+
+错误信息
+
+报错格式如下，占位符%s都表示接口名：
 
 Call the following APIs in order: %s and %s.
 
-Solution
+报错示例如下：
 
-N/A
+Call the following APIs in order: hi_mpi_vdec_start_recv_stream and hi_mpi_vdec_send_stream.
+
+解决方法
+
+接口调用顺序错误，需按照报错提示调整代码逻辑。
 
 ---
 
-## 6.20 AMCT Errors
+## 6.17 AMCT Errors
 
-6.20 AMCT Errors
+6.17 AMCT Errors
 
-6.20.1 EO0001 Config_Error
+6.17.1 EO0001 Config_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置项值、配置项、配置文件、期望值：
 
 Value %s for configuration item %s in configuration file %s is invalid. Expected value: %s
 
-Solution
+报错示例如下：
 
-Check and rectify the error based on the error message. For details, see the documentation on the official website.
+```
+Value in:z,16 for configuration item input_shape in configuration file compression_optimize_conf is invalid.
+Expected value: The entered shape must be a number.
+```
 
-6.20.2 EO0002 Invalid_Argument
+解决方法
 
-Symptom
+根据报错提示检查并调整配置项的值，详细描述请参考官方网站上的文档。
+
+6.17.2 EO0002 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Invalid quantization configuration. Reason: %s
 
-Solution
+报错示例如下：
 
-Check and rectify the error based on the error message. For details, see the documentation on the official website.
+Invalid quantization configuration. Reason: The input parameters do not include parameter INPUT_FORMAT.
 
-6.20.3 EO0003 Invalid_Model
+解决方法
 
-Symptom
+根据报错提示检查并调整配置项的值，详细描述请参考官方网站上的文档。
+
+6.17.3 EO0003 Invalid_Model
+
+错误信息
+
+报错格式如下，占位符%s表示报错原因：
 
 Invalid model. Reason: %s
 
-Solution
+报错示例如下：
 
-Check and rectify the error based on the error message. For details, see the documentation on the official website.
+Invalid model. Reason: No layer needs to be quantized in the graph in your configuration.
 
-6.20.4 EO0004 Config_Error
+解决方法
 
-Symptom
+根据报错提示检查并调整，详细描述请参考官方网站上的文档。
+
+6.17.4 EO0004 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置项、配置文件、报错原因：
 
 The content of configuration item %s in configuration file %s is invalid. Reason: %s
 
-Solution
+报错示例如下：
 
-Check and rectify the error based on the error message. For details, see the documentation on the official website.
+```
+The content of configuration item devid in configuration file compression_optimize_conf is invalid. Reason:
+Configuration item devid is not supported.
+```
 
-6.20.5 EO0005 Config_Error
+解决方法
 
-Symptom
+根据报错提示检查并调整配置项的值，详细描述请参考官方网站上的文档。
+
+6.17.5 EO0005 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置文件、报错原因：
 
 The content of configuration file %s abnormal. Reason: %s
 
-Solution
+报错示例如下：
 
-Check and rectify the error based on the error message. For details, see the documentation on the official website.
+```
+The content of configuration file CONFIG_FILE abnormal. Reason: The configuration file does not start with
+{ or end with }.
+```
 
-6.20.6 EO0006 Config_Error
+解决方法
 
-Symptom
+根据报错提示检查并调整，详细描述请参考官方网站上的文档。
+
+6.17.6 EO0006 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置项值、配置项、配置文件、报错原因：
 
 Value %s for configuration item %s in configuration file %s is invalid. Reason: %s
 
-Solution
+报错示例如下：
 
-Check and rectify the error based on the error message. For details, see the documentation on the official website.
+```
+Value [invalid_layers1, invalid_layers2] for configuration item skip_fusion_layers in configuration file
+CONFIG_FILE is invalid. Reason: The layer in [invalid_layers1, invalid_layers2] does not exist in the graph.
+```
 
-6.20.7 EO9999 Inner_Error
+解决方法
 
-Symptom
+根据报错提示检查并调整配置项的值，详细描述请参考官方网站上的文档。
+
+6.17.7 EO9999 Inner_Error
+
+错误信息
 
 An unknown error occurred. Check logs.
 
-Solution
+解决方法
 
-Check and rectify the error based on the error message. For details, see the documentation on the official website.
+请根据日志进一步定位问题。
 
 ---
 
-## 6.21 DUMP Errors
+## 6.18 DUMP Errors
 
-6.21 DUMP Errors
+6.18 DUMP Errors
 
-6.21.1 EP0001 Config_Error
+6.18.1 EP0001 Config_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置项、配置文件、报错原因：
 
 The content of configuration item %s in configuration file %s is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+The content of configuration item dump_path in configuration file acl.json is invalid. Reason: The
+configuration item is not found.
+```
 
-6.21.2 EP0002 Config_Error
+解决方法
 
-Symptom
+需按照Reason中的提示检查并修改配置。
+
+6.18.2 EP0002 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为取值、配置项、文件名、期望值：
 
 Value %s for configuration item %s in configuration file %s is invalid. Expected value: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+Value abc for configuration item dump_op_switch in configuration file acl.json is invalid. Expected value: on/
+off.
+```
 
-6.21.3 EP0003 Config_Error
+解决方法
 
-Symptom
+需按照报错提示检查并修改配置项的取值。
+
+6.18.3 EP0003 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为取值、配置项、文件名、报错原因：
 
 Value %s for configuration item %s in configuration file %s is invalid. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+Value /npu/abc for configuration item dump_path in configuration file acl.json is invalid. Reason: The value
+is a path without read and write permissions.
+```
 
-6.21.4 EP0004 File_Operation_Error_Parse
+解决方法
 
-Symptom
+需按照Reason中的提示检查并修改配置。
+
+6.18.4 EP0004 File_Operation_Error_Parse
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
 
 Failed to parse file %s. Reason: %s.
 
-Solution
+报错示例如下：
 
-N/A
+```
+Failed to parse file /home/test_dump/acl.json. Reason: [json.exception.type_error.302] type must be array,
+but is string.
+```
+
+解决方法
+
+需按照Reason中的提示检查并修改。
+
+6.18.5 EP0005 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
+
+Conflict of configuration items in configuration file %s. Reason: %s.
+
+报错示例如下：
+
+```
+Conflict of configuration items in configuration file /home/acl.json. Reason: Configuration items
+dump_scene and dump_stats cannot be both configured.
+```
+
+解决方法
+
+需按照Reason中的提示检查并修改。
+
+6.18.6 EP0006 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为接口名、参数名、报错原因：
+
+%s failed. Value %s for parameter %s is invalid. Reason: %s.
+
+报错示例如下：
+
+```
+aclopStartDumpArgs failed. Value /output for parameter path is invalid. Reason: The parameter is a path
+and the path fails to be created. Error: No such file or directory.
+```
+
+解决方法
+
+需按照Reason中的提示检查并修改。
+
+6.18.7 EP0007 Invalid_Argument_Null_Pointer
+
+错误信息
+
+报错格式如下，占位符%s分别表示接口名、参数名：
+
+%s failed because %s cannot be a NULL pointer.
+
+报错示例如下：
+
+acldumpRegCallback failed because messageCallback cannot be a NULL pointer.
+
+解决方法
+
+需按照Reason中的提示检查并修改。
+
+6.18.8 EP0008 Invalid_Argument_API_Call_Sequence
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为接口名、报错原因：
+
+%s failed. Reason: %s.
+
+报错示例如下：
+
+aclmdlInitDump failed. Reason: aclInit must be executed before aclmdlInitDump is called.
+
+解决方法
+
+需按照Reason中的提示检查并修改。
 
 ---
 
-## 6.22 Public Operator Errors
+## 6.19 Operator Errors
 
-6.22 Public Operator Errors
+6.19 Operator Errors
 
-6.22.1 EZ0001 Invalid_Input_Shape
+6.19.1 EZ0001 Invalid_Input_Shape
 
-Symptom
+错误信息
 
-OP[%s] %sth input has incorrect shape[: %s], it should be[: %s].
+报错格式如下，占位符%s的含义依次为序号、算子名或接口名、shape错误值、shape 正确值：
 
-Solution
+The %sth input of %s has incorrect shape [%s]. It should be [%s].
 
-1. Check whether the input shape is correct.
+报错示例如下：
 
-2. Dump GE Graph, find error node in graph and check the shape.
+The 0th input of MatMulV2 has incorrect shape [2,128,256]. It should be [M, K].
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具》 中的“参考 > dump图详细信息”章节。
+解决方法
 
-6.22.2 EZ0002 Invalid_Attr
+检查输入tensor的shape是否正确。
 
-Symptom
+6.19.2 EZ0002 Invalid_Attr
 
-OP[%s] attr[: %s], has incorrect value[: %s], it should be[: %s].
+错误信息
 
-Solution
+报错格式如下，占位符%s的含义依次为属性名、算子名或接口名、属性错误值、属性正确值：
 
-Check the value of the attribute in this api.
+Attribute %s of %s has incorrect value %s. It should be %s.
 
-6.22.3 EZ0003 Invalid_Attr_Size
+报错示例如下：
 
-Symptom
+Attribute dim of KthValue has incorrect value 5. It should be [-3, 2].
 
-OP[%s] attr[: %s], has incorrect size[: %s], it should be[: %s].
+解决方法
 
-Solution
+检查算子的属性是否正确。
 
-Check the size of the attribute in this api.
+6.19.3 EZ0003 Invalid_Attr_Size
 
-6.22.4 EZ0004 Invalid_Input
+错误信息
 
-Symptom
+报错格式如下，占位符%s的含义依次为属性名、算子名或接口名、大小错误值、大小正确值：
 
-OP[%s] get [%s] failed.
+Attribute %s of %s has incorrect size %s. It should be %s.
 
-Solution
+报错示例如下：
 
-1. Check the input information of the operator.
+Attribute strides of ExtendConvTranspose has incorrect size 2. It should be 3.
 
-2. Dump GE Graph and check the input in graph.
+解决方法
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具》 中的“参考 > dump图详细信息”章节。
+检查算子的属性是否正确。
 
-6.22.5 EZ0005 Invalid_Input_ShapeSize
+6.19.4 EZ0004 Invalid_Input
 
-Symptom
+错误信息
 
-OP[%s] %sth input has incorrect shape size[: %s], it should be[: %s].
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名：
 
-Solution
+Parameter %s of %s is required, but it is empty.
 
-1. Check input dimensions.
+报错示例如下：
 
-2. Dump GE Graph, find error node in graph and check input dimension.
+Parameter input of Cumsum is required, but it is empty.
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具》 中的“参考 > dump图详细信息”章节。
+解决方法
 
-6.22.6 EZ0006 Invalid_Input_Format
+检查算子必选参数是否设置正确。
 
-Symptom
+6.19.5 EZ0005 Invalid_Input_ShapeSize
 
-OP[%s] %s has incorrect format[: %s], it should be %s.
+错误信息
 
-Solution
+报错格式如下，占位符%s的含义依次为序号、算子名或接口名、shape大小错误值、 shape大小正确值：
 
-1. Check input format.
+The %sth input of %s has incorrect shape size %s. It should be %s.
 
-2. Dump GE Graph, find error node in graph and check input format.
+报错示例如下：
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具》 中的“参考 > dump图详细信息”章节。
+The 1th input of Conv2D has incorrect shape size 3. It should be 4.
 
-6.22.7 EZ0007 Invalid_Input_Dtype
+解决方法
 
-Symptom
+检查输入tensor的shape是否正确。
 
-OP[%s] %s has incorrect dtype[: %s], it should be %s.
+6.19.6 EZ0006 Invalid_Input_Format
 
-Solution
+错误信息
 
-1. Check input dtype.
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、format错误值、 format正确值：
 
-2. Dump GE Graph, find error node in graph and check input dtype.
+Input parameter %s of %s has incorrect format %s. It should be %s.
 
-如何获取GE Graph以及GE Graph的详细介绍，请参见《ATC离线模型编译工具》 中的“参考 > dump图详细信息”章节。
+报错示例如下：
 
-6.22.8 EZ0501 Unsupported_Operator
+Input parameter x of BatchNorm has incorrect format NHWC. It should be NCHW.
 
-Symptom
+解决方法
 
-IR for Op [%s, optype [%s]], is not registered.
+请按照报错提示修改参数值。
 
-Possible Cause
+6.19.7 EZ0007 Invalid_Input_Dtype
 
-IR for the operator type is not registered.
+错误信息
 
-Solution
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、数据类型错误值、 数据类型正确值：
 
-Submit an issue to request for support at https://gitee.com/ascend, or remove this type of operators from your model.
+Input parameter %s of %s has incorrect dtype %s. It should be %s.
 
-6.22.9 EZ3002 Unsupported_Operator
+报错示例如下：
 
-Symptom
+Input parameter sink of aclnnFlashAttentionScore has incorrect dtype INT32. It should be FLOAT.
 
-Optype [%s] of Ops kernel [%s] is unsupported. Reason: %s.
+解决方法
 
-Possible Cause
+请按照报错提示修改参数值。
 
-The operator type is unsupported in the operator information library due to specification mismatch.
+6.19.8 EZ0008 Invalid_Argument_Tensor_Shape
 
-Solution
+错误信息
 
-Submit an issue to request for support at https://gitee.com/ascend, or remove this type of operators from your model.
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape错误值、 shape正确值：
 
-6.22.10 EZ3003 Unsupported_Operator
+Parameter %s of %s has incorrect shape [%s]. It should be [%s].
 
-Symptom
+报错示例如下：
 
-No supported Ops kernel and engine are found for [%s], optype [%s].
+Parameter y of Ger has incorrect shape [128]. It should be [32,64].
 
-Possible Cause
+解决方法
 
-The operator is not supported by the system. Therefore, no hit is found in any operator information library.
+检查输入或输出tensor的shape是否正确。
 
-Solution
+6.19.9 EZ0009 Invalid_Argument_Tensor_Shape
 
-1. Check that the OPP component is installed properly.
+错误信息
 
-2. Submit an issue to request for the support of this operator type.
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape错误值、报错原因：
 
-6.22.11 EZ9010 Unsupported_Operator
+Parameter %s of %s has incorrect shape [%s]. Reason: %s.
 
-Symptom
+报错示例如下：
 
-No parser is registered for Op [%s, optype [%s]].
+```
+Parameter indices 0th tensor of DynamicStitch has incorrect shape [2,-1,128]. Reason: The input indices's
+tensor has negative dimension.
+```
 
-Possible Cause
+解决方法
 
-No parser is registered for the operator type.
+根据报错原因检查输入或输出tensor的shape是否正确。
 
-Solution
+6.19.10 EZ0010 Invalid_Argument_Tensor_Shape
 
-Submit an issue to request for support at https://www.hiascend.com/support.
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape错误值、报错原因：
+
+Parameters %s of %s have incorrect shapes %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameters indices 0th tensor and x 0th tensor of DynamicStitch have incorrect shapes [2,3] and [4,5,6].
+Reason: The shape of indices's tensor should match the shape formed by the first 2 axes of x's
+corresponding tensor.
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的shape是否满足要求。
+
+6.19.11 EZ0011 Invalid_Argument_Tensor_Shape_Dim
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape dim错误值、shape dim正确值：
+
+Parameter %s of %s has incorrect shape dim %s. It should be %s.
+
+报错示例1如下：
+
+Parameter array of Bincount has incorrect shape dim 2D. It should be 1D.
+
+报错示例2如下：
+
+Parameter x of SoftmaxV2 has incorrect shape dim 5D. It should be less than or equal to 4.
+
+解决方法
+
+检查输入或输出tensor的shape dim是否正确。
+
+6.19.12 EZ0012 Invalid_Argument_Tensor_Shape_Dim
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape dim错误值、报错原因：
+
+Parameter %s of %s has incorrect shape dim %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameter query of ApplyRotaryPosEmb has incorrect shape dim 3D. Reason: The shape dims of input query
+must be 4 when the attr layout is 1 (BSND).
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的shape dim是否正确。
+
+6.19.13 EZ0013 Invalid_Argument_Tensor_Shape_Dim
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape dim错误值、报错原因：
+
+Parameters %s of %s have incorrect shape dims %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameters dy, cos and sin of RotaryPositionEmbeddingGrad have incorrect shape dims 3, 4 and 4. Reason:
+The numbers of dimensions of input dy, cos and sin should all be 3D or 4D.
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的shape维度值是否满足要求。
+
+6.19.14 EZ0014 Invalid_Argument_Tensor_Shape_Size
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape大小错误值、shape大小正确值：
+
+Parameter %s of %s has incorrect shape size %s. It should be %s.
+
+报错示例如下：
+
+Parameter group_index of SwigluMxQuantWithDualAxis has incorrect shape size 0. It should be > 0.
+
+解决方法
+
+检查输入或输出tensor的shape大小是否正确。
+
+6.19.15 EZ0015 Invalid_Argument_Tensor_Shape_Size
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape大小错误值、报错原因：
+
+Parameter %s of %s has incorrect shape size %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameter y of ResizeLinear has incorrect shape size [144,144,1]. Reason: The linear-dimension of output y
+must be equal to value (256) of input parameter size.
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的shape大小是否满足条件。
+
+6.19.16 EZ0016 Invalid_Argument_Tensor_Shape_Size
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、shape大小错误值、报错原因：
+
+Parameters %s of %s have incorrect shape sizes %s. Reason: %s.
+
+报错示例1如下：
+
+```
+Parameters x and y of SwigluMxQuantWithDualAxis have incorrect shape sizes 1024 and 0. Reason: The
+shape size of x must be equal to the shape size of y.
+```
+
+报错示例2如下：
+
+```
+Parameters query, key, cos and sin of operator ApplyRotaryPosEmb have incorrect shape sizes 0, 0, 0 and 0.
+Reason: All inputs must be non-empty tensors.
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的shape大小是否满足条件。
+
+6.19.17 EZ0017 Invalid_Argument_Tensor_Format
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、format错误值、 format正确值：
+
+Parameter %s of %s has incorrect format %s. It should be %s.
+
+报错示例如下：
+
+Parameter x of ResizeBilinearV2 has incorrect format ND. It should be NCHW or NHWC.
+
+解决方法
+
+检查输入或输出tensor的format是否正确。
+
+6.19.18 EZ0018 Invalid_Argument_Tensor_Format
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、format错误值、报错原因：
+
+Parameters %s of %s have incorrect formats %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameters x and y of OperatorName have incorrect formats ND and NCHW. Reason: The formats of all
+inputs must match.
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的format是否满足条件。
+
+6.19.19 EZ0019 Invalid_Argument_Tensor_Dtype
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、数据类型错误值、 数据类型正确性：
+
+Parameter %s of %s has incorrect dtype %s. It should be %s.
+
+报错示例如下：
+
+Parameter softmax of SoftmaxGrad has incorrect dtype INT32. It should be FLOAT, FLOAT16 or BF16.
+
+解决方法
+
+检查输入或输出tensor的数据类型是否正确。
+
+6.19.20 EZ0020 Invalid_Argument_Tensor_Dtype
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、数据类型错误值、 报错原因：
+
+Parameter %s of %s has incorrect dtype %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameter k_cache of KvRmsNormRopeCache has incorrect dtype FLOAT16. Reason: The dtype of input
+k_cache should be INT8, HIFLOAT8, FLOAT8_E4M3FN or FLOAT8_E5M2, or the same as the dtype of input
+kv.
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的数据类型是否满足条件。
+
+6.19.21 EZ0021 Invalid_Argument_Tensor_Dtype
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、数据类型错误值、 报错原因：
+
+Parameters %s of %s have incorrect dtypes %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameters cos and dy of RotaryPositionEmbeddingGrad have incorrect dtypes FLOAT16 and FLOAT32.
+Reason: The dtypes of input cos and input dy should be the same.
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的数据类型是否满足条件。
+
+6.19.22 EZ0022 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、tensor数量错误值、tensor数量正确值：
+
+Parameter %s of %s has invalid tensor num %ld. It should be %s.
+
+报错示例如下：
+
+Parameter instance of Foreach has invalid tensor num 1000. It should be within the range [1, 950].
+
+解决方法
+
+检查输入或输出tensor的数量是否满足条件。
+
+6.19.23 EZ0023 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、tensor数量错误值、报错原因：
+
+Parameters %s of %s have invalid tensor nums %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameters lse and go of AttentionUpdate have invalid tensor nums 4 and 4. Reason: The number of
+tensors in input lse and go should be twice the attr sp, where sp is 2.
+```
+
+解决方法
+
+根据报错原因检查输入或输出tensor的数量是否满足条件。
+
+6.19.24 EZ0024 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、错误值、正确值：
+
+Parameter %s of %s has incorrect value %s. It should be %s.
+
+报错示例1如下：
+
+Parameter update_type of AttentionUpdate has incorrect value 2. It should be 0 or 1.
+
+报错示例2如下：
+
+Parameter sp of operator AttentionUpdate has incorrect value 17. It should be in range of [1, 16].
+
+解决方法
+
+检查参数值是否正确。
+
+6.19.25 EZ0025 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、列表大小错误值、 列表大小正确值：
+
+Parameter %s of %s has invalid list size %s. It should be %s.
+
+报错示例如下：
+
+Parameter axes of SoftmaxV2 has incorrect element nums 2. It should be 1.
+
+解决方法
+
+检查参数列表大小是否正确。
+
+6.19.26 EZ0026 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、错误值、报错原因：
+
+Parameter %s of %s has incorrect value %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameter output_size of UpsampleNearest3D has incorrect value (2147483648, 512, 512). Reason: Each
+value of output_size must be less than or equal to INT32_MAX.
+```
+
+解决方法
+
+根据报错原因检查参数值是否正确。
+
+6.19.27 EZ0027 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、错误值、报错原因：
+
+Parameters %s of %s have incorrect values %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameters align_corners and half_pixel_centers of ResizeNearestNeighborV2Grad have incorrect values
+true and true. Reason: The values of attributes align_corners and half_pixel_centers cannot be true at the
+same time.
+```
+
+解决方法
+
+根据报错原因检查参数值是否满足条件。
+
+6.19.28 EZ0028 Invalid_Argument_Tensor_Stride
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为输入参数名、算子名或接口名、stride错误值、stride正确值：
+
+Parameter %s of %s has incorrect stride %s, it should be %s.
+
+报错示例如下：
+
+Parameter x of Conv2dv2 has incorrect stride [1, 2, 3, 4], it should be [1, 1, 1, 1].
+
+解决方法
+
+检查输入/输出tensor的stride是否正确。
+
+6.19.29 EZ0029 File_Operation_Error_Invalid_Path
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件路径、报错原因：
+
+Input path %s is invalid. Reason: %s.
+
+报错示例如下：
+
+Input path ../aipp_ut_test_11.cfg is invalid. Reason: The file path contains invalid character '..'.
+
+解决方法
+
+请使用有效的路径重试。
+
+6.19.30 EZ0030 File_Operation_Error_Open
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件路径、报错原因：
+
+Failed to open file %s. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to open file /home/ops-cv/build/tests/ut/op_host/aipp_ut_test_NA.cfg. Reason: [Errno 2] No such file
+or directory.
+```
+
+解决方法
+
+1. 正确配置文件路径。
+
+2. 正确配置文件权限。
+
+3. 重新安装软件包。
+
+6.19.31 EZ0031 File_Operation_Error_Parse
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件路径、报错原因：
+
+Failed to parse file %s. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to parse file /home/ops-cv/build/tests/ut/op_host/aipp_ut_test_26.cfg. Reason: The AIPP operator
+configuration file does not contain configuration item aipp_mode.
+```
+
+解决方法
+
+参考用户指南中的规格修改配置文件。
+
+6.19.32 EZ0032 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置值、配置项、配置文件、正确值：
+
+Value %s of configuration item %s in configuration file %s is invalid, it should be %s.
+
+报错示例如下：
+
+```
+Value NA of configuration item aipp_mode in configuration file /home/ops-cv/build/tests/ut/op_host/
+aipp_ut_test_27.cfg is invalid, it should be static or dynamic.
+```
+
+解决方法
+
+参考用户指南中的规格修改配置文件。
+
+6.19.33 EZ0033 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置值、配置项、配置文件、报错原因：
+
+Value %s of configuration item %s in configuration file %s is invalid. Reason: %s.
+
+报错示例如下：
+
+```
+Value true of configuration item ax_swap_switch in configuration file /home/ops-cv/build/tests/ut/op_host/
+aipp_ut_test_05.cfg is invalid. Reason: If the format of the input images is not XRGB888_U8, the value of
+this configuration item must be 'false'.
+```
+
+解决方法
+
+参考用户指南中的规格修改配置文件。
+
+6.19.34 EZ0034 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为配置值、配置项、配置文件、报错原因：
+
+Values %s of configuration items %s in configuration file %s are invalid. Reason: %s.
+
+报错示例如下：
+
+```
+Values 256, 221 of configuration items src_image_size_h, src_image_size_w in configuration file /home/ops-
+cv/build/tests/ut/op_host/aipp_ut_test_28.cfg are invalid. Reason: When input_format is YUV420SP_U8,
+src_image_size_h and src_image_size_w must be even numbers.
+```
+
+解决方法
+
+参考用户指南中的规格修改配置文件。
+
+6.19.35 EZ0035 Invalid_Argument_Tensor_Format
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、错误format、报错原因：
+
+Parameter %s of %s has incorrect format %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameter filter of aclnnConvolutionGetWorkspaceSize has incorrect format FRACTAL_Z_C04. Reason: The
+value of this parameter can be FRACTAL_Z_C04 only when the SoC version is Ascend950.
+```
+
+解决方法
+
+检查输入/输出tensor的format是否符合要求。
+
+6.19.36 EZ0036 Invalid_Argument_Graph
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为节点名、报错原因：
+
+The input graph contains an invalid node %s. Reason: %s.
+
+报错示例如下：
+
+```
+The input graph contains an invalid node bias_1. Reason: In the fusion pass
+Conv2DPostCubeToExtendConv2DFusionPass, the output node connected to this node can only be of the
+following types: AscendDequant, AscendRequant.
+```
+
+解决方法
+
+1. 有关dump图的详细信息，请参阅官方文档。
+
+2. 请确认并修改输入图结构。
+
+6.19.37 EZ0037 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、报错原因：
+
+Parameter %s of %s is invalid. Reason: %s.
+
+报错示例如下：
+
+```
+Parameter blockTable of IncreFlashAttention is invalid. Reason: blockTable must be empty when D of query
+and key is not equal to D of value.
+```
+
+解决方法
+
+检查输入/输出tensor是否符合要求。
+
+6.19.38 EZ0038 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数名、算子名或接口名、错误元素数量、报错原因：
+
+Parameter %s of %s has incorrect element nums %s. Reason: %s.
+
+报错示例如下：
+
+```
+Parameter actualSequenceLengthKV of FusedInferAttentionScore has incorrect element nums 0. Reason:
+When layout is TND, actualSequenceLengthKV must be input and contain one or more elements.
+```
+
+解决方法
+
+检查列表大小是否正确。
 
 ---
 
-## 6.23 AclNN Errors
+## 6.20 Nnopbase Errors
 
-6.23 AclNN Errors
+6.20 Nnopbase Errors
 
-6.23.1 EZ1001 AclNN_Parameter_Error
+6.20.1 EZ1001 AclNN_Parameter_Error
 
-Symptom
+错误信息
+
+报错格式如下，占位符%s表示报错信息：
+
+%s
+
+报错示例如下：
 
 Parameter validation failed. Please check the log.
 
-Solution
+解决方法
 
-Check whether the aclnn input param is correct.
+检查aclnn接口输入参数是否正确。
 
-6.23.2 EZ9903 AclNN_Runtime_Error
+6.20.2 EZ1002 Config_Error_Invalid_Environment_Variable
 
-Symptom
+错误信息
 
-The error information is not fixed. Check the error information according to the specific prompt.
+报错格式如下，占位符%s的含义依次为报错阶段、环境变量名：
 
-Solution
+%s failed. Environment variable %s is not configured.
 
-In this scenario, collect the plog when the fault occurs and locate the fault based on the plog.
+报错示例如下：
 
-6.23.3 EZ9999 AclNN_Inner_Error
+Load static bin json failed. Environment variable ASCEND_OPP_PATH is not configured.
 
-Symptom
+解决方法
 
-The error information is not fixed. Check the error information according to the specific prompt.
+参考《环境变量参考》重新设置环境变量。
 
-Solution
+6.20.3 EZ1003 File_Operation_Error_Open
 
-1. Check whether the CANN package is correct.
+错误信息
 
-2. Check whether the environment variable is correct.
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
+
+Failed to open file %s. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to open file /home/developer/Ascend/cann-9.0.0/opp/built-in/op_impl/ai_core/tbe/kernel/ascendxxxx/
+ops_legacy/add/Add_41dadce325b0f810d03359af2a38990b_high_performance.json. Reason: Permission
+denied.
+```
+
+解决方法
+
+需按照Reason中的提示定位问题，提供正确的文件。
+
+6.20.4 EZ1004 File_Operation_Error_Parse
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
+
+Failed to parse file %s. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to parse file /home/developer/Ascend/cann-9.0.0/opp/built-in/op_impl/ai_core/tbe//kernel/
+ascendxxxx/ops_legacy/add/Add_41dadce325b0f810d03359af2a38990b_high_performance.json. Reason:
+[json.exception.parse_error.101] parse error at line 4, column 14: syntax error while parsing object -
+unexpected string literal; expected '}'.
+```
+
+解决方法
+
+需按照Reason中的提示定位问题，提供正确的文件。
+
+6.20.5 EZ1005 File_Operation_Error_Parse
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为文件名、报错原因：
+
+Failed to parse file %s. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to parse file /home/developer/Ascend/cann-9.0.0/opp/built-in/op_impl/ai_core/tbe/config/ascendxxx/
+aic-ascendxxxx-ops-info-oam.json. Reason: The operator JSON file is not in the standard key-value structure.
+```
+
+可能原因
+
+1. 内置算子JSON文件被损坏。
+
+2. 自定义算子JSON文件被损坏。
+
+解决方法
+
+1. 重新安装内置算子包。
+
+2. 重新安装自定义算子包。
+
+6.20.6 EZ1006 Not_Supported_Data_Type
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名、数据类型、取值范围：
+
+Operator %s does not support data type %s. The supported data type range is %s.
+
+报错示例如下：
+
+```
+Operator aclnnAdd_0_AddAiCore does not support data type DT_DUAL(25). The supported data type range
+is [DT_FLOAT(0), DT_FLOAT16(1), DT_INT8(2), DT_INT32(3), DT_UINT8(4), DT_INT16(6), DT_UINT16(7),
+DT_UINT32(8), DT_INT64(9), DT_UINT64(10), DT_DOUBLE(11), DT_BOOL(12), DT_COMPLEX64(16),
+DT_COMPLEX128(17), DT_BF16(27), DT_HIFLOAT8(34), DT_FLOAT8_E5M2(35), DT_FLOAT8_E4M3FN(36),
+DT_FLOAT8_E8M0(37), DT_FLOAT6_E3M2(38), DT_FLOAT6_E2M3(39), DT_FLOAT4_E2M1(40),
+DT_FLOAT4_E1M2(41)].
+```
+
+解决方法
+
+需按照报错提示修改数据类型。
+
+6.20.7 EZ1007 Invalid_Argument_Tensor_Input_Shape
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为输入参数Shape值、算子名、dim值、报错原因：
+
+Shape %s of the tensor of operator %s has incorrect dimension %s. Reason: %s.
+
+报错示例如下：
+
+```
+Shape [4, 2] of the tensor of operator aclnnAdd_0 has incorrect dimension 2. Reason: The tensor whose
+shape is [4, 2] and the tensor whose shape is [4, 3] do not meet the broadcast condition.
+```
+
+解决方法
+
+需按照Reason中的提示定位问题，提供正确的输入。
+
+6.20.8 EZ1008 Execution_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名、报错原因：
+
+Failed to execute operator %s. Reason: %s.
+
+报错示例如下：
+
+Failed to execute operator aclnnAdd_0_AddAiCore. Reason: The infershape function does not exist.
+
+解决方法
+
+1. 如果tiling函数不存在，请检查tiling函数是否已成功注册。
+
+2. 如果tiling函数执行失败，请检查tiling函数的实现逻辑。
+
+6.20.9 EZ1009 Execution_Error
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为算子名、报错原因：
+
+Failed to execute operator %s. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to execute operator AddCustom. Reason: The dtype or format of the actual input or output
+parameter of the operator is inconsistent with that defined in the operator prototype OpDef.
+```
+
+解决方法
+
+根据Reason中的提示定位问题。
+
+6.20.10 EZ1010 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名、报错原因：
+
+Value %s for parameter %s is invalid. Reason: %s.
+
+报错示例如下：
+
+```
+Value 0 for parameter workspaceLen is invalid. Reason: The passed workspace size 0 does not meet the
+workspace size 1024 actually required by the operator.
+```
+
+解决方法
+
+根据Reason中的提示调整参数值。
+
+6.20.11 EZ1011 Invalid_Argument_Null_Pointer
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为接口名、参数名：
+
+%s failed because %s cannot be a NULL pointer.
+
+报错示例如下：
+
+NnopbaseRunWithWorkspace failed because executor cannot be a NULL pointer.
+
+解决方法
+
+根据报错提示调整参数值。
+
+6.20.12 EZ1012 Invalid_Argument
+
+错误信息
+
+报错格式如下，占位符%s的含义依次为参数值、参数名、参数最大值：
+
+Value %s for parameter %s is out of range, it should be smaller than %s.
+
+报错示例如下：
+
+Value 98 for parameter index is out of range, it should be smaller than 1.
+
+解决方法
+
+根据报错提示调整参数值。
+
+6.20.13 EZ1013 Config_Error
+
+错误信息
+
+报错格式如下，占位符%s表示参数名：
+
+In the dynamic shape scenario, the JSON configuration file of operator %s cannot be found.
+
+报错示例如下：
+
+```
+In the dynamic shape scenario, the JSON configuration file of operator aclnnAdd_1_AddAiCore cannot be
+found.
+```
+
+可能原因
+
+1. 未正确安装对应soc version的算子包。
+
+2. 如果是自定义算子，可能是由于自定义算子环境变量 ASCEND_CUSTOM_OPP_PATH没有配置或者配置错误。
+
+3. 如果是内置算子，可能是由于内置算子环境变量ASCEND_OPP_PATH没有配置或者配置错误。
+
+解决方法
+
+1. 请正确安装对应soc version的算子包。
+
+2. 请设置ASCEND_CUSTOM_OPP_PATH为自定算子包实际安装路径。
+
+3. 请设置ASCEND_OPP_PATH为内置算子包实际安装路径。
+
+6.20.14 EZ1014 Execution_Error
+
+错误信息
+
+报错格式如下，占位符%s分别表示参数名、报错原因：
+
+Failed to execute operator %s. Reason: %s.
+
+报错示例如下：
+
+```
+Failed to execute operator aclnnFlashAttentionVarLenScore_0_FlashAttentionScore. Reason: Failed to
+execute inferShape.
+```
+
+解决方法
+
+1. 如果inferShape函数不存在，请检查inferShape函数是否已成功注册。
+
+2. 如果inferShape函数执行失败，请检查inferShape函数的实现逻辑。
 
 ---
 
-## 6.24 E*9*** Inner Error
+## 6.21 E*9*** Internal error
 
-6.24 E*9*** Inner Error
+6.21 E*9*** Internal error
 
 E*9***表示系统内部错误码，请根据报错信息进行问题排查。如果问题仍然存在，请联系技术支持。您可以获取日志后单击Link联系技术支持。
-
-各模块内部错误码如下（模块的介绍请参见6.1 使用说明）：
-
--  E19999
-
--  EK9999
-
--  EO9999
-
--  EZ9999

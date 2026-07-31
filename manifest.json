@@ -29,68 +29,68 @@
       "file_count": 1,
       "files": [
         {
-          "bytes": 57853,
+          "bytes": 60723,
           "pages": [
             5,
-            35
+            36
           ],
           "path": "docs/compiler/bisheng-zh.md",
           "sections": 5,
-          "title": "CANN 9.0.0 BiSheng Compiler Guide (ZH)"
+          "title": "CANN 9.1.0 BiSheng Compiler Guide (ZH)"
         }
       ],
       "first_body_page": 5,
       "id": "hist-cann-bisheng",
       "kind": "local_pdf",
       "out_path": "docs/compiler/bisheng-zh.md",
-      "pdf_pages": 35,
-      "pdf_sha256": "30968394093544f15e2cc5436643337eff2430c8dec4f733dd723cb6cc8443f0",
-      "published_at": "2026-05-21",
-      "source_url": "CANN 9.0.0 BiSheng Compiler Guide (ZH) (CANN 9.0.0, official PDF)",
-      "title": "CANN 9.0.0 BiSheng Compiler Guide (ZH)",
-      "total_bytes": 57853,
-      "version": "CANN 9.0.0"
+      "pdf_pages": 36,
+      "pdf_sha256": "21d59175a102339b75c67925a5a71ce32572a97197932b59f591291ad5f7c078",
+      "published_at": "2026-07-31",
+      "source_url": "CANN 9.1.0 BiSheng Compiler Guide (ZH) (CANN 9.1.0, official PDF)",
+      "title": "CANN 9.1.0 BiSheng Compiler Guide (ZH)",
+      "total_bytes": 60723,
+      "version": "CANN 9.1.0"
     },
     {
       "doc_version": "01",
       "file_count": 1,
       "files": [
         {
-          "bytes": 260150,
+          "bytes": 125370,
           "pages": [
-            8,
-            159
+            6,
+            84
           ],
           "path": "docs/env-vars/cann-env-vars-zh.md",
-          "sections": 15,
-          "title": "CANN 9.0.0 Environment Variable Reference (ZH)"
+          "sections": 13,
+          "title": "CANN 9.1.0 Environment Variable Reference (ZH)"
         }
       ],
-      "first_body_page": 8,
+      "first_body_page": 6,
       "id": "hist-cann-envvar",
       "kind": "local_pdf",
       "out_path": "docs/env-vars/cann-env-vars-zh.md",
-      "pdf_pages": 159,
-      "pdf_sha256": "5186172b266948807a9456d3a0ce747016be6db7733c04f8edce4bb9b49b3b83",
-      "published_at": "2026-05-21",
-      "source_url": "CANN 9.0.0 Environment Variable Reference (ZH) (CANN 9.0.0, official PDF)",
-      "title": "CANN 9.0.0 Environment Variable Reference (ZH)",
-      "total_bytes": 260150,
-      "version": "CANN 9.0.0"
+      "pdf_pages": 84,
+      "pdf_sha256": "bdcf3b587737f039d43d6c7a52eb1c90c1434294cc2c2140585b37033f352dc2",
+      "published_at": "2026-07-31",
+      "source_url": "CANN 9.1.0 Environment Variable Reference (ZH) (CANN 9.1.0, official PDF)",
+      "title": "CANN 9.1.0 Environment Variable Reference (ZH)",
+      "total_bytes": 125370,
+      "version": "CANN 9.1.0"
     },
     {
       "doc_version": "01",
       "file_count": 1,
       "files": [
         {
-          "bytes": 141324,
+          "bytes": 142918,
           "pages": [
             7,
             108
           ],
           "path": "docs/install/cann-install-zh.md",
           "sections": 19,
-          "title": "CANN 9.0.0 Software Installation Guide (ZH)"
+          "title": "CANN 9.1.0 Software Installation Guide (ZH)"
         }
       ],
       "first_body_page": 7,
@@ -98,26 +98,26 @@
       "kind": "local_pdf",
       "out_path": "docs/install/cann-install-zh.md",
       "pdf_pages": 108,
-      "pdf_sha256": "577e0519ab19fc12f732062220142670418f7898540f6413bf575ba0aac36f54",
-      "published_at": "2026-05-21",
-      "source_url": "CANN 9.0.0 Software Installation Guide (ZH) (CANN 9.0.0, official PDF)",
-      "title": "CANN 9.0.0 Software Installation Guide (ZH)",
-      "total_bytes": 141324,
-      "version": "CANN 9.0.0"
+      "pdf_sha256": "c1d4c2d4f74c36f9a9950856084ff5c966c96bee53b2fe300b566f8eb8206b02",
+      "published_at": "2026-07-31",
+      "source_url": "CANN 9.1.0 Software Installation Guide (ZH) (CANN 9.1.0, official PDF)",
+      "title": "CANN 9.1.0 Software Installation Guide (ZH)",
+      "total_bytes": 142918,
+      "version": "CANN 9.1.0"
     },
     {
       "doc_version": "01",
       "file_count": 1,
       "files": [
         {
-          "bytes": 31716,
+          "bytes": 31924,
           "pages": [
             5,
             26
           ],
           "path": "docs/log-ref/cann-log-ref-zh.md",
           "sections": 9,
-          "title": "CANN 9.0.0 Log Reference (ZH)"
+          "title": "CANN 9.1.0 Log Reference (ZH)"
         }
       ],
       "first_body_page": 5,
@@ -125,12 +125,12 @@
       "kind": "local_pdf",
       "out_path": "docs/log-ref/cann-log-ref-zh.md",
       "pdf_pages": 26,
-      "pdf_sha256": "43aee535fb8e1b709ca8a1055713b4e6391eb15ffc4e5bde5cca3c7ba373252c",
-      "published_at": "2026-05-21",
-      "source_url": "CANN 9.0.0 Log Reference (ZH) (CANN 9.0.0, official PDF)",
-      "title": "CANN 9.0.0 Log Reference (ZH)",
-      "total_bytes": 31716,
-      "version": "CANN 9.0.0"
+      "pdf_sha256": "fcc9579ccee894d0332dca04ddedec0a5687f250a88407c256a9c03f48a8b563",
+      "published_at": "2026-07-31",
+      "source_url": "CANN 9.1.0 Log Reference (ZH) (CANN 9.1.0, official PDF)",
+      "title": "CANN 9.1.0 Log Reference (ZH)",
+      "total_bytes": 31924,
+      "version": "CANN 9.1.0"
     },
     {
       "doc_version": "01",
@@ -163,27 +163,27 @@
       "file_count": 1,
       "files": [
         {
-          "bytes": 463654,
+          "bytes": 565935,
           "pages": [
-            17,
-            262
+            18,
+            307
           ],
           "path": "docs/troubleshooting/cann-troubleshooting-zh.md",
-          "sections": 44,
-          "title": "CANN 9.0.0 Troubleshooting & Error Codes (ZH)"
+          "sections": 41,
+          "title": "CANN 9.1.0 Troubleshooting & Error Codes (ZH)"
         }
       ],
-      "first_body_page": 17,
+      "first_body_page": 18,
       "id": "hist-cann-troubleshooting",
       "kind": "local_pdf",
       "out_path": "docs/troubleshooting/cann-troubleshooting-zh.md",
-      "pdf_pages": 262,
-      "pdf_sha256": "6a80b63692513149c20693267860409c012d799de4449f1a8add8c013fe4e12f",
-      "published_at": "2026-05-21",
-      "source_url": "CANN 9.0.0 Troubleshooting & Error Codes (ZH) (CANN 9.0.0, official PDF)",
-      "title": "CANN 9.0.0 Troubleshooting & Error Codes (ZH)",
-      "total_bytes": 463654,
-      "version": "CANN 9.0.0"
+      "pdf_pages": 307,
+      "pdf_sha256": "2b6b105d8d41187c72422f864722505efc53dbf33db9a351899cd539adf92825",
+      "published_at": "2026-07-31",
+      "source_url": "CANN 9.1.0 Troubleshooting & Error Codes (ZH) (CANN 9.1.0, official PDF)",
+      "title": "CANN 9.1.0 Troubleshooting & Error Codes (ZH)",
+      "total_bytes": 565935,
+      "version": "CANN 9.1.0"
     },
     {
       "doc_version": "02",

@@ -1,6 +1,6 @@
-# CANN 9.0.0 Log Reference (ZH)
+# CANN 9.1.0 Log Reference (ZH)
 
-> Version: `CANN 9.0.0` | Sections: 9 | Source: CANN 9.0.0 Log Reference (ZH) (CANN 9.0.0, official PDF)
+> Version: `CANN 9.1.0` | Sections: 9 | Source: CANN 9.1.0 Log Reference (ZH) (CANN 9.1.0, official PDF)
 
 ## Table of Contents
 
@@ -20,6 +20,29 @@
 
 1 日志简介
 
+请根据产品型号选择对应章节进行查看。
+
+- 
+2 查看日志（Ascend EP）：涉及的产品型号如下：
+
+– Atlas 200I/500 A2 推理产品
+
+– Atlas 推理系列产品
+
+– Atlas 训练系列产品
+
+– Atlas A2 训练系列产品/Atlas A2 推理系列产品
+
+– Atlas A3 训练系列产品/Atlas A3 推理系列产品
+
+– Ascend 950PR/Ascend 950DT
+
+- 
+3 查看日志（Ascend RC）：当前仅涉及Atlas 200I/500 A2 推理产品。
+
+- 
+4 查看日志（Control CPU开放形态）：当前仅涉及Atlas 推理系列产品。
+
 日志分类
 
 日志主要用于记录系统的运行过程及异常信息，帮助用户快速定位系统运行过程中出现的问题以及开发过程中的程序调试问题。日志分为如下几类：
@@ -35,8 +58,6 @@
 – Host侧AscendCL、GE、Runtime、HCCL等组件打印的日志。
 
 – Device侧AI CPU进程打印的日志。
-
-说明
 
 本文中出现的日志文件名中的id和pid分别代表Device ID和业务进程ID，请以实际为准。
 
@@ -79,9 +100,9 @@ pywrapper.cc:33]InitPyLogger Failed to import te.platform.log_util
 
 应用类日志用于记录运行应用程序产生的日志，例如AscendCL应用程序运行完成后， 默认可在“$HOME/ascend/log”下查看应用类日志。
 
-说明
+应用类日志相关说明如下：
 
--  应用类日志支持在容器内或物理机内查看。为保证日志工具在容器内正常运行，需要将日志工具动态库文件libascendalog.so及其依赖的libc_sec.so所在路径映射到容器内。所在路径分别为“${INSTALL_DIR}/compiler/lib64/libascendalog.so”和“${INSTALL_DIR}/driver/lib64/common/libc_sec.so”。
+-  应用类日志支持在容器内或物理机内查看。为保证日志工具在容器内正常运行， 需要将日志工具动态库文件libascendalog.so及其依赖的libc_sec.so所在路径映射到容器内。所在路径分别为“${INSTALL_DIR}/compiler/lib64/libascendalog.so”和“${INSTALL_DIR}/driver/lib64/common/libc_sec.so”。
 
 ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户安装为例，安装后文件默认存储路径为：/usr/local/Ascend/cann。
 
@@ -143,11 +164,11 @@ ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户�
 
 查看系统类日志
 
-系统类日志用于记录系统运行信息，Ascend EP标准形态下，用户没有Device的登录权限，因此需要通过msnpureport工具将Device侧的系统类日志传输到Host侧进行查看，具体请参考《msnpureport 工具》。
+系统类日志用于记录系统运行信息，Ascend EP标准形态下，用户没有Device的登录权限，因此需要通过msnpureport工具将Device侧的系统类日志传输到Host侧进行查看，具体请参考《msnpureport工具》。
 
-说明
+系统类日志相关说明如下：
 
--  容器内不支持查看Device侧系统类日志，也不支持通过msnpureport工具导出Device侧系统类日志。
+-  容器内不支持查看Device侧系统类日志，也不支持通过msnpureport工具导出 Device侧系统类日志。
 
 -  系统类日志支持老化，如果日志文件数量或大小超限，将会自动删除最早的日志目录或文件。
 
@@ -158,8 +179,6 @@ ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户�
 3 查看日志（Ascend RC）
 
 本节介绍Ascend RC形态下，日志文件存储路径以及各日志文件记录的主要信息。
-
-说明
 
 日志支持老化，如果日志超过配置的存储限制，将会自动删除最早的日志目录或文件。日志目录或文件数量、单个日志文件的大小具体请参见日志配置文件。
 
@@ -176,7 +195,8 @@ ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户�
 | /var/log/npu/slog/security/device-app-pid/device-app-pid_*.log | Control CPU上应用进程产生的安全日志。 |
 | /var/log/npu/slog/debug/device-id/device-id_*.log | 非Control CPU上的系统类日志，主要采集以下模块的日志：; • TS; • TSDUMP; • LP |
 | /var/log/npu/slog/slogd/slogdlog | 维测日志。记录日志工具自身的运行信息，用于日志工具自身问题定位。 日志具备老化策略，当slogdlog文件达到规定大小（1MB）后，名称变更为 slogdlog.old进行备份（如果已有备份文件，则删除最早的备份文件）。 |
-| 注：上述日志中id和pid分别代表Device ID和进程ID，请以实际为准；日志文件中的 “*”表示该日志文件创建时的时间戳。 |  |
+
+注：上述日志中id和pid分别代表Device ID和进程ID，请以实际为准；日志文件中的 “*”表示该日志文件创建时的时间戳。
 
 ---
 
@@ -186,9 +206,9 @@ ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户�
 
 本节介绍Control CPU开放形态下，日志文件存储路径以及各日志文件记录的主要信息。
 
-说明
+日志相关说明如下：
 
--  应用类日志支持老化，默认每个类型日志（debug、run、security）分别支持存储24个 device-app-pid目录，系统每隔15秒对该目录进行一次扫描，如果日志超过配置的存储限制，将会自动删除最早的device-app-pid目录。
+-  应用类日志支持老化，默认每个类型日志（debug、run、security）分别支持存储24个device-app-pid目录，系统每隔15秒对该目录进行一次扫描，如果日志超过配置的存储限制，将会自动删除最早的device-app-pid目录。
 
 存储device-app-pid目录的数量配置以及每个device-app-pid目录存储的日志文件的数量和单个日志文件的大小具体请参见日志配置文件。
 
@@ -202,16 +222,14 @@ ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户�
 | /var/log/npu/slog/run/device-app-pid/device-app-pid_*.log | Control CPU上应用进程产生的运行日志。 |
 | /var/log/npu/slog/security/device-app-pid/device-app-pid_*.log | Control CPU上应用进程产生的安全日志。 |
 | /var/log/npu/slog/slogd/slogdlog | 维测日志。记录日志工具自身的运行信息，用于日志工具自身问题定位。 日志具备老化策略，当slogdlog文件达到规定大小（1MB）后，名称变更为 slogdlog.old进行备份（如果已有备份文件，则删除最早的备份文件）。 |
-| 以下文件需要登录Host侧服务器，使用 msnpureport工具导出并查看，具体使用方法请参考《msnpureport 工具》。 | - |
+| 以下文件需要登录Host侧服务器，使用msnpureport工具导出并查看，具体使用方法请参考《msnpureport工具》。 |  |
 | /var/log/npu/slog/debug/device-os/device-os_*.log | Control CPU上系统进程产生的调试日志，包括用户态日志和内核态日志。 |
 | /var/log/npu/slog/run/event/event_*.log | Control CPU上系统进程产生的EVENT日志。 |
 | /var/log/npu/slog/run/device-os/device-os_*.log | Control CPU上系统进程产生的运行日志。 |
 | /var/log/npu/slog/security/device-os/device-os_*.log | Control CPU上系统进程产生的安全日志。 |
 | /var/log/npu/slog/debug/device-id/device-id_*.log | 非Control CPU上的系统类日志，主要采集TS、TSDUMP、LP等模块的日志。 |
 
-说明
-
-上述日志中id和pid分别代表Device ID和进程ID，请以实际为准；日志文件中的“*”表示该日志文件创建时的时间戳。
+上述日志中id和pid分别代表Device ID和进程ID，请以实际为准；日志文件中的“*” 表示该日志文件创建时的时间戳。
 
 ---
 
@@ -235,8 +253,6 @@ ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户�
 | 3：ERROR | 一般错误级别。该级别的日志记录了如下错误：; • 非预期的数据或者事件。; • 影响面较大且模块内部能够处理的错误。; • 限制在模块内的错误。; • 对其他模块有轻微影响的错误，例如统计任务创建失败。; • 引起调用失败的错误。; • 在业务逻辑错误的情况下记录错误状态的信息及造成错误的可能原因。 |
 | 4：NULL | NULL级别。不输出日志。 |
 
-说明
-
 调试日志默认为ERROR级别，且支持调整日志级别；安全日志默认为DEBUG级别，运行日志默认为INFO级别，且均不支持调整日志级别。
 
 下面介绍设置日志级别的具体方法，相关环境变量的具体说明请参考《环境变量参考》。
@@ -251,7 +267,7 @@ ${INSTALL_DIR}请替换为CANN软件安装后文件存储路径。以root用户�
 
 设置系统类日志级别
 
-Ascend EP形态，通过msnpureport工具设置，具体方法请参见《msnpureport 工具》。
+Ascend EP形态，通过msnpureport工具设置，具体方法请参见《msnpureport工具》。
 
 Ascend RC形态，对于Atlas 200I/500 A2 推理产品，通过/etc/slog.conf配置文件设置全局日志级别、模块日志级别和是否开启Event日志，具体请参见7 查看日志配置文件，设置后需重启slogd进程使配置生效，具体请参见6 重启日志进程。
 
@@ -261,13 +277,9 @@ Ascend RC形态，对于Atlas 200I/500 A2 推理产品，通过/etc/slog.conf配
 
 6 重启日志进程
 
-修改Device侧日志配置文件后，需要重启日志进程使配置生效。
+修改Device侧日志配置文件后，需要重启日志进程使配置生效。用户需要有登录 Device侧的权限，才能重启Device侧的日志进程。
 
 进程重启后，系统类日志会判断上一个日志文件的容量是否达到上限，若未达到上限，则新生成的系统日志继续写入上一个日志文件内；应用类日志生成的日志信息会写入一个全新的日志文件里（即使之前的日志文件大小未达到限定的值）。
-
-说明
-
-用户需要有登录Device侧的权限，才能重启Device侧的日志进程。
 
 Control CPU 开放形态
 
@@ -341,20 +353,20 @@ slog.conf 文件配置项说明
 | --- | --- |
 | global_level | 设置全局日志级别，仅支持调试日志。取值范围：; • 0：表示DEBUG级别。; • 1：表示INFO级别。; • 2：表示WARNING级别。; • 3：表示ERROR级别。; • 4：表示NULL级别，不输出日志。; • 其他值：非法值。 |
 | enableEvent | 设置是否开启Event日志。取值范围：; • 1：开启Event日志。; • 0：不开启Event日志。 |
-| SLOG、 IDEDD、 DVPP…… | 设置Control CPU上各模块的日志级别。取值范围：; • 0：表示DEBUG级别。; • 1：表示INFO级别。; • 2：表示WARNING级别。; • 3：表示ERROR级别。; • 4：表示NULL级别，不输出日志。; • 5：无效值，模块日志级别取global_level设置的级别。 说明; • 模块日志级别为5，而全局日志级别为正常值（0、1、2、3），则模块跟随全局日志级别。; • 模块日志级别为5，而全局日志级别为4，则模块日志不打印。; • 模块日志级别为5，而全局日志级别为非法值，则模块日志级别为 ERROR。; • 模块日志级别为4，则模块不打印日志。; • 模块日志级别为正常值（0、1、2、3），则模块的日志级别取该值对应级别。 |
-| TS、 TSDUMP…… | 设置非Control CPU上各模块的日志级别。取值范围：; • 0：表示DEBUG级别。; • 1：表示INFO级别。; • 2：表示WARNING级别。; • 3：表示ERROR级别。; • 4：表示NULL级别，不输出日志。; • 5：无效值，模块日志级别取global_level设置的级别。 说明; • 模块日志级别为5，而全局日志级别为正常值（0、1、2、3），则模块跟随全局日志级别。; • 模块日志级别为5，而全局日志级别为4，则模块日志不打印。; • 模块日志级别为5，而全局日志级别为非法值，则模块日志级别为 ERROR。; • 模块日志级别为4，则模块不打印日志。; • 模块日志级别为正常值（0、1、2、3），则模块的日志级别取该值对应级别。 |
+| SLOG、 IDEDD、 DVPP…… | 设置Control CPU上各模块的日志级别。取值范围：; • 0：表示DEBUG级别。; • 1：表示INFO级别。; • 2：表示WARNING级别。; • 3：表示ERROR级别。; • 4：表示NULL级别，不输出日志。; • 5：无效值，模块日志级别取global_level设置的级别。 – 模块日志级别为5，而全局日志级别为正常值（0、1、2、 3），则模块跟随全局日志级别。 – 模块日志级别为5，而全局日志级别为4，则模块日志不打印。 – 模块日志级别为5，而全局日志级别为非法值，则模块日志级别为ERROR。 |
+| TS、 TSDUMP…… | 设置非Control CPU上各模块的日志级别。取值范围：; • 0：表示DEBUG级别。; • 1：表示INFO级别。; • 2：表示WARNING级别。; • 3：表示ERROR级别。; • 4：表示NULL级别，不输出日志。; • 5：无效值，模块日志级别取global_level设置的级别。 – 模块日志级别为5，而全局日志级别为正常值（0、1、2、 3），则模块跟随全局日志级别。 – 模块日志级别为5，而全局日志级别为4，则模块日志不打印。 – 模块日志级别为5，而全局日志级别为非法值，则模块日志级别为ERROR。 |
 | DeviceOsMaxFileNum | debug/device-os目录下保存device-os_*.log日志文件的数量，当日志文件数目大于该数目时发生滚动，新日志覆盖最早的日志。 |
-| DeviceOsMaxFileSize | debug/device-os目录下单个device-os_*.log日志文件的大小，当日志文件大小超过该值时，则生成新的日志文件。 说明您可以根据实际情况调整大小，如果设置值小于1MB，系统默认为1MB。 |
+| DeviceOsMaxFileSize | debug/device-os目录下单个device-os_*.log日志文件的大小，当日志文件大小超过该值时，则生成新的日志文件。 您可以根据实际情况调整大小，如果设置值小于1MB，系统默认为 1MB。 |
 | DeviceOsNdebugMaxFileNum | run或security的device-os目录下保存device-os_*.log日志文件的数量，当日志文件数目大于该数目时发生滚动，新日志覆盖最早的日志。 |
-| DeviceOsNdebugMaxFileSize | run或security的device-os目录下单个device-os_*.log日志文件的大小，如果日志文件大小超过该最大值，则生成新的日志文件。 说明您可以根据实际情况调整大小，如果设置值小于1MB，系统默认为1MB。 |
+| DeviceOsNdebugMaxFileSize | run或security的device-os目录下单个device-os_*.log日志文件的大小，如果日志文件大小超过该最大值，则生成新的日志文件。 您可以根据实际情况调整大小，如果设置值小于1MB，系统默认为 1MB。 |
 | DeviceMaxFileNum | device-id目录下保存device-id_*.log日志文件的数量，当日志文件数目大于该数目时发生滚动，新日志覆盖最早的日志。 |
-| DeviceMaxFileSize | device-id目录下单个device-id_*.log日志文件的大小，当日志文件大小超过该值时，则生成新的日志文件。 说明您可以根据实际情况调整大小，如果设置值小于1MB，系统默认为1MB。 |
+| DeviceMaxFileSize | device-id目录下单个device-id_*.log日志文件的大小，当日志文件大小超过该值时，则生成新的日志文件。 您可以根据实际情况调整大小，如果设置值小于1MB，系统默认为 1MB。 |
 | DeviceAppDirNums | 保存device-app-pid目录的数量。 |
 | DeviceAppMaxFileNum | 每个device-app-pid目录下保存device-app-pid_*.log日志文件的数量，当device-app-pid_*.log日志文件数目大于该数目时发生滚动， 新日志覆盖最早的日志。 |
 | DeviceAppMaxFileSize | 每个device-app-pid目录下单个device-app-pid_*.log日志文件的大小，当device-app-pid_*.log日志文件大小超过该值时，则生成新的日志文件。 |
 | SysLogBufSize | 系统日志（device-os_*.log）缓冲区大小。 |
 | AppLogBufSize | 应用类日志（device-app-pid_*.log）缓冲区大小。 |
-| logAgentFileDir | 日志文件路径。如果修改该路径，需确保运行日志进程的用户对该路径有读写权限。 说明; • 该路径最长支持255字节。如果输入超过255字节长度，系统自动取截断后的路径，并在截断后的路径下保存日志。 |
+| logAgentFileDir | 日志文件路径。如果修改该路径，需确保运行日志进程的用户对该路径有读写权限。 该路径最长支持255字节。如果输入超过255字节长度，系统自动取截断后的路径，并在截断后的路径下保存日志。 |
 | permission_for_all | 是否支持与slogd进程运行用户不同属组的其他用户启动APP后写日志。; • 0：不支持。; • 1：支持。 |
 
 ---
@@ -369,9 +381,9 @@ trace机制是指在程序运行过程中将软件栈的维测信息记录在内
 
 日志说明
 
-trace日志落盘根目录默认为$HOME/ascend/atrace/，也可以通过环境变量 ASCEND_WORK_PATH指定trace日志落盘路径，例如设置export ASCEND_WORK_PATH=/home/test，具体请参考《环境变量参考》。
+trace日志落盘根目录默认为“$HOME/ascend/atrace/”，也可以通过环境变量 ASCEND_WORK_PATH指定trace日志落盘路径，例如设置export ASCEND_WORK_PATH=/home/test，具体请参考《环境变量参考》。
 
-trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首次加载 trace动态库的进程pid}_{首次加载trace动态库的时间戳}/{event_name}_event_{当前进程pid}_{目录生成时的时间戳}/，其中event_name为事件类型，取值为：schedule （业务流程异常，如算子执行报错等）、stackcore（进程崩溃或收到异常信号）、 exit（进程正常退出析构）。
+trace日志具体落盘路径为：“$HOME/ascend/atrace/trace_{进程组pid}_{首次加载 trace动态库的进程pid}_{首次加载trace动态库的时间戳}/{event_name}_event_{当前进程pid}_{目录生成时的时间戳}/”，其中event_name为事件类型，取值为： schedule（业务流程异常，如算子执行报错等）、stackcore（进程崩溃或收到异常信号）、exit（进程正常退出析构）。
 
 表8-1 trace 日志文件说明
 
@@ -385,8 +397,6 @@ trace日志具体落盘路径为：$HOME/ascend/atrace/trace_{进程组pid}_{首
 -  通过环境变量ASCEND_LOG_DEVICE_FLUSH_TIMEOUT配置Device侧日志回传到 Host侧的延时时间，具体请参考《环境变量参考》。
 
 -  通过环境变量ASCEND_TRACE_RECORD_NUM可控制“$HOME/ascend/atrace/trace_{进程组pid}_{首次加载trace动态库的进程pid}_{首次加载trace动态库的时间戳}/”目录下“schedule_event_{当前进程pid}_{目录生成时的时间戳}”子目录的老化规格，具体请参考《环境变量参考》。
-
-说明
 
 以上目录是容器或物理机内所有应用程序共同使用的，会不断增加新的应用进程，日志会不断增多，因此需要用户定期清理该目录（可以使用系统自带的logrotate实现日志切分），否则可能导致磁盘空间不足，影响业务正常运行。
 
@@ -450,7 +460,7 @@ df -h
 
 志。
 
-通过msnpureport工具导出Device侧系统日志的方法请参见《msnpureport 工具》。
+通过msnpureport工具导出Device侧系统日志的方法请参见《msnpureport工具》。
 
 步骤4 若未能解决问题，您可以获取日志后单击Link联系技术支持。
 
