@@ -56,33 +56,6 @@
       "file_count": 1,
       "files": [
         {
-          "bytes": 125370,
-          "pages": [
-            6,
-            84
-          ],
-          "path": "docs/env-vars/cann-env-vars-zh.md",
-          "sections": 13,
-          "title": "CANN 9.1.0 Environment Variable Reference (ZH)"
-        }
-      ],
-      "first_body_page": 6,
-      "id": "hist-cann-envvar",
-      "kind": "local_pdf",
-      "out_path": "docs/env-vars/cann-env-vars-zh.md",
-      "pdf_pages": 84,
-      "pdf_sha256": "bdcf3b587737f039d43d6c7a52eb1c90c1434294cc2c2140585b37033f352dc2",
-      "published_at": "2026-07-31",
-      "source_url": "CANN 9.1.0 Environment Variable Reference (ZH) (CANN 9.1.0, official PDF)",
-      "title": "CANN 9.1.0 Environment Variable Reference (ZH)",
-      "total_bytes": 125370,
-      "version": "CANN 9.1.0"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
           "bytes": 142918,
           "pages": [
             7,
@@ -103,86 +76,6 @@
       "source_url": "CANN 9.1.0 Software Installation Guide (ZH) (CANN 9.1.0, official PDF)",
       "title": "CANN 9.1.0 Software Installation Guide (ZH)",
       "total_bytes": 142918,
-      "version": "CANN 9.1.0"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 31924,
-          "pages": [
-            5,
-            26
-          ],
-          "path": "docs/log-ref/cann-log-ref-zh.md",
-          "sections": 9,
-          "title": "CANN 9.1.0 Log Reference (ZH)"
-        }
-      ],
-      "first_body_page": 5,
-      "id": "hist-cann-logref",
-      "kind": "local_pdf",
-      "out_path": "docs/log-ref/cann-log-ref-zh.md",
-      "pdf_pages": 26,
-      "pdf_sha256": "fcc9579ccee894d0332dca04ddedec0a5687f250a88407c256a9c03f48a8b563",
-      "published_at": "2026-07-31",
-      "source_url": "CANN 9.1.0 Log Reference (ZH) (CANN 9.1.0, official PDF)",
-      "title": "CANN 9.1.0 Log Reference (ZH)",
-      "total_bytes": 31924,
-      "version": "CANN 9.1.0"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 35322,
-          "pages": [
-            5,
-            26
-          ],
-          "path": "docs/release-notes/cann-release-notes-zh.md",
-          "title": "CANN 8.5.0 Release Notes (ZH)"
-        }
-      ],
-      "first_body_page": 5,
-      "id": "hist-cann-releasenote",
-      "kind": "local_pdf",
-      "out_path": "docs/release-notes/cann-release-notes-zh.md",
-      "pdf_pages": 26,
-      "pdf_sha256": "87e5333a6819f34123044b709cd92e2676738f02a8478a665781be2361b36d5b",
-      "published_at": "2026-01-16",
-      "source_url": "CANN 8.5.0 Release Notes (ZH) (CANN 8.5.0, official PDF)",
-      "title": "CANN 8.5.0 Release Notes (ZH)",
-      "total_bytes": 35322,
-      "version": "CANN 8.5.0"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 565935,
-          "pages": [
-            18,
-            307
-          ],
-          "path": "docs/troubleshooting/cann-troubleshooting-zh.md",
-          "sections": 41,
-          "title": "CANN 9.1.0 Troubleshooting & Error Codes (ZH)"
-        }
-      ],
-      "first_body_page": 18,
-      "id": "hist-cann-troubleshooting",
-      "kind": "local_pdf",
-      "out_path": "docs/troubleshooting/cann-troubleshooting-zh.md",
-      "pdf_pages": 307,
-      "pdf_sha256": "2b6b105d8d41187c72422f864722505efc53dbf33db9a351899cd539adf92825",
-      "published_at": "2026-07-31",
-      "source_url": "CANN 9.1.0 Troubleshooting & Error Codes (ZH) (CANN 9.1.0, official PDF)",
-      "title": "CANN 9.1.0 Troubleshooting & Error Codes (ZH)",
-      "total_bytes": 565935,
       "version": "CANN 9.1.0"
     },
     {
@@ -441,32 +334,6 @@
       "title": "HDK 26.0.RCx Atlas A3 npu-smi Command Reference (ZH)",
       "total_bytes": 376382,
       "version": "HDK 26.0.RCx"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 6098,
-          "pages": [
-            5,
-            13
-          ],
-          "path": "docs/ops/mindcluster-release-notes-zh.md",
-          "title": "MindCluster 7.3.0 Release Notes (ZH)"
-        }
-      ],
-      "first_body_page": 5,
-      "id": "hist-mc-releasenote",
-      "kind": "local_pdf",
-      "out_path": "docs/ops/mindcluster-release-notes-zh.md",
-      "pdf_pages": 13,
-      "pdf_sha256": "19cf66d0bb3051512a1b8e519916f91fd9521bee54e9e2b6aced3be89350a238",
-      "published_at": "2026-01-19",
-      "source_url": "MindCluster 7.3.0 Release Notes (ZH) (MindCluster 7.3.0, official PDF)",
-      "title": "MindCluster 7.3.0 Release Notes (ZH)",
-      "total_bytes": 6098,
-      "version": "MindCluster 7.3.0"
     },
     {
       "doc_version": "01",
