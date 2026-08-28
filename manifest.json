@@ -25,6 +25,128 @@
       "version": "CANN 9.0.0 Commercial"
     },
     {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 41887,
+          "path": "docs/fault-codes/hdk-a2-blackbox-error-codes-zh.md",
+          "title": "HDK 26.1.x Atlas A2 Blackbox Error Code Dictionary (ZH)"
+        }
+      ],
+      "id": "fault-codes-hdk-a2-blackbox-zh",
+      "kind": "local_xlsx",
+      "out_path": "docs/fault-codes/hdk-a2-blackbox-error-codes-zh.md",
+      "published_at": "2026-08-28",
+      "source_attribution": ".cache/local-imports/hdk-a2-blackbox-error-codes.xlsx",
+      "title": "HDK 26.1.x Atlas A2 Blackbox Error Code Dictionary (ZH)",
+      "total_bytes": 41887,
+      "version": "HDK 26.1.x",
+      "xlsx_sha256": "b56322f7bfef5021adacf8a970307addf3c6d701e96013becba87f89a1667e6a"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 233302,
+          "path": "docs/fault-codes/hdk-a2-health-management-zh.md",
+          "title": "HDK 26.1.x Atlas A2 Health Management Fault Definitions (ZH)"
+        }
+      ],
+      "id": "fault-codes-hdk-a2-health-zh",
+      "kind": "local_xlsx",
+      "out_path": "docs/fault-codes/hdk-a2-health-management-zh.md",
+      "published_at": "2026-08-28",
+      "source_attribution": ".cache/local-imports/hdk-a2-health-management.xlsx",
+      "title": "HDK 26.1.x Atlas A2 Health Management Fault Definitions (ZH)",
+      "total_bytes": 233302,
+      "version": "HDK 26.1.x",
+      "xlsx_sha256": "240f3a1af18f5af219b46ad5173579ea00ba2c98aedc5bf2f37366fa5c43be04"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 41964,
+          "path": "docs/fault-codes/hdk-a3-blackbox-error-codes-zh.md",
+          "title": "HDK 26.1.x Atlas A3 Blackbox Error Code Dictionary (ZH)"
+        }
+      ],
+      "id": "fault-codes-hdk-a3-blackbox-zh",
+      "kind": "local_xlsx",
+      "out_path": "docs/fault-codes/hdk-a3-blackbox-error-codes-zh.md",
+      "published_at": "2026-08-28",
+      "source_attribution": ".cache/local-imports/hdk-a3-blackbox-error-codes.xlsx",
+      "title": "HDK 26.1.x Atlas A3 Blackbox Error Code Dictionary (ZH)",
+      "total_bytes": 41964,
+      "version": "HDK 26.1.x",
+      "xlsx_sha256": "ab56ba303e1d05b96cf7de2117406d479c634f55719bdfa9ab43a25cde89a8ad"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 250154,
+          "path": "docs/fault-codes/hdk-a3-health-management-zh.md",
+          "title": "HDK 26.1.x Atlas A3 Health Management Fault Definitions (ZH)"
+        }
+      ],
+      "id": "fault-codes-hdk-a3-health-zh",
+      "kind": "local_xlsx",
+      "out_path": "docs/fault-codes/hdk-a3-health-management-zh.md",
+      "published_at": "2026-08-28",
+      "source_attribution": ".cache/local-imports/hdk-a3-health-management.xlsx",
+      "title": "HDK 26.1.x Atlas A3 Health Management Fault Definitions (ZH)",
+      "total_bytes": 250154,
+      "version": "HDK 26.1.x",
+      "xlsx_sha256": "ee9354b56bad889f8035bf58e1ea0e44495bf53ecdd0cb351e58fd37aac6314c"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 12587,
+          "path": "docs/fault-codes/hdk-a3-lingqu-health-management-zh.md",
+          "title": "HDK 26.1.x Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)"
+        }
+      ],
+      "id": "fault-codes-hdk-a3-lingqu-health-zh",
+      "kind": "local_xlsx",
+      "out_path": "docs/fault-codes/hdk-a3-lingqu-health-management-zh.md",
+      "published_at": "2026-08-28",
+      "source_attribution": ".cache/local-imports/hdk-26.1.0-a3-lingqu-health-zh.xlsx",
+      "title": "HDK 26.1.x Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)",
+      "total_bytes": 12587,
+      "version": "HDK 26.1.x",
+      "xlsx_sha256": "f5b2cd89d5d1a2a3f88449e9bf4549c1963c23f3b1b01a71512ee793d520502d"
+    },
+    {
+      "doc_version": "01",
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 388823,
+          "pages": [
+            9,
+            283
+          ],
+          "path": "docs/hdk/a2-hccn-tool-zh.md",
+          "sections": 163,
+          "title": "HDK 26.1.x Atlas A2 HCCN Tool Interface Reference (ZH)"
+        }
+      ],
+      "first_body_page": 9,
+      "id": "hdk-26.1.0-a2-hccn-tool-zh",
+      "kind": "local_pdf",
+      "out_path": "docs/hdk/a2-hccn-tool-zh.md",
+      "pdf_pages": 283,
+      "pdf_sha256": "0ff9f97cf45db8834ffd139107c71fcff08741729c65767c058b2239c5b44638",
+      "published_at": "2026-08-28",
+      "source_url": "Huawei HDK 26.1.x Atlas A2 HCCN Tool Interface Reference (Official PDF)",
+      "title": "HDK 26.1.x Atlas A2 HCCN Tool Interface Reference (ZH)",
+      "total_bytes": 388823,
+      "version": "HDK 26.1.x"
+    },
+    {
       "doc_version": "01",
       "file_count": 1,
       "files": [
@@ -106,71 +228,6 @@
       "version": "HDK 26.0.RCx"
     },
     {
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 41953,
-          "path": "docs/fault-codes/hdk-a2-blackbox-error-codes-zh.md",
-          "title": "HDK 26.0.RCx Atlas A2 Blackbox Error Code Dictionary (ZH)"
-        }
-      ],
-      "id": "hist-hdk-a2-blackbox-err",
-      "kind": "local_xlsx",
-      "out_path": "docs/fault-codes/hdk-a2-blackbox-error-codes-zh.md",
-      "published_at": "2026-06-30",
-      "source_attribution": ".cache/local-imports/hdk-26.0.rc1-a2-blackbox-err-zh.xlsx",
-      "title": "HDK 26.0.RCx Atlas A2 Blackbox Error Code Dictionary (ZH)",
-      "total_bytes": 41953,
-      "version": "HDK 26.0.RCx",
-      "xlsx_sha256": "d11cc5b9c9edd90dfe6d42f731a40ee8cf1967db681c3133317b04bf64118a69"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 383725,
-          "pages": [
-            9,
-            280
-          ],
-          "path": "docs/hdk/a2-hccn-tool-zh.md",
-          "sections": 163,
-          "title": "HDK 26.0.RCx Atlas A2 HCCN Tool Interface Reference (ZH)"
-        }
-      ],
-      "first_body_page": 9,
-      "id": "hist-hdk-a2-hccn",
-      "kind": "local_pdf",
-      "out_path": "docs/hdk/a2-hccn-tool-zh.md",
-      "pdf_pages": 280,
-      "pdf_sha256": "0009e01de0d8f0e5b29f94c563ec419556858c441a4d0d4035544c527efc6970",
-      "published_at": "2026-06-30",
-      "source_url": "HDK 26.0.RCx Atlas A2 HCCN Tool Interface Reference (ZH) (HDK 26.0.RCx, official PDF)",
-      "title": "HDK 26.0.RCx Atlas A2 HCCN Tool Interface Reference (ZH)",
-      "total_bytes": 383725,
-      "version": "HDK 26.0.RCx"
-    },
-    {
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 223787,
-          "path": "docs/fault-codes/hdk-a2-health-management-zh.md",
-          "title": "HDK 26.0.RCx Atlas A2 Health Management Fault Definitions (ZH)"
-        }
-      ],
-      "id": "hist-hdk-a2-health",
-      "kind": "local_xlsx",
-      "out_path": "docs/fault-codes/hdk-a2-health-management-zh.md",
-      "published_at": "2026-06-30",
-      "source_attribution": ".cache/local-imports/hdk-26.0.rc1-a2-health-zh.xlsx",
-      "title": "HDK 26.0.RCx Atlas A2 Health Management Fault Definitions (ZH)",
-      "total_bytes": 223787,
-      "version": "HDK 26.0.RCx",
-      "xlsx_sha256": "06d4b59e24bd8d20ffc0a1524dde68456c2850441e99f6daa9e34e17e9a3853a"
-    },
-    {
       "doc_version": "01",
       "file_count": 1,
       "files": [
@@ -225,25 +282,6 @@
       "version": "HDK 26.0.RCx"
     },
     {
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 41953,
-          "path": "docs/fault-codes/hdk-a3-blackbox-error-codes-zh.md",
-          "title": "HDK 26.0.RCx Atlas A3 Blackbox Error Code Dictionary (ZH)"
-        }
-      ],
-      "id": "hist-hdk-a3-blackbox-err",
-      "kind": "local_xlsx",
-      "out_path": "docs/fault-codes/hdk-a3-blackbox-error-codes-zh.md",
-      "published_at": "2026-06-30",
-      "source_attribution": ".cache/local-imports/hdk-26.0.rc1-a3-blackbox-err-zh.xlsx",
-      "title": "HDK 26.0.RCx Atlas A3 Blackbox Error Code Dictionary (ZH)",
-      "total_bytes": 41953,
-      "version": "HDK 26.0.RCx",
-      "xlsx_sha256": "17532a0d320531a114f249427584f828dfaa4a4f7b8e8001d7a8d7d44da98881"
-    },
-    {
       "doc_version": "01",
       "file_count": 1,
       "files": [
@@ -269,44 +307,6 @@
       "title": "HDK 26.0.RCx Atlas A3 HCCN Tool Interface Reference (ZH)",
       "total_bytes": 449145,
       "version": "HDK 26.0.RCx"
-    },
-    {
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 240759,
-          "path": "docs/fault-codes/hdk-a3-health-management-zh.md",
-          "title": "HDK 26.0.RCx Atlas A3 Health Management Fault Definitions (ZH)"
-        }
-      ],
-      "id": "hist-hdk-a3-health",
-      "kind": "local_xlsx",
-      "out_path": "docs/fault-codes/hdk-a3-health-management-zh.md",
-      "published_at": "2026-06-30",
-      "source_attribution": ".cache/local-imports/hdk-26.0.rc1-a3-health-zh.xlsx",
-      "title": "HDK 26.0.RCx Atlas A3 Health Management Fault Definitions (ZH)",
-      "total_bytes": 240759,
-      "version": "HDK 26.0.RCx",
-      "xlsx_sha256": "bc49a574f6dbced9e495e316eaf66e48415f8155f61c617e9442c561ae2b4806"
-    },
-    {
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 10863,
-          "path": "docs/fault-codes/hdk-a3-lingqu-health-management-zh.md",
-          "title": "HDK 26.0.RCx Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)"
-        }
-      ],
-      "id": "hist-hdk-a3-lingqu-health",
-      "kind": "local_xlsx",
-      "out_path": "docs/fault-codes/hdk-a3-lingqu-health-management-zh.md",
-      "published_at": "2026-06-30",
-      "source_attribution": ".cache/local-imports/hdk-26.0.rc1-a3-lingqu-health-zh.xlsx",
-      "title": "HDK 26.0.RCx Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)",
-      "total_bytes": 10863,
-      "version": "HDK 26.0.RCx",
-      "xlsx_sha256": "76ececfae795f77bc1b12a147320f0c7a7f55e9109c5865397c9832b14d7bc9d"
     },
     {
       "doc_version": "01",

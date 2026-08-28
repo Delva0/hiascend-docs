@@ -24,6 +24,7 @@ This repository tracks multi-version Huawei Ascend documentation as strictly mon
 | **HDK** | `hdk-26.0.rc1` | `2026-06-30` | Atlas A2/A3 `npu-smi`, `hccn_tool`, `blackbox-log` + 5 `.xlsx` fault tables (incl. A3 LingQu) |
 | **HiFloat** | `hifloat-2026-07` | `2026-07-01` | HiFloat8 Spec (ZH/EN) & WP, HiFloat4 WP, CANN 9.0 non-overlap error codes |
 | **CANN** | `cann-9.1.0` | `2026-07-31` | `env-vars`, `troubleshooting`, `log-ref`, `bisheng`, `install` |
+| **HDK** | `hdk-26.1.0` | `2026-08-28` | A2 `hccn_tool` + 5 HDK 26.1.x `.xlsx` fault-code master tables (incl. A3 LingQu) |
 
 ## Why `docs/env-vars/`, `docs/troubleshooting/`, and `docs/log-ref/` Were Retired on `2026-08-15`
 
