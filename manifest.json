@@ -151,41 +151,41 @@
       "file_count": 1,
       "files": [
         {
-          "bytes": 60723,
+          "bytes": 75217,
           "pages": [
-            5,
-            36
+            6,
+            48
           ],
           "path": "docs/compiler/bisheng-zh.md",
-          "sections": 5,
-          "title": "CANN 9.1.0 BiSheng Compiler Guide (ZH)"
+          "sections": 6,
+          "title": "CANN 9.2.0 BiSheng Compiler Guide (ZH)"
         }
       ],
-      "first_body_page": 5,
+      "first_body_page": 6,
       "id": "hist-cann-bisheng",
       "kind": "local_pdf",
       "out_path": "docs/compiler/bisheng-zh.md",
-      "pdf_pages": 36,
-      "pdf_sha256": "21d59175a102339b75c67925a5a71ce32572a97197932b59f591291ad5f7c078",
-      "published_at": "2026-07-31",
-      "source_url": "CANN 9.1.0 BiSheng Compiler Guide (ZH) (CANN 9.1.0, official PDF)",
-      "title": "CANN 9.1.0 BiSheng Compiler Guide (ZH)",
-      "total_bytes": 60723,
-      "version": "CANN 9.1.0"
+      "pdf_pages": 48,
+      "pdf_sha256": "16a37cfa2f98cdc8ce8616f96e312bd57a98c76a6ae6e3a24eec0f29c656a96f",
+      "published_at": "2026-10-13",
+      "source_url": "CANN 9.2.0 BiSheng Compiler Guide (ZH) (CANN 9.2.0, official PDF)",
+      "title": "CANN 9.2.0 BiSheng Compiler Guide (ZH)",
+      "total_bytes": 75217,
+      "version": "CANN 9.2.0"
     },
     {
       "doc_version": "01",
       "file_count": 1,
       "files": [
         {
-          "bytes": 142918,
+          "bytes": 143403,
           "pages": [
             7,
             108
           ],
           "path": "docs/install/cann-install-zh.md",
           "sections": 19,
-          "title": "CANN 9.1.0 Software Installation Guide (ZH)"
+          "title": "CANN 9.2.0 Software Installation Guide (ZH)"
         }
       ],
       "first_body_page": 7,
@@ -193,12 +193,12 @@
       "kind": "local_pdf",
       "out_path": "docs/install/cann-install-zh.md",
       "pdf_pages": 108,
-      "pdf_sha256": "c1d4c2d4f74c36f9a9950856084ff5c966c96bee53b2fe300b566f8eb8206b02",
-      "published_at": "2026-07-31",
-      "source_url": "CANN 9.1.0 Software Installation Guide (ZH) (CANN 9.1.0, official PDF)",
-      "title": "CANN 9.1.0 Software Installation Guide (ZH)",
-      "total_bytes": 142918,
-      "version": "CANN 9.1.0"
+      "pdf_sha256": "5a1c9359c81cc5c4b0291f8d041f4547832df5179d96197c84dda129c9f73681",
+      "published_at": "2026-10-13",
+      "source_url": "CANN 9.2.0 Software Installation Guide (ZH) (CANN 9.2.0, official PDF)",
+      "title": "CANN 9.2.0 Software Installation Guide (ZH)",
+      "total_bytes": 143403,
+      "version": "CANN 9.2.0"
     },
     {
       "doc_version": "02",
