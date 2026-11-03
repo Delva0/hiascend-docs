@@ -120,6 +120,44 @@
       "xlsx_sha256": "f5b2cd89d5d1a2a3f88449e9bf4549c1963c23f3b1b01a71512ee793d520502d"
     },
     {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 34899,
+          "path": "docs/fault-codes/hdk-ascend950-blackbox-error-codes-zh.md",
+          "title": "HDK 25.7.0 / 26.2.0 Ascend 950PR&950DT Blackbox Error Code Dictionary (ZH)"
+        }
+      ],
+      "id": "fault-codes-hdk-ascend950-blackbox-zh",
+      "kind": "local_xlsx",
+      "out_path": "docs/fault-codes/hdk-ascend950-blackbox-error-codes-zh.md",
+      "published_at": "2026-11-03",
+      "source_attribution": ".cache/local-imports/hdk-ascend950-blackbox-err-zh.xlsx",
+      "title": "HDK 25.7.0 / 26.2.0 Ascend 950PR&950DT Blackbox Error Code Dictionary (ZH)",
+      "total_bytes": 34899,
+      "version": "HDK 25.7.0 / 26.2.0",
+      "xlsx_sha256": "a817e41abc923a27b9f42256a95577b6fc8a2915cf0c356bf1420232c2bced4d"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 867508,
+          "path": "docs/fault-codes/hdk-ascend950-health-management-zh.md",
+          "title": "HDK 25.7.0 / 26.2.0 Ascend 950PR&950DT Health Management Fault Definitions (ZH)"
+        }
+      ],
+      "id": "fault-codes-hdk-ascend950-health-zh",
+      "kind": "local_xlsx",
+      "out_path": "docs/fault-codes/hdk-ascend950-health-management-zh.md",
+      "published_at": "2026-11-03",
+      "source_attribution": ".cache/local-imports/hdk-ascend950-health-zh.xlsx",
+      "title": "HDK 25.7.0 / 26.2.0 Ascend 950PR&950DT Health Management Fault Definitions (ZH)",
+      "total_bytes": 867508,
+      "version": "HDK 25.7.0 / 26.2.0",
+      "xlsx_sha256": "a7aef22eebdb4b6f48100643ede7855908c300bdf50a7e498bab0c06846ea8c6"
+    },
+    {
       "doc_version": "01",
       "file_count": 1,
       "files": [
