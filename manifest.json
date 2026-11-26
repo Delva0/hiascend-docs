@@ -501,6 +501,133 @@
       "total_bytes": 16332,
       "upstream_sha256": "5cad58516adb3bc3e86808d5d9e63ec65f6c016ab1d1a13063427fc329bd9c70",
       "version": "T/GCC 4002-2026"
+    },
+    {
+      "file_count": 22,
+      "files": [
+        {
+          "bytes": 1514,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/_toc.md",
+          "title": "Table of Contents"
+        },
+        {
+          "bytes": 30,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/_overview.md",
+          "title": "_overview (1 pages)"
+        },
+        {
+          "bytes": 59,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-a-acronyms-and-abbreviations.md",
+          "title": "appendix-a-acronyms-and-abbreviations (1 pages)"
+        },
+        {
+          "bytes": 7489,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-b-packet-formats.md",
+          "title": "appendix-b-packet-formats (14 pages)"
+        },
+        {
+          "bytes": 2932,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-c-guid-and-class-code.md",
+          "title": "appendix-c-guid-and-class-code (4 pages)"
+        },
+        {
+          "bytes": 29144,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-d-configuration-space-registers.md",
+          "title": "appendix-d-configuration-space-registers (259 pages)"
+        },
+        {
+          "bytes": 1345,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-e-ethernet-interworking.md",
+          "title": "appendix-e-ethernet-interworking (1 pages)"
+        },
+        {
+          "bytes": 6507,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-f-network-management-based-on-ub-links.md",
+          "title": "appendix-f-network-management-based-on-ub-links (8 pages)"
+        },
+        {
+          "bytes": 6215,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-g-device-hot-plug.md",
+          "title": "appendix-g-device-hot-plug (5 pages)"
+        },
+        {
+          "bytes": 1899,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-h-urpc-message-format.md",
+          "title": "appendix-h-urpc-message-format (7 pages)"
+        },
+        {
+          "bytes": 3972,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/appendix-i-application-example.md",
+          "title": "appendix-i-application-example (5 pages)"
+        },
+        {
+          "bytes": 7852,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/architecture.md",
+          "title": "architecture (2 pages)"
+        },
+        {
+          "bytes": 69334,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/data-link-layer.md",
+          "title": "data-link-layer (49 pages)"
+        },
+        {
+          "bytes": 34017,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/function-layer.md",
+          "title": "function-layer (21 pages)"
+        },
+        {
+          "bytes": 3162,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/introduction.md",
+          "title": "introduction (5 pages)"
+        },
+        {
+          "bytes": 22789,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/memory-management.md",
+          "title": "memory-management (20 pages)"
+        },
+        {
+          "bytes": 25768,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/network-layer.md",
+          "title": "network-layer (25 pages)"
+        },
+        {
+          "bytes": 107868,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/physical-layer.md",
+          "title": "physical-layer (74 pages)"
+        },
+        {
+          "bytes": 59916,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/resource-management.md",
+          "title": "resource-management (64 pages)"
+        },
+        {
+          "bytes": 29225,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/security.md",
+          "title": "security (28 pages)"
+        },
+        {
+          "bytes": 58883,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/transaction-layer.md",
+          "title": "transaction-layer (45 pages)"
+        },
+        {
+          "bytes": 76327,
+          "path": "docs/interconnect/unifiedbus-2.1-zh/transport-layer.md",
+          "title": "transport-layer (58 pages)"
+        }
+      ],
+      "id": "specs-unifiedbus-2.1-zh",
+      "kind": "llms_book",
+      "out_path": "docs/interconnect/unifiedbus-2.1-zh",
+      "pages_404": 0,
+      "pages_fetched": 696,
+      "pages_skipped_stubs": 0,
+      "published_at": "2026-11-26",
+      "source_url": "https://www.unifiedbus.com/zh/docs/llms.txt",
+      "title": "UnifiedBus (Lingqu) Base Specification 2.1.0 (ZH)",
+      "total_bytes": 556247,
+      "upstream_sha256": "5de4be9c6a9d7d68e6fea1c96aaec27825c47e438bd1563732594f2cb3ea6abe",
+      "version": "UB 2.1.0"
     }
   ],
   "schema_version": 1

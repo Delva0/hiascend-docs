@@ -27,6 +27,7 @@ This repository tracks multi-version Huawei Ascend documentation as strictly mon
 | **HDK** | `hdk-26.1.0` | `2026-08-28` | A2 `hccn_tool` + 5 HDK 26.1.x `.xlsx` fault-code master tables (incl. A3 LingQu) |
 | **CANN** | `cann-9.2.0` | `2026-10-13` | `bisheng`, `install` |
 | **HDK (Ascend 950)** | `hdk-ascend950-25.7.0` | `2026-11-03` | Ascend 950PR&950DT Blackbox (42 codes) & Health Management (541 codes) fault dictionaries |
+| **UnifiedBus** | `unifiedbus-2.1.0` | `2026-11-26` | UnifiedBus (Lingqu) Base Specification 2.1.0 (696 chapters -> 21 sections) |
 
 ## Why `docs/env-vars/`, `docs/troubleshooting/`, and `docs/log-ref/` Were Retired on `2026-08-15`
 
