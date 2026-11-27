@@ -162,6 +162,32 @@
       "file_count": 1,
       "files": [
         {
+          "bytes": 45059,
+          "pages": [
+            5,
+            40
+          ],
+          "path": "docs/hardware/ascend950-npu-architecture-whitepaper-zh.md",
+          "title": "Ascend 950 NPU Architecture Whitepaper (ZH)"
+        }
+      ],
+      "first_body_page": 5,
+      "id": "hardware-ascend950-whitepaper-zh",
+      "kind": "public_pdf",
+      "out_path": "docs/hardware/ascend950-npu-architecture-whitepaper-zh.md",
+      "pdf_pages": 40,
+      "pdf_sha256": "01854763ca49998f8b6fceb6133e0e724463216c670141041ed0dded7e4e50cb",
+      "published_at": "2026-11-27",
+      "source_url": "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf",
+      "title": "Ascend 950 NPU Architecture Whitepaper (ZH)",
+      "total_bytes": 45059,
+      "version": "2026-11"
+    },
+    {
+      "doc_version": "01",
+      "file_count": 1,
+      "files": [
+        {
           "bytes": 388823,
           "pages": [
             9,
