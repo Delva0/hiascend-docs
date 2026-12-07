@@ -5,6 +5,29 @@
       "file_count": 1,
       "files": [
         {
+          "bytes": 76075,
+          "path": "docs/compiler/bisheng-zh.md",
+          "sections": 30,
+          "title": "CANN 9.2.0 BiSheng Compiler Reference (ZH)"
+        }
+      ],
+      "id": "compiler-bisheng-cann-zh",
+      "kind": "llms_book",
+      "out_path": "docs/compiler/bisheng-zh.md",
+      "pages_404": 0,
+      "pages_fetched": 30,
+      "pages_skipped_stubs": 0,
+      "published_at": "2026-12-07",
+      "source_url": "https://www.hiascend.com/document/CANNCommunityEdition/llms.txt",
+      "title": "CANN 9.2.0 BiSheng Compiler Reference (ZH)",
+      "total_bytes": 76075,
+      "upstream_sha256": "22f95a273f2e61efa8011fbe1acd76773c95be94341e863a667a847dc538e746",
+      "version": "CANN 9.2.0"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
           "bytes": 24546,
           "path": "docs/error-codes/cann-9.0.0-nonoverlap-zh.md",
           "sections": 76,
@@ -184,6 +207,148 @@
       "version": "2026-11"
     },
     {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 2244,
+          "path": "docs/hardware/atlas-200i-a2-module-zh.md",
+          "title": "Atlas 200I A2 Accelerator Module Hardware Specifications"
+        }
+      ],
+      "id": "hardware-atlas-200i-a2-module-zh",
+      "kind": "llms_md",
+      "out_path": "docs/hardware/atlas-200i-a2-module-zh.md",
+      "published_at": "2026-12-07",
+      "source_url": "https://www.hiascend.com/llms-content/product/accelerator-module-A2/zh_hardware_accelerator-module-A2.md",
+      "title": "Atlas 200I A2 Accelerator Module Hardware Specifications",
+      "total_bytes": 2244,
+      "upstream_sha256": "764a90d45cf7dfcbbf91e9f50ce672f7aa5cb5133efd47e5678e066e692ac01b",
+      "version": "2026-12"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 1886,
+          "path": "docs/hardware/atlas-350-accelerator-card-zh.md",
+          "title": "Atlas 350 Accelerator Card (Ascend 950PR) Hardware Specifications"
+        }
+      ],
+      "id": "hardware-atlas-350-accelerator-card-zh",
+      "kind": "llms_md",
+      "out_path": "docs/hardware/atlas-350-accelerator-card-zh.md",
+      "published_at": "2026-12-07",
+      "source_url": "https://www.hiascend.com/llms-content/product/accelerator-card/zh_hardware_accelerator-card.md",
+      "title": "Atlas 350 Accelerator Card (Ascend 950PR) Hardware Specifications",
+      "total_bytes": 1886,
+      "upstream_sha256": "661c0c56376baaa37db428c3afab0defb78c51e3c078a9844a58d5f822c986ad",
+      "version": "2026-12"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 2333,
+          "path": "docs/hardware/atlas-650e-ai-server-zh.md",
+          "title": "Atlas 650E AI Server (8x Ascend 950DT) Hardware Specifications"
+        }
+      ],
+      "id": "hardware-atlas-650e-ai-server-zh",
+      "kind": "llms_md",
+      "out_path": "docs/hardware/atlas-650e-ai-server-zh.md",
+      "published_at": "2026-12-07",
+      "source_url": "https://www.hiascend.com/llms-content/product/ai-server/zh_hardware_ai-server.md",
+      "title": "Atlas 650E AI Server (8x Ascend 950DT) Hardware Specifications",
+      "total_bytes": 2333,
+      "upstream_sha256": "cb9b767b8ea39b15c5b8f63a44afe69981e5c79b1b846e24ba7a2c464c17e99c",
+      "version": "2026-12"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 2228,
+          "path": "docs/hardware/atlas-950-superpod-cluster-zh.md",
+          "title": "Atlas 950 SuperPoD Cluster Hardware Specifications"
+        }
+      ],
+      "id": "hardware-atlas-950-superpod-cluster-zh",
+      "kind": "llms_md",
+      "out_path": "docs/hardware/atlas-950-superpod-cluster-zh.md",
+      "published_at": "2026-12-07",
+      "source_url": "https://www.hiascend.com/llms-content/product/cluster/zh_hardware_cluster.md",
+      "title": "Atlas 950 SuperPoD Cluster Hardware Specifications",
+      "total_bytes": 2228,
+      "upstream_sha256": "b1eb2b2dbf02e825c03932abcb99b8121c77a025f352ae59d86786e9d6a1c7b9",
+      "version": "2026-12"
+    },
+    {
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 9917,
+          "path": "docs/hardware/atlas-a2-a3-300i-hardware-specs-zh.md",
+          "title": "Atlas 800T/800I A2, 800I/900 A3 SuperPoD, 300I Duo/A2/Pro, 150 & 850E Specs (ZH)"
+        }
+      ],
+      "id": "hardware-atlas-a2-a3-300i-specs-zh",
+      "kind": "static_md",
+      "out_path": "docs/hardware/atlas-a2-a3-300i-hardware-specs-zh.md",
+      "published_at": "2026-12-07",
+      "source_url": "https://www.hiascend.com/hardware/ai-server",
+      "title": "Atlas 800T/800I A2, 800I/900 A3 SuperPoD, 300I Duo/A2/Pro, 150 & 850E Specs (ZH)",
+      "total_bytes": 9917,
+      "upstream_sha256": "b7286343c28a5c6786b27f98e854cf3024d6a5b23e74a912c3eb15e25046d827",
+      "version": "2026-12"
+    },
+    {
+      "file_count": 5,
+      "files": [
+        {
+          "bytes": 308079,
+          "path": "docs/hdk/a2-npu-smi-zh.md",
+          "sections": 102,
+          "title": "HDK 26.1.0 Atlas A2 npu-smi Command Reference (ZH)"
+        },
+        {
+          "bytes": 334871,
+          "path": "docs/hdk/a3-npu-smi-zh.md",
+          "sections": 108,
+          "title": "HDK 26.1.0 Atlas A3 npu-smi Command Reference (ZH)"
+        },
+        {
+          "bytes": 540736,
+          "path": "docs/hdk/a3-hccn-tool-zh.md",
+          "sections": 160,
+          "title": "HDK 26.1.0 Atlas A3 HCCN Tool Interface Reference (ZH)"
+        },
+        {
+          "bytes": 21757,
+          "path": "docs/hdk/a2-blackbox-log-zh.md",
+          "sections": 11,
+          "title": "HDK 26.1.0 Atlas A2 Blackbox Log Reference (ZH)"
+        },
+        {
+          "bytes": 21757,
+          "path": "docs/hdk/a3-blackbox-log-zh.md",
+          "sections": 11,
+          "title": "HDK 26.1.0 Atlas A3 Blackbox Log Reference (ZH)"
+        }
+      ],
+      "id": "hdk-26.1.0-a2-a3-cli-blackbox-zh",
+      "kind": "llms_book",
+      "out_path": "docs/hdk",
+      "pages_404": 0,
+      "pages_fetched": 392,
+      "pages_skipped_stubs": 0,
+      "published_at": "2026-12-07",
+      "source_url": "https://www.hiascend.com/document/HDK/llms.txt",
+      "title": "HDK 26.1.0 Atlas A2 & A3 npu-smi, hccn_tool & Blackbox Log Manuals (ZH)",
+      "total_bytes": 1227200,
+      "upstream_sha256": "975c94917bf6e05869a65667c4dc4129369d6a54b38b1fad2b09f5b8838ac177",
+      "version": "HDK 26.1.0"
+    },
+    {
       "doc_version": "01",
       "file_count": 1,
       "files": [
@@ -215,33 +380,6 @@
       "file_count": 1,
       "files": [
         {
-          "bytes": 75217,
-          "pages": [
-            6,
-            48
-          ],
-          "path": "docs/compiler/bisheng-zh.md",
-          "sections": 6,
-          "title": "CANN 9.2.0 BiSheng Compiler Guide (ZH)"
-        }
-      ],
-      "first_body_page": 6,
-      "id": "hist-cann-bisheng",
-      "kind": "local_pdf",
-      "out_path": "docs/compiler/bisheng-zh.md",
-      "pdf_pages": 48,
-      "pdf_sha256": "16a37cfa2f98cdc8ce8616f96e312bd57a98c76a6ae6e3a24eec0f29c656a96f",
-      "published_at": "2026-10-13",
-      "source_url": "CANN 9.2.0 BiSheng Compiler Guide (ZH) (CANN 9.2.0, official PDF)",
-      "title": "CANN 9.2.0 BiSheng Compiler Guide (ZH)",
-      "total_bytes": 75217,
-      "version": "CANN 9.2.0"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
           "bytes": 143403,
           "pages": [
             7,
@@ -265,166 +403,27 @@
       "version": "CANN 9.2.0"
     },
     {
-      "doc_version": "02",
       "file_count": 1,
       "files": [
         {
-          "bytes": 22045,
-          "pages": [
-            5,
-            20
-          ],
-          "path": "docs/hdk/a2-blackbox-log-zh.md",
-          "sections": 3,
-          "title": "HDK 26.0.RCx Atlas A2 Blackbox Log Reference (ZH)"
-        }
-      ],
-      "first_body_page": 5,
-      "id": "hist-hdk-a2-bbox",
-      "kind": "local_pdf",
-      "out_path": "docs/hdk/a2-blackbox-log-zh.md",
-      "pdf_pages": 20,
-      "pdf_sha256": "8d0eb489b33905881f46769c169e07a26d58c251c7c46cf9448930f37c6f462d",
-      "published_at": "2026-06-30",
-      "source_url": "HDK 26.0.RCx Atlas A2 Blackbox Log Reference (ZH) (HDK 26.0.RCx, official PDF)",
-      "title": "HDK 26.0.RCx Atlas A2 Blackbox Log Reference (ZH)",
-      "total_bytes": 22045,
-      "version": "HDK 26.0.RCx"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 372184,
-          "pages": [
-            9,
-            335
-          ],
-          "path": "docs/hdk/a2-npu-smi-zh.md",
-          "sections": 165,
-          "title": "HDK 26.0.RCx Atlas A2 npu-smi Command Reference (ZH)"
-        }
-      ],
-      "first_body_page": 9,
-      "id": "hist-hdk-a2-npu",
-      "kind": "local_pdf",
-      "out_path": "docs/hdk/a2-npu-smi-zh.md",
-      "pdf_pages": 335,
-      "pdf_sha256": "5eea20e01895b967f31bb3b43520789bd54085ef77bbc2c416a089ad04f9b499",
-      "published_at": "2026-06-30",
-      "source_url": "HDK 26.0.RCx Atlas A2 npu-smi Command Reference (ZH) (HDK 26.0.RCx, official PDF)",
-      "title": "HDK 26.0.RCx Atlas A2 npu-smi Command Reference (ZH)",
-      "total_bytes": 372184,
-      "version": "HDK 26.0.RCx"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 22045,
-          "pages": [
-            5,
-            20
-          ],
-          "path": "docs/hdk/a3-blackbox-log-zh.md",
-          "sections": 3,
-          "title": "HDK 26.0.RCx Atlas A3 Blackbox Log Reference (ZH)"
-        }
-      ],
-      "first_body_page": 5,
-      "id": "hist-hdk-a3-bbox",
-      "kind": "local_pdf",
-      "out_path": "docs/hdk/a3-blackbox-log-zh.md",
-      "pdf_pages": 20,
-      "pdf_sha256": "b40e30a137a9c90fba83f0725eccd4ad4112fb73869bd5fb4d82a04a6c011ef6",
-      "published_at": "2026-06-30",
-      "source_url": "HDK 26.0.RCx Atlas A3 Blackbox Log Reference (ZH) (HDK 26.0.RCx, official PDF)",
-      "title": "HDK 26.0.RCx Atlas A3 Blackbox Log Reference (ZH)",
-      "total_bytes": 22045,
-      "version": "HDK 26.0.RCx"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 449145,
-          "pages": [
-            9,
-            379
-          ],
-          "path": "docs/hdk/a3-hccn-tool-zh.md",
-          "sections": 165,
-          "title": "HDK 26.0.RCx Atlas A3 HCCN Tool Interface Reference (ZH)"
-        }
-      ],
-      "first_body_page": 9,
-      "id": "hist-hdk-a3-hccn",
-      "kind": "local_pdf",
-      "out_path": "docs/hdk/a3-hccn-tool-zh.md",
-      "pdf_pages": 379,
-      "pdf_sha256": "f6e6827a5c1bd93a67a61a88b253b655006ed4ba8e2f91d7321df56886eb35a4",
-      "published_at": "2026-06-30",
-      "source_url": "HDK 26.0.RCx Atlas A3 HCCN Tool Interface Reference (ZH) (HDK 26.0.RCx, official PDF)",
-      "title": "HDK 26.0.RCx Atlas A3 HCCN Tool Interface Reference (ZH)",
-      "total_bytes": 449145,
-      "version": "HDK 26.0.RCx"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 376382,
-          "pages": [
-            9,
-            332
-          ],
-          "path": "docs/hdk/a3-npu-smi-zh.md",
-          "sections": 162,
-          "title": "HDK 26.0.RCx Atlas A3 npu-smi Command Reference (ZH)"
-        }
-      ],
-      "first_body_page": 9,
-      "id": "hist-hdk-a3-npu",
-      "kind": "local_pdf",
-      "out_path": "docs/hdk/a3-npu-smi-zh.md",
-      "pdf_pages": 332,
-      "pdf_sha256": "8b8d98cd62c1ca9dc70d94871e49693f99dc7cb7dd54ab6a77aed69b584bc448",
-      "published_at": "2026-06-30",
-      "source_url": "HDK 26.0.RCx Atlas A3 npu-smi Command Reference (ZH) (HDK 26.0.RCx, official PDF)",
-      "title": "HDK 26.0.RCx Atlas A3 npu-smi Command Reference (ZH)",
-      "total_bytes": 376382,
-      "version": "HDK 26.0.RCx"
-    },
-    {
-      "doc_version": "01",
-      "file_count": 1,
-      "files": [
-        {
-          "bytes": 418708,
-          "pages": [
-            9,
-            281
-          ],
+          "bytes": 514623,
           "path": "docs/ops/mindcluster-toolbox-ascend-dmi-zh.md",
-          "sections": 37,
-          "title": "MindCluster 7.3.0 ToolBox (Ascend-DMI) Guide (ZH)"
+          "sections": 141,
+          "title": "MindCluster ToolBox (Ascend-DMI / Ascend Cert / Log Collector) Guide (ZH)"
         }
       ],
-      "first_body_page": 9,
-      "id": "hist-mc-toolbox",
-      "kind": "local_pdf",
+      "id": "ops-mindcluster-toolbox-ascend-dmi-zh",
+      "kind": "llms_book",
       "out_path": "docs/ops/mindcluster-toolbox-ascend-dmi-zh.md",
-      "pdf_pages": 281,
-      "pdf_sha256": "fba15a21a189f835c1af2aa67659d08ee8b66a5284d5e5ad5369fff85ecce45c",
-      "published_at": "2026-01-19",
-      "source_url": "MindCluster 7.3.0 ToolBox (Ascend-DMI) Guide (ZH) (MindCluster 7.3.0, official PDF)",
-      "title": "MindCluster 7.3.0 ToolBox (Ascend-DMI) Guide (ZH)",
-      "total_bytes": 418708,
-      "version": "MindCluster 7.3.0"
+      "pages_404": 0,
+      "pages_fetched": 141,
+      "pages_skipped_stubs": 2,
+      "published_at": "2026-12-07",
+      "source_url": "https://www.hiascend.com/document/mindcluster/llms.txt",
+      "title": "MindCluster ToolBox (Ascend-DMI / Ascend Cert / Log Collector) Guide (ZH)",
+      "total_bytes": 514623,
+      "upstream_sha256": "29d5b71795301e02e9780025c1dad96d38029d3cd589501b10536750109e9881",
+      "version": "MindCluster 26.2.0"
     },
     {
       "file_count": 1,
