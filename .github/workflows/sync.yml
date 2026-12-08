@@ -1,0 +1,61 @@
+name: Sync Public Ascend Docs
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Weekly Monday 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned deterministic converter (use_layout=False)
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Run incremental ETag-cached sync (public llms-content + public PDFs)
+        run: python3 scripts/sync_docs.py --public-only
+
+      - name: Run integrity tests
+        run: python3 tests/test_sync_docs.py
+
+      - name: Commit changes if non-empty
+        run: |
+          if [ -n "$(git status --porcelain docs/ manifest.json)" ]; then
+            git config user.name "hiascend-docs-bot"
+            git config user.email "hiascend-docs-bot@users.noreply.github.com"
+            git add docs/ manifest.json
+            git commit -m "chore(sync): update public ascend docs ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No upstream changes detected (HTTP 304 / unchanged SHA-256)."
+          fi
+
+      - name: Check upstream release tokens for manual attachments (read-only)
+        id: version_watch
+        run: python3 scripts/check_upstream_versions.py --report-file /tmp/version-drift.md
+
+      - name: Notify via deduplicated GitHub Issue if upstream release version changed
+        if: steps.version_watch.outputs.drift_detected == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_TITLE: ${{ steps.version_watch.outputs.issue_title }}
+        run: |
+          EXISTING="$(gh issue list --state open --limit 200 --json title | python3 -c 'import json, os, sys; t = os.environ["ISSUE_TITLE"]; print(sum(1 for i in json.load(sys.stdin) if i.get("title") == t))')"
+          if [ "$EXISTING" -eq 0 ]; then
+            gh issue create --title "$ISSUE_TITLE" --body-file /tmp/version-drift.md
+          else
+            echo "Reminder issue already open for: $ISSUE_TITLE"
+          fi

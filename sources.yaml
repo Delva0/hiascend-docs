@@ -1,0 +1,384 @@
+# Declarative upstream HEAD sources for `hiascend-docs` (v6 — zero-hash semantic manuals + multi-version).
+# Policy:
+#   - `llms_md`, `llms_book`, and `public_pdf` sync automatically on weekly GitHub Actions CI
+#     via ETag / Last-Modified (HTTP 304) or SHA-256 without crawling `Disallow: /doc_center/`.
+#   - Every manual uses a human-readable, zero-hash semantic filename with an inline Table of Contents.
+#   - Historical multi-version releases (CANN 8.0–9.3, MindCluster 7.1–26.2, HDK 24.1–26.1 & Ascend 950)
+#     are replayed chronologically with 25 release tags via `scripts/build_multiversion_history.py`
+#     from official manuals downloaded into `.cache/local-imports/` (gitignored; 0 binaries in git).
+
+sources:
+  # =========================================================================
+  # Tier 1: Hardware SKU Specs (ALL 15 Atlas Models — 950 + A2 + A3 + 300I)
+  # =========================================================================
+  - id: hardware-atlas-650e-ai-server-zh
+    kind: llms_md
+    url: https://www.hiascend.com/llms-content/product/ai-server/zh_hardware_ai-server.md
+    out_path: docs/hardware/atlas-650e-ai-server-zh.md
+    title: Atlas 650E AI Server (8x Ascend 950DT) Hardware Specifications
+    version: "2026-12"
+    strip_marketing_footer: true
+
+  - id: hardware-atlas-350-accelerator-card-zh
+    kind: llms_md
+    url: https://www.hiascend.com/llms-content/product/accelerator-card/zh_hardware_accelerator-card.md
+    out_path: docs/hardware/atlas-350-accelerator-card-zh.md
+    title: Atlas 350 Accelerator Card (Ascend 950PR) Hardware Specifications
+    version: "2026-12"
+    strip_marketing_footer: true
+
+  - id: hardware-atlas-950-superpod-cluster-zh
+    kind: llms_md
+    url: https://www.hiascend.com/llms-content/product/cluster/zh_hardware_cluster.md
+    out_path: docs/hardware/atlas-950-superpod-cluster-zh.md
+    title: Atlas 950 SuperPoD Cluster Hardware Specifications
+    version: "2026-12"
+    strip_marketing_footer: true
+
+  - id: hardware-atlas-200i-a2-module-zh
+    kind: llms_md
+    url: https://www.hiascend.com/llms-content/product/accelerator-module-A2/zh_hardware_accelerator-module-A2.md
+    out_path: docs/hardware/atlas-200i-a2-module-zh.md
+    title: Atlas 200I A2 Accelerator Module Hardware Specifications
+    version: "2026-12"
+    strip_marketing_footer: true
+
+  - id: hardware-atlas-a2-a3-300i-specs-zh
+    kind: static_md
+    source_url: https://www.hiascend.com/hardware/ai-server
+    out_path: docs/hardware/atlas-a2-a3-300i-hardware-specs-zh.md
+    title: Atlas 800T/800I A2, 800I/900 A3 SuperPoD, 300I Duo/A2/Pro, 150 & 850E Specs (ZH)
+    version: "2026-12"
+    published_at_override: "2026-12-07"
+
+  # =========================================================================
+  # Tier 2: Public Hardware Architecture Whitepaper & Open Numeric Standards
+  # =========================================================================
+  - id: hardware-ascend950-whitepaper-zh
+    kind: public_pdf
+    url: https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf
+    out_path: docs/hardware/ascend950-npu-architecture-whitepaper-zh.md
+    title: Ascend 950 NPU Architecture Whitepaper (ZH)
+    version: "2026-11"
+    split_level: 0
+    clip_y: [0, 842]
+    normalize_pua_bullets: true
+
+  - id: specs-ocp-mx-v1.0-en
+    kind: public_pdf
+    url: https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf
+    out_path: docs/specs/ocp-microscaling-formats-mx-v1.0-en.md
+    title: OCP Microscaling Formats (MX) Specification v1.0 (MXFP8 / MXFP4 / E8M0)
+    version: "MX v1.0"
+    split_level: 0
+    clip_y: [50, 740]
+
+  - id: specs-tgcc-4002-2026-hifloat8-zh
+    kind: llms_md
+    url: https://hifloat.gccorg.com/docs/zh/hifloat8/format/technical_specification_of_hifloat8_data_format.md
+    out_path: docs/specs/tgcc-4002-2026-hifloat8-zh.md
+    title: T/GCC 4002-2026 HiFloat8 Data Format Technical Specification (ZH)
+    version: "T/GCC 4002-2026"
+    published_at_override: "2026-07-01"
+    strip_marketing_footer: false
+
+  - id: specs-tgcc-4002-2026-hifloat8-en
+    kind: llms_md
+    url: https://hifloat.gccorg.com/docs/en/hifloat8/format/technical_specification_of_hifloat8_data_format.md
+    out_path: docs/specs/tgcc-4002-2026-hifloat8-en.md
+    title: T/GCC 4002-2026 Technical Specification of HiFloat8 Data Format (EN)
+    version: "T/GCC 4002-2026"
+    published_at_override: "2026-07-01"
+    strip_marketing_footer: false
+
+  - id: specs-ascend-hifloat8-whitepaper-en
+    kind: llms_md
+    url: https://hifloat.gccorg.com/docs/en/hifloat8/white_paper/ascend_hifloat8_format_for_deep_learning.md
+    out_path: docs/specs/ascend-hifloat8-whitepaper-en.md
+    title: Ascend HiFloat8 Format for Deep Learning Whitepaper (EN)
+    version: "2026-07"
+    published_at_override: "2026-07-01"
+    strip_marketing_footer: false
+
+  - id: specs-ascend-hifloat4-whitepaper-en
+    kind: llms_md
+    url: https://hifloat.gccorg.com/docs/en/hifloat4/white_paper/hifloat4_format_for_language_model_inference.md
+    out_path: docs/specs/ascend-hifloat4-whitepaper-en.md
+    title: HiFloat4 Format for Language Model Inference Whitepaper (EN)
+    version: "2026-07"
+    published_at_override: "2026-07-01"
+    strip_marketing_footer: false
+
+  # =========================================================================
+  # Tier 3: Interconnect Standard — UnifiedBus (灵衢) Base Spec 2.1.0
+  # =========================================================================
+  - id: specs-unifiedbus-2.1-zh
+    kind: llms_book
+    index_url: https://www.unifiedbus.com/zh/docs/llms.txt
+    follow_parts: false
+    url_include_regex: "UB-Base-Specification-2\\.1\\.0"
+    group_by: path_segment_after_prefix
+    group_prefix: "UB-Base-Specification-2.1.0/"
+    out_path: docs/interconnect/unifiedbus-2.1-zh
+    title: UnifiedBus (Lingqu) Base Specification 2.1.0 (ZH)
+    version: "UB 2.1.0"
+
+  # =========================================================================
+  # Tier 4: Sanctioned hiascend.com/llms-content/document/ Books (Auto-Sync HEAD)
+  # =========================================================================
+  - id: ops-mindcluster-toolbox-ascend-dmi-zh
+    kind: llms_book
+    index_url: https://www.hiascend.com/document/mindcluster/llms.txt
+    follow_parts: false
+    url_include_regex: "mindcluster_toolbox_toolboxug_"
+    group_by: single_file
+    out_path: docs/ops/mindcluster-toolbox-ascend-dmi-zh.md
+    title: MindCluster ToolBox (Ascend-DMI / Ascend Cert / Log Collector) Guide (ZH)
+    version: "MindCluster 26.2.0"
+
+  - id: hdk-26.1.0-a2-a3-cli-blackbox-zh
+    kind: llms_book
+    index_url: https://www.hiascend.com/document/HDK/llms.txt
+    follow_parts: false
+    url_include_regex: "HDK_(A2_A2npu|A3_A3npu|A3_A3HCCN|A2_A2blackboxlog|A3_A3blackboxlog)_"
+    group_by: file_rules
+    file_rules:
+      - match: "HDK_A2_A2npu_"
+        file: "a2-npu-smi-zh.md"
+        title: "HDK 26.1.0 Atlas A2 npu-smi Command Reference (ZH)"
+      - match: "HDK_A3_A3npu_"
+        file: "a3-npu-smi-zh.md"
+        title: "HDK 26.1.0 Atlas A3 npu-smi Command Reference (ZH)"
+      - match: "HDK_A3_A3HCCN_"
+        file: "a3-hccn-tool-zh.md"
+        title: "HDK 26.1.0 Atlas A3 HCCN Tool Interface Reference (ZH)"
+      - match: "HDK_A2_A2blackboxlog_"
+        file: "a2-blackbox-log-zh.md"
+        title: "HDK 26.1.0 Atlas A2 Blackbox Log Reference (ZH)"
+      - match: "HDK_A3_A3blackboxlog_"
+        file: "a3-blackbox-log-zh.md"
+        title: "HDK 26.1.0 Atlas A3 Blackbox Log Reference (ZH)"
+    out_path: docs/hdk
+    title: HDK 26.1.0 Atlas A2 & A3 npu-smi, hccn_tool & Blackbox Log Manuals (ZH)
+    version: "HDK 26.1.0"
+
+  - id: compiler-bisheng-cann-zh
+    kind: llms_book
+    index_url: https://www.hiascend.com/document/CANNCommunityEdition/llms.txt
+    follow_parts: true
+    url_include_regex: "CANNCommunityEdition_compiler_BishengCompiler_"
+    group_by: single_file
+    out_path: docs/compiler/bisheng-zh.md
+    title: CANN 9.2.0 BiSheng Compiler Reference (ZH)
+    version: "CANN 9.2.0"
+
+  - id: error-codes-cann-9.0.0-nonoverlap-zh
+    kind: llms_book
+    index_url: https://www.hiascend.com/document/canncommercial/llms.txt
+    follow_parts: true
+    url_include_regex: "canncommercial_maintenref_troubleshooting_"
+    title_code_allowlist:
+      - E76002
+      - E80001
+      - "E9**"
+      - EB0000
+      - EB0500
+      - EB1000
+      - EB3000
+      - EB4000
+      - EB9000
+      - EC0000
+      - EC0001
+      - EC0002
+      - EC0003
+      - EC0004
+      - EC0005
+      - EC0006
+      - EC0007
+      - EC0008
+      - EC0009
+      - EC0010
+      - EC0011
+      - EC0012
+      - EC0013
+      - ED0000
+      - ED0001
+      - ED0002
+      - EE1008
+      - EF0000
+      - EF0001
+      - EF0003
+      - EG0000
+      - EG0001
+      - EG0002
+      - EG0004
+      - EG0010
+      - EG0011
+      - EG0012
+      - EG0013
+      - EG2000
+      - EG2001
+      - EI0001
+      - EI0002
+      - EI0003
+      - EI0004
+      - EI0005
+      - EI0006
+      - EI0007
+      - EI0008
+      - EI0009
+      - EI0010
+      - EI0011
+      - EI0012
+      - EI0013
+      - EI0014
+      - EI0015
+      - EI0016
+      - EI0017
+      - EI0018
+      - EI0019
+      - EI0020
+      - EZ0001
+      - EZ0002
+      - EZ0003
+      - EZ0004
+      - EZ0005
+      - EZ0006
+      - EZ0007
+      - EZ0501
+      - EZ3002
+      - EZ3003
+      - EZ9010
+      - EZ9903
+      - WF0000
+      - WF0001
+      - WF0002
+      - WG0000
+    group_by: code_prefix_single
+    published_at_override: "2026-07-01"
+    out_path: docs/error-codes/cann-9.0.0-nonoverlap-zh.md
+    title: CANN 9.0.0 Non-Overlapping Error & Warning Codes (EI HCCL / EZ / EC / EB / EG / W*) (ZH)
+    version: "CANN 9.0.0 Commercial"
+
+  # =========================================================================
+  # Tier 5: Official Local-Imported HEAD Closed-Source Manuals (PDF / XLSX)
+  # (Gracefully [SKIP]ped on fresh CI when `.cache/local-imports/` is absent;
+  #  converted Markdown stays tracked in git with zero binaries.)
+  # =========================================================================
+  - id: fault-codes-hdk-a2-blackbox-zh
+    kind: local_xlsx
+    local_xlsx: .cache/local-imports/hdk-a2-blackbox-error-codes.xlsx
+    out_path: docs/fault-codes/hdk-a2-blackbox-error-codes-zh.md
+    title: HDK 26.1.x Atlas A2 Blackbox Error Code Dictionary (ZH)
+    version: "HDK 26.1.x"
+    published_at_override: "2026-08-28"
+
+  - id: fault-codes-hdk-a3-blackbox-zh
+    kind: local_xlsx
+    local_xlsx: .cache/local-imports/hdk-a3-blackbox-error-codes.xlsx
+    out_path: docs/fault-codes/hdk-a3-blackbox-error-codes-zh.md
+    title: HDK 26.1.x Atlas A3 Blackbox Error Code Dictionary (ZH)
+    version: "HDK 26.1.x"
+    published_at_override: "2026-08-28"
+
+  - id: fault-codes-hdk-a2-health-zh
+    kind: local_xlsx
+    local_xlsx: .cache/local-imports/hdk-a2-health-management.xlsx
+    out_path: docs/fault-codes/hdk-a2-health-management-zh.md
+    title: HDK 26.1.x Atlas A2 Health Management Fault Definitions (ZH)
+    version: "HDK 26.1.x"
+    published_at_override: "2026-08-28"
+
+  - id: fault-codes-hdk-a3-health-zh
+    kind: local_xlsx
+    local_xlsx: .cache/local-imports/hdk-a3-health-management.xlsx
+    out_path: docs/fault-codes/hdk-a3-health-management-zh.md
+    title: HDK 26.1.x Atlas A3 Health Management Fault Definitions (ZH)
+    version: "HDK 26.1.x"
+    published_at_override: "2026-08-28"
+
+  - id: fault-codes-hdk-a3-lingqu-health-zh
+    kind: local_xlsx
+    local_xlsx: .cache/local-imports/hdk-26.1.0-a3-lingqu-health-zh.xlsx
+    out_path: docs/fault-codes/hdk-a3-lingqu-health-management-zh.md
+    title: HDK 26.1.x Atlas A3 LingQu Computing Network Health Fault Definitions (ZH)
+    version: "HDK 26.1.x"
+    published_at_override: "2026-08-28"
+
+  - id: fault-codes-hdk-ascend950-blackbox-zh
+    kind: local_xlsx
+    local_xlsx: .cache/local-imports/hdk-ascend950-blackbox-err-zh.xlsx
+    out_path: docs/fault-codes/hdk-ascend950-blackbox-error-codes-zh.md
+    title: HDK 25.7.0 / 26.2.0 Ascend 950PR&950DT Blackbox Error Code Dictionary (ZH)
+    version: "HDK 25.7.0 / 26.2.0"
+    published_at_override: "2026-11-03"
+
+  - id: fault-codes-hdk-ascend950-health-zh
+    kind: local_xlsx
+    local_xlsx: .cache/local-imports/hdk-ascend950-health-zh.xlsx
+    out_path: docs/fault-codes/hdk-ascend950-health-management-zh.md
+    title: HDK 25.7.0 / 26.2.0 Ascend 950PR&950DT Health Management Fault Definitions (ZH)
+    version: "HDK 25.7.0 / 26.2.0"
+    published_at_override: "2026-11-03"
+
+  - id: hdk-26.1.0-a2-hccn-tool-zh
+    kind: local_pdf
+    local_pdf: .cache/local-imports/hdk-26.1.0-a2-hccn-tool-zh.pdf
+    source_attribution: "Huawei HDK 26.1.x Atlas A2 HCCN Tool Interface Reference (Official PDF)"
+    out_path: docs/hdk/a2-hccn-tool-zh.md
+    title: HDK 26.1.x Atlas A2 HCCN Tool Interface Reference (ZH)
+    version: "HDK 26.1.x"
+    split_level: 2
+    single_file: true
+    clip_y: [75, 765]
+
+  - id: install-cann-9.3.0b2-zh
+    kind: local_pdf
+    local_pdf: .cache/local-imports/cann-9.3.0b2-install-zh.pdf
+    source_attribution: "Huawei CANN 9.3.0-beta.2 Software Installation Guide (Official PDF)"
+    out_path: docs/install/cann-install-zh.md
+    title: CANN 9.3.0-beta.2 Software Installation Guide (ZH)
+    version: "CANN 9.3.0-beta.2"
+    split_level: 1
+    single_file: true
+    clip_y: [75, 765]
+
+  - id: compiler-bisheng-cann-9.3.0b2-zh
+    kind: local_pdf
+    local_pdf: .cache/local-imports/cann-9.3.0b2-bisheng-zh.pdf
+    source_attribution: "Huawei CANN 9.3.0-beta.2 BiSheng Compiler User Guide (Official PDF)"
+    out_path: docs/compiler/bisheng-9.3.0-beta.2-zh.md
+    title: CANN 9.3.0-beta.2 BiSheng Compiler User Guide (ZH)
+    version: "CANN 9.3.0-beta.2"
+    split_level: 1
+    single_file: true
+    clip_y: [75, 765]
+
+# =========================================================================
+# Read-Only Upstream Version Drift Watch (Weekly GitHub Actions Notifier)
+# =========================================================================
+version_watch:
+  - product: HDK
+    index_url: https://www.hiascend.com/document/HDK/llms.txt
+    expected_tokens: ["2610"]
+    manual_artifacts:
+      - "HDK Atlas A2/A3 & Ascend 950 blackbox/health/LingQu `.xlsx` fault-code tables (7 files)"
+      - "HDK Atlas A2 `hccn_tool` PDF (`hdk-*-a2-hccn-tool-zh.pdf`)"
+
+  - product: CANNCommunityEdition
+    index_url: https://www.hiascend.com/document/CANNCommunityEdition/llms.txt
+    expected_tokens: ["920"]
+    manual_artifacts:
+      - "CANN Software Installation Guide & BiSheng Compiler Guide (can switch to auto `llms_book` once 9.3.0 GA lands)"
+
+  - product: canncommercial
+    index_url: https://www.hiascend.com/document/canncommercial/llms.txt
+    expected_tokens: ["900"]
+    manual_artifacts:
+      - "Re-verify non-overlapping CANN `EI/EZ/EC/EB/EG/W*` error codes against open-source `cann/*` repos"
+
+  - product: mindcluster
+    index_url: https://www.hiascend.com/document/mindcluster/llms.txt
+    expected_tokens: ["2620", "920"]
+    manual_artifacts:
+      - "MindCluster ToolBox auto-syncs via `llms_book`; update `version` label in `sources.yaml`"

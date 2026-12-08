@@ -30,6 +30,7 @@ This repository tracks multi-version Huawei Ascend documentation as strictly mon
 | **UnifiedBus** | `unifiedbus-2.1.0` | `2026-11-26` | UnifiedBus (Lingqu) Base Specification 2.1.0 (696 chapters -> 21 sections) |
 | **Ascend 950** | `ascend-950-whitepaper` | `2026-11-27` | Ascend 950 NPU Architecture Whitepaper |
 | **MindCluster / HDK / Atlas** | `mindcluster-26.2.0` | `2026-12-07` | MindCluster 26.2.0 ToolBox, HDK 26.1.0 CLI, BiSheng 9.2.0, All 15 Atlas SKUs |
+| **CANN** | `cann-9.3.0-beta.2` | `2026-12-08` | CANN 9.3.0-beta.2 `install` & `bisheng` |
 
 ## Why `docs/env-vars/`, `docs/troubleshooting/`, and `docs/log-ref/` Were Retired on `2026-08-15`
 

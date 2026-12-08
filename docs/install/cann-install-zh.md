@@ -1,6 +1,6 @@
-# CANN 9.2.0 Software Installation Guide (ZH)
+# CANN 9.3.0-beta.2 Software Installation Guide (ZH)
 
-> Version: `CANN 9.2.0` | Sections: 19 | Source: CANN 9.2.0 Software Installation Guide (ZH) (CANN 9.2.0, official PDF)
+> Version: `CANN 9.3.0-beta.2` | Sections: 19 | Source: Huawei CANN 9.3.0-beta.2 Software Installation Guide (Official PDF)
 
 ## Table of Contents
 
@@ -42,7 +42,7 @@
 | --- | --- | --- | --- |
 | 驱动&Toolkit合一包 | 由昇腾NPU驱动和 Toolkit组成，支持一键式全量安装或通过指定参数独立安装。 | Ascend-cann_<version>_linux-<arch>.run | 通过wget 一键式获取，详见安装步骤。 |
 | ops | CANN算子包集成一系列库文件，包括算子基础框架、算子库（包含 math、nn、cv、 transformer和ras）、 TBE算子、HCCL集合通信库、HIXL单边通信库和DVPP库，具体文件包括单算子API执行（如 aclnn类API）动态库/静态库文件、算子源码以及kernel二进制文件，优化高性能计算场景下的整体运行能力。 安装ops前，需已安装兼容版本的Toolkit软件包，请选择运行设备对应的ops软件包。 | Ascend-cann-<chip_type>-ops_<version>_linux-<arch>.run | • 通过 wget方式一键下载， 详见安装步骤; • 单击获取链接，确认产品和版本信息后获取， 并上传至安装环境的任意目录 |
-| NNAL （Ascend Neural Network Acceleration Library） | CANN神经网络加速库，包含ATB（Ascend Transformer Boost）加速库和SiP（Ascend SiP Boost）信号处理加速库。; • ATB加速库：面向大模型领域，可以提升大模型训练和推理性能。; • SiP加速库：面向AI模型场景（Python）、 TorchNPU和信号处理场景（C++），提供一系列信号处理领域相关的高性能算子。 安装时需已安装同一版本的Toolkit软件包。 | Ascend-cann-nnal_<version>_linux-<arch>.run |  |
+| NNAL （Ascend Neural Network Acceleration Library） | CANN神经网络加速库，包含ATB（Ascend Transformer Boost）加速库和SiP （AscendSiPBoost）信号处理加速库。; • ATB加速库：面向大模型领域，可以提升大模型训练和推理性能。; • SiP加速库：面向AI模型场景（Python）、 TorchNPU和信号处理场景（C++），提供一系列信号处理领域相关的高性能算子。 安装时需已安装同一版本的Toolkit软件包。 | Ascend-cann-nnal_<version>_linux-<arch>.run |  |
 
 表1-2 独立软件包清单
 
@@ -52,7 +52,7 @@
 | 昇腾NPU固件 | 固件包含昇腾AI处理器自带的OS 、电源器件和功耗管理器件控制软件，分别用于后续加载到AI处理器的模型计算、处理器启动控制和功耗控制。 | Ascend-hdk-<chip_type>-npu-firmware_<version>.run | 单击获取链接，确认产品和版本信息后获取， 并上传至安装环境的任意目录如“/home” |
 | Toolkit | CANN开发套件包，主要用于训练和推理业务、模型转换、算子/应用/模型的开发和编译。 CANN部署时，必须同时部署Toolkit和ops软件包。 | Ascend-cann-toolkit_<version>_linux-<arch>.run | 离线安装支持两种方式获取软件包：; • 通过 wget方式一键下载， 详见安装步骤; • 单击获取链接，确认产品和版本信息后获取， 并上传至安装环境的任意目录如 “/home ” 包管理器在线安装时，支持在线一键下载和安装，无需获取软件包容器镜像已包含 CANN软件包，无需单独获取。 |
 | ops | CANN算子包集成一系列库文件，包括算子基础框架、算子库（包含 math、nn、cv、 transformer和ras）、 TBE算子、HCCL集合通信库、HIXL单边通信库和 DVPP库，具体文件包括单算子API执行（如 aclnn类API）动态库/静态库文件、算子源码以及kernel二进制文件，优化高性能计算场景下的整体运行能力。 安装ops前，需已安装兼容版本的Toolkit软件包，请选择运行设备对应的ops软件包。 | Ascend-cann-<chip_type>-ops_<version>_linux-<arch>.run |  |
-| NNAL （Ascend Neural Network Acceleration Library） | CANN神经网络加速库，包含ATB（Ascend Transformer Boost）加速库和SiP（Ascend SiP Boost）信号处理加速库。; • ATB加速库：面向大模型领域，可以提升大模型训练和推理性能。; • SiP加速库：面向AI模型场景（Python）、 TorchNPU和信号处理场景（C++），提供一系列信号处理领域相关的高性能算子。 安装时需已安装同一版本的Toolkit软件包。 | Ascend-cann-nnal_<version>_linux-<arch>.run |  |
+| NNAL （Ascend Neural Network Acceleration Library） | CANN神经网络加速库，包含ATB（Ascend Transformer Boost）加速库和SiP （AscendSiPBoost）信号处理加速库。; • ATB加速库：面向大模型领域，可以提升大模型训练和推理性能。; • SiP加速库：面向AI模型场景（Python）、 TorchNPU和信号处理场景（C++），提供一系列信号处理领域相关的高性能算子。 安装时需已安装同一版本的Toolkit软件包。 | Ascend-cann-nnal_<version>_linux-<arch>.run |  |
 
 表1-3 pip 方式软件包清单
 
@@ -148,8 +148,8 @@ openEuler、CentOS、Kylin、BC-Linux、UOS、AntOS、CTyunOS、CULinux、 Tlinu
 
 | 架构 | 安装命令 |
 | --- | --- |
-| aarc h | wget https://ascend-cann-open.obs.cn-north-4.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann_9.2.0_linux-aarch64.run bash ./Ascend-cann_9.2.0_linux-aarch64.run --install |
-| x86_64 | wget https://ascend-cann-open.obs.cn-north-4.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann_9.2.0_linux-x86_64.run bash ./Ascend-cann_9.2.0_linux-x86_64.run --install |
+| aarc h | wget https://ascend-cann-open.obs.cn-north-4.myhuaweicloud.com/CANN/CANN%209.3.0-beta.2/Ascend-cann_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann_9.3.0-beta.2_linux-aarch64.run --install |
+| x86_64 | wget https://ascend-cann-open.obs.cn-north-4.myhuaweicloud.com/CANN/CANN%209.3.0-beta.2/Ascend-cann_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann_9.3.0-beta.2_linux-x86_64.run --install |
 
 安装命令支持--install-path=<path>等参数，具体使用方式请参见参数说明。如果用户未指定安装路径，则软件会安装到默认路径下，默认安装路径如下。root用户： “/usr/local/Ascend”，非root用户：“${HOME}/Ascend”，${HOME}为当前用户目录。
 
@@ -169,16 +169,16 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 | 产品类型 | 架构 | 安装命令 |
 | --- | --- | --- |
-| Ascend 950PR&950 DT系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-950-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-950-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-950-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-950-ops_9.2.0_linux-x86_64.run --install |
-| Atlas A3系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-A3-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-A3-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-A3-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-A3-ops_9.2.0_linux-x86_64.run --install |
-| Atlas A2系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910b-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-910b-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910b-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-910b-ops_9.2.0_linux-x86_64.run --install |
-| Atlas训练系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-910-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-910-ops_9.2.0_linux-x86_64.run --install |
-| Atlas推理系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310p-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-310p-ops_9.2.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310p-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-310p-ops_9.2.0_linux-x86_64.run --install |
-| Atlas 200I/500 A2 推理产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310b-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-310b-ops_9.2.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310b-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-310b-ops_9.2.0_linux-x86_64.run --install |
+| Ascend 950PR&950 DT系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-950-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-950-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-950-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-950-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas A3系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-A3-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-A3-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-A3-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-A3-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas A2系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910b-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-910b-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910b-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-910b-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas训练系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-910-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-910-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas推理系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310p-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-310p-ops_9.3.0-beta.2_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310p-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-310p-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas 200I/500 A2 推理产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310b-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-310b-ops_9.3.0-beta.2_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310b-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-310b-ops_9.3.0-beta.2_linux-x86_64.run --install |
 
 安装NNAL 神经网络加速库（可选）
 
@@ -188,8 +188,8 @@ NNAL神经网络加速库中提供了ATB（Ascend Transformer Boost）加速库�
 
 | 架构 | 安装命令 |
 | --- | --- |
-| aarc h | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann-nnal_9.2.0_linux-aarch64.run bash ./Ascend-cann-nnal_9.2.0_linux-aarch64.run --install |
-| x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann-nnal_9.2.0_linux-x86_64.run bash ./Ascend-cann-nnal_9.2.0_linux-x86_64.run --install |
+| aarc h | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.3.T3/Ascend-cann-nnal_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-nnal_9.3.0-beta.2_linux-aarch64.run --install |
+| x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.3.T3/Ascend-cann-nnal_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-nnal_9.3.0-beta.2_linux-x86_64.run --install |
 
 安装命令支持--install-path=<path>等参数，具体使用方式请参见参数说明。如果用户未指定安装路径，则软件会安装到默认路径下，默认安装路径如下。root用户： “/usr/local/Ascend”，非root用户：“${HOME}/Ascend”，${HOME}为当前用户目录。
 
@@ -356,8 +356,8 @@ CANN Toolkit开发套件包，在训练&推理&开发调试场景下安装，主
 
 | 架构 | 安装命令 |
 | --- | --- |
-| aarc h | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann-toolkit_9.2.0_linux-aarch64.run bash ./Ascend-cann-toolkit_9.2.0_linux-aarch64.run --install |
-| x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann-toolkit_9.2.0_linux-x86_64.run bash ./Ascend-cann-toolkit_9.2.0_linux-x86_64.run --install |
+| aarc h | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.3.T3/Ascend-cann-toolkit_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-toolkit_9.3.0-beta.2_linux-aarch64.run --install |
+| x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.3.T3/Ascend-cann-toolkit_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-toolkit_9.3.0-beta.2_linux-x86_64.run --install |
 
 安装命令支持--install-path=<path>等参数，具体使用方式请参见参数说明。如果用户未指定安装路径，则软件会安装到默认路径下，默认安装路径如下。root用户： “/usr/local/Ascend”，非root用户：“${HOME}/Ascend”，${HOME}为当前用户目录。
 
@@ -375,16 +375,16 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 | 产品类型 | 架构 | 安装命令 |
 | --- | --- | --- |
-| Ascend 950PR&950 DT系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-950-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-950-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-950-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-950-ops_9.2.0_linux-x86_64.run --install |
-| Atlas A3系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-A3-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-A3-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-A3-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-A3-ops_9.2.0_linux-x86_64.run --install |
-| Atlas A2系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910b-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-910b-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910b-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-910b-ops_9.2.0_linux-x86_64.run --install |
-| Atlas训练系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-910-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-910-ops_9.2.0_linux-x86_64.run --install |
-| Atlas推理系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310p-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-310p-ops_9.2.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310p-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-310p-ops_9.2.0_linux-x86_64.run --install |
-| Atlas 200I/500 A2 推理产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310b-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-310b-ops_9.2.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310b-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-310b-ops_9.2.0_linux-x86_64.run --install |
+| Ascend 950PR&950 DT系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-950-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-950-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-950-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-950-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas A3系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-A3-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-A3-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-A3-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-A3-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas A2系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910b-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-910b-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910b-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-910b-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas训练系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-910-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-910-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas推理系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310p-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-310p-ops_9.3.0-beta.2_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310p-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-310p-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas 200I/500 A2 推理产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310b-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-310b-ops_9.3.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310b-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-310b-ops_9.3.0-beta.2_linux-x86_64.run --install |
 
 安装NNAL 神经网络加速库（可选）
 
@@ -394,8 +394,8 @@ NNAL神经网络加速库中提供了ATB（Ascend Transformer Boost）加速库�
 
 | 架构 | 安装命令 |
 | --- | --- |
-| aarc h | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann-nnal_9.2.0_linux-aarch64.run bash ./Ascend-cann-nnal_9.2.0_linux-aarch64.run --install |
-| x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.2.0/Ascend-cann-nnal_9.2.0_linux-x86_64.run bash ./Ascend-cann-nnal_9.2.0_linux-x86_64.run --install |
+| aarc h | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.3.T3/Ascend-cann-nnal_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-nnal_9.3.0-beta.2_linux-aarch64.run --install |
+| x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.3.T3/Ascend-cann-nnal_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-nnal_9.3.0-beta.2_linux-x86_64.run --install |
 
 安装命令支持--install-path=<path>等参数，具体使用方式请参见参数说明。如果用户未指定安装路径，则软件会安装到默认路径下，默认安装路径如下。root用户： “/usr/local/Ascend”，非root用户：“${HOME}/Ascend”，${HOME}为当前用户目录。
 
@@ -510,7 +510,7 @@ CANN Toolkit开发套件包，在训练&推理&开发调试场景下安装，主
 
 步骤1 执行安装命令。
 
-sudo yum install -y Ascend-cann-toolkit-9.2.0
+sudo yum install -y Ascend-cann-toolkit-9.3.0_beta.2
 
 Yum在线安装时仅支持安装在默认路径“/usr/local/Ascend”下。
 
@@ -532,12 +532,12 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 | 产品类型 | 安装命令 |
 | --- | --- |
-| Ascend 950PR&950D T系列产品 | sudo yum install -y Ascend-cann-950-ops-9.2.0 |
-| Atlas A3系列产品 | sudo yum install -y Ascend-cann-A3-ops-9.2.0 |
-| Atlas A2系列产品 | sudo yum install -y Ascend-cann-910b-ops-9.2.0 |
-| Atlas训练系列产品 | sudo yum install -y Ascend-cann-910-ops-9.2.0 |
-| Atlas推理系列产品 | sudo yum install -y Ascend-cann-310p-ops-9.2.0 |
-| Atlas 200I/500 A2 推理产品 | sudo yum install -y Ascend-cann-310b-ops-9.2.0 |
+| Ascend 950PR&950D T系列产品 | sudo yum install -y Ascend-cann-950-ops-9.3.0_beta.2 |
+| Atlas A3系列产品 | sudo yum install -y Ascend-cann-A3-ops-9.3.0_beta.2 |
+| Atlas A2系列产品 | sudo yum install -y Ascend-cann-910b-ops-9.3.0_beta.2 |
+| Atlas训练系列产品 | sudo yum install -y Ascend-cann-910-ops-9.3.0_beta.2 |
+| Atlas推理系列产品 | sudo yum install -y Ascend-cann-310p-ops-9.3.0_beta.2 |
+| Atlas 200I/500 A2 推理产品 | sudo yum install -y Ascend-cann-310b-ops-9.3.0_beta.2 |
 
 安装NNAL 神经网络加速库（可选）
 
@@ -547,7 +547,7 @@ NNAL神经网络加速库中提供了ATB（Ascend Transformer Boost）加速库�
 
 步骤1 执行安装命令。
 
-sudo yum install -y Ascend-cann-nnal-9.2.0
+sudo yum install -y Ascend-cann-nnal-9.3.0_beta.2
 
 Yum在线安装时仅支持安装在默认路径“/usr/local/Ascend”下。
 
@@ -665,7 +665,7 @@ CANN Toolkit开发套件包，在训练&推理&开发调试场景下安装，主
 
 步骤1 执行安装命令。
 
-sudo apt-get install ascend-cann-toolkit=9.2.0
+sudo apt-get install ascend-cann-toolkit=9.3.0-beta.2
 
 apt-get在线安装时仅支持安装在默认路径“/usr/local/Ascend”下。
 
@@ -687,12 +687,12 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 | 产品类型 | 安装命令 |
 | --- | --- |
-| Ascend 950PR&950D T系列产品 | sudo apt-get install ascend-cann-950-ops=9.2.0 |
-| Atlas A3系列产品 | sudo apt-get install ascend-cann-a3-ops=9.2.0 |
-| Atlas A2系列产品 | sudo apt-get install ascend-cann-910b-ops=9.2.0 |
-| Atlas训练系列产品 | sudo apt-get install ascend-cann-910-ops=9.2.0 |
-| Atlas推理系列产品 | sudo apt-get install ascend-cann-310p-ops=9.2.0 |
-| Atlas 200I/500 A2 推理产品 | sudo apt-get install ascend-cann-310b-ops=9.2.0 |
+| Ascend 950PR&950D T系列产品 | sudo apt-get install ascend-cann-950-ops=9.3.0-beta.2 |
+| Atlas A3系列产品 | sudo apt-get install ascend-cann-a3-ops=9.3.0-beta.2 |
+| Atlas A2系列产品 | sudo apt-get install ascend-cann-910b-ops=9.3.0-beta.2 |
+| Atlas训练系列产品 | sudo apt-get install ascend-cann-910-ops=9.3.0-beta.2 |
+| Atlas推理系列产品 | sudo apt-get install ascend-cann-310p-ops=9.3.0-beta.2 |
+| Atlas 200I/500 A2 推理产品 | sudo apt-get install ascend-cann-310b-ops=9.3.0-beta.2 |
 
 安装NNAL 神经网络加速库（可选）
 
@@ -702,7 +702,7 @@ NNAL神经网络加速库中提供了ATB（Ascend Transformer Boost）加速库�
 
 步骤1 执行安装命令。
 
-sudo apt-get install ascend-cann-nnal=9.2.0
+sudo apt-get install ascend-cann-nnal=9.3.0-beta.2
 
 apt-get在线安装时仅支持安装在默认路径“/usr/local/Ascend”下。
 
@@ -742,9 +742,9 @@ CANN Toolkit开发套件包，在训练&推理&开发调试场景下安装，主
 
 步骤1 执行安装命令。
 
-conda install ascend::cann-toolkit==9.2.0
+conda install ascend::cann-toolkit==9.3.0.beta.2
 
-以上指令安装9.2.0版本的软件包，若需安装其他版本的软件包，可参考软件包列表执行对应指令。
+以上指令安装9.3.0版本的软件包，若需安装其他版本的软件包，可参考软件包列表执行对应指令。
 
 软件包的默认安装路径为所在Conda虚拟环境的Ascend目录下，例如/home/miniconda3/Ascend。
 
@@ -774,14 +774,14 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 | 产品类型 | 安装命令 |
 | --- | --- |
-| Ascend 950PR&950D T系列产品 | conda install ascend::cann-950-ops==9.2.0 |
-| Atlas A3系列产品 | conda install ascend::cann-a3-ops==9.2.0 |
-| Atlas A2系列产品 | conda install ascend::cann-910b-ops==9.2.0 |
-| Atlas训练系列产品 | conda install ascend::cann-910-ops==9.2.0 |
-| Atlas推理系列产品 | conda install ascend::cann-310p-ops==9.2.0 |
-| Atlas 200I/500 A2 推理产品 | conda install ascend::cann-310b-ops==9.2.0 |
+| Ascend 950PR&950D T系列产品 | conda install ascend::cann-950-ops==9.3.0.beta.2 |
+| Atlas A3系列产品 | conda install ascend::cann-a3-ops==9.3.0.beta.2 |
+| Atlas A2系列产品 | conda install ascend::cann-910b-ops==9.3.0.beta.2 |
+| Atlas训练系列产品 | conda install ascend::cann-910-ops==9.3.0.beta.2 |
+| Atlas推理系列产品 | conda install ascend::cann-310p-ops==9.3.0.beta.2 |
+| Atlas 200I/500 A2 推理产品 | conda install ascend::cann-310b-ops==9.3.0.beta.2 |
 
-以上指令安装9.2.0版本的软件包，若需安装其他版本，请自行在软件包后更换版本号，单击软件包列表查看对应指令。
+以上指令安装9.3.0-beta.2版本的软件包，若需安装其他版本，请自行在软件包后更换版本号，单击软件包列表查看对应指令。
 
 安装NNAL 神经网络加速库（可选）
 
@@ -791,9 +791,9 @@ NNAL神经网络加速库中提供了ATB（Ascend Transformer Boost）加速库�
 
 步骤1 执行安装命令。
 
-conda install ascend::cann-nnal==9.2.0
+conda install ascend::cann-nnal==9.3.0.beta.2
 
-以上指令安装9.2.0版本的软件包，若需安装其他版本的软件包，可参考软件包列表执行对应指令。
+以上指令安装9.3.0版本的软件包，若需安装其他版本的软件包，可参考软件包列表执行对应指令。
 
 软件包的默认安装路径为所在Conda虚拟环境的Ascend目录下，例如/home/miniconda3/Ascend。
 
@@ -850,7 +850,7 @@ Pip方式安装的CANN Toolkit开发套件包，主要用于框架侧运行训�
 
 步骤1 执行安装命令。
 
-pip install ascend-cann-toolkit==9.2.0
+pip install ascend-cann-toolkit==9.3.0b2
 
 软件包会安装在“<Python所在路径>/site-packages/ascend”目录下，可以执行pip show ascend-cann-toolkit查询软件包具体路径。
 
@@ -858,7 +858,7 @@ pip install ascend-cann-toolkit==9.2.0
 
 为例。
 
-source ${HOME}/lib/python3.14/site-packages/ascend/cann-9.2.0/set_env.sh
+source ${HOME}/lib/python3.14/site-packages/ascend/cann-9.3.0.beta.2/set_env.sh
 
 上述环境变量配置只在当前窗口生效，用户可以按需将以上命令写入环境变量配置文件（如.bashrc文件）。
 
@@ -874,12 +874,12 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 | 产品类型 | 安装命令 |
 | --- | --- |
-| Ascend 950PR&950D T系列产品 | pip install ascend-cann-950-ops==9.2.0 |
-| Atlas A3系列产品 | pip install ascend-cann-a3-ops==9.2.0 |
-| Atlas A2系列产品 | pip install ascend-cann-910b-ops==9.2.0 |
-| Atlas训练系列产品 | pip install ascend-cann-910-ops==9.2.0 |
-| Atlas推理系列产品 | pip install ascend-cann-310p-ops==9.2.0 |
-| Atlas 200I/500 A2 推理产品 | pip install ascend-cann-310b-ops==9.2.0 |
+| Ascend 950PR&950D T系列产品 | pip install ascend-cann-950-ops==9.3.0b2 |
+| Atlas A3系列产品 | pip install ascend-cann-a3-ops==9.3.0b2 |
+| Atlas A2系列产品 | pip install ascend-cann-910b-ops==9.3.0b2 |
+| Atlas训练系列产品 | pip install ascend-cann-910-ops==9.3.0b2 |
+| Atlas推理系列产品 | pip install ascend-cann-310p-ops==9.3.0b2 |
+| Atlas 200I/500 A2 推理产品 | pip install ascend-cann-310b-ops==9.3.0b2 |
 
 ---
 
@@ -1054,13 +1054,13 @@ upgrade to take effect.
 
 13.3 升级CANN
 
-若通过Yum在线安装的CANN软件，升级步骤是通过在指令中指定目标版本号，示例： sudo yum install -y Ascend-cann-toolkit-9.2.0-linux
+若通过Yum在线安装的CANN软件，升级步骤是通过在指令中指定目标版本号，示例： sudo yum install -y Ascend-cann-toolkit-9.3.0_beta.2
 
-若通过Apt-get在线安装的CANN软件，升级步骤是通过在指令中指定目标版本号，示例： sudo apt-get install -y ascend-cann-toolkit=9.2.0
+若通过Apt-get在线安装的CANN软件，升级步骤是通过在指令中指定目标版本号，示例： sudo apt-get install -y ascend-cann-toolkit=9.3.0-beta.2
 
 若通过Conda在线安装的CANN软件，请参考软件包列表，执行对应指令安装。
 
-通过xxx.run格式的软件包离线安装CANN软件后，可参考以下步骤进行升级。需注意，合一包（Ascend-cann_<version>_linux-<arch>.run）不支持通过”--upgrade” 参数升级，可以通过卸载后再安装的方式完成升级。
+通过xxx.run格式的软件包离线安装CANN软件后，可参考以下步骤进行升级。需注意，合一包（Ascend-cann_<version>_linux-<arch>.run）不支持通过“--upgrade” 参数升级，可以通过卸载后再安装的方式完成升级。
 
 CANN 软件兼容性
 
@@ -1376,7 +1376,7 @@ unset LD_PRELOAD
 
 关闭SMMU
 
-原理：SMMU主要实现虚拟地址到物理地址的转换, 但是SMMU可能会增加额外的查表开销和延迟，从而降低系统的性能。
+原理：SMMU主要实现虚拟地址到物理地址的转换,，但是SMMU可能会增加额外的查表开销和延迟，从而降低系统的性能。
 
 调优配置：关闭SMMU。
 
@@ -1470,11 +1470,11 @@ uname -a
 
 性能测试结果
 
-本次测试模型均来自MindSpeed LLM，详见官网。
+本次测试模型均来自MindSpeed-LLM，详见官网。
 
 表15-6 实验数据
 
-| os | 模型 | 实验编号 | 推理时长(s) page size 4K | 推理时长(s) page size 64K | 性能收益(%) |
+| OS | 模型 | 实验编号 | 推理时长(s) page size 4K | 推理时长(s) page size 64K | 性能收益(%) |
 | --- | --- | --- | --- | --- | --- |
 | openEuler 22.03 LTS SP4 | llama2_7b | 实验1 | 15.49 | 13.83 | 10.7166 |
 |  |  | 实验2 | 16.02 | 14.18 | 11.4856 |
@@ -1585,7 +1585,7 @@ export PATH=/usr/local/python3.7.5_bisheng/bin:$PATH
 
 16.1 加固须知
 
-本文中列出的安全加固措施为基本的加固建议项。用户应根据自身业务，重新审视整个系统的网络安全加固措施。用户应按照所在组织的安全策略进行相关配置，包括但不限于软件版本、口令复杂度要求、安全配置（协议、加密套件、密钥长度等），权限配置、防火墙设置等。必要时可参考业界优秀加固方案和安全专家的建议。
+本文中列出的安全加固措施为基本的加固建议项。用户应根据自身业务，重新审视整个系统的网络安全加固措施。用户应按照所在组织的安全策略进行相关配置，包括但不限于软件版本、口令复杂度要求、安全配置（协议、加密套件、密钥长度等）、权限配置、防火墙设置等。必要时可参考业界优秀加固方案和安全专家的建议。
 
 16.2 禁止使用root 账户远程登录系统
 
@@ -1664,7 +1664,7 @@ source /etc/profile
 
 须知
 
-- 如果通过./xxx.run --help命令查询出的参数未解释在如下表格，则说明该参数为预留参数或适用于其他产品类型，用户无需关注。
+- 如果通过./xxx.run --help命令查询出的参数未在如下表格中解释，则说明该参数为预留参数或适用于其他产品类型，用户无需关注。
 
 - 以下参数未展示在--help参数中，用户请勿直接使用。
 
@@ -1686,7 +1686,7 @@ source /etc/profile
 | --extract=<path> | 解压软件包中的文件到指定目录。使用该参数时，用户无需手动建立指定的目录，解压过程中会自动创建，例如：--noexec --extract=./package，则命令执行后会自动将解压后的内容放在package目录。 |
 | --tar arg1 [arg2 ...] | 对软件包执行tar命令，使用tar后面的参数作为命令的参数。例如执行--tar xvf命令，解压run安装包的内容到当前目录。 |
 | --install | 安装软件包。后面可以指定安装路径--install-path=<path>，也可以不指定安装路径，直接安装到默认路径下。 |
-| --devel | 仅驱动&Toolkit合一包，Toolkit，ops支持使用该参数。 按照开发模式安装软件包，即只安装开发环境需安装的文件。 |
+| --devel | 仅驱动&Toolkit合一包、Toolkit、ops支持使用该参数。 按照开发模式安装软件包，即只安装开发环境需安装的文件。 |
 | --full | 仅软件包Toolkit支持使用该参数。 支持在无驱动场景下实现全量安装。 |
 
 | 参数 | 说明 |
@@ -1696,7 +1696,7 @@ source /etc/profile
 | --force | 强制安装、升级命令。当安装、升级检测不通过导致安装或升级失败时，则会提示用户使用该参数跳过安装检测，使用后方可安装或升级成功。 该参数需要配合--install、--upgrade、--devel或--full一起使用。 |
 | --torch_atb | 仅软件包nnal支持使用该参数。 安装Python库时使用，需配合--install和--upgrade参数使用。 需注意，Python库会安装在Python的site-packages目录下，示例路径：“/usr/local/python3.10/lib/python3.10/site-packages”，可执行如下命令查看已安装Python库版本。 pip3 list |
 | --feature | 仅软件包Toolkit和ops支持使用该参数，当前版本配置该参数暂不生效。 |
-| --whitelist=<feature_type > | 可选安装白名单，用于在执行安装或升级的时候指定部分可选安装特性，需根据参数功能配合--install和--upgrade一起使用。 仅驱动&Toolkit合一包支持使用的取值。; • toolkit：仅安装合一包中的Toolkit包。; • driver：仅安装合一包中的驱动包; • all：同时安装驱动&toolkit包。 仅软件包Toolkit支持使用的参数。; • nnae：用于支持离线推理、在线推理、训练以及IR构图场景。; • nnrt：用于支持离线推理场景，主要用于应用程序的模型推理。; • hccl：主要用于多机多卡推理场景。; • hccl-only：仅安装hccl基础依赖包。; • atc：仅安装ATC转换工具特性，用于支持模型编译、 模型转换。; • devtools：仅安装开发工具包，主要为调测、仿真工具。 仅软件包ops支持使用的参数。 nnrt：用于支持离线推理场景，主要用于应用程序的模型推理。 仅软件包nnal支持使用的参数。; • atb：只安装ATB加速库。; • sip：只安装SiP加速库。; • all：同时安装ATB加速库和SiP加速库。 |
+| --whitelist=<feature_type > | 可选安装白名单，用于在执行安装或升级的时候指定部分可选安装特性，需根据参数功能配合--install和--upgrade一起使用。 仅驱动&Toolkit合一包支持使用的取值。; • toolkit：仅安装合一包中的Toolkit包。; • driver：仅安装合一包中的驱动包。; • all：同时安装驱动&toolkit包。 仅软件包Toolkit支持使用的参数。; • nnae：用于支持离线推理、在线推理、训练以及IR构图场景。; • nnrt：用于支持离线推理场景，主要用于应用程序的模型推理。; • hccl：主要用于多机多卡推理场景。; • hccl-only：仅安装hccl基础依赖包。; • atc：仅安装ATC转换工具特性，用于支持模型编译、 模型转换。; • devtools：仅安装开发工具包，主要为调测、仿真工具。 仅软件包ops支持使用的参数。 nnrt：用于支持离线推理场景，主要用于应用程序的模型推理。 仅软件包nnal支持使用的参数。; • atb：只安装ATB加速库。; • sip：只安装SiP加速库。; • all：同时安装ATB加速库和SiP加速库。 |
 | --upgrade | 升级已安装的软件，支持在低版本升级至高版本场景下使用。 如果需要从高版本回退至低版本，需卸载高版本后重新安装所需版本。 驱动&Toolkit合一包不支持使用该参数。 |
 | --feature-list=<feature> | 仅软件包Toolkit支持使用该参数。 指定升级特性。仅支持升级使用，参数仅支持输入 “Acclibs”（独立升级算子包），如“--feature-list=Acclibs”。 该参数需要配合“--upgrade”一起使用。 说明推荐用户全量升级。 |
 | --uninstall | 卸载已安装的软件。 |
@@ -1727,7 +1727,7 @@ CANN软件包在安装过程中会生成相关配置、日志信息等，文件�
 
 各硬件产品对应物理机部署场景支持的操作系统和内核版本要求请参考兼容性查询助手。
 
-各硬件产品对应虚拟机部署场景支持的操作系统请参考表17-3，指导文档中提供操作系统为已验证过的版本，具体请以实际获取的操作系统镜像版本为准。
+各硬件产品对应虚拟机部署场景支持的操作系统请参考表17-3，指导文档中提供的操作系统为已验证过的版本，具体请以实际获取的操作系统镜像版本为准。
 
 表17-3 虚拟机支持的操作系统
 
@@ -1745,7 +1745,7 @@ CANN软件包在安装过程中会生成相关配置、日志信息等，文件�
 | Atlas 200I A2（EP 场景） | 请参考《Atlas 200I A2 加速模块 26.0.RC1及以上 NPU驱动和固件安装指南（EP场景）》的“虚拟机安装与卸载”章节 |
 | Atlas 200I SoC A1 | 不支持 |
 
-各硬件产品对应容器部署场景支持的操作系统请参考表17-4，指导文档中提供操作系统为已验证过的版本，具体请以实际获取的操作系统镜像版本为准。
+各硬件产品对应容器部署场景支持的操作系统请参考表17-4，指导文档中提供操作的系统为已验证过的版本，具体请以实际获取的操作系统镜像版本为准。
 
 表17-4 容器支持的操作系统
 
@@ -1753,8 +1753,8 @@ CANN软件包在安装过程中会生成相关配置、日志信息等，文件�
 | --- | --- |
 | Atlas 350加速卡 | 《Atlas 350 加速卡 25.7.0 NPU驱动和固件安装指南》的“容器内安装与卸载” |
 | Atlas 850超节点 Atlas 850E超节点 | 请访问Atlas 850E产品页获取产品文档，具体请参考《Atlas 850 超节点 25.6.RC1 NPU驱动和固件安装指南》的“容器内安装与卸载”章节 |
-| Atlas 650服务器 Atlas 650E服务器 | 《Atlas 650E服务器 25.6.RC1 NPU驱动和固件安装指南》的 “容器内安装与卸载” |
-| Atlas 950 SuperPoD超节点 | 《Atlas 950 SuperPoD 超节点 25.1.RCx NPU驱动和固件安装指南》的“容器内安装与卸载” |
+| Atlas 650服务器 Atlas 650E服务器 | 《Atlas 650E 服务器 25.6.RC1 NPU驱动和固件安装指南》的 “容器内安装与卸载” |
+| Atlas 950 SuperPoD超节点 | 《Atlas 950 SuperPoD 液冷超节点 25.1.RCx NPU驱动和固件安装指南》的“容器内安装与卸载” |
 | A200T A3 Box8 Atlas 800I A3 Atlas 800T A3 Atlas 900 A3 SuperPoD | 请参考《Atlas A3 中心推理和训练硬件 26.1.x NPU驱动和固件安装指南》的“容器内安装与卸载”章节 |
 | Atlas 800I A2 Atlas 800T A2 Atlas 900 A2 PoDAtlas 900 A2 PoDcAtlas 200T A2 Box16 A200I A2 Box | 请参考《Atlas A2 中心推理和训练硬件 26.1.x NPU驱动和固件安装指南》中的“容器内安装与卸载”章节 |
 | Atlas 300I Pro Atlas 300V Pro Atlas 300I Duo Atlas 300V | 请参考《Atlas 中心推理卡 26.1.x NPU驱动和固件安装指南》 的“容器内安装与卸载”章节 |
@@ -1845,7 +1845,7 @@ CANN快速安装提供了安装驱动、Toolkit、ops算子包，以及安装后
 
 在CANN快速安装中，稳定版本为核心功能完善，稳定性较高的版本，Weekly版本为提供新特性，供开发者提前试用的版本。请根据需求进行选择。
 
-CANN 部署时，Toolkit 与 ops 软件包须一并安装，且两者安装路径相同。
+CANN 部署时，Toolkit与ops软件包须一并安装，且两者安装路径相同。
 
 本节以稳定版本为例，提供该页面的使用方式和常见问题的解决方案。
 
@@ -1875,9 +1875,9 @@ cat /etc/os-release
 
 针对合一包，当前版本仅支持安装、卸载，不支持升级，默认同时安装驱动和 Toolkit，可以通过--whitelist参数指定安装，示例指令：
 
-– 仅安装驱动： bash ./Ascend-cann_9.2.0_linux-aarch64.run --install --whitelist=driver
+– 仅安装驱动： bash ./Ascend-cann_9.3.0-beta.2_linux-aarch64.run --install --whitelist=driver
 
-– 仅安装Toolkit： bash ./Ascend-cann_9.2.0_linux-aarch64.run --install --whitelist=toolkit
+– 仅安装Toolkit： bash ./Ascend-cann_9.3.0-beta.2_linux-aarch64.run --install --whitelist=toolkit
 
 步骤7 按照界面显示执行安装命令。
 
@@ -2009,7 +2009,7 @@ pip3 install attrs cython numpy decorator sympy cffi pyyaml pathlib2 psutil prot
 
 明）。
 
-bash ./Ascend-cann-toolkit_9.2.0_linux-aarch64.run --install
+bash ./Ascend-cann-toolkit_9.3.0-beta.2_linux-aarch64.run --install
 
 如果用户未指定安装路径，则软件会安装到默认路径下，默认安装路径如下。root用户：“/usr/local/Ascend”，非root用户：“${HOME}/Ascend”，${HOME}为当前用户目录。
 
@@ -2046,14 +2046,14 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 | 产品类型 | 架构 | 安装命令 |
 | --- | --- | --- |
-| Ascend 950PR&950 DT系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-950-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-950-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-950-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-950-ops_9.2.0_linux-x86_64.run --install |
-| Atlas A3系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-A3-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-A3-ops_9.2.0_linux-aarch64.run --install |
-|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-A3-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-A3-ops_9.2.0_linux-x86_64.run --install |
-| Atlas A2系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910b-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-910b-ops_9.2.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910b-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-910b-ops_9.2.0_linux-x86_64.run --install |
-| Atlas训练系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-910-ops_9.2.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-910-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-910-ops_9.2.0_linux-x86_64.run --install |
-| Atlas推理系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310p-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-310p-ops_9.2.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310p-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-310p-ops_9.2.0_linux-x86_64.run --install |
-| Atlas 200I/500 A2 推理产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310b-ops_9.2.0_linux-aarch64.run bash ./Ascend-cann-310b-ops_9.2.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.2.0/Ascend-cann-310b-ops_9.2.0_linux-x86_64.run bash ./Ascend-cann-310b-ops_9.2.0_linux-x86_64.run --install |
+| Ascend 950PR&950 DT系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-950-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-950-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-950-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-950-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas A3系列产品 | aar ch | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-A3-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-A3-ops_9.3.0-beta.2_linux-aarch64.run --install |
+|  | x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-A3-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-A3-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas A2系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910b-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-910b-ops_9.3.0-beta.2_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910b-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-910b-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas训练系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-910-ops_9.3.0-beta.2_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-910-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-910-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas推理系列产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310p-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-310p-ops_9.3.0-beta.2_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310p-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-310p-ops_9.3.0-beta.2_linux-x86_64.run --install |
+| Atlas 200I/500 A2 推理产品 | aar ch x86_64 | wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310b-ops_9.3.0-beta.2_linux-aarch64.run bash ./Ascend-cann-310b-ops_9.3.0_linux-aarch64.run --install wget https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN %209.3.T3/Ascend-cann-310b-ops_9.3.0-beta.2_linux-x86_64.run bash ./Ascend-cann-310b-ops_9.3.0-beta.2_linux-x86_64.run --install |
 
 18.4.2 配置交叉编译环境
 
@@ -2061,7 +2061,7 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 例如针对运行环境为边缘设备，若使用一台X86服务器（或者PC）搭建开发环境，则需要在开发环境使用交叉编译工具和aarch64架构的库文件进行编译。
 
-当前支持使用开发套件包中提供的交叉编译工具和Linux上支持的g++交叉编译工具进行编译，CANN已适配的操作系统（如openEuler，Ubuntu等）可以使用开发套件包中提供的交叉编译工具，未适配的操作系统和其他昇腾AI处理器，请用户自行安装g++交叉编译工具。具体如表18-5所示。
+当前支持使用开发套件包中提供的交叉编译工具和Linux上支持的g++交叉编译工具进行编译，CANN已适配的操作系统（如openEuler、Ubuntu等）可以使用开发套件包中提供的交叉编译工具，未适配的操作系统和其他昇腾AI处理器，请用户自行安装g++交叉编译工具。具体如表18-5所示。
 
 表18-5 安装交叉编译工具
 
@@ -2071,7 +2071,7 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 18.5 离线安装CANN 软件
 
-本节内容指导用户通过在离线场景（待安装环境无法连接网络）下，通过拷贝已下载的OS镜像文件、依赖软件包、驱动和固件、CANN软件包至离线环境，并在离线环境上安装依赖和CANN软件。
+本节内容指导用户在离线场景（待安装环境无法连接网络）下，通过拷贝已下载的OS 镜像文件、依赖软件包、驱动和固件、CANN软件包至离线环境，并在离线环境上安装依赖和CANN软件。
 
 环境要求
 
@@ -2081,7 +2081,7 @@ CANN算子包集成一系列库文件，包括算子基础框架、算子库（�
 
 -  配置本地源：请参考以下示例步骤配置openEuler本地源，若已配置，请跳过。
 
-a. 上传操作系统镜像xxx.iso文件至/home目录
+a. 上传操作系统镜像xxx.iso文件至/home目录。
 
 b. 新建一个挂载目录，挂载系统镜像xxx.iso文件，请注意替换为实际文件名称。 mkdir -p /mnt/iso cd /home mount xxx.iso /mnt/iso
 
@@ -2141,7 +2141,7 @@ CANN软件包支持冷补丁升级，即支持独立升级单个或多个库文�
 
 安装、回退影响
 
--  安装、回退过程禁止进行其他维护操作动作。
+-  安装、回退过程禁止进行其他维护操作。
 
 -  冷补丁包安装、回退过程中会导致业务中断。
 
@@ -2315,8 +2315,8 @@ sudo make install
 步骤5 设置python3.9.2环境变量。
 
 ```
-export LD_LIBRARY_PATH=${HOME}/python3.9.2/lib:$LD_LIBRARY_PATH
-export PATH=${HOME}/python3.9.2/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/python3.9.2/lib:$LD_LIBRARY_PATH
+export PATH=/usr/local/python3.9.2/bin:$PATH
 ```
 
 您也可以将以上命令写入~/.bashrc文件中，然后执行source ~/.bashrc命令使其立即生效。
@@ -2367,7 +2367,7 @@ timeout = 120
 
 wget https://repo.huaweicloud.com/gnu/gcc/gcc-7.3.0/gcc-7.3.0.tar.gz
 
-若该命令报错，用户可单击Link手动下载并上传源码包。
+若该命令报错，用户可单击gcc-7.3.0.tar.gz源码包手动下载并上传源码包。
 
 步骤2 安装gcc时会占用大量临时空间，请确认在tmp目录下无其他服务正在使用的临时文
 
@@ -2498,7 +2498,7 @@ chage [-m mindays] [-M maxdays] [-d lastday] [-I inactive] [-E expiredate] [-W w
 | -d --lastday | 上一次更改的日期。 |
 | -E --expiredate | 用户到期的日期。超过该日期，此用户将不可用。 |
 | -h --help | 显示命令帮助信息。 |
-| -i --iso8601 | 更改用户密码的过期日期并以YYYY-MM-DD格式显示。 |
+| -i --iso8601 | 使用ISO 8601格式（YYYY-MM-DD）显示日期。 |
 | -I --inactive | 停滞时期。过期指定天数后，设定密码为失效状态。 |
 | -l --list | 列出当前的设置。由非特权用户来确定口令或账户何时过期。 |
 | -m --mindays | 口令可更改的最小天数。设置为“0”表示任何时候都可以更改口令。 |
@@ -2508,7 +2508,7 @@ chage [-m mindays] [-M maxdays] [-d lastday] [-I inactive] [-E expiredate] [-W w
 
 说明
 
--  日期格式为YYYY-MM-DD，如chage -E 2017-12-01 test表示用户test的口令在2017年12月1 日过期。
+-  日期格式为YYYY-MM-DD，如chage -E 2017-12-01 test表示用户test的账号在2017-12-01 过期。
 
 -  User必须填写，填写时请替换为具体用户，默认为root用户。
 
@@ -2579,7 +2579,8 @@ b. 删除后，执行如下命令使其生效。 source ~/.bashrc
 
 问题描述
 
-在glibc 2.28版本的Docker环境中运行视频解析、目标识别相关业务时出现Core Dump，通过排查堆栈信息，实际为调用glibc的malloc接口时出现异常，堆栈信息如下图所示。
+在glibc 2.28版本的Docker环境中运行视频解析、目标识别相关业务时出现Core Dump，通过排查堆栈信息，实际为调用glibc的malloc接口时出现异常，堆栈信息如
+图1所示。
 
 图19-1 堆栈信息
 
@@ -2645,7 +2646,7 @@ useradd -g HwHiAiUser -u 1000 -d /home/HwHiAiUser -m HwHiAiUser -s /bin/bash
 
 解决措施
 
-执行如下命令进行安装。
+执行如下命令安装。
 
 -  Debian、Ubuntu、veLinux： apt-get install -y net-tools pciutils
 
@@ -2783,11 +2784,11 @@ CANN软件包中部分组件依赖Linux工具which进行安装，但CentOS 7.6�
 
 yum install -y which
 
-19.3.5 安装CANN 包时报错pip3：command not found
+19.3.5 安装CANN 包时报错pip3:command not found
 
 问题描述
 
-安装CANN软件包的时候，报错pip3：command not found，导致安装中止。
+安装CANN软件包的时候，报错pip3:command not found，导致安装中止。
 
 图19-4 报错截图
 
@@ -2831,7 +2832,7 @@ Extraction failed.
 
 解决措施
 
-执行如下命令进行安装报错提示的依赖：
+执行如下命令安装报错提示的依赖：
 
 -  Debian、Ubuntu、veLinux： apt-get install -y tar
 
@@ -2907,7 +2908,7 @@ pip3 install numpy==1.19.2
 
 问题描述
 
-安装依赖时，使用pip3 install xxx命令安装相关软件时报错 “subprocess.CalledProcessError：Command '('lsb_release', '-a')' return non-zero exit status 1”，提示信息如下：
+安装依赖时，使用pip3 install xxx命令安装相关软件时报错 “subprocess.CalledProcessError:Command '('lsb_release', '-a')' return non-zero exit status 1”，提示信息如下：
 
 可能原因
 
@@ -3046,7 +3047,7 @@ numpy的版本过高，不支持当前模型进行训练。
 
 可能原因一
 
-Ubuntu 22.04环境上安装了gcc的多个版本，CCEC时，会寻找默认安装路径下高版本的gcc和包含gcc的其他工具（如devtoolset-9-gcc），但gcc高版本安装时缺失了文件，导致找不到cstdint头文件。
+Ubuntu 22.04环境上安装了gcc的多个版本，使用CCEC编译时，会寻找默认安装路径下高版本的gcc和包含gcc的其他工具（如devtoolset-9-gcc），但gcc高版本安装时缺失了文件，导致找不到cstdint头文件。
 
 示例定位思路如下：
 
@@ -3089,7 +3090,7 @@ CentOS 7.6系统的默认gcc版本为4.8.5，即使用户已安装了更高版�
 
 解决措施
 
-执行模型训练前，配置如下环境变量（aarch64和x86_64配置相同），编译时使用符合版本要求的gcc 7.3.0头文件，配置如下环境变量，以下配置以安装路径“/usr/local/Ascend/”，以gcc 7.3.0版本为例，请根据软件包实际安装路径和gcc版本进行修改。
+执行模型训练前，编译时使用符合版本要求的gcc 7.3.0头文件，配置如下环境变量 （aarch64和x86_64配置相同），以下配置以安装路径“/usr/local/Ascend/”，以gcc 7.3.0版本为例，请根据软件包实际安装路径和gcc版本进行修改。
 
 ```
 export C_INCLUDE_PATH=/usr/local/Ascend/cann/toolkit/toolchain/hcc/aarch64-target-linux-gnu/include/c+

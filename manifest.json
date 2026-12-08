@@ -2,6 +2,33 @@
   "converter": "pymupdf-2.2",
   "documents": [
     {
+      "doc_version": "01",
+      "file_count": 1,
+      "files": [
+        {
+          "bytes": 69404,
+          "pages": [
+            6,
+            44
+          ],
+          "path": "docs/compiler/bisheng-9.3.0-beta.2-zh.md",
+          "sections": 6,
+          "title": "CANN 9.3.0-beta.2 BiSheng Compiler User Guide (ZH)"
+        }
+      ],
+      "first_body_page": 6,
+      "id": "compiler-bisheng-cann-9.3.0b2-zh",
+      "kind": "local_pdf",
+      "out_path": "docs/compiler/bisheng-9.3.0-beta.2-zh.md",
+      "pdf_pages": 44,
+      "pdf_sha256": "61e8db7e7b3b4938be4d41969354a36e53e840f4fc25f556e768671f501b1a72",
+      "published_at": "2026-12-02",
+      "source_url": "Huawei CANN 9.3.0-beta.2 BiSheng Compiler User Guide (Official PDF)",
+      "title": "CANN 9.3.0-beta.2 BiSheng Compiler User Guide (ZH)",
+      "total_bytes": 69404,
+      "version": "CANN 9.3.0-beta.2"
+    },
+    {
       "file_count": 1,
       "files": [
         {
@@ -12,6 +39,88 @@
         }
       ],
       "id": "compiler-bisheng-cann-zh",
+      "index_etags": {
+        "https://www.hiascend.com/document/CANNCommunityEdition/llms.txt": {
+          "etag": "\"32886-1fHppzoKLnBvCIhipCKt3Mg5bnI\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-10/llms.txt": {
+          "etag": "\"31f40-rA/u5xMHPn8QWiiloRjBNh9jgKM\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-11/llms.txt": {
+          "etag": "\"31fe1-yMnRIl+64SfjTh9Xg9AKuTGE6eM\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-12/llms.txt": {
+          "etag": "\"31e03-y9+1ihgFkNx3Ko63iGrZdPPB4hc\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-13/llms.txt": {
+          "etag": "\"31ffe-eic3r4SibSQ19fMmxnvWKlZdkJw\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-14/llms.txt": {
+          "etag": "\"31f35-+Dp+KhMQkOLIvqXKoEuCKKFkE94\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-15/llms.txt": {
+          "etag": "\"31f17-/dYXIlPiogLmrHYTy7FLXnEJYOI\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-16/llms.txt": {
+          "etag": "\"31f1e-KuP0c3DvAFc2rOy2a5BXix2aCD4\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-17/llms.txt": {
+          "etag": "\"31f47-8Mryat9lVToYK1D/PLsPsBl9drA\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-18/llms.txt": {
+          "etag": "\"31f72-x836vTHx4p9Sz5enuls0DiOaBJ0\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-19/llms.txt": {
+          "etag": "\"31ed6-Q/ysaghssUhWvu46Exc041pMCYU\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-2/llms.txt": {
+          "etag": "\"31f56-ef4MBOK8lWZOf0THwj8Bf0nPxPQ\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-20/llms.txt": {
+          "etag": "\"5960-L8FoLQ/GiSWbp7VV6T6ttqGT9NA\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-3/llms.txt": {
+          "etag": "\"31fae-c/NZ6Ehtp8j09iR9x4LOI/7Y1Ek\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-4/llms.txt": {
+          "etag": "\"31ff5-PiYW8g2CNGbfKhis80mHPzWcguI\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-5/llms.txt": {
+          "etag": "\"31fa1-h408xsgHtFrgwM5uo1Fx2uPu37E\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-6/llms.txt": {
+          "etag": "\"31eac-bsCflPyAxlkBJD5qZ7lEbLxoLWc\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-7/llms.txt": {
+          "etag": "\"31fac-C+TjGnzcy1skN+dY+ckYBz4urpY\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-8/llms.txt": {
+          "etag": "\"31fe0-D3moO7mX20KuSLBsmAkHstiuY4s\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/CANNCommunityEdition/part-9/llms.txt": {
+          "etag": "\"31fd1-J1kAhcuO/BKcukfSFq3u6L9D968\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        }
+      },
       "kind": "llms_book",
       "out_path": "docs/compiler/bisheng-zh.md",
       "pages_404": 0,
@@ -35,6 +144,60 @@
         }
       ],
       "id": "error-codes-cann-9.0.0-nonoverlap-zh",
+      "index_etags": {
+        "https://www.hiascend.com/document/canncommercial/llms.txt": {
+          "etag": "\"324af-7ySj57So4tc3GzEiwQISv9eV7tg\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-10/llms.txt": {
+          "etag": "\"31f79-9TGNS/+LTal7oh3pmL4toMj31oE\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-11/llms.txt": {
+          "etag": "\"31f3b-U4R93r4VwkHndWTmVObMOmcUR7s\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-12/llms.txt": {
+          "etag": "\"31f36-fRSrO3yAo7DvEl8N9hS7c/96HVM\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-13/llms.txt": {
+          "etag": "\"10f28-nqSwirQe80W8Nt/CjMEoO+g7pAw\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-2/llms.txt": {
+          "etag": "\"31ec1-7iKvlRvKkHcsW1t1XITVN/mWNCA\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-3/llms.txt": {
+          "etag": "\"31fc7-+8kXroixrQGSL4kp0UMpY1Yt2Kk\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-4/llms.txt": {
+          "etag": "\"31fcd-LXjt0kEG4XE3WGXWuN2sxQr/49o\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-5/llms.txt": {
+          "etag": "\"31f59-AtLLVhZwrcuBNFXOzAmSy1Rj3UQ\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-6/llms.txt": {
+          "etag": "\"31f04-mSRyoSgYLmzQepMPwcHPRPhLidE\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-7/llms.txt": {
+          "etag": "\"31fd4-t0kdkBY7jrz3RDyBk2RKmoNj6FI\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-8/llms.txt": {
+          "etag": "\"31fe4-/JIAzEg/mCuvrWJfORUSN1KQSXo\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        },
+        "https://www.hiascend.com/document/canncommercial/part-9/llms.txt": {
+          "etag": "\"31fd0-n1ZsEQOLUb7RlXEkksjMjMupkGU\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        }
+      },
       "kind": "llms_book",
       "out_path": "docs/error-codes/cann-9.0.0-nonoverlap-zh.md",
       "pages_404": 0,
@@ -182,6 +345,7 @@
     },
     {
       "doc_version": "01",
+      "etag": "\"d220634f09857930249f56f69f6673d0-1\"",
       "file_count": 1,
       "files": [
         {
@@ -197,6 +361,7 @@
       "first_body_page": 5,
       "id": "hardware-ascend950-whitepaper-zh",
       "kind": "public_pdf",
+      "last_modified": "Sat, 28 Nov 2026 02:14:50 GMT",
       "out_path": "docs/hardware/ascend950-npu-architecture-whitepaper-zh.md",
       "pdf_pages": 40,
       "pdf_sha256": "01854763ca49998f8b6fceb6133e0e724463216c670141041ed0dded7e4e50cb",
@@ -207,6 +372,7 @@
       "version": "2026-11"
     },
     {
+      "etag": "\"c82-2z13F9zhKE9tfrwEINUAlK3dJRI\"",
       "file_count": 1,
       "files": [
         {
@@ -217,6 +383,7 @@
       ],
       "id": "hardware-atlas-200i-a2-module-zh",
       "kind": "llms_md",
+      "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT",
       "out_path": "docs/hardware/atlas-200i-a2-module-zh.md",
       "published_at": "2026-12-07",
       "source_url": "https://www.hiascend.com/llms-content/product/accelerator-module-A2/zh_hardware_accelerator-module-A2.md",
@@ -226,6 +393,7 @@
       "version": "2026-12"
     },
     {
+      "etag": "\"9dc-DcYXk9HUO0yy8kBbbHUR5137m1M\"",
       "file_count": 1,
       "files": [
         {
@@ -236,6 +404,7 @@
       ],
       "id": "hardware-atlas-350-accelerator-card-zh",
       "kind": "llms_md",
+      "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT",
       "out_path": "docs/hardware/atlas-350-accelerator-card-zh.md",
       "published_at": "2026-12-07",
       "source_url": "https://www.hiascend.com/llms-content/product/accelerator-card/zh_hardware_accelerator-card.md",
@@ -245,6 +414,7 @@
       "version": "2026-12"
     },
     {
+      "etag": "\"bc4-Mj4AyTwqQBgSGjLG72C82gPUOCg\"",
       "file_count": 1,
       "files": [
         {
@@ -255,6 +425,7 @@
       ],
       "id": "hardware-atlas-650e-ai-server-zh",
       "kind": "llms_md",
+      "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT",
       "out_path": "docs/hardware/atlas-650e-ai-server-zh.md",
       "published_at": "2026-12-07",
       "source_url": "https://www.hiascend.com/llms-content/product/ai-server/zh_hardware_ai-server.md",
@@ -264,6 +435,7 @@
       "version": "2026-12"
     },
     {
+      "etag": "\"b62-VkDWF/0+eKWZVB3WhcyGXsH03HQ\"",
       "file_count": 1,
       "files": [
         {
@@ -274,6 +446,7 @@
       ],
       "id": "hardware-atlas-950-superpod-cluster-zh",
       "kind": "llms_md",
+      "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT",
       "out_path": "docs/hardware/atlas-950-superpod-cluster-zh.md",
       "published_at": "2026-12-07",
       "source_url": "https://www.hiascend.com/llms-content/product/cluster/zh_hardware_cluster.md",
@@ -336,6 +509,12 @@
         }
       ],
       "id": "hdk-26.1.0-a2-a3-cli-blackbox-zh",
+      "index_etags": {
+        "https://www.hiascend.com/document/HDK/llms.txt": {
+          "etag": "\"244be-GQZHIa+c1j2BnM3AY51Wo8iVAHs\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        }
+      },
       "kind": "llms_book",
       "out_path": "docs/hdk",
       "pages_404": 0,
@@ -380,27 +559,27 @@
       "file_count": 1,
       "files": [
         {
-          "bytes": 143403,
+          "bytes": 144280,
           "pages": [
             7,
             108
           ],
           "path": "docs/install/cann-install-zh.md",
           "sections": 19,
-          "title": "CANN 9.2.0 Software Installation Guide (ZH)"
+          "title": "CANN 9.3.0-beta.2 Software Installation Guide (ZH)"
         }
       ],
       "first_body_page": 7,
-      "id": "hist-cann-install",
+      "id": "install-cann-9.3.0b2-zh",
       "kind": "local_pdf",
       "out_path": "docs/install/cann-install-zh.md",
       "pdf_pages": 108,
-      "pdf_sha256": "5a1c9359c81cc5c4b0291f8d041f4547832df5179d96197c84dda129c9f73681",
-      "published_at": "2026-10-13",
-      "source_url": "CANN 9.2.0 Software Installation Guide (ZH) (CANN 9.2.0, official PDF)",
-      "title": "CANN 9.2.0 Software Installation Guide (ZH)",
-      "total_bytes": 143403,
-      "version": "CANN 9.2.0"
+      "pdf_sha256": "9abd1fbece53da9d370ac778a0784f59023a0f64218988e18005e6c1ee11f465",
+      "published_at": "2026-12-08",
+      "source_url": "Huawei CANN 9.3.0-beta.2 Software Installation Guide (Official PDF)",
+      "title": "CANN 9.3.0-beta.2 Software Installation Guide (ZH)",
+      "total_bytes": 144280,
+      "version": "CANN 9.3.0-beta.2"
     },
     {
       "file_count": 1,
@@ -413,6 +592,12 @@
         }
       ],
       "id": "ops-mindcluster-toolbox-ascend-dmi-zh",
+      "index_etags": {
+        "https://www.hiascend.com/document/mindcluster/llms.txt": {
+          "etag": "\"28a14-RIYjNRcIEo1vpvrmcGFYeHLvyt8\"",
+          "last_modified": "Mon, 07 Dec 2026 11:05:46 GMT"
+        }
+      },
       "kind": "llms_book",
       "out_path": "docs/ops/mindcluster-toolbox-ascend-dmi-zh.md",
       "pages_404": 0,
@@ -426,6 +611,7 @@
       "version": "MindCluster 26.2.0"
     },
     {
+      "etag": "\"6b0a8215-a6e0\"",
       "file_count": 1,
       "files": [
         {
@@ -436,6 +622,7 @@
       ],
       "id": "specs-ascend-hifloat4-whitepaper-en",
       "kind": "llms_md",
+      "last_modified": "Sat, 28 Nov 2026 07:26:13 GMT",
       "out_path": "docs/specs/ascend-hifloat4-whitepaper-en.md",
       "published_at": "2026-07-01",
       "source_url": "https://hifloat.gccorg.com/docs/en/hifloat4/white_paper/hifloat4_format_for_language_model_inference.md",
@@ -445,6 +632,7 @@
       "version": "2026-07"
     },
     {
+      "etag": "\"6b0a8215-e4d4\"",
       "file_count": 1,
       "files": [
         {
@@ -455,6 +643,7 @@
       ],
       "id": "specs-ascend-hifloat8-whitepaper-en",
       "kind": "llms_md",
+      "last_modified": "Sat, 28 Nov 2026 07:26:13 GMT",
       "out_path": "docs/specs/ascend-hifloat8-whitepaper-en.md",
       "published_at": "2026-07-01",
       "source_url": "https://hifloat.gccorg.com/docs/en/hifloat8/white_paper/ascend_hifloat8_format_for_deep_learning.md",
@@ -465,6 +654,7 @@
     },
     {
       "doc_version": "01",
+      "etag": "",
       "file_count": 1,
       "files": [
         {
@@ -480,6 +670,7 @@
       "first_body_page": 1,
       "id": "specs-ocp-mx-v1.0-en",
       "kind": "public_pdf",
+      "last_modified": "",
       "out_path": "docs/specs/ocp-microscaling-formats-mx-v1.0-en.md",
       "pdf_pages": 16,
       "pdf_sha256": "d195d6a36dd4a0c89064af0c479bcaad5c0fe29d63f628502ea6d7c4b4279421",
@@ -490,6 +681,7 @@
       "version": "MX v1.0"
     },
     {
+      "etag": "\"6b0a8215-537d\"",
       "file_count": 1,
       "files": [
         {
@@ -500,6 +692,7 @@
       ],
       "id": "specs-tgcc-4002-2026-hifloat8-en",
       "kind": "llms_md",
+      "last_modified": "Sat, 28 Nov 2026 07:26:13 GMT",
       "out_path": "docs/specs/tgcc-4002-2026-hifloat8-en.md",
       "published_at": "2026-07-01",
       "source_url": "https://hifloat.gccorg.com/docs/en/hifloat8/format/technical_specification_of_hifloat8_data_format.md",
@@ -509,6 +702,7 @@
       "version": "T/GCC 4002-2026"
     },
     {
+      "etag": "\"6b0a8215-4062\"",
       "file_count": 1,
       "files": [
         {
@@ -519,6 +713,7 @@
       ],
       "id": "specs-tgcc-4002-2026-hifloat8-zh",
       "kind": "llms_md",
+      "last_modified": "Sat, 28 Nov 2026 07:26:13 GMT",
       "out_path": "docs/specs/tgcc-4002-2026-hifloat8-zh.md",
       "published_at": "2026-07-01",
       "source_url": "https://hifloat.gccorg.com/docs/zh/hifloat8/format/technical_specification_of_hifloat8_data_format.md",
@@ -642,6 +837,12 @@
         }
       ],
       "id": "specs-unifiedbus-2.1-zh",
+      "index_etags": {
+        "https://www.unifiedbus.com/zh/docs/llms.txt": {
+          "etag": "\"6b0829d5-1d45b\"",
+          "last_modified": "Thu, 26 Nov 2026 12:45:09 GMT"
+        }
+      },
       "kind": "llms_book",
       "out_path": "docs/interconnect/unifiedbus-2.1-zh",
       "pages_404": 0,
